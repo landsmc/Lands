@@ -1,16 +1,20 @@
 package net.minecraft.nord.pylon.profile;
 
 import lombok.Getter;
+import net.md_5.bungee.api.chat.BaseComponent;
+import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.minecraft.nord.pylon.Pylon;
+import net.minecraft.nord.pylon.api.skin.Skin;
 import net.minecraft.nord.pylon.profile.metadata.ProfileMetadata;
 import net.minecraft.nord.pylon.profile.metadata.group.Group;
 import net.minecraft.nord.pylon.profile.metadata.group.data.GroupData;
 import net.minecraft.nord.pylon.profile.metadata.group.type.GroupType;
+import net.minecraft.nord.pylon.profile.metadata.permission.Permission;
+import net.minecraft.nord.pylon.profile.metadata.skin.SkinData;
+import org.bukkit.entity.Player;
 
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Getter
 public class Profile {
@@ -34,14 +38,41 @@ public class Profile {
     }
 
     protected void save(String... fields) {
-        for (String field : fields) {
-        }
+        for (String field : fields)
+            Pylon.getProfileData().update(this, field);
     }
 
-    /* Managing cluster */
-    public void updateMetadata(ProfileMetadata cluster) {
-        this.metadata = cluster;
-        save("cluster");
+    public void setName(String name) {
+        this.name = name;
+        save("name");
+    }
+
+    public void check() {
+        checkGroupsExpiration();
+        checkPermissionsExpiration();
+    }
+
+    /* Service Methods */
+    public Player player() {
+        return Pylon.getService().fetchPlayer(Player.class, id);
+    }
+
+    public ProxiedPlayer proxiedPlayer() {
+        return Pylon.getService().fetchPlayer(ProxiedPlayer.class, id);
+    }
+
+    public void send(String... message) {
+        Pylon.getService().send(id, message);
+    }
+
+    public void send(BaseComponent... message) {
+        Pylon.getService().send(id, message);
+    }
+
+    /* Managing metadata */
+    public void updateMetadata(ProfileMetadata metadata) {
+        this.metadata = metadata;
+        save("metadata");
     }
 
     // Topic: Groups
@@ -62,10 +93,20 @@ public class Profile {
     }
 
     public void checkGroupsExpiration() {
-        getGroups().removeIf(Group::hasExpired);
+        boolean update = false;
 
-        // Se algum grupo foi removido, atualiza o metadata
-        if (!getGroups().containsAll(getGroupData().getGroups()))
+        Iterator<Group> iterator = getGroups().iterator();
+
+        while (iterator.hasNext()) {
+            Group group = iterator.next();
+
+            if (group.hasExpired()) {
+                iterator.remove();
+                update = true;
+            }
+        }
+
+        if (update)
             updateMetadata(metadata);
     }
 
@@ -91,5 +132,117 @@ public class Profile {
 
         metadata.setGroupData(data);
         updateMetadata(metadata);
+    }
+
+    // Topic: Permissions
+    public Set<Permission> getPermissions() {
+        return metadata.getPermissions();
+    }
+
+    public List<String> getPermissionsKeys() {
+        List<String> keys = new ArrayList<>(getGroup().getType().getPermissions());
+
+        keys.addAll(getPermissions().stream().map(Permission::getKey).collect(Collectors.toSet()));
+
+        return keys;
+    }
+
+    public void checkPermissionsExpiration() {
+        boolean update = false;
+
+        Iterator<Permission> iterator = getPermissions().iterator();
+
+        while (iterator.hasNext()) {
+            Permission permission = iterator.next();
+
+            if (permission.hasExpired()) {
+                iterator.remove();
+                update = true;
+            }
+        }
+
+        if (update)
+            updateMetadata(metadata);
+    }
+
+    public boolean hasPermission(String key) {
+        return getPermissionsKeys().stream().anyMatch(key::equalsIgnoreCase);
+    }
+
+    public void setPermission(Permission permission) {
+        if (hasPermission(permission.getKey())) return;
+
+        getPermissions().add(permission);
+        updateMetadata(metadata);
+    }
+
+    public void removePermission(String key) {
+        if (!hasPermission(key)) return;
+
+        if (getPermissions().removeIf(permission -> permission.getKey().equalsIgnoreCase(key)))
+            updateMetadata(metadata);
+    }
+
+    // Topic: Cooldown
+    public Map<String, Long> getCooldowns() {
+        return metadata.getCooldown();
+    }
+
+    public long getCooldown(String key) {
+        return getCooldowns().get(key.toLowerCase());
+    }
+
+    public void setCooldown(String key, long expiresAt) {
+        getCooldowns().put(key.toLowerCase(), System.currentTimeMillis() + expiresAt);
+        updateMetadata(metadata);
+    }
+
+    public void removeCooldown(String key) {
+        getCooldowns().remove(key.toLowerCase());
+        updateMetadata(metadata);
+    }
+
+    public boolean hasCooldown(String key) {
+        key = key.toLowerCase();
+
+        if (getCooldowns().containsKey(key)) {
+            if (getCooldown(key) > System.currentTimeMillis())
+                return true;
+
+            removeCooldown(key);
+            return false;
+        }
+
+        return true;
+    }
+
+    // Topic: Skin
+    public SkinData getSkinData() {
+        return metadata.getSkinData();
+    }
+
+    public Skin getSkin() {
+        return getSkinData().getSkin();
+    }
+
+    public Skin getLastSkin() {
+        return getSkinData().getLast();
+    }
+
+    public long getLastUpdateSkin() {
+        return getSkinData().getUpdatedAt();
+    }
+
+    public void setSkin(Skin skin) {
+        getSkinData().change(skin);
+        updateMetadata(metadata);
+    }
+
+    public boolean isUsingSkin(String name) {
+        return getSkin().getName().equalsIgnoreCase(name);
+    }
+
+    public boolean isUsingSkin(UUID id) {
+        return getSkin().getId().equals(id);
     }
 }

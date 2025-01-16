@@ -1,0 +1,37 @@
+package net.minecraft.nord.pylon.controller;
+
+import lombok.Getter;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Predicate;
+
+@Getter
+public abstract class Controller<K, V> {
+
+    private final Map<K, V> cache = new ConcurrentHashMap<>();
+
+    public abstract void save(V value);
+
+    public V of(K key) {
+        return cache.get(key);
+    }
+
+    public V of(Predicate<V> filter) {
+        return cache.values().stream().filter(filter).findFirst().orElse(null);
+    }
+
+    public void remove(K key) {
+        cache.remove(key);
+    }
+
+    public List<V> list() {
+        return new ArrayList<>(cache.values());
+    }
+
+    public int size() {
+        return cache.size();
+    }
+}

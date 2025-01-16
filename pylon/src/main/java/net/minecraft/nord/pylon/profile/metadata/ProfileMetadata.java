@@ -3,12 +3,25 @@ package net.minecraft.nord.pylon.profile.metadata;
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.nord.pylon.profile.metadata.group.data.GroupData;
+import net.minecraft.nord.pylon.profile.metadata.permission.Permission;
+import net.minecraft.nord.pylon.profile.metadata.skin.SkinData;
+
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArraySet;
 
 @Getter
 @Setter
 public class ProfileMetadata {
 
     private GroupData groupData = new GroupData();
+
+    private SkinData skinData = new SkinData();
+
+    private final Set<Permission> permissions = new CopyOnWriteArraySet<>();
+
+    private final Map<String, Long> cooldown = new ConcurrentHashMap<>();
 
     private long lastJoin = System.currentTimeMillis();
     private final long createdAt = System.currentTimeMillis();

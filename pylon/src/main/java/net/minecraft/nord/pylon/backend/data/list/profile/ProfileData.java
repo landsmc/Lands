@@ -1,0 +1,169 @@
+package net.minecraft.nord.pylon.backend.data.list.profile;
+
+import com.google.gson.JsonObject;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.Sorts;
+import com.mongodb.client.model.UpdateManyModel;
+import net.minecraft.nord.pylon.Pylon;
+import net.minecraft.nord.pylon.backend.data.template.EntityTemplate;
+import net.minecraft.nord.pylon.backend.database.type.mongo.MongoDatabase;
+import net.minecraft.nord.pylon.backend.database.type.redis.RedisDatabase;
+import net.minecraft.nord.pylon.backend.database.type.redis.message.list.profile.ProfileUpdateFieldMessage;
+import net.minecraft.nord.pylon.controller.list.ProfileController;
+import net.minecraft.nord.pylon.profile.Profile;
+import net.minecraft.nord.pylon.util.list.JsonUtil;
+import net.minecraft.nord.pylon.util.list.Validator;
+import org.bson.Document;
+
+import java.util.*;
+import java.util.logging.Level;
+import java.util.stream.Collectors;
+
+public class ProfileData implements EntityTemplate<Profile> {
+
+    private final MongoCollection<Document> collection;
+
+    private final RedisDatabase redis;
+
+    private final ProfileController controller;
+
+    private final String PROFILE_REDIS_KEY = "profile-";
+
+
+    public ProfileData(MongoDatabase mongo, RedisDatabase redis, ProfileController controller) {
+        this.collection = mongo.getDatabase().getCollection("profile");
+
+        this.collection.createIndex(new Document("id", 1));
+
+        this.redis = redis;
+        this.controller = controller;
+    }
+
+    @Override
+    public Profile save(Profile profile) {
+        Document element = collection.find(Filters.eq("id", profile.getId())).first();
+
+        if (element == null) {
+            collection.insertOne(Document.parse(Pylon.getGson().toJson(profile)));
+
+            redis.save(PROFILE_REDIS_KEY + profile.getId(), profile);
+            controller.save(profile);
+        } else
+            profile = Pylon.getGson().fromJson(element.toJson(), Profile.class);
+
+        return profile;
+    }
+
+    @Override
+    public void delete(Profile profile) {
+        Document element = collection.find(Filters.eq("id", profile.getId())).first();
+
+        if (element != null) {
+            collection.deleteOne(element);
+
+            redis.delete(PROFILE_REDIS_KEY + profile.getId());
+            controller.remove(profile.getId());
+        }
+    }
+
+    @Override
+    public void update(Profile profile, String field) {
+        try {
+            JsonObject tree = JsonUtil.jsonTree(profile);
+
+            Object value = tree.has(field) ? JsonUtil.elementToBson(tree.get(field)) : null;
+
+            Document element = collection.find(Filters.eq("id", profile.getId())).first();
+
+            if (element != null) {
+                collection.updateOne(element, new Document(value != null ? "$set" : "$unset", new Document(field, value)));
+
+                redis.update(PROFILE_REDIS_KEY + profile.getId(), profile);
+
+                // Enviar mensagem para o Redis
+                new ProfileUpdateFieldMessage(profile, field, tree.get(field)).submit();
+            }
+        } catch (Exception e) {
+            Pylon.getLogger().log(Level.SEVERE, "Não foi possível atualizar o campo \"" + field + "\" na conta de " + profile.getName(), e);
+        }
+    }
+
+    @Override
+    public void startExpiration(Profile profile) {
+        controller.remove(profile.getId());
+
+        redis.cache(PROFILE_REDIS_KEY + profile.getId(), 80);
+    }
+
+    @Override
+    public void cancelExpiration(Profile profile) {
+        redis.persist(PROFILE_REDIS_KEY + profile.getId());
+    }
+
+    @Override
+    public Profile of(UUID id, boolean save) {
+        Profile profile = controller.of(id);
+
+        // Não encontrou no cache, buscar no Redis
+        if (profile == null) {
+            profile = redis.load(PROFILE_REDIS_KEY + id, Profile.class);
+
+            // Não encontrou no Redis, buscar no Mongo
+            if (profile == null) {
+                Document element = collection.find(Filters.eq("id", id)).first();
+
+                // Encontrou a conta
+                if (element != null) {
+                    profile = Pylon.getGson().fromJson(element.toJson(), Profile.class);
+
+                    if (profile != null && save) {
+                        controller.save(profile);
+
+                        redis.save(PROFILE_REDIS_KEY + id, profile);
+                    }
+                }
+            }
+        }
+
+        return profile;
+    }
+
+    @Override
+    public Profile of(String name) {
+        Profile profile = controller.of(name);
+
+        if (profile == null) {
+            Document element = collection.find(Filters.regex("name", Validator.caseInsensitive(name))).first();
+
+            if (element != null)
+                profile = Pylon.getGson().fromJson(element.toJson(), Profile.class);
+        }
+
+        return profile;
+    }
+
+    @Override
+    public List<Profile> list() {
+        return collection.find()
+                .into(new ArrayList<>())
+                .stream()
+                .map(element -> Pylon.getGson().fromJson(element.toJson(), Profile.class))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public void bulkWrite(List<UpdateManyModel<Document>> modelList) {
+        collection.bulkWrite(modelList);
+    }
+
+    @Override
+    public Collection<Profile> ranking(String field, int limit) {
+        return collection.find()
+                .sort(Sorts.descending(field))
+                .limit(limit * 2)
+                .into(new ArrayList<>())
+                .stream().map(element -> Pylon.getGson().fromJson(element.toJson(), Profile.class))
+                .collect(Collectors.toList());
+    }
+}
