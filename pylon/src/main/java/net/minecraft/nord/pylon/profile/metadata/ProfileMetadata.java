@@ -5,6 +5,7 @@ import lombok.Setter;
 import net.minecraft.nord.pylon.profile.metadata.group.data.GroupData;
 import net.minecraft.nord.pylon.profile.metadata.permission.Permission;
 import net.minecraft.nord.pylon.profile.metadata.skin.SkinData;
+import net.minecraft.nord.pylon.profile.metadata.toggle.Toggle;
 
 import java.util.Map;
 import java.util.Set;
@@ -15,8 +16,9 @@ import java.util.concurrent.CopyOnWriteArraySet;
 @Setter
 public class ProfileMetadata {
 
-    private GroupData groupData = new GroupData();
+    private Toggle toggle = new Toggle();
 
+    private GroupData groupData = new GroupData();
     private SkinData skinData = new SkinData();
 
     private final Set<Permission> permissions = new CopyOnWriteArraySet<>();
@@ -25,4 +27,6 @@ public class ProfileMetadata {
 
     private long lastJoin = System.currentTimeMillis();
     private final long createdAt = System.currentTimeMillis();
+
+    private boolean original = false;
 }

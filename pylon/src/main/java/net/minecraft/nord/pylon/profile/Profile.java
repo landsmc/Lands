@@ -5,12 +5,15 @@ import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.minecraft.nord.pylon.Pylon;
 import net.minecraft.nord.pylon.api.skin.Skin;
+import net.minecraft.nord.pylon.api.skin.enums.SkinCategory;
+import net.minecraft.nord.pylon.api.skin.texture.SkinTexture;
 import net.minecraft.nord.pylon.profile.metadata.ProfileMetadata;
 import net.minecraft.nord.pylon.profile.metadata.group.Group;
 import net.minecraft.nord.pylon.profile.metadata.group.data.GroupData;
 import net.minecraft.nord.pylon.profile.metadata.group.type.GroupType;
 import net.minecraft.nord.pylon.profile.metadata.permission.Permission;
 import net.minecraft.nord.pylon.profile.metadata.skin.SkinData;
+import net.minecraft.nord.pylon.profile.metadata.toggle.Toggle;
 import org.bukkit.entity.Player;
 
 import java.util.*;
@@ -24,15 +27,27 @@ public class Profile {
 
     private ProfileMetadata metadata;
 
-    public Profile(UUID id, String name) {
+    public Profile(UUID id, String name, boolean original) {
         this.id = id;
         this.name = name;
 
         // Configurando dados
         ProfileMetadata metadata = new ProfileMetadata();
 
+        metadata.setOriginal(original);
+
         if (Pylon.isSpecial(id))
             metadata.getGroupData().addGroup(Group.builder().type(GroupType.LEADER).build());
+
+        // Alterar para a skin padrão
+        SkinData skinData = metadata.getSkinData();
+
+        if (skinData.getSkin() == null || !skinData.getSkin().isValid()) {
+            Skin mainSkin = getMainSkin();
+
+            if (mainSkin != null)
+                skinData.change(mainSkin);
+        }
 
         this.metadata = metadata;
     }
@@ -132,6 +147,20 @@ public class Profile {
 
         metadata.setGroupData(data);
         updateMetadata(metadata);
+    }
+
+    // Topic: Toggle
+    public Toggle getToggle() {
+        return metadata.getToggle();
+    }
+
+    public void updateToggle(Toggle toggle) {
+        metadata.setToggle(toggle);
+        updateMetadata(metadata);
+    }
+
+    public void resetToggle() {
+        updateToggle(new Toggle());
     }
 
     // Topic: Permissions
@@ -238,11 +267,36 @@ public class Profile {
         updateMetadata(metadata);
     }
 
+    public Skin getMainSkin() {
+        if (!isOriginal()) return Skin.random();
+
+        try {
+            SkinTexture texture = Pylon.getMojang().getSkinTexture(id);
+
+            if (texture != null) {
+                return new Skin(SkinCategory.OWN, id, name, texture);
+            }
+
+        } catch (Exception ignored) {}
+
+        return null;
+    }
+
     public boolean isUsingSkin(String name) {
         return getSkin().getName().equalsIgnoreCase(name);
     }
 
     public boolean isUsingSkin(UUID id) {
         return getSkin().getId().equals(id);
+    }
+
+    // Topic: Original
+    public boolean isOriginal() {
+        return metadata.isOriginal();
+    }
+
+    public void setOriginal(boolean original) {
+        metadata.setOriginal(original);
+        updateMetadata(metadata);
     }
 }

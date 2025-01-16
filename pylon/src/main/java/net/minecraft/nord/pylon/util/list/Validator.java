@@ -24,6 +24,13 @@ public class Validator {
         return Pattern.compile("^" + content + "$", Pattern.CASE_INSENSITIVE);
     }
 
+    public static UUID parseUUID(String id) {
+        if (id != null && !id.isEmpty()) {
+            return UUID.fromString(id.replaceAll("(\\w{8})(\\w{4})(\\w{4})(\\w{4})(\\w{12})", "$1-$2-$3-$4-$5"));
+        }
+        return null;
+    }
+
     public static boolean isValidUUID(String uuid) {
         if (uuid == null || uuid.isEmpty()) {
             return false;

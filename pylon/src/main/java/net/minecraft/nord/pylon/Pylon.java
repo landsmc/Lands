@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonParser;
 import lombok.Getter;
 import lombok.Setter;
+import net.minecraft.nord.pylon.api.mojang.MojangApi;
 import net.minecraft.nord.pylon.backend.data.list.profile.ProfileData;
 import net.minecraft.nord.pylon.backend.database.type.mongo.MongoDatabase;
 import net.minecraft.nord.pylon.backend.database.type.redis.RedisDatabase;
@@ -38,6 +39,9 @@ public class Pylon {
 
     @Getter
     private final static ProfileController profileController = new ProfileController();
+
+    @Getter
+    private final static MojangApi mojang = new MojangApi();
 
     @Getter
     private final static Gson gson = new Gson();

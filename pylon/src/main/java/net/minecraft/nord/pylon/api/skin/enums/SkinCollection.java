@@ -7,7 +7,6 @@ import net.minecraft.nord.pylon.Pylon;
 import net.minecraft.nord.pylon.api.skin.Skin;
 import net.minecraft.nord.pylon.api.skin.library.SkinLibrary;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -49,7 +48,7 @@ public enum SkinCollection {
     public static Skin getRandomSkin() {
         SkinLibrary library = getTotalSkins().get(Pylon.getRandom().nextInt(getTotalSkins().size()));
 
-        return new Skin(library.getCategory(), library.getId(), library.getName(), library.getValue(), library.getSignature());
+        return new Skin(library.getCategory(), library.getId(), library.getName(), library.getTexture());
     }
 
     public String getColoredName() {
