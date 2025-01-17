@@ -2,6 +2,7 @@ package net.minecraft.nord.pylon.profile.metadata;
 
 import lombok.Getter;
 import lombok.Setter;
+import net.minecraft.nord.pylon.profile.metadata.fake.Fake;
 import net.minecraft.nord.pylon.profile.metadata.group.data.GroupData;
 import net.minecraft.nord.pylon.profile.metadata.permission.Permission;
 import net.minecraft.nord.pylon.profile.metadata.skin.SkinData;
@@ -21,12 +22,16 @@ public class ProfileMetadata {
     private GroupData groupData = new GroupData();
     private SkinData skinData = new SkinData();
 
+    private Fake fake = new Fake();
+
     private final Set<Permission> permissions = new CopyOnWriteArraySet<>();
 
     private final Map<String, Long> cooldown = new ConcurrentHashMap<>();
 
+    private String address = "127.0.0.1";
+
     private long lastJoin = System.currentTimeMillis();
     private final long createdAt = System.currentTimeMillis();
 
-    private boolean original = false;
+    private boolean original = false, online = true;
 }

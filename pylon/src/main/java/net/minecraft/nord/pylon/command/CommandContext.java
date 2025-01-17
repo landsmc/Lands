@@ -1,6 +1,10 @@
 package net.minecraft.nord.pylon.command;
 
 import lombok.Getter;
+import net.minecraft.nord.pylon.Pylon;
+import net.minecraft.nord.pylon.profile.Profile;
+
+import java.util.UUID;
 
 @Getter
 public abstract class CommandContext {
@@ -43,5 +47,17 @@ public abstract class CommandContext {
             message.append(args[i]).append(" ");
 
         return message.toString();
+    }
+
+    public Profile getProfile() {
+        return getProfile(sender.getId());
+    }
+
+    public Profile getProfile(UUID id) {
+        return Pylon.getProfileData().of(id, false);
+    }
+
+    public Profile getProfile(String name) {
+        return Pylon.getProfileData().of(name);
     }
 }

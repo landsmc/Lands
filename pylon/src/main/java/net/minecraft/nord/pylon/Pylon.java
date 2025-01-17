@@ -9,6 +9,7 @@ import net.minecraft.nord.pylon.backend.data.list.profile.ProfileData;
 import net.minecraft.nord.pylon.backend.database.type.mongo.MongoDatabase;
 import net.minecraft.nord.pylon.backend.database.type.redis.RedisDatabase;
 import net.minecraft.nord.pylon.controller.list.ProfileController;
+import net.minecraft.nord.pylon.service.Service;
 
 import java.util.Random;
 import java.util.TimeZone;

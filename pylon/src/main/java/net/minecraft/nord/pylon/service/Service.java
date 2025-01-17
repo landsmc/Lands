@@ -1,4 +1,4 @@
-package net.minecraft.nord.pylon;
+package net.minecraft.nord.pylon.service;
 
 import net.md_5.bungee.api.chat.BaseComponent;
 
@@ -9,6 +9,8 @@ public interface Service {
     <T> T fetchPlayer(Class<T> playerClass, UUID id);
 
     <T> T fetchPlayer(Class<T> playerClass, String name);
+
+    boolean isOnlinePlayer(UUID id);
 
     void send(UUID id, String... message);
 

@@ -14,7 +14,7 @@ public class ProfileController extends Controller<UUID, Profile> {
     }
 
     public Profile of(String name) {
-        return of(profile -> profile.getName().equalsIgnoreCase(name));
+        return of(profile -> profile.getNickname().equalsIgnoreCase(name));
     }
 
     public void send(String... message) {

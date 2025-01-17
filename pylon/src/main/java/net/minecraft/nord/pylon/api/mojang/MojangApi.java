@@ -22,8 +22,8 @@ public class MojangApi {
     /* Dados para requisições */
     private final String USER_AGENT = "Mozilla/5.0 (compatible; " + Constant.SERVER_NAME + "/1.0)";
 
-    private final int TIMEOUT = 10000;
-    private final int CONNECT_TIMEOUT = 15000;
+    private final int READ_TIMEOUT = 2000;
+    private final int CONNECT_TIMEOUT = 5000;
 
     /* API URLs */
     private final String SESSION_SERVER_API_URL = "https://sessionserver.mojang.com/session/minecraft/profile/%s?unsigned=false";
@@ -47,7 +47,7 @@ public class MojangApi {
 
     @Getter
     private final LoadingCache<String, MojangStatus> originalCache = CacheBuilder.newBuilder()
-            .expireAfterWrite(5, TimeUnit.MINUTES)
+            .expireAfterWrite(10, TimeUnit.MINUTES)
             .maximumSize(1000)
             .build(new CacheLoader<String, MojangStatus>() {
                 @Override
@@ -77,7 +77,7 @@ public class MojangApi {
         try {
             for (String apiUrl : PROFILE_APIS) {
                 HttpRequest request = HttpRequest.get(String.format(apiUrl, name))
-                        .readTimeout(TIMEOUT)
+                        .readTimeout(READ_TIMEOUT)
                         .connectTimeout(CONNECT_TIMEOUT)
                         .userAgent(USER_AGENT)
                         .acceptJson();
@@ -107,30 +107,27 @@ public class MojangApi {
     }
 
     private MojangStatus requestOriginal(String name) {
-        for (String apiUrl : PROFILE_APIS) {
-            try {
-                HttpRequest request = HttpRequest.get(String.format(apiUrl, name))
-                        .readTimeout(TIMEOUT)
-                        .connectTimeout(CONNECT_TIMEOUT)
-                        .userAgent(USER_AGENT)
-                        .acceptJson();
+        try {
+            HttpRequest request = HttpRequest.get(String.format(PROFILE_APIS[1], name))
+                    .readTimeout(READ_TIMEOUT)
+                    .connectTimeout(CONNECT_TIMEOUT)
+                    .userAgent(USER_AGENT)
+                    .acceptJson();
 
-                int response = request.code();
+            JsonObject data = Pylon.getParser().parse(request.reader()).getAsJsonObject();
 
-                switch (response) {
-                    case 404:
-                        return MojangStatus.FAILED;
-                    case 200:
-                        return MojangStatus.OK;
-                    default: {
-                        Pylon.getLogger().log(Level.SEVERE, "[Mojang] Requisição para " + name + " | Código: " + response);
-                        return MojangStatus.UNKNOWN;
-                    }
-                }
-
-            } catch (Exception e) {
-                Pylon.getLogger().log(Level.SEVERE, "[Mojang] Erro ao tentar verificar autenticidade de " + name, e);
+            if (data == null) {
+                Pylon.getLogger().log(Level.SEVERE, "[Mojang] Requisição para " + name + " | Status: " + request.code());
+                return MojangStatus.UNKNOWN;
             }
+
+            String id = data.get("id").getAsString();
+
+            if (id == null || id.isEmpty()) return MojangStatus.FAILED;
+
+            return MojangStatus.OK;
+        } catch (Exception e) {
+            Pylon.getLogger().log(Level.SEVERE, "[Mojang] Erro ao tentar verificar autenticidade de " + name, e);
         }
 
         return MojangStatus.UNKNOWN;
@@ -144,7 +141,7 @@ public class MojangApi {
 
     private SkinTexture requestSkinTexture(UUID id) {
         HttpRequest request = HttpRequest.get(String.format(SESSION_SERVER_API_URL, id))
-                .readTimeout(TIMEOUT)
+                .readTimeout(READ_TIMEOUT)
                 .connectTimeout(CONNECT_TIMEOUT)
                 .userAgent(USER_AGENT)
                 .acceptJson();

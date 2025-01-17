@@ -1,6 +1,6 @@
 package net.minecraft.nord.pylon.util.list;
 
-import com.minecraft.lands.core.Lands;
+import net.minecraft.nord.pylon.Pylon;
 import org.bukkit.ChatColor;
 
 import java.util.ArrayList;
@@ -25,27 +25,27 @@ public class StringUtil {
     }
 
     public static String generateLetterCode(int length) {
-        return Lands.RANDOM.ints(length, 0, LETTERS_LOWER_CHARS.length())
+        return Pylon.getRandom().ints(length, 0, LETTERS_LOWER_CHARS.length())
                 .mapToObj(index -> "" + LETTERS_LOWER_CHARS.charAt(index)).collect(Collectors.joining());
     }
 
     public static String generateExclusiveCode(int length) {
-        return Lands.RANDOM.ints(length, 0, EXCLUSIVE_CHARS.length())
+        return Pylon.getRandom().ints(length, 0, EXCLUSIVE_CHARS.length())
                 .mapToObj(index -> "" + EXCLUSIVE_CHARS.charAt(index)).collect(Collectors.joining());
     }
 
     public static String generateCode(int length) {
-        return Lands.RANDOM.ints(length, 0, FULL_CHARS.length())
+        return Pylon.getRandom().ints(length, 0, FULL_CHARS.length())
                 .mapToObj(index -> "" + FULL_CHARS.charAt(index)).collect(Collectors.joining());
     }
 
     public static String generateNumberCode(int length) {
-        return Lands.RANDOM.ints(length, 0, NUMERIC_CHARS.length())
+        return Pylon.getRandom().ints(length, 0, NUMERIC_CHARS.length())
                 .mapToObj(index -> "" + NUMERIC_CHARS.charAt(index)).collect(Collectors.joining());
     }
 
     public static String generateSymbolsCode(int length) {
-        return Lands.RANDOM.ints(length, 0, SYMBOLS_CHARS.length())
+        return Pylon.getRandom().ints(length, 0, SYMBOLS_CHARS.length())
                 .mapToObj(index -> "" + SYMBOLS_CHARS.charAt(index)).collect(Collectors.joining());
     }
 

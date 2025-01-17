@@ -8,6 +8,7 @@ import net.minecraft.nord.pylon.api.skin.Skin;
 import net.minecraft.nord.pylon.api.skin.enums.SkinCategory;
 import net.minecraft.nord.pylon.api.skin.texture.SkinTexture;
 import net.minecraft.nord.pylon.profile.metadata.ProfileMetadata;
+import net.minecraft.nord.pylon.profile.metadata.fake.Fake;
 import net.minecraft.nord.pylon.profile.metadata.group.Group;
 import net.minecraft.nord.pylon.profile.metadata.group.data.GroupData;
 import net.minecraft.nord.pylon.profile.metadata.group.type.GroupType;
@@ -43,7 +44,7 @@ public class Profile {
         SkinData skinData = metadata.getSkinData();
 
         if (skinData.getSkin() == null || !skinData.getSkin().isValid()) {
-            Skin mainSkin = getMainSkin();
+            Skin mainSkin = original ? getMainSkin() : Skin.random();
 
             if (mainSkin != null)
                 skinData.change(mainSkin);
@@ -52,7 +53,7 @@ public class Profile {
         this.metadata = metadata;
     }
 
-    protected void save(String... fields) {
+    protected synchronized void save(String... fields) {
         for (String field : fields)
             Pylon.getProfileData().update(this, field);
     }
@@ -108,20 +109,7 @@ public class Profile {
     }
 
     public void checkGroupsExpiration() {
-        boolean update = false;
-
-        Iterator<Group> iterator = getGroups().iterator();
-
-        while (iterator.hasNext()) {
-            Group group = iterator.next();
-
-            if (group.hasExpired()) {
-                iterator.remove();
-                update = true;
-            }
-        }
-
-        if (update)
+        if (getGroups().removeIf(Group::hasExpired))
             updateMetadata(metadata);
     }
 
@@ -177,20 +165,7 @@ public class Profile {
     }
 
     public void checkPermissionsExpiration() {
-        boolean update = false;
-
-        Iterator<Permission> iterator = getPermissions().iterator();
-
-        while (iterator.hasNext()) {
-            Permission permission = iterator.next();
-
-            if (permission.hasExpired()) {
-                iterator.remove();
-                update = true;
-            }
-        }
-
-        if (update)
+        if (getPermissions().removeIf(Permission::hasExpired))
             updateMetadata(metadata);
     }
 
@@ -206,10 +181,26 @@ public class Profile {
     }
 
     public void removePermission(String key) {
-        if (!hasPermission(key)) return;
-
         if (getPermissions().removeIf(permission -> permission.getKey().equalsIgnoreCase(key)))
             updateMetadata(metadata);
+    }
+
+    // Topic: Fake
+    public Fake getFake() {
+        return metadata.getFake();
+    }
+
+    public void setFake(String nickname) {
+        getFake().change(nickname);
+        updateMetadata(metadata);
+    }
+
+    public boolean isUsingFake() {
+        return getFake().isValid();
+    }
+
+    public String getNickname() {
+        return isUsingFake() ? getFake().getNickname() : name;
     }
 
     // Topic: Cooldown
@@ -268,8 +259,6 @@ public class Profile {
     }
 
     public Skin getMainSkin() {
-        if (!isOriginal()) return Skin.random();
-
         try {
             SkinTexture texture = Pylon.getMojang().getSkinTexture(id);
 
@@ -277,7 +266,8 @@ public class Profile {
                 return new Skin(SkinCategory.OWN, id, name, texture);
             }
 
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+        }
 
         return null;
     }
@@ -290,6 +280,16 @@ public class Profile {
         return getSkin().getId().equals(id);
     }
 
+    // Topic: Last Join
+    public long getLastJoin() {
+        return metadata.getLastJoin();
+    }
+
+    public void updateLastJoin() {
+        metadata.setLastJoin(System.currentTimeMillis());
+        updateMetadata(metadata);
+    }
+
     // Topic: Original
     public boolean isOriginal() {
         return metadata.isOriginal();
@@ -298,5 +298,29 @@ public class Profile {
     public void setOriginal(boolean original) {
         metadata.setOriginal(original);
         updateMetadata(metadata);
+    }
+
+    // Topic: Online
+    public boolean isOnline() {
+        return metadata.isOnline();
+    }
+
+    public void setOnline(boolean online) {
+        metadata.setOnline(online);
+        updateMetadata(metadata);
+    }
+
+    // Topic: Address
+    public String getAddress() {
+        return metadata.getAddress();
+    }
+
+    public void setAddress(String address) {
+        metadata.setAddress(address);
+        updateMetadata(metadata);
+    }
+
+    public boolean hasAddress(String address) {
+        return getAddress().equalsIgnoreCase(address);
     }
 }

@@ -1,0 +1,4 @@
+name: pylon-proxy
+author: Cássio Martim
+version: 1.0.0
+main: net.minecraft.nord.pylon.proxy.ProxyPylon

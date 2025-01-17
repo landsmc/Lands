@@ -6,8 +6,10 @@ dependencies {
     implementation("redis.clients:jedis:5.1.2")
     implementation("org.mongodb:mongodb-driver-sync:5.1.0")
 
-    compileOnly(files(
-        "../apis/spigot.jar",
-        "../apis/bungee.jar"
-    ))
+    compileOnly(
+        files(
+            "../apis/spigot.jar",
+            "../apis/bungee.jar"
+        )
+    )
 }

@@ -2,9 +2,8 @@ package net.minecraft.nord.pylon.backend.data.list.profile;
 
 import com.google.gson.JsonObject;
 import com.mongodb.client.MongoCollection;
-import com.mongodb.client.model.Filters;
-import com.mongodb.client.model.Sorts;
-import com.mongodb.client.model.UpdateManyModel;
+import com.mongodb.client.model.*;
+import net.minecraft.nord.pylon.Constant;
 import net.minecraft.nord.pylon.Pylon;
 import net.minecraft.nord.pylon.backend.data.template.EntityTemplate;
 import net.minecraft.nord.pylon.backend.database.type.mongo.MongoDatabase;
@@ -34,7 +33,11 @@ public class ProfileData implements EntityTemplate<Profile> {
     public ProfileData(MongoDatabase mongo, RedisDatabase redis, ProfileController controller) {
         this.collection = mongo.getDatabase().getCollection("profile");
 
-        this.collection.createIndex(new Document("id", 1));
+        this.collection.createIndexes(Arrays.asList(
+                new IndexModel(Indexes.ascending("id"), new IndexOptions().unique(true)),
+                new IndexModel(Indexes.ascending("name")),
+                new IndexModel(Indexes.ascending("metadata.address"))
+        ));
 
         this.redis = redis;
         this.controller = controller;
@@ -42,7 +45,7 @@ public class ProfileData implements EntityTemplate<Profile> {
 
     @Override
     public Profile save(Profile profile) {
-        Document element = collection.find(Filters.eq("id", profile.getId())).first();
+        Document element = collection.find(Filters.eq("id", profile.getId().toString())).first();
 
         if (element == null) {
             collection.insertOne(Document.parse(Pylon.getGson().toJson(profile)));
@@ -50,14 +53,14 @@ public class ProfileData implements EntityTemplate<Profile> {
             redis.save(PROFILE_REDIS_KEY + profile.getId(), profile);
             controller.save(profile);
         } else
-            profile = Pylon.getGson().fromJson(element.toJson(), Profile.class);
+            profile = Pylon.getGson().fromJson(Pylon.getGson().toJson(element), Profile.class);
 
         return profile;
     }
 
     @Override
     public void delete(Profile profile) {
-        Document element = collection.find(Filters.eq("id", profile.getId())).first();
+        Document element = collection.find(Filters.eq("id", profile.getId().toString())).first();
 
         if (element != null) {
             collection.deleteOne(element);
@@ -68,13 +71,13 @@ public class ProfileData implements EntityTemplate<Profile> {
     }
 
     @Override
-    public void update(Profile profile, String field) {
+    public synchronized void update(Profile profile, String field) {
         try {
             JsonObject tree = JsonUtil.jsonTree(profile);
 
             Object value = tree.has(field) ? JsonUtil.elementToBson(tree.get(field)) : null;
 
-            Document element = collection.find(Filters.eq("id", profile.getId())).first();
+            Document element = collection.find(Filters.eq("id", profile.getId().toString())).first();
 
             if (element != null) {
                 collection.updateOne(element, new Document(value != null ? "$set" : "$unset", new Document(field, value)));
@@ -85,7 +88,7 @@ public class ProfileData implements EntityTemplate<Profile> {
                 new ProfileUpdateFieldMessage(profile, field, tree.get(field)).submit();
             }
         } catch (Exception e) {
-            Pylon.getLogger().log(Level.SEVERE, "Não foi possível atualizar o campo \"" + field + "\" na conta de " + profile.getName(), e);
+            Pylon.getLogger().log(Level.SEVERE, "Não foi possível atualizar o campo \"" + field + "\" na conta de " + profile.getNickname(), e);
         }
     }
 
@@ -94,6 +97,12 @@ public class ProfileData implements EntityTemplate<Profile> {
         controller.remove(profile.getId());
 
         redis.cache(PROFILE_REDIS_KEY + profile.getId(), 80);
+    }
+
+    public void removeCache(UUID id) {
+        controller.remove(id);
+
+        redis.delete(PROFILE_REDIS_KEY + id);
     }
 
     @Override
@@ -111,17 +120,18 @@ public class ProfileData implements EntityTemplate<Profile> {
 
             // Não encontrou no Redis, buscar no Mongo
             if (profile == null) {
-                Document element = collection.find(Filters.eq("id", id)).first();
+                Document element = collection.find(Filters.eq("id", id.toString())).first();
 
                 // Encontrou a conta
                 if (element != null) {
-                    profile = Pylon.getGson().fromJson(element.toJson(), Profile.class);
+                    profile = Pylon.getGson().fromJson(Pylon.getGson().toJson(element), Profile.class);
 
                     if (profile != null && save) {
                         controller.save(profile);
 
                         redis.save(PROFILE_REDIS_KEY + id, profile);
                     }
+
                 }
             }
         }
@@ -137,7 +147,7 @@ public class ProfileData implements EntityTemplate<Profile> {
             Document element = collection.find(Filters.regex("name", Validator.caseInsensitive(name))).first();
 
             if (element != null)
-                profile = Pylon.getGson().fromJson(element.toJson(), Profile.class);
+                profile = Pylon.getGson().fromJson(Pylon.getGson().toJson(element), Profile.class);
         }
 
         return profile;
@@ -148,7 +158,7 @@ public class ProfileData implements EntityTemplate<Profile> {
         return collection.find()
                 .into(new ArrayList<>())
                 .stream()
-                .map(element -> Pylon.getGson().fromJson(element.toJson(), Profile.class))
+                .map(element -> Pylon.getGson().fromJson(Pylon.getGson().toJson(element), Profile.class))
                 .collect(Collectors.toList());
     }
 
@@ -163,7 +173,24 @@ public class ProfileData implements EntityTemplate<Profile> {
                 .sort(Sorts.descending(field))
                 .limit(limit * 2)
                 .into(new ArrayList<>())
-                .stream().map(element -> Pylon.getGson().fromJson(element.toJson(), Profile.class))
+                .stream().map(element -> Pylon.getGson().fromJson(Pylon.getGson().toJson(element), Profile.class))
                 .collect(Collectors.toList());
+    }
+
+    public List<Profile> getAlternatives(String address) {
+        return collection.find(Filters.eq("metadata.address", address))
+                .hint(Document.parse("{'metadata.address': 1}"))
+                .into(new ArrayList<>())
+                .stream()
+                .map(element -> Pylon.getGson().fromJson(Pylon.getGson().toJson(element), Profile.class))
+                .collect(Collectors.toList());
+    }
+
+    public boolean isLimitAlternatives(String name, String address) {
+        int alternativeSize = getAlternatives(address).size();
+
+        Profile profileWithName = of(name);
+
+        return profileWithName == null && alternativeSize >= Constant.ALT_LIMIT_SIZE;
     }
 }

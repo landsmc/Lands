@@ -4,6 +4,7 @@ import lombok.Getter;
 import net.minecraft.nord.pylon.api.skin.Skin;
 import net.minecraft.nord.pylon.api.skin.enums.SkinCategory;
 import net.minecraft.nord.pylon.api.skin.enums.SkinGender;
+import net.minecraft.nord.pylon.api.skin.texture.SkinTexture;
 
 import java.util.UUID;
 
@@ -19,7 +20,7 @@ public class SkinLibrary extends Skin {
     }
 
     public SkinLibrary(SkinGender gender, String name, String value, String signature, long createdAt) {
-        super(SkinCategory.LIBRARY, UUID.randomUUID(), name, value, signature);
+        super(SkinCategory.LIBRARY, UUID.randomUUID(), name, new SkinTexture(value, signature));
 
         this.gender = gender;
         this.createdAt = createdAt;
