@@ -48,6 +48,10 @@ public class TagBuilder {
                 .build();
     }
 
+    public String getId() {
+        return getName().toUpperCase();
+    }
+
     public String getPrefix() {
         return Util.color(prefix);
     }

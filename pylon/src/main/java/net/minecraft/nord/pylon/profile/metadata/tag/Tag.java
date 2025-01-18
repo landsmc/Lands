@@ -24,6 +24,10 @@ public enum Tag {
         return builder.getName();
     }
 
+    public String getId() {
+        return builder.getId();
+    }
+
     public String getPrefix() {
         return builder.getPrefix();
     }

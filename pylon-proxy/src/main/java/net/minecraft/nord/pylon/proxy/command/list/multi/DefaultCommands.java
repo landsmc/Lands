@@ -1,4 +1,4 @@
-package net.minecraft.nord.pylon.proxy.command.list;
+package net.minecraft.nord.pylon.proxy.command.list.multi;
 
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.connection.ProxiedPlayer;

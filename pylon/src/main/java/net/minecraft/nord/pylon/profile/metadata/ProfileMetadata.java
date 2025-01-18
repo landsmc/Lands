@@ -6,8 +6,7 @@ import net.minecraft.nord.pylon.profile.metadata.fake.Fake;
 import net.minecraft.nord.pylon.profile.metadata.group.data.GroupData;
 import net.minecraft.nord.pylon.profile.metadata.permission.Permission;
 import net.minecraft.nord.pylon.profile.metadata.skin.SkinData;
-import net.minecraft.nord.pylon.profile.metadata.tag.Tag;
-import net.minecraft.nord.pylon.profile.metadata.tag.builder.TagBuilder;
+import net.minecraft.nord.pylon.profile.metadata.tag.data.TagData;
 import net.minecraft.nord.pylon.profile.metadata.toggle.Toggle;
 
 import java.util.Map;
@@ -24,7 +23,7 @@ public class ProfileMetadata {
     private GroupData groupData = new GroupData();
     private SkinData skinData = new SkinData();
 
-    private TagBuilder tag = Tag.DEFAULT.getBuilder();
+    private TagData tagData = new TagData();
 
     private Fake fake = new Fake();
 

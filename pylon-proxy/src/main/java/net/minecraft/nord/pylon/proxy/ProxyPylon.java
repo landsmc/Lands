@@ -5,12 +5,16 @@ import lombok.Getter;
 import net.md_5.bungee.api.plugin.Plugin;
 import net.minecraft.nord.pylon.Constant;
 import net.minecraft.nord.pylon.Pylon;
+import net.minecraft.nord.pylon.backend.database.type.redis.listener.RedisListener;
 import net.minecraft.nord.pylon.proxy.command.structure.ProxyCommandHandler;
 import net.minecraft.nord.pylon.proxy.listener.ListenerHandler;
 import net.minecraft.nord.pylon.proxy.service.ProxyService;
 import net.minecraft.nord.pylon.proxy.service.config.ConfigHandler;
 import net.minecraft.nord.pylon.proxy.service.filter.ProxyLogFilter;
+import net.minecraft.nord.pylon.proxy.service.redis.RedisMessenger;
 import net.minecraft.nord.pylon.proxy.service.server.ProxyServer;
+
+import java.util.concurrent.CompletableFuture;
 
 public class ProxyPylon extends Plugin {
 
@@ -35,6 +39,8 @@ public class ProxyPylon extends Plugin {
     public void onEnable() {
         // Iniciando configuração do config.json
         this.config = ConfigHandler.handle(this);
+
+        CompletableFuture.runAsync(() -> new RedisListener(new RedisMessenger(), Constant.REDIS_CHANNELS_LIST).load());
 
         Pylon.getServerData().handle(800);
 

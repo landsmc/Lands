@@ -9,6 +9,7 @@ import net.minecraft.nord.pylon.api.geography.builder.GeographyBuilder;
 import net.minecraft.nord.pylon.api.skin.Skin;
 import net.minecraft.nord.pylon.api.skin.enums.SkinCategory;
 import net.minecraft.nord.pylon.api.skin.texture.SkinTexture;
+import net.minecraft.nord.pylon.backend.database.type.redis.message.list.profile.tag.ProfileTagChangeMessage;
 import net.minecraft.nord.pylon.profile.metadata.ProfileMetadata;
 import net.minecraft.nord.pylon.profile.metadata.fake.Fake;
 import net.minecraft.nord.pylon.profile.metadata.group.Group;
@@ -16,6 +17,9 @@ import net.minecraft.nord.pylon.profile.metadata.group.data.GroupData;
 import net.minecraft.nord.pylon.profile.metadata.group.type.GroupType;
 import net.minecraft.nord.pylon.profile.metadata.permission.Permission;
 import net.minecraft.nord.pylon.profile.metadata.skin.SkinData;
+import net.minecraft.nord.pylon.profile.metadata.tag.builder.TagBuilder;
+import net.minecraft.nord.pylon.profile.metadata.tag.cache.TagCacheLoader;
+import net.minecraft.nord.pylon.profile.metadata.tag.data.TagData;
 import net.minecraft.nord.pylon.profile.metadata.toggle.Toggle;
 import org.bukkit.entity.Player;
 
@@ -230,6 +234,29 @@ public class Profile {
     public void removePermission(String key) {
         if (getPermissions().removeIf(permission -> permission.getKey().equalsIgnoreCase(key)))
             updateMetadata(metadata);
+    }
+
+    // Topic: Tag
+    public TagData getTagData() {
+        return metadata.getTagData();
+    }
+
+    public TagBuilder getTag() {
+        return TagCacheLoader.fromName(getTagData().getId());
+    }
+
+    public boolean isUsingTag(TagBuilder builder) {
+        return getTag().getId().equalsIgnoreCase(builder.getId());
+    }
+
+    public void setTag(TagBuilder tag) {
+        TagBuilder old = getTag();
+
+        getTagData().change(tag);
+        updateMetadata(metadata);
+
+        //Enviando atualização de tag
+        new ProfileTagChangeMessage(this, old, tag).submit();
     }
 
     // Topic: Fake

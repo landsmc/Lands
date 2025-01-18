@@ -33,8 +33,11 @@ public class Constant {
 
     /* Redis Channels */
     public static final String REDIS_CHANNEL_PROFILE_FIELD_UPDATE = "redis-profile-field-update";
+    public static final String REDIS_CHANNEL_PROFILE_GROUP_CHANGE = "redis-profile-group-change";
+    public static final String REDIS_CHANNEL_PROFILE_TAG_CHANGE = "redis-profile-tag-change";
 
-    public static final String[] REDIS_CHANNELS_LIST = new String[]{REDIS_CHANNEL_PROFILE_FIELD_UPDATE};
+    public static final String[] REDIS_CHANNELS_LIST = new String[]{
+            REDIS_CHANNEL_PROFILE_FIELD_UPDATE, REDIS_CHANNEL_PROFILE_GROUP_CHANGE, REDIS_CHANNEL_PROFILE_TAG_CHANGE};
 
     /* Useful variables */
     public static final int ALT_LIMIT_SIZE = 3;

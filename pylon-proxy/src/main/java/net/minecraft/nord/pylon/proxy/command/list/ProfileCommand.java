@@ -16,7 +16,7 @@ import net.minecraft.nord.pylon.util.list.TimeUtil;
 import java.util.Arrays;
 import java.util.List;
 
-public class ProfileCommands implements CommandInheritor {
+public class ProfileCommand implements CommandInheritor {
 
     protected final List<String> subCommandList = Arrays.asList("group", "permission");
 
