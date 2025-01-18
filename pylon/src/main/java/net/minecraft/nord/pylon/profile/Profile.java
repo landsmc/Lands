@@ -2,8 +2,10 @@ package net.minecraft.nord.pylon.profile;
 
 import lombok.Getter;
 import net.md_5.bungee.api.chat.BaseComponent;
+import net.md_5.bungee.api.connection.PendingConnection;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.minecraft.nord.pylon.Pylon;
+import net.minecraft.nord.pylon.api.geography.builder.GeographyBuilder;
 import net.minecraft.nord.pylon.api.skin.Skin;
 import net.minecraft.nord.pylon.api.skin.enums.SkinCategory;
 import net.minecraft.nord.pylon.api.skin.texture.SkinTexture;
@@ -38,7 +40,7 @@ public class Profile {
         metadata.setOriginal(original);
 
         if (Pylon.isSpecial(id))
-            metadata.getGroupData().addGroup(Group.builder().type(GroupType.LEADER).build());
+            metadata.getGroupData().addGroup(Group.builder().id(GroupType.ADMIN.name()).build());
 
         // Alterar para a skin padrão
         SkinData skinData = metadata.getSkinData();
@@ -66,6 +68,39 @@ public class Profile {
     public void check() {
         checkGroupsExpiration();
         checkPermissionsExpiration();
+    }
+
+    public void proxyEvaluation(PendingConnection connection) {
+        String address = connection.getAddress().getAddress().getHostAddress();
+
+        /* Atualizar dados da conta, se necessário */
+
+        // Verificando se é original, e alterar
+        if (!isOriginal() && connection.isOnlineMode())
+            setOriginal(true);
+
+        // Verificando se o IP é nulo, ou não é similar
+        if (getAddress() == null || !hasAddress(address))
+            setAddress(address);
+
+        // Verificando se o nome não é similar, e alterando
+        if (!Objects.equals(getNickname(), name))
+            setName(name);
+
+        // Verificando se o grupo é inválido, e removendo o mesmo
+        Iterator<Group> iterator = getGroups().iterator();
+
+        while (iterator.hasNext()) {
+            Group group = iterator.next();
+
+            if (group.getType() == null) {
+                Pylon.getLogger().info("Tipo de " + group.getId() + " não encontrado.");
+
+                iterator.remove();
+                updateMetadata(metadata);
+            }
+        }
+
     }
 
     /* Service Methods */
@@ -108,6 +143,18 @@ public class Profile {
         return getGroupData().hasGroup(type);
     }
 
+    public boolean hasOnlyGroup(GroupType type) {
+        return getGroupData().hasOnlyGroup(type);
+    }
+
+    public boolean isPresentGroup(String id) {
+        return getGroups().stream().anyMatch(group -> group.getId().equalsIgnoreCase(id));
+    }
+
+    public boolean isStaffer() {
+        return true;
+    }
+
     public void checkGroupsExpiration() {
         if (getGroups().removeIf(Group::hasExpired))
             updateMetadata(metadata);
@@ -125,12 +172,12 @@ public class Profile {
         updateMetadata(metadata);
     }
 
-    public void removeGroup(GroupType type) {
-        if (!hasGroup(type)) return;
+    public void removeGroup(String id) {
+        if (!isPresentGroup(id)) return;
 
         GroupData data = getGroupData();
 
-        data.removeGroup(type);
+        data.removeGroup(id);
         data.setUpdatedAt(System.currentTimeMillis());
 
         metadata.setGroupData(data);
@@ -281,6 +328,10 @@ public class Profile {
     }
 
     // Topic: Last Join
+    public long getCreatedAt() {
+        return metadata.getCreatedAt();
+    }
+
     public long getLastJoin() {
         return metadata.getLastJoin();
     }
@@ -322,5 +373,9 @@ public class Profile {
 
     public boolean hasAddress(String address) {
         return getAddress().equalsIgnoreCase(address);
+    }
+
+    public GeographyBuilder getGeography() {
+        return Pylon.getGeography().getGeography("138.0.145.138").join();
     }
 }

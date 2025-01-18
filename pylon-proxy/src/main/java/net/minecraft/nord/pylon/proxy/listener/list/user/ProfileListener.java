@@ -154,15 +154,7 @@ public class ProfileListener implements Listener {
                     }
                 }
 
-                // Atualizar dados da conta
-                if (!profile.isOriginal() && connection.isOnlineMode())
-                    profile.setOriginal(true);
-
-                if (profile.getAddress() == null || !profile.hasAddress(address))
-                    profile.setAddress(address);
-
-                if (!profile.getNickname().equalsIgnoreCase(name))
-                    profile.setName(name);
+                profile.proxyEvaluation(connection);
 
                 data.cancelExpiration(profile);
 

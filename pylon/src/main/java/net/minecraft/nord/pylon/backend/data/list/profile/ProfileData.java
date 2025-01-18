@@ -27,7 +27,7 @@ public class ProfileData implements EntityTemplate<Profile> {
 
     private final ProfileController controller;
 
-    private final String PROFILE_REDIS_KEY = "profile-";
+    private final String PROFILE_REDIS_KEY = "profile:";
 
 
     public ProfileData(MongoDatabase mongo, RedisDatabase redis, ProfileController controller) {

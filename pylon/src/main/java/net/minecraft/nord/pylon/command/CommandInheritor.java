@@ -5,6 +5,6 @@ package net.minecraft.nord.pylon.command;
  */
 public interface CommandInheritor {
 
-    String TARGET_NOT_FOUND = "§cErro ao tentar procurar o seu alvo.",
+    String TARGET_NOT_FOUND = "§cO alvo solicitado não foi encontrado.",
             SAME_SENDER = "§cVocê não pode executar o comando em si mesmo.";
 }

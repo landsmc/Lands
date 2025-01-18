@@ -19,12 +19,6 @@ import java.util.logging.Level;
 
 public class MojangApi {
 
-    /* Dados para requisições */
-    private final String USER_AGENT = "Mozilla/5.0 (compatible; " + Constant.SERVER_NAME + "/1.0)";
-
-    private final int READ_TIMEOUT = 2000;
-    private final int CONNECT_TIMEOUT = 5000;
-
     /* API URLs */
     private final String SESSION_SERVER_API_URL = "https://sessionserver.mojang.com/session/minecraft/profile/%s?unsigned=false";
 
@@ -77,9 +71,9 @@ public class MojangApi {
         try {
             for (String apiUrl : PROFILE_APIS) {
                 HttpRequest request = HttpRequest.get(String.format(apiUrl, name))
-                        .readTimeout(READ_TIMEOUT)
-                        .connectTimeout(CONNECT_TIMEOUT)
-                        .userAgent(USER_AGENT)
+                        .readTimeout(Constant.REQUEST_READ_TIMEOUT)
+                        .connectTimeout(Constant.REQUEST_CONNECT_TIMEOUT)
+                        .userAgent(Constant.REQUEST_USER_AGENT)
                         .acceptJson();
 
                 if (request.ok()) {
@@ -109,9 +103,9 @@ public class MojangApi {
     private MojangStatus requestOriginal(String name) {
         try {
             HttpRequest request = HttpRequest.get(String.format(PROFILE_APIS[1], name))
-                    .readTimeout(READ_TIMEOUT)
-                    .connectTimeout(CONNECT_TIMEOUT)
-                    .userAgent(USER_AGENT)
+                    .readTimeout(Constant.REQUEST_READ_TIMEOUT)
+                    .connectTimeout(Constant.REQUEST_CONNECT_TIMEOUT)
+                    .userAgent(Constant.REQUEST_USER_AGENT)
                     .acceptJson();
 
             JsonObject data = Pylon.getParser().parse(request.reader()).getAsJsonObject();
@@ -141,9 +135,9 @@ public class MojangApi {
 
     private SkinTexture requestSkinTexture(UUID id) {
         HttpRequest request = HttpRequest.get(String.format(SESSION_SERVER_API_URL, id))
-                .readTimeout(READ_TIMEOUT)
-                .connectTimeout(CONNECT_TIMEOUT)
-                .userAgent(USER_AGENT)
+                .readTimeout(Constant.REQUEST_READ_TIMEOUT)
+                .connectTimeout(Constant.REQUEST_CONNECT_TIMEOUT)
+                .userAgent(Constant.REQUEST_USER_AGENT)
                 .acceptJson();
 
         if (request.ok()) {

@@ -15,7 +15,7 @@ public enum GroupType {
 
     DEFAULT("Membro", ChatColor.GRAY, new ArrayList<>()),
 
-    LEADER("Leader", ChatColor.DARK_RED, Collections.singletonList("*"));
+    ADMIN("Admin", ChatColor.DARK_RED, Collections.singletonList("*"));
 
     private final String name;
     private final ChatColor color;

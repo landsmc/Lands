@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
 public class GroupData {
 
     private Set<Group> groups = new CopyOnWriteArraySet<>(Collections.singletonList(
-            Group.builder().type(GroupType.DEFAULT).build()
+            Group.builder().id(GroupType.DEFAULT.name()).build()
     )); // Grupo "DEFAULT" adicionado como padrão
 
     private long updatedAt = System.currentTimeMillis();
@@ -35,6 +35,10 @@ public class GroupData {
     }
 
     public boolean hasGroup(GroupType type) {
+        return groups.stream().anyMatch(group -> group.getType().ordinal() >= type.ordinal());
+    }
+
+    public boolean hasOnlyGroup(GroupType type) {
         return groups.stream().anyMatch(group -> group.getType() == type);
     }
 
@@ -42,7 +46,7 @@ public class GroupData {
         groups.add(group);
     }
 
-    public void removeGroup(GroupType type) {
-        groups.removeIf(group -> group.getType() == type);
+    public void removeGroup(String id) {
+        groups.removeIf(group -> group.getId() != null && group.getId().equalsIgnoreCase(id));
     }
 }

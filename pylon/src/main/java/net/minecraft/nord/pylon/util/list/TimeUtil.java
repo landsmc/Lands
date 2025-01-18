@@ -1,6 +1,7 @@
 package net.minecraft.nord.pylon.util.list;
 
 import java.text.DecimalFormat;
+import java.time.LocalDate;
 
 public class TimeUtil {
 
@@ -12,6 +13,27 @@ public class TimeUtil {
         long time = minute + hour + day + seconds;
 
         return System.currentTimeMillis() + time * 1000L;
+    }
+
+    public static long toTimestamp(int year, int month, int day) {
+        return LocalDate.of(year, month, day)
+                .atStartOfDay(java.time.ZoneOffset.UTC)
+                .toInstant().toEpochMilli();
+    }
+
+    public static long convertCreatedAt(String createdAt) {
+        // Divide a string no formato dd/MM/yyyy
+        String[] parts = createdAt.split("/");
+        if (parts.length != 3) {
+            throw new IllegalArgumentException("Formato de data inválido: " + createdAt);
+        }
+
+        int day = Integer.parseInt(parts[0]);   // Primeiro valor é o dia
+        int month = Integer.parseInt(parts[1]); // Segundo valor é o mês
+        int year = Integer.parseInt(parts[2]);  // Terceiro valor é o ano
+
+        // Chama o método toTimestamp para converter a data em timestamp
+        return toTimestamp(year, month, day);
     }
 
     public static long getTime(String timeFormat) {

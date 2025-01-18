@@ -1,106 +1,91 @@
-[00:27:59] [User Authenticator #6/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:27:59] [Server thread/INFO]: CassioMartim[/127.0.0.1:57204] logged in with entity id 1765 at ([world]214.5, 66.0, 251.5)
-[00:27:59] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:27:59] [Server thread/INFO]: CassioMartim left the game.
-[00:28:36] [User Authenticator #6/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:28:36] [Server thread/INFO]: CassioMartim[/127.0.0.1:57259] logged in with entity id 1766 at ([world]214.5, 66.0, 251.5)
-[00:28:44] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:28:44] [Server thread/INFO]: CassioMartim left the game.
-[00:30:53] [User Authenticator #7/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:30:53] [Server thread/INFO]: CassioMartim[/127.0.0.1:57357] logged in with entity id 1767 at ([world]214.5, 66.0, 251.5)
-[00:30:56] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:30:56] [Server thread/INFO]: CassioMartim left the game.
-[00:31:43] [User Authenticator #7/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:31:43] [Server thread/INFO]: CassioMartim[/127.0.0.1:57387] logged in with entity id 1768 at ([world]214.5, 66.0, 251.5)
-[00:32:30] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:32:30] [Server thread/INFO]: CassioMartim left the game.
-[00:32:51] [User Authenticator #8/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:32:51] [Server thread/INFO]: CassioMartim[/127.0.0.1:57453] logged in with entity id 1769 at ([world]214.5, 66.0, 251.5)
-[00:33:29] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:33:29] [Server thread/INFO]: CassioMartim left the game.
-[00:33:50] [User Authenticator #8/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:33:51] [Server thread/INFO]: CassioMartim[/127.0.0.1:57524] logged in with entity id 1770 at ([world]214.5, 66.0, 251.5)
-[00:34:18] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:34:18] [Server thread/INFO]: CassioMartim left the game.
-[00:34:48] [User Authenticator #8/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:34:48] [Server thread/INFO]: CassioMartim[/127.0.0.1:57586] logged in with entity id 1771 at ([world]214.5, 66.0, 251.5)
-[00:35:28] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:35:28] [Server thread/INFO]: CassioMartim left the game.
-[00:35:48] [User Authenticator #9/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:35:49] [Server thread/INFO]: CassioMartim[/127.0.0.1:57655] logged in with entity id 1772 at ([world]214.5, 66.0, 251.5)
-[00:36:06] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:36:06] [Server thread/INFO]: CassioMartim left the game.
-[00:36:26] [User Authenticator #9/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:36:26] [Server thread/INFO]: CassioMartim[/127.0.0.1:57722] logged in with entity id 1773 at ([world]214.5, 66.0, 251.5)
-[00:36:35] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:36:35] [Server thread/INFO]: CassioMartim left the game.
-[00:37:22] [User Authenticator #9/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:37:22] [Server thread/INFO]: CassioMartim[/127.0.0.1:57794] logged in with entity id 1774 at ([world]214.5, 66.0, 251.5)
-[00:37:41] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:37:41] [Server thread/INFO]: CassioMartim left the game.
-[00:38:34] [User Authenticator #10/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:38:34] [Server thread/INFO]: CassioMartim[/127.0.0.1:57841] logged in with entity id 1775 at ([world]214.5, 66.0, 251.5)
-[00:39:11] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:39:11] [Server thread/INFO]: CassioMartim left the game.
-[00:45:48] [User Authenticator #11/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:45:48] [Server thread/INFO]: CassioMartim[/127.0.0.1:57996] logged in with entity id 1776 at ([world]218.82640188475773, 67.0, 275.23474941444135)
-[00:46:36] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:46:36] [Server thread/INFO]: CassioMartim left the game.
-[00:46:55] [User Authenticator #12/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:46:56] [Server thread/INFO]: CassioMartim[/127.0.0.1:58064] logged in with entity id 1777 at ([world]218.82640188475773, 67.0, 275.23474941444135)
-[00:48:39] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:48:39] [Server thread/INFO]: CassioMartim left the game.
-[00:48:58] [User Authenticator #13/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:48:58] [Server thread/INFO]: CassioMartim[/127.0.0.1:58149] logged in with entity id 1778 at ([world]218.82640188475773, 67.0, 275.23474941444135)
-[00:50:46] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:50:46] [Server thread/INFO]: CassioMartim left the game.
-[00:51:04] [User Authenticator #14/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:51:04] [Server thread/INFO]: CassioMartim[/127.0.0.1:58242] logged in with entity id 1779 at ([world]218.82640188475773, 67.0, 275.23474941444135)
-[00:51:37] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:51:37] [Server thread/INFO]: CassioMartim left the game.
-[00:53:19] [User Authenticator #15/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:53:19] [Server thread/INFO]: CassioMartim[/127.0.0.1:58429] logged in with entity id 1780 at ([world]218.82640188475773, 67.0, 275.23474941444135)
-[00:57:45] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:57:45] [Server thread/INFO]: CassioMartim left the game.
-[00:58:01] [User Authenticator #16/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:58:01] [Server thread/INFO]: CassioMartim[/127.0.0.1:58575] logged in with entity id 1781 at ([world]218.82640188475773, 67.0, 275.23474941444135)
-[00:58:14] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:58:14] [Server thread/INFO]: CassioMartim left the game.
-[00:58:15] [User Authenticator #16/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:58:15] [Server thread/INFO]: CassioMartim[/127.0.0.1:58592] logged in with entity id 1782 at ([world]218.82640188475773, 67.0, 275.23474941444135)
-[00:58:19] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:58:19] [Server thread/INFO]: CassioMartim left the game.
-[00:58:25] [User Authenticator #16/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:58:25] [Server thread/INFO]: CassioMartim[/127.0.0.1:58606] logged in with entity id 1783 at ([world]218.67791541235255, 67.0, 280.3028843778343)
-[00:58:30] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[00:58:30] [Server thread/INFO]: CassioMartim left the game.
-[00:58:42] [User Authenticator #16/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[00:58:42] [Server thread/INFO]: CassioMartim[/127.0.0.1:58628] logged in with entity id 1784 at ([world]216.40599659474523, 66.0, 283.69999998807907)
-[01:06:38] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[01:06:38] [Server thread/INFO]: CassioMartim left the game.
-[01:08:18] [User Authenticator #17/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[01:08:18] [Server thread/INFO]: CassioMartim[/127.0.0.1:58783] logged in with entity id 1793 at ([world]214.96400029945804, 71.0, 288.87466410038866)
-[01:10:34] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[01:10:34] [Server thread/INFO]: CassioMartim left the game.
-[01:10:58] [User Authenticator #18/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[01:10:58] [Server thread/INFO]: CassioMartim[/127.0.0.1:58879] logged in with entity id 1794 at ([world]214.96400029945804, 71.0, 288.87466410038866)
-[01:11:22] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[01:11:22] [Server thread/INFO]: CassioMartim left the game.
-[01:11:50] [User Authenticator #18/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[01:11:50] [Server thread/INFO]: CassioMartim[/127.0.0.1:58989] logged in with entity id 1795 at ([world]214.96400029945804, 71.0, 288.87466410038866)
-[01:12:14] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[01:12:14] [Server thread/INFO]: CassioMartim left the game.
-[01:12:30] [User Authenticator #18/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[01:12:30] [Server thread/INFO]: CassioMartim[/127.0.0.1:59055] logged in with entity id 1796 at ([world]214.96400029945804, 71.0, 288.87466410038866)
-[01:12:30] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[01:12:30] [Server thread/INFO]: CassioMartim left the game.
-[01:16:25] [User Authenticator #19/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[01:16:26] [Server thread/INFO]: CassioMartim[/127.0.0.1:59174] logged in with entity id 1797 at ([world]214.96400029945804, 71.0, 288.87466410038866)
-[01:16:53] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[01:16:53] [Server thread/INFO]: CassioMartim left the game.
-[01:18:13] [User Authenticator #20/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
-[01:18:13] [Server thread/INFO]: CassioMartim[/127.0.0.1:59355] logged in with entity id 1798 at ([world]214.96400029945804, 71.0, 288.87466410038866)
-[01:18:36] [Thread-2/INFO]: Stopping server
-[01:18:36] [Server thread/INFO]: CassioMartim lost connection: Disconnected
-[01:18:36] [Server thread/INFO]: CassioMartim left the game.
-[01:18:36] [Thread-2/INFO]: Saving players
+[00:51:42] [Server thread/INFO]: Starting minecraft server version 1.8.8
+[00:51:42] [Server thread/INFO]: Loading properties
+[00:51:42] [Server thread/INFO]: Default game type: SURVIVAL
+[00:51:43] [Server thread/INFO]: This server is running PandaSpigot version git-PandaSpigot-"566e766" (MC: 1.8.8) (Implementing API version 1.8.8-R0.1-SNAPSHOT) (Git: 566e766)
+[00:51:43] [Server thread/INFO]: Debug logging is disabled
+[00:51:43] [Server thread/INFO]: Server Ping Player Sample Count: 12
+[00:51:43] [Server thread/INFO]: Using 4 threads for Netty based IO
+[00:51:43] [Server thread/INFO]: Spigot Timings: true - Verbose: true - Interval: 5m - Length: 60m
+[00:51:43] [Server thread/INFO]: Data value allowed items: 
+[00:51:43] [Server thread/INFO]: Generating keypair
+[00:51:43] [Server thread/INFO]: Starting Minecraft server on *:25566
+[00:51:43] [Server thread/INFO]: Using default channel type
+[00:51:43] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[00:51:43] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[00:51:43] [Server thread/WARN]: Whilst this makes it possible to use BungeeCord, unless access to your server is properly restricted, it also opens up the ability for hackers to connect with any username they choose.
+[00:51:43] [Server thread/WARN]: Please see http://www.spigotmc.org/wiki/firewall-guide/ for further information.
+[00:51:43] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[00:51:43] [Server thread/INFO]: **** Beginning UUID conversion, this may take A LONG time ****
+[00:51:43] [Server thread/INFO]: Preparing level "world"
+[00:51:43] [Server thread/INFO]: -------- World Settings For [world] --------
+[00:51:43] [Server thread/INFO]: Item Despawn Rate: 6000
+[00:51:43] [Server thread/INFO]: Item Merge Radius: 2.5
+[00:51:43] [Server thread/INFO]: Allow Zombie Pigmen to spawn from portal blocks: true
+[00:51:43] [Server thread/INFO]: Arrow Despawn Rate: 1200
+[00:51:43] [Server thread/INFO]: View Distance: 10
+[00:51:43] [Server thread/INFO]: Chunks to Grow per Tick: 650
+[00:51:43] [Server thread/INFO]: Clear tick list: false
+[00:51:43] [Server thread/INFO]: Experience Merge Radius: 3.0
+[00:51:43] [Server thread/INFO]: Zombie Aggressive Towards Villager: true
+[00:51:43] [Server thread/INFO]: Max Entity Collisions: 8
+[00:51:43] [Server thread/INFO]: Custom Map Seeds:  Village: 10387312 Feature: 14357617
+[00:51:43] [Server thread/INFO]: Mob Spawn Range: 4
+[00:51:43] [Server thread/INFO]: Nerfing mobs spawned from spawners: false
+[00:51:43] [Server thread/INFO]: Anti X-Ray: true
+[00:51:43] [Server thread/INFO]: 	Engine Mode: 1
+[00:51:43] [Server thread/INFO]: 	Hidden Blocks: [14, 15, 16, 21, 48, 49, 54, 56, 73, 74, 82, 129, 130]
+[00:51:43] [Server thread/INFO]: 	Replace Blocks: [1, 5]
+[00:51:43] [Server thread/INFO]: Cactus Growth Modifier: 100%
+[00:51:43] [Server thread/INFO]: Cane Growth Modifier: 100%
+[00:51:43] [Server thread/INFO]: Melon Growth Modifier: 100%
+[00:51:43] [Server thread/INFO]: Mushroom Growth Modifier: 100%
+[00:51:43] [Server thread/INFO]: Pumpkin Growth Modifier: 100%
+[00:51:43] [Server thread/INFO]: Sapling Growth Modifier: 100%
+[00:51:43] [Server thread/INFO]: Wheat Growth Modifier: 100%
+[00:51:43] [Server thread/INFO]: NetherWart Growth Modifier: 100%
+[00:51:43] [Server thread/INFO]: Structure Info Saving: true
+[00:51:43] [Server thread/INFO]: Entity Tracking Range: Pl 48 / An 48 / Mo 48 / Mi 32 / Other 64
+[00:51:43] [Server thread/INFO]: Entity Activation Range: An 32 / Mo 32 / Mi 16
+[00:51:43] [Server thread/INFO]: Random Lighting Updates: false
+[00:51:43] [Server thread/INFO]: Hopper Transfer: 8 Hopper Check: 8 Hopper Amount: 1
+[00:51:43] [Server thread/INFO]: Sending up to 10 chunks per packet
+[00:51:43] [Server thread/INFO]: Tile Max Tick Time: 50ms Entity max Tick Time: 50ms
+[00:51:43] [Server thread/INFO]: Max TNT Explosions: 100
+[00:51:43] [Server thread/INFO]: -------- World Settings For [world] --------
+[00:51:43] [Server thread/INFO]: Water over lava flow speed: 5
+[00:51:43] [Server thread/INFO]: Fix TNT cannons: false
+[00:51:43] [Server thread/INFO]: World async lighting: false
+[00:51:43] [Server thread/INFO]: WorldServer TickNextTick cap set at 10000
+[00:51:43] [Server thread/INFO]: WorldServer TickNextTickList cap always processes redstone: false
+[00:51:43] [Server thread/INFO]: Keep spawn chunk loaded: true
+[00:51:43] [Server thread/INFO]: Allow undead horse types to be leashed: false
+[00:51:43] [Server thread/INFO]: Player blocking damage multiplier set to 0.5
+[00:51:43] [Server thread/INFO]: Max height for cactus growth 3. Max height for reed growth 3
+[00:51:43] [Server thread/INFO]: Remove invalid mob spawner tile entities: true
+[00:51:43] [Server thread/INFO]: Squids will spawn between Y: 45.0 and Y: 63.0
+[00:51:43] [Server thread/INFO]: Living Entity Despawn Ranges:  Soft: 32 Hard: 128
+[00:51:43] [Server thread/INFO]: Preparing start region for level 0 (Seed: -7265233916741647213)
+[00:51:44] [Server thread/INFO]: Preparing spawn area: 58%
+[00:51:45] [Server thread/INFO]: Server permissions file permissions.yml is empty, ignoring it
+[00:51:45] [Server thread/INFO]: Done (1,422s)! For help, type "help" or "?"
+[00:51:45] [Server thread/INFO]: Timings Reset
+[00:52:01] [User Authenticator #1/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
+[00:52:02] [Server thread/INFO]: CassioMartim[/127.0.0.1:53432] logged in with entity id 0 at ([world]182.1165966244255, 64.0, 248.82128577418882)
+[00:54:08] [Server thread/INFO]: CassioMartim lost connection: Disconnected
+[00:54:08] [Server thread/INFO]: CassioMartim left the game.
+[00:55:49] [User Authenticator #2/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
+[00:55:49] [Server thread/INFO]: CassioMartim[/127.0.0.1:53586] logged in with entity id 1 at ([world]187.93354082579998, 65.0, 250.97968376271285)
+[00:56:18] [Server thread/INFO]: CassioMartim lost connection: Disconnected
+[00:56:18] [Server thread/INFO]: CassioMartim left the game.
+[00:56:38] [User Authenticator #2/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
+[00:56:38] [Server thread/INFO]: CassioMartim[/127.0.0.1:53636] logged in with entity id 2 at ([world]187.93354082579998, 65.0, 250.97968376271285)
+[00:57:06] [Server thread/INFO]: CassioMartim lost connection: Disconnected
+[00:57:06] [Server thread/INFO]: CassioMartim left the game.
+[00:57:31] [User Authenticator #2/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
+[00:57:31] [Server thread/INFO]: CassioMartim[/127.0.0.1:53691] logged in with entity id 3 at ([world]187.93354082579998, 65.0, 250.97968376271285)
+[00:58:34] [Server thread/INFO]: CassioMartim lost connection: Disconnected
+[00:58:34] [Server thread/INFO]: CassioMartim left the game.
+[00:59:13] [User Authenticator #3/INFO]: UUID of player CassioMartim is 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
+[00:59:13] [Server thread/INFO]: CassioMartim[/127.0.0.1:53764] logged in with entity id 4 at ([world]187.93354082579998, 65.0, 250.97968376271285)
+[02:11:48] [Thread-2/INFO]: Stopping server
+[02:11:48] [Thread-2/INFO]: Saving players

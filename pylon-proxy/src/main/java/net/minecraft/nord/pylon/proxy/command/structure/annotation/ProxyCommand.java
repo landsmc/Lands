@@ -25,13 +25,14 @@ public class ProxyCommand extends net.md_5.bungee.api.plugin.Command {
     protected void handle(CommandSender sender, String[] args, String label) {
         Map<String, Map.Entry<Method, Object>> cache = ProxyCommandHandler.getCommandCache();
 
-        for (int i = 0; i < args.length; i++) {
+        for (int i = args.length; i >= 0; i--) {
             StringBuilder builder = new StringBuilder();
 
             builder.append(label.toLowerCase());
 
-            for (int x = 0; x < i; x++)
+            for (int x = 0; x < i; x++) {
                 builder.append(".").append(args[x].toLowerCase());
+            }
 
             String commandLabel = builder.toString();
 

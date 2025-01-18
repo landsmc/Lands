@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Cabra",
+    "prefix": "&e&lCABRA &r&e",
+    "color": "YELLOW",
+    "createdAt": "17/01/2025"
+  },
+  {
+    "name": "Férias",
+    "prefix": "&a&lFERIAS &r&a",
+    "color": "GREEN",
+    "aliases": [
+      "ferias",
+      "holiday"
+    ],
+    "createdAt": "17/01/2025"
+  }
+]

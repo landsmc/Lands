@@ -17,6 +17,18 @@ public class JsonUtil {
         return Pylon.getGson().toJsonTree(src).getAsJsonObject();
     }
 
+    public static String getAsString(JsonObject data, String key) {
+        return data.has(key) ? data.get(key).getAsString() : "";
+    }
+
+    public static int getAsInt(JsonObject data, String key) {
+        return data.has(key) ? data.get(key).getAsInt() : 0;
+    }
+
+    public static boolean getAsBoolean(JsonObject data, String key) {
+        return data.has(key) && data.get(key).getAsBoolean();
+    }
+
     public static Object elementToBson(JsonElement element) {
         if (element.isJsonPrimitive()) {
             JsonPrimitive primitive = element.getAsJsonPrimitive();

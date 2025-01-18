@@ -8,11 +8,18 @@ import java.util.stream.Stream;
 public class Constant {
 
     /* Server Information */
+    public static final String ARROW_SYMBOL = "»";
+    public static final String SOURCE_DIR = System.getProperty("source_dir", "net.minecraft.nord");
+
     public static final String SERVER_NAME = System.getProperty("server_name", "Nord");
     public static final String SERVER_TITLE = "§6§l" + SERVER_NAME.toUpperCase();
-    public static final String SERVER_PREFIX = SERVER_TITLE + " §7» §r";
+    public static final String SERVER_PREFIX = SERVER_TITLE + " §7" + ARROW_SYMBOL + " §r";
 
-    public static final String SOURCE_DIR = System.getProperty("source_dir", "net.minecraft.nord");
+    /* Server Request */
+    public static final String REQUEST_USER_AGENT = "Mozilla/5.0 (compatible; " + SERVER_NAME + "/1.0)";
+
+    public static final int REQUEST_READ_TIMEOUT = 2000;
+    public static final int REQUEST_CONNECT_TIMEOUT = 5000;
 
     /* Server URLs */
     public static final String SERVER_DOMAIN = System.getProperty("server_domain", SERVER_NAME.toLowerCase() + "mc.com.br");
@@ -24,7 +31,7 @@ public class Constant {
     /* Database URLs */
     public static final String MONGO_DATABASE_NAME = SERVER_NAME.toLowerCase() + "_pylon";
 
-    // Redis Channels
+    /* Redis Channels */
     public static final String REDIS_CHANNEL_PROFILE_FIELD_UPDATE = "redis-profile-field-update";
 
     public static final String[] REDIS_CHANNELS_LIST = new String[]{REDIS_CHANNEL_PROFILE_FIELD_UPDATE};
