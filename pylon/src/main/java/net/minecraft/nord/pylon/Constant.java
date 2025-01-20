@@ -48,6 +48,9 @@ public class Constant {
             UUID.fromString("0300ef8b-2dbc-4dc7-bf34-e37b70a04fde") // CassioMartim
     ).collect(Collectors.toSet());
 
+    /* Cooldown Variables */
+    public static final String TAG_COMMAND_COOLDOWN_KEY = "tag-cooldown";
+
     /* Messages */
     public static final String PROFILE_LOAD_FAILED_MESSAGE = Constant.SERVER_TITLE + "\n\n"
             + "§cOcorreu um erro ao carregar a sua conta!"

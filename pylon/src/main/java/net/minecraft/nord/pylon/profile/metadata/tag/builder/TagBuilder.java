@@ -4,6 +4,8 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.ToString;
 import net.md_5.bungee.api.ChatColor;
+import net.minecraft.nord.pylon.profile.Profile;
+import net.minecraft.nord.pylon.profile.metadata.group.type.GroupType;
 import net.minecraft.nord.pylon.profile.metadata.tag.builder.enums.TagCategory;
 import net.minecraft.nord.pylon.util.Util;
 
@@ -18,7 +20,10 @@ public class TagBuilder {
     private final String name, prefix, order;
     private final ChatColor color;
 
-    private final TagCategory category;
+    @Builder.Default
+    private final TagCategory category = TagCategory.NONE;
+    @Builder.Default
+    private final GroupType group = GroupType.DEFAULT;
 
     @Builder.Default
     private final List<String> aliases = new ArrayList<>();
@@ -26,11 +31,13 @@ public class TagBuilder {
     @Builder.Default
     private final long createdAt = System.currentTimeMillis();
 
-    public static TagBuilder staff(String name, String prefix, String order, ChatColor color, List<String> aliases) {
+    public static TagBuilder staff(String name, String prefix, String order, GroupType group, ChatColor color, List<String> aliases) {
         return TagBuilder.builder()
                 .name(name)
                 .prefix(prefix)
+                .category(TagCategory.STAFF)
                 .order(order)
+                .group(group)
                 .color(color)
                 .aliases(aliases)
                 .build();
@@ -52,8 +59,21 @@ public class TagBuilder {
         return getName().toUpperCase();
     }
 
+    public String getColoredName() {
+        return color + name;
+    }
+
     public String getPrefix() {
         return Util.color(prefix);
+    }
+
+    public boolean has(Profile profile) {
+        if (profile.hasPermission(getPermission())) return true;
+
+        if (category.equals(TagCategory.COLORED)) return false;
+        if (category.equals(TagCategory.EXCLUSIVE) && !profile.hasGroup(GroupType.ADMIN)) return false;
+
+        return profile.hasGroup(getGroup());
     }
 
     public String getPermission() {

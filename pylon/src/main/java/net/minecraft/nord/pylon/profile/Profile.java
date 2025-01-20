@@ -21,6 +21,7 @@ import net.minecraft.nord.pylon.profile.metadata.tag.builder.TagBuilder;
 import net.minecraft.nord.pylon.profile.metadata.tag.cache.TagCacheLoader;
 import net.minecraft.nord.pylon.profile.metadata.tag.data.TagData;
 import net.minecraft.nord.pylon.profile.metadata.toggle.Toggle;
+import net.minecraft.nord.pylon.util.list.TimeUtil;
 import org.bukkit.entity.Player;
 
 import java.util.*;
@@ -286,6 +287,10 @@ public class Profile {
         return getCooldowns().get(key.toLowerCase());
     }
 
+    public String getCooldownTime(String key) {
+        return TimeUtil.formatCooldown(getCooldown(key));
+    }
+
     public void setCooldown(String key, long expiresAt) {
         getCooldowns().put(key.toLowerCase(), System.currentTimeMillis() + expiresAt);
         updateMetadata(metadata);
@@ -307,7 +312,7 @@ public class Profile {
             return false;
         }
 
-        return true;
+        return false;
     }
 
     // Topic: Skin
