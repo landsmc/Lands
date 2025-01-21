@@ -17,6 +17,7 @@ import net.minecraft.nord.pylon.profile.metadata.group.data.GroupData;
 import net.minecraft.nord.pylon.profile.metadata.group.type.GroupType;
 import net.minecraft.nord.pylon.profile.metadata.permission.Permission;
 import net.minecraft.nord.pylon.profile.metadata.skin.SkinData;
+import net.minecraft.nord.pylon.profile.metadata.tag.Tag;
 import net.minecraft.nord.pylon.profile.metadata.tag.builder.TagBuilder;
 import net.minecraft.nord.pylon.profile.metadata.tag.cache.TagCacheLoader;
 import net.minecraft.nord.pylon.profile.metadata.tag.data.TagData;
@@ -243,7 +244,16 @@ public class Profile {
     }
 
     public TagBuilder getTag() {
-        return TagCacheLoader.fromName(getTagData().getId());
+        return TagCacheLoader.from(getTagData().getId());
+    }
+
+    public TagBuilder getMainTag() {
+        TagBuilder tag = TagCacheLoader.from(builder -> builder.getGroup().equals(getGroup().getType()));
+
+        if (tag == null)
+            tag = Tag.DEFAULT.getBuilder();
+
+        return tag;
     }
 
     public boolean isUsingTag(TagBuilder builder) {

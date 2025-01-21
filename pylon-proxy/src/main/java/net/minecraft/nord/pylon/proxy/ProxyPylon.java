@@ -52,6 +52,8 @@ public class ProxyPylon extends Plugin {
 
     @Override
     public void onDisable() {
+        Pylon.getReportData().clear();
+
         Pylon.unload();
 
         getLogger().info("Proxy desligado com sucesso.");

@@ -28,6 +28,10 @@ public class Constant {
     public static final String SERVER_STORE = System.getProperty("server_store", SERVER_WEBSITE + "/loja");
     public static final String SERVER_DISCORD = System.getProperty("server_discord", "discord.gg/" + SERVER_NAME.toLowerCase());
 
+    /* Server Prefixes */
+    public static final String STAFF_CHAT_PREFIX = "§d[Staff] §r";
+    public static final String CLAN_CHAT_PREFIX = "§8[Clan] §r";
+
     /* Database URLs */
     public static final String MONGO_DATABASE_NAME = SERVER_NAME.toLowerCase() + "_pylon";
 

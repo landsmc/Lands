@@ -47,12 +47,19 @@ public class ProxyCommand extends net.md_5.bungee.api.plugin.Command {
                 if (isPlayer) {
                     Profile profile = Pylon.getProfileController().of(sender.getName());
 
+                    // Comando somente para staffers
+                    if (command.onlyStaffer() && !profile.isStaffer()) {
+                        profile.send(Constant.WITHOUT_COMMAND_PERMISSION_MESSAGE);
+                        return;
+                    }
+
                     // Permissão não é vázia, verificar se ele possui a permissão ou o rank pelo menos
                     if (!command.permission().isEmpty() && !(profile.hasPermission(command.permission()) || profile.hasGroup(command.group()))) {
                         profile.send(Constant.WITHOUT_COMMAND_PERMISSION_MESSAGE);
                         return;
                     }
 
+                    // Verificar se não é DEFAULT o grupo, e se ele não tem o grupo necessário
                     if (!command.group().equals(GroupType.DEFAULT) && !profile.hasGroup(command.group())) {
                         profile.send(Constant.WITHOUT_COMMAND_PERMISSION_MESSAGE);
                         return;

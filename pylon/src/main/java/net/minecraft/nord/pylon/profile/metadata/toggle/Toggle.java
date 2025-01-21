@@ -9,4 +9,7 @@ public class Toggle {
 
     /* Normal Toggles */
     private boolean directEnabled = true;
+
+    /* Staff Toggles */
+    private boolean commandLogsEnabled = true, staffChatEnabled = false, staffChatMessagesEnabled = true;
 }

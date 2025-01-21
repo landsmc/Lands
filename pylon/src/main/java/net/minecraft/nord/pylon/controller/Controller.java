@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 @Getter
 public abstract class Controller<K, V> {
@@ -29,6 +30,10 @@ public abstract class Controller<K, V> {
 
     public List<V> list() {
         return new ArrayList<>(cache.values());
+    }
+
+    public List<V> list(Predicate<V> filter) {
+        return list().stream().filter(filter).collect(Collectors.toList());
     }
 
     public int size() {

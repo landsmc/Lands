@@ -25,5 +25,7 @@ public @interface Command {
 
     boolean onlyPlayer() default true;
 
+    boolean onlyStaffer() default false;
+
     boolean runAsync() default false;
 }

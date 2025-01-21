@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.nord.pylon.api.geography.GeographyApi;
 import net.minecraft.nord.pylon.api.mojang.MojangApi;
+import net.minecraft.nord.pylon.backend.data.list.api.ReportData;
 import net.minecraft.nord.pylon.backend.data.list.profile.ProfileData;
 import net.minecraft.nord.pylon.backend.data.list.server.ServerData;
 import net.minecraft.nord.pylon.backend.database.type.mongo.MongoDatabase;
@@ -57,7 +58,12 @@ public class Pylon {
 
     @Getter
     @Setter
+    private static ReportData reportData;
+
+    @Getter
+    @Setter
     private static ProfileData profileData;
+
 
     @Getter
     private final static ProfileController profileController = new ProfileController();
@@ -95,6 +101,10 @@ public class Pylon {
         setMongo(mongo);
         setRedis(redis);
 
+        // APIs
+        setReportData(new ReportData(redis));
+
+        // Users
         setProfileData(new ProfileData(mongo, redis, profileController));
 
         // Iniciando cache de tags

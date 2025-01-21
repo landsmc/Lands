@@ -7,18 +7,43 @@ import net.minecraft.nord.pylon.Constant;
 import net.minecraft.nord.pylon.backend.database.type.redis.message.list.profile.tag.ProfileTagChangeMessage;
 import net.minecraft.nord.pylon.command.CommandInheritor;
 import net.minecraft.nord.pylon.command.annotation.Command;
+import net.minecraft.nord.pylon.command.annotation.Completer;
 import net.minecraft.nord.pylon.profile.Profile;
 import net.minecraft.nord.pylon.profile.metadata.tag.builder.TagBuilder;
 import net.minecraft.nord.pylon.profile.metadata.tag.cache.TagCacheLoader;
 import net.minecraft.nord.pylon.proxy.command.structure.ProxyCommandContext;
 
-import java.util.Comparator;
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 public class TagCommand implements CommandInheritor {
+
+    @Completer(name = "tag")
+    public List<String> completer(ProxyCommandContext context) {
+        Profile profile = context.getProfile();
+
+        Set<String> tagNames = getTagList(profile)
+                .stream()
+                .map(TagBuilder::getName)
+                .collect(Collectors.toSet());
+
+        List<String> list = new ArrayList<>();
+
+        String[] args = context.getArgs();
+
+        if (args.length > 0 && !args[0].isEmpty()) {
+            String name = args[0].toLowerCase();
+
+            for (String tagName : tagNames) {
+                if (tagName.toLowerCase().startsWith(name))
+                    list.add(tagName);
+            }
+        } else
+            list.addAll(tagNames);
+
+        return list;
+    }
 
     @Command(name = "tag")
     public void tag(ProxyCommandContext context) {
@@ -36,7 +61,7 @@ public class TagCommand implements CommandInheritor {
             return;
         }
 
-        TagBuilder tag = TagCacheLoader.fromName(args[0]);
+        TagBuilder tag = TagCacheLoader.from(args[0]);
 
         if (tag == null || !tag.has(profile)) {
             profile.send("§cA tag solicitada não foi encontrada ou você não a possui.");
@@ -58,12 +83,16 @@ public class TagCommand implements CommandInheritor {
             profile.setCooldown(Constant.TAG_COMMAND_COOLDOWN_KEY, TimeUnit.SECONDS.toMillis(5));
     }
 
-    protected void sendTagList(Profile profile) {
-        Set<TagBuilder> list = TagCacheLoader.getBuilders()
+    protected Set<TagBuilder> getTagList(Profile profile) {
+        return TagCacheLoader.getBuilders()
                 .stream()
                 .filter(tag -> tag.has(profile))
                 .sorted(Comparator.comparing(TagBuilder::getCategory))
                 .collect(Collectors.toCollection(LinkedHashSet::new));
+    }
+
+    protected void sendTagList(Profile profile) {
+        Set<TagBuilder> list = getTagList(profile);
 
         TextComponent component = new TextComponent("§aSuas tags: ");
 

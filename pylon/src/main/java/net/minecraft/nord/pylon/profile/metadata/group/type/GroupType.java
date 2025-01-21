@@ -15,6 +15,24 @@ public enum GroupType {
 
     DEFAULT("Membro", ChatColor.GRAY, new ArrayList<>()),
 
+    /* Vip Groups */
+    PRO("Pro", ChatColor.GOLD, new ArrayList<>()),
+    ULTRA("Ultra", ChatColor.LIGHT_PURPLE, new ArrayList<>()),
+
+    /* Special Vip Groups */
+    AURA("Aura", ChatColor.DARK_PURPLE, new ArrayList<>()),
+    NORD("Nord", ChatColor.GOLD, new ArrayList<>()),
+
+    /* Special Groups */
+    DESIGNER("Designer", ChatColor.DARK_GREEN, new ArrayList<>()),
+    CREATOR("Creator", ChatColor.AQUA, new ArrayList<>()),
+
+    /* Staff Groups */
+    CREATOR_PLUS("Creator+", ChatColor.DARK_AQUA, new ArrayList<>()),
+    BUILDER("Builder", ChatColor.YELLOW, new ArrayList<>()),
+    TRIAL("Trial", ChatColor.DARK_PURPLE, new ArrayList<>()),
+    MOD("Mod", ChatColor.DARK_PURPLE, new ArrayList<>()),
+    MOD_PLUS("Mod+", ChatColor.DARK_PURPLE, new ArrayList<>()),
     ADMIN("Admin", ChatColor.DARK_RED, Collections.singletonList("*"));
 
     private final String name;

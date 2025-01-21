@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Predicate;
 import java.util.logging.Level;
 
 import static java.util.Arrays.asList;
@@ -84,9 +85,13 @@ public class TagCacheLoader {
 
     }
 
-    public static TagBuilder fromName(String name) {
+    public static TagBuilder from(String name) {
+        return from(builder -> builder.getName().equalsIgnoreCase(name) || builder.getAliases().stream().anyMatch(name::equalsIgnoreCase));
+    }
+
+    public static TagBuilder from(Predicate<TagBuilder> tag) {
         return builders.stream()
-                .filter(builder -> builder.getName().equalsIgnoreCase(name) || builder.getAliases().stream().anyMatch(name::equalsIgnoreCase))
+                .filter(tag)
                 .findFirst()
                 .orElse(null);
     }
@@ -102,6 +107,6 @@ public class TagCacheLoader {
     }
 
     public static boolean hasBuilder(String name) {
-        return fromName(name) != null;
+        return from(name) != null;
     }
 }

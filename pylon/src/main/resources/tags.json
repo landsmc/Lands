@@ -14,5 +14,11 @@
       "holiday"
     ],
     "createdAt": "17/01/2025"
+  },
+  {
+    "name": "Natal",
+    "prefix": "&c&lNATAL &r&c",
+    "color": "RED",
+    "createdAt": "25/12/2024"
   }
 ]
