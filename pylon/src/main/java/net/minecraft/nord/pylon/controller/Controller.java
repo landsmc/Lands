@@ -28,6 +28,10 @@ public abstract class Controller<K, V> {
         cache.remove(key);
     }
 
+    public boolean contains(K key) {
+        return cache.containsKey(key);
+    }
+
     public List<V> list() {
         return new ArrayList<>(cache.values());
     }

@@ -6,6 +6,7 @@ import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.config.ServerInfo;
 import net.minecraft.nord.pylon.Pylon;
 import net.minecraft.nord.pylon.server.enums.ServerFlag;
+import net.minecraft.nord.pylon.server.enums.ServerStyle;
 import net.minecraft.nord.pylon.server.enums.ServerType;
 import net.minecraft.nord.pylon.server.payload.ServerPayload;
 
@@ -41,6 +42,10 @@ public class Server {
 
     public boolean isDead() {
         return payload.getHeartBeat() + 5000L < System.currentTimeMillis();
+    }
+
+    public boolean isArcade() {
+        return type.isStyle(ServerStyle.ARCADE_GAMES);
     }
 
     public String getName() {

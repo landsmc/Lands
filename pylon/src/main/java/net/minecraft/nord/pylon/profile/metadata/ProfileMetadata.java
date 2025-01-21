@@ -5,6 +5,7 @@ import lombok.Setter;
 import net.minecraft.nord.pylon.profile.metadata.fake.Fake;
 import net.minecraft.nord.pylon.profile.metadata.group.data.GroupData;
 import net.minecraft.nord.pylon.profile.metadata.permission.Permission;
+import net.minecraft.nord.pylon.profile.metadata.route.Route;
 import net.minecraft.nord.pylon.profile.metadata.skin.SkinData;
 import net.minecraft.nord.pylon.profile.metadata.tag.data.TagData;
 import net.minecraft.nord.pylon.profile.metadata.toggle.Toggle;
@@ -25,6 +26,7 @@ public class ProfileMetadata {
 
     private TagData tagData = new TagData();
 
+    private Route route = Route.builder().build();
     private Fake fake = new Fake();
 
     private final Set<Permission> permissions = new CopyOnWriteArraySet<>();

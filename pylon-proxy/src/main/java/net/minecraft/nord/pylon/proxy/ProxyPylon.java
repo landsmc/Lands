@@ -7,14 +7,17 @@ import net.minecraft.nord.pylon.Constant;
 import net.minecraft.nord.pylon.Pylon;
 import net.minecraft.nord.pylon.backend.database.type.redis.listener.RedisListener;
 import net.minecraft.nord.pylon.proxy.command.structure.ProxyCommandHandler;
+import net.minecraft.nord.pylon.proxy.event.list.update.UpdateEvent;
 import net.minecraft.nord.pylon.proxy.listener.ListenerHandler;
 import net.minecraft.nord.pylon.proxy.service.ProxyService;
 import net.minecraft.nord.pylon.proxy.service.config.ConfigHandler;
 import net.minecraft.nord.pylon.proxy.service.filter.ProxyLogFilter;
 import net.minecraft.nord.pylon.proxy.service.redis.RedisMessenger;
 import net.minecraft.nord.pylon.proxy.service.server.ProxyServer;
+import net.minecraft.nord.pylon.proxy.service.task.UpdateTask;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
 public class ProxyPylon extends Plugin {
 
@@ -46,6 +49,8 @@ public class ProxyPylon extends Plugin {
 
         new ProxyCommandHandler(this).handle(Constant.SOURCE_DIR + ".pylon.proxy.command.list");
         new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".pylon.proxy");
+
+        getProxy().getScheduler().schedule(this, new UpdateTask(), 0, 1, TimeUnit.SECONDS);
 
         getLogger().info("Pylon inicializado com sucesso.");
     }

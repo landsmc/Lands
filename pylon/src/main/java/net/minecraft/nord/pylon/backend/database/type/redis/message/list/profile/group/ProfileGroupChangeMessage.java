@@ -6,10 +6,12 @@ import net.minecraft.nord.pylon.backend.database.type.redis.message.RedisMessage
 import net.minecraft.nord.pylon.profile.Profile;
 import net.minecraft.nord.pylon.profile.metadata.group.Group;
 
+import java.util.UUID;
+
 @Getter
 public class ProfileGroupChangeMessage extends RedisMessage {
 
-    private final Profile profile;
+    private final UUID id;
     private final ChangeType change;
 
     private final Group group;
@@ -17,7 +19,7 @@ public class ProfileGroupChangeMessage extends RedisMessage {
     public ProfileGroupChangeMessage(Profile profile, ChangeType change, Group group) {
         super(Constant.REDIS_CHANNEL_PROFILE_GROUP_CHANGE);
 
-        this.profile = profile;
+        this.id = profile.getId();
         this.change = change;
 
         this.group = group;

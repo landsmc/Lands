@@ -9,6 +9,7 @@ import net.minecraft.nord.pylon.api.geography.builder.GeographyBuilder;
 import net.minecraft.nord.pylon.api.skin.Skin;
 import net.minecraft.nord.pylon.api.skin.enums.SkinCategory;
 import net.minecraft.nord.pylon.api.skin.texture.SkinTexture;
+import net.minecraft.nord.pylon.backend.database.type.redis.message.list.profile.group.ProfileGroupChangeMessage;
 import net.minecraft.nord.pylon.backend.database.type.redis.message.list.profile.tag.ProfileTagChangeMessage;
 import net.minecraft.nord.pylon.profile.metadata.ProfileMetadata;
 import net.minecraft.nord.pylon.profile.metadata.fake.Fake;
@@ -16,12 +17,15 @@ import net.minecraft.nord.pylon.profile.metadata.group.Group;
 import net.minecraft.nord.pylon.profile.metadata.group.data.GroupData;
 import net.minecraft.nord.pylon.profile.metadata.group.type.GroupType;
 import net.minecraft.nord.pylon.profile.metadata.permission.Permission;
+import net.minecraft.nord.pylon.profile.metadata.route.Route;
 import net.minecraft.nord.pylon.profile.metadata.skin.SkinData;
 import net.minecraft.nord.pylon.profile.metadata.tag.Tag;
 import net.minecraft.nord.pylon.profile.metadata.tag.builder.TagBuilder;
 import net.minecraft.nord.pylon.profile.metadata.tag.cache.TagCacheLoader;
 import net.minecraft.nord.pylon.profile.metadata.tag.data.TagData;
 import net.minecraft.nord.pylon.profile.metadata.toggle.Toggle;
+import net.minecraft.nord.pylon.server.Server;
+import net.minecraft.nord.pylon.server.enums.ServerType;
 import net.minecraft.nord.pylon.util.list.TimeUtil;
 import org.bukkit.entity.Player;
 
@@ -176,6 +180,8 @@ public class Profile {
 
         metadata.setGroupData(data);
         updateMetadata(metadata);
+
+        new ProfileGroupChangeMessage(this, ProfileGroupChangeMessage.ChangeType.ASSIGNMENT, group).submit();
     }
 
     public void removeGroup(String id) {
@@ -188,6 +194,8 @@ public class Profile {
 
         metadata.setGroupData(data);
         updateMetadata(metadata);
+
+        new ProfileGroupChangeMessage(this, ProfileGroupChangeMessage.ChangeType.REMOVAL, null).submit();
     }
 
     // Topic: Toggle
@@ -272,6 +280,24 @@ public class Profile {
 
         // Enviando atualização de tag
         new ProfileTagChangeMessage(this, old, tag).submit();
+    }
+
+    // Topic: Route
+    public Route getRoute() {
+        return metadata.getRoute();
+    }
+
+    public void setRoute(Route route) {
+        metadata.setRoute(route);
+        updateMetadata(metadata);
+    }
+
+    public Server getServer() {
+        return getRoute().getServer();
+    }
+
+    public boolean inServer(ServerType type) {
+        return getServer() != null && getServer().getType().equals(type);
     }
 
     // Topic: Fake

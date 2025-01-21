@@ -43,7 +43,7 @@ public class ModeratorCommands implements CommandInheritor {
         profile.updateToggle(toggle);
 
         profile.send(toggle.isStaffChatEnabled()
-                ? "§aVocê entrou no canal de staff."
-                : "§cVocê saiu do canal de staff.");
+                ? "§aVocê entrou no canal da staff."
+                : "§cVocê saiu do canal da staff.");
     }
 }
