@@ -256,6 +256,10 @@ public class Profile {
         return tag;
     }
 
+    public boolean hasTag(TagBuilder builder) {
+        return builder.has(this);
+    }
+
     public boolean isUsingTag(TagBuilder builder) {
         return getTag().getId().equalsIgnoreCase(builder.getId());
     }
@@ -266,7 +270,7 @@ public class Profile {
         getTagData().change(tag);
         updateMetadata(metadata);
 
-        //Enviando atualização de tag
+        // Enviando atualização de tag
         new ProfileTagChangeMessage(this, old, tag).submit();
     }
 

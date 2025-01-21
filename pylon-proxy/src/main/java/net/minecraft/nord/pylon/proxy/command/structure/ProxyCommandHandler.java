@@ -27,11 +27,8 @@ public class ProxyCommandHandler implements CommandHandler {
     private final ProxyPylon pylon;
 
     @Getter
-    private final static Map<String, Map.Entry<Method, Object>> commandCache = new HashMap<>();
-
-    @Getter
-    private final static Map<String, Map.Entry<Method, Object>> completerCache = new HashMap<>();
-
+    private final static Map<String, Map.Entry<Method, Object>> commandCache = new HashMap<>(),
+            completerCache = new HashMap<>();
 
     @Override
     public void handle(String commandDir) {

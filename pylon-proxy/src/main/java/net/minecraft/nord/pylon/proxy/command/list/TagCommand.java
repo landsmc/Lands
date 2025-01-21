@@ -73,8 +73,6 @@ public class TagCommand implements CommandInheritor {
             return;
         }
 
-        new ProfileTagChangeMessage(profile, profile.getTag(), tag).submit();
-
         profile.setTag(tag);
 
         profile.send("§aA tag " + tag.getColoredName() + "§a foi selecionada.");

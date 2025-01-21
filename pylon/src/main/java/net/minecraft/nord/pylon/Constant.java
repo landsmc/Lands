@@ -1,5 +1,7 @@
 package net.minecraft.nord.pylon;
 
+import net.md_5.bungee.api.ChatColor;
+
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -14,6 +16,8 @@ public class Constant {
     public static final String SERVER_NAME = System.getProperty("server_name", "Nord");
     public static final String SERVER_TITLE = "§6§l" + SERVER_NAME.toUpperCase();
     public static final String SERVER_PREFIX = SERVER_TITLE + " §7" + ARROW_SYMBOL + " §r";
+
+    public static final ChatColor SERVER_COLOR = ChatColor.GOLD;
 
     /* Server Request */
     public static final String REQUEST_USER_AGENT = "Mozilla/5.0 (compatible; " + SERVER_NAME + "/1.0)";

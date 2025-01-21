@@ -1,0 +1,20 @@
+package net.minecraft.nord.pylon.bukkit.service.manager;
+
+import com.comphenix.protocol.ProtocolLibrary;
+import com.comphenix.protocol.ProtocolManager;
+import lombok.Getter;
+import net.minecraft.nord.pylon.bukkit.service.manager.list.*;
+
+@Getter
+public class Manager {
+
+    private final MenuManager menu = new MenuManager();
+    private final SidebarManager sidebar = new SidebarManager();
+
+    private final NpcManager npc = new NpcManager();
+    private final HologramManager hologram = new HologramManager();
+
+    private final CooldownManager cooldown = new CooldownManager();
+
+    private final ProtocolManager protocol = ProtocolLibrary.getProtocolManager();
+}

@@ -81,11 +81,11 @@ public class ProxyCompleter implements Listener {
 
                         event.getSuggestions().addAll(completions);
                     } else {
-                        Pylon.getLogger().warning("O método Completer de " + commandLabel + " não retornou um List<String>.");
+                        Pylon.getLogger().warning("[Command] O método Completer de " + commandLabel + " não retornou um List<String>.");
                     }
 
                 } catch (Exception e) {
-                    Pylon.getLogger().log(Level.WARNING, "Erro ao implementar Completer de " + commandLabel, e);
+                    Pylon.getLogger().log(Level.WARNING, "[Command] Erro ao implementar Completer de " + commandLabel, e);
                 }
             }
         }

@@ -26,7 +26,7 @@ public class ProxyPylon extends Plugin {
 
     @Override
     public void onLoad() {
-        getLogger().info("Iniciando Proxy...");
+        getLogger().info("Iniciando Pylon...");
 
         new ProxyLogFilter().handle();
 
@@ -47,7 +47,7 @@ public class ProxyPylon extends Plugin {
         new ProxyCommandHandler(this).handle(Constant.SOURCE_DIR + ".pylon.proxy.command.list");
         new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".pylon.proxy");
 
-        getLogger().info("Proxy inicializado com sucesso.");
+        getLogger().info("Pylon inicializado com sucesso.");
     }
 
     @Override

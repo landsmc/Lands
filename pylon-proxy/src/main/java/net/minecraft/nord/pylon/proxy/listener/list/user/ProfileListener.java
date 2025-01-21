@@ -186,7 +186,7 @@ public class ProfileListener implements Listener {
 
         profile.setOnline(true);
 
-        System.out.println(profile.getNickname() + " entrou.");
+        Pylon.getLogger().info(player.getName() + " entrou.");
     }
 
     @EventHandler
@@ -202,7 +202,7 @@ public class ProfileListener implements Listener {
 
             data.startExpiration(profile);
 
-            System.out.println(player.getName() + " saiu.");
+            Pylon.getLogger().info(player.getName() + " saiu.");
         }
     }
 }
