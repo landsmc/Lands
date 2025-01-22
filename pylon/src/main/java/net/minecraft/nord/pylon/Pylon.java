@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.nord.pylon.api.geography.GeographyApi;
 import net.minecraft.nord.pylon.api.mojang.MojangApi;
+import net.minecraft.nord.pylon.backend.data.list.api.ArcadeData;
 import net.minecraft.nord.pylon.backend.data.list.api.ReportData;
 import net.minecraft.nord.pylon.backend.data.list.profile.ProfileData;
 import net.minecraft.nord.pylon.backend.data.list.server.ServerData;
@@ -64,6 +65,9 @@ public class Pylon {
     @Setter
     private static ProfileData profileData;
 
+    @Getter
+    @Setter
+    private static ArcadeData arcadeData;
 
     @Getter
     private final static ProfileController profileController = new ProfileController();
@@ -103,6 +107,7 @@ public class Pylon {
 
         // APIs
         setReportData(new ReportData(redis));
+        setArcadeData(new ArcadeData(redis));
 
         // Users
         setProfileData(new ProfileData(mongo, redis, profileController));

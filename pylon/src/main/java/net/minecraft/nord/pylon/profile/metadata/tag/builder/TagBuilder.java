@@ -67,6 +67,10 @@ public class TagBuilder {
         return Util.color(prefix);
     }
 
+    public boolean isCategory(TagCategory category) {
+        return this.category == category;
+    }
+
     public boolean has(Profile profile) {
         if (profile.hasPermission(getPermission())) return true;
 

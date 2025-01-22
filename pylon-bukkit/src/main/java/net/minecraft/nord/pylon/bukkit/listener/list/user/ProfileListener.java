@@ -8,6 +8,7 @@ import net.minecraft.nord.pylon.bukkit.api.protocol.ProtocolHandler;
 import net.minecraft.nord.pylon.bukkit.event.list.profile.objects.ProfileUpdateFieldEvent;
 import net.minecraft.nord.pylon.bukkit.service.manager.Manager;
 import net.minecraft.nord.pylon.bukkit.service.manager.list.PermissionManager;
+import net.minecraft.nord.pylon.bukkit.user.UserModel;
 import net.minecraft.nord.pylon.controller.list.ProfileController;
 import net.minecraft.nord.pylon.profile.Profile;
 import net.minecraft.nord.pylon.profile.metadata.route.Route;
@@ -120,6 +121,8 @@ public class ProfileListener implements Listener {
     }
 
     private void handlePlayerExit(Player player) {
+        UserModel.remove(player.getUniqueId());
+
         controller.remove(player.getUniqueId());
 
         manager.getSidebar().remove(player.getUniqueId());

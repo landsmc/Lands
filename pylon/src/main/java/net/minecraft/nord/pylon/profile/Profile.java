@@ -161,8 +161,12 @@ public class Profile {
         return getGroups().stream().anyMatch(group -> group.getId().equalsIgnoreCase(id));
     }
 
+    public boolean isVip() {
+        return hasGroup(GroupType.PRO);
+    }
+
     public boolean isStaffer() {
-        return true;
+        return hasGroup(GroupType.CREATOR_PLUS);
     }
 
     public void checkGroupsExpiration() {

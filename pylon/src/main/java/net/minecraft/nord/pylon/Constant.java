@@ -38,6 +38,7 @@ public class Constant {
 
     /* Database URLs */
     public static final String MONGO_DATABASE_NAME = SERVER_NAME.toLowerCase() + "_pylon";
+    public static final String SLIME_FILE_LOADER = "file";
 
     /* Redis Channels */
     public static final String REDIS_CHANNEL_PROFILE_FIELD_UPDATE = "redis-profile-field-update";

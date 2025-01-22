@@ -3,8 +3,8 @@ plugins {
 }
 
 dependencies {
-    implementation(":pylon")
-    implementation(":pylon-bukkit")
+    implementation(project(":pylon"))
+    implementation(project(":pylon-bukkit"))
 
     compileOnly(files(
         "../apis/spigot.jar"
