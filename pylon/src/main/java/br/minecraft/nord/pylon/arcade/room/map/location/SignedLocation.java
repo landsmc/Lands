@@ -1,0 +1,12 @@
+package br.minecraft.nord.pylon.arcade.room.map.location;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
+public class SignedLocation {
+
+    private final String name;
+    private final SyntheticLocation synthetic;
+}

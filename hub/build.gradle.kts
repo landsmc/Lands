@@ -17,7 +17,7 @@ tasks.register<Copy>("copyJar") {
     dependsOn("jar")
 
     from("build/libs/hub-1.0.0-SNAPSHOT.jar")
-    into("../server/hubs/main/plugins")
+    into("../server/hubs/normal/plugins")
 }
 
 tasks.jar {

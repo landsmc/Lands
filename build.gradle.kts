@@ -1,7 +1,7 @@
 subprojects {
     apply(plugin = "java")
 
-    group = "net.minecraft.nord"
+    group = "br.minecraft.nord"
     version = "1.0.0-SNAPSHOT"
 
     tasks.withType<JavaCompile> {

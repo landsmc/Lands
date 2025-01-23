@@ -1,5 +1,0 @@
-package net.minecraft.nord.pylon.profile.metadata.tag.builder.enums;
-
-public enum TagCategory {
-    NONE, COLORED, VIP, EXCLUSIVE, STAFF
-}
