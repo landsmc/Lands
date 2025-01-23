@@ -1,35 +1,20 @@
-[03:02:02] [main/INFO]: Using standard Java JCE cipher.
-[03:02:02] [main/INFO]: Using standard Java compressor.
-[03:02:02] [main/INFO]: Enabled Zartema version git:Zartema-Bootstrap:1.19-R0.1-SNAPSHOT:eda3e87:unknown
-[03:02:02] [main/WARN]: Couldn't detect bungee version. Custom build?
-[03:02:02] [main/INFO] [pylon-proxy]: Iniciando Proxy...
-[03:02:02] [main/INFO] [pylon-proxy]: Iniciando conexão com o MongoDB...
-[03:02:03] [main/INFO] [org.mongodb.driver.client]: MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync", "version": "5.1.0"}, "os": {"type": "Windows", "name": "Windows 10", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Oracle Corporation/1.8.0_202-b08"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=majority, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@1c80e49b, com.mongodb.Jep395RecordCodecProvider@458342d3, com.mongodb.KotlinCodecProvider@15c25153]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[127.0.0.1:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=STANDARD, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
-[03:02:03] [main/INFO] [pylon-proxy]: Conexão com MongoDB efetuada com sucesso. (Tempo médio: 122ms)
-[03:02:03] [main/INFO] [pylon-proxy]: Iniciando conexão com o Redis...
-[03:02:03] [cluster-ClusterId{value='678dd8cb56caad4b7c6d1f88', description='null'}-127.0.0.1:27017/INFO] [org.mongodb.driver.cluster]: Monitor thread successfully connected to server with description ServerDescription{address=127.0.0.1:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=25, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=13928700}
-[03:02:03] [main/INFO] [pylon-proxy]: Conexão com Redis efetuada com sucesso. (Tempo médio: 15ms)
-[03:02:03] [main/INFO]: Loaded plugin pylon-proxy version 1.0.0 by Cássio Martim
-[03:02:03] [main/INFO] [pylon-proxy]: [CommandHandler] Registrando comandos...
-[03:02:03] [main/INFO] [pylon-proxy]: [CommandHandler] Registro de comandos concluído. (Total: 3 em 15ms)
-[03:02:03] [main/INFO] [pylon-proxy]: [ListenerHandler] Registrando eventos...
-[03:02:03] [main/INFO] [pylon-proxy]: [ListenerHandler] Registro de eventos concluído. (Total: 8 em 23ms)
-[03:02:03] [main/INFO] [pylon-proxy]: Proxy inicializado com sucesso.
-[03:02:03] [main/INFO]: Enabled plugin pylon-proxy version 1.0.0 by Cássio Martim
-[03:02:03] [Netty Boss IO Thread #0/INFO]: Listening on /0.0.0.0:25565
-[03:02:08] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:51027] <-> InitialHandler has connected
-[03:02:15] [pool-4-thread-2/INFO] [pylon-proxy]: [Profile] O perfil de CassioMartim foi inicializado. (Tempo médio: 4ms)
-[03:02:15] [Netty Worker IO Thread #0/INFO]: CassioMartim entrou.
-[03:02:15] [Netty Worker IO Thread #0/INFO]: [CassioMartim|/127.0.0.1:51027] <-> ServerConnector [lobby] has connected
-[03:02:17] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /tag
-[03:02:19] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /tag Membro
-[03:02:23] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /tag Férias
-[03:02:27] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /tag
-[03:02:38] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /tag Cabra
-[03:02:49] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /tag
-[03:02:52] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /tag Cabra
-[03:03:13] [Netty Worker IO Thread #0/INFO]: CassioMartim saiu.
-[03:03:13] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:51027|CassioMartim] -> UpstreamBridge has disconnected
-[03:03:13] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:51027|CassioMartim] <-> DownstreamBridge <-> [lobby] has disconnected
-[03:03:13] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:51063] <-> InitialHandler has pinged
-[03:03:16] [Thread-3/INFO]: Closing listener [id: 0x3bc30fa1, L:/0:0:0:0:0:0:0:0:25565]
+[02:16:58] [main/INFO]: Using standard Java JCE cipher.
+[02:16:58] [main/INFO]: Using standard Java compressor.
+[02:16:58] [main/INFO]: Enabled Zartema version git:Zartema-Bootstrap:1.19-R0.1-SNAPSHOT:eda3e87:unknown
+[02:16:58] [main/WARN]: Couldn't detect bungee version. Custom build?
+[02:16:58] [main/INFO] [pylon]: Iniciando Pylon...
+[02:16:58] [main/INFO] [pylon]: Iniciando conexão com o MongoDB...
+[02:16:58] [main/INFO] [org.mongodb.driver.client]: MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync", "version": "5.1.0"}, "os": {"type": "Windows", "name": "Windows 10", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Oracle Corporation/1.8.0_202-b08"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=majority, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@51e8e6e6, com.mongodb.Jep395RecordCodecProvider@56f6d40b, com.mongodb.KotlinCodecProvider@36676c1a]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[127.0.0.1:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=STANDARD, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
+[02:16:58] [main/INFO] [pylon]: Conexão com MongoDB efetuada com sucesso. (Tempo médio: 139ms)
+[02:16:58] [main/INFO] [pylon]: Iniciando conexão com o Redis...
+[02:16:58] [cluster-ClusterId{value='6791c2ba41f3d66c39901fe4', description='null'}-127.0.0.1:27017/INFO] [org.mongodb.driver.cluster]: Monitor thread successfully connected to server with description ServerDescription{address=127.0.0.1:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=25, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=14705700}
+[02:16:59] [main/INFO] [pylon]: Conexão com Redis efetuada com sucesso. (Tempo médio: 20ms)
+[02:16:59] [main/INFO]: Loaded plugin pylon version 1.0.0 by Cássio Martim
+[02:16:59] [main/INFO] [pylon]: [CommandHandler] Registrando comandos...
+[02:16:59] [main/INFO] [pylon]: [CommandHandler] Registro de comandos concluído. (Total: 5 em 22ms)
+[02:16:59] [main/INFO] [pylon]: [ListenerHandler] Registrando eventos...
+[02:16:59] [main/INFO] [pylon]: [ListenerHandler] Registro de eventos concluído. (Total: 9 em 21ms)
+[02:16:59] [main/INFO] [pylon]: Pylon inicializado com sucesso.
+[02:16:59] [main/INFO]: Enabled plugin pylon version 1.0.0 by Cássio Martim
+[02:16:59] [Netty Boss IO Thread #0/INFO]: Listening on /0.0.0.0:25565
+[02:22:16] [Thread-4/INFO]: Closing listener [id: 0xf7efcaa9, L:/0:0:0:0:0:0:0:0:25565]

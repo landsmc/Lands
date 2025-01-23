@@ -1,7 +1,7 @@
-package net.minecraft.nord.hub;
+package net.minecraft.nord.lobby;
 
 import lombok.Getter;
-import net.minecraft.nord.hub.architect.loader.ArchitectLoader;
+import net.minecraft.nord.lobby.architect.loader.ArchitectLoader;
 import net.minecraft.nord.pylon.Constant;
 import net.minecraft.nord.pylon.Pylon;
 import net.minecraft.nord.pylon.bukkit.BukkitPylon;

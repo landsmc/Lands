@@ -6,24 +6,22 @@ dependencies {
     implementation(project(":pylon"))
     implementation(project(":pylon-bukkit"))
 
-    compileOnly(files(
-        "../apis/spigot.jar"
-    ))
+    compileOnly(
+        files(
+            "../apis/spigot.jar"
+        )
+    )
 }
 
 tasks.register<Copy>("copyJar") {
     dependsOn("jar")
 
-    from("build/libs/pylon-bukkit-1.0.0-SNAPSHOT.jar")
-    into("../server/hub/plugins")
+    from("build/libs/hub-1.0.0-SNAPSHOT.jar")
+    into("../server/hubs/main/plugins")
 }
 
 tasks.jar {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
-    from(
-        configurations.runtimeClasspath.get().map {
-            if (it.isDirectory) it else zipTree(it)
-        }
-    )
+    from(configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) })
 }

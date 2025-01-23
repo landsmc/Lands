@@ -4,6 +4,10 @@ subprojects {
     group = "net.minecraft.nord"
     version = "1.0.0-SNAPSHOT"
 
+    tasks.withType<JavaCompile> {
+        options.encoding = "UTF-8"
+    }
+
     repositories {
         mavenCentral()
     }
@@ -13,9 +17,5 @@ subprojects {
 
         "implementation"(lombok)
         "annotationProcessor"(lombok)
-    }
-
-    tasks.withType<JavaCompile> {
-        options.encoding = "UTF-8"
     }
 }

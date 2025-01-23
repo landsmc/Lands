@@ -1,9 +1,9 @@
-package net.minecraft.nord.hub.architect;
+package net.minecraft.nord.lobby.architect;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import net.minecraft.nord.hub.Hub;
-import net.minecraft.nord.hub.user.User;
+import net.minecraft.nord.lobby.Hub;
+import net.minecraft.nord.lobby.user.User;
 import net.minecraft.nord.pylon.Pylon;
 import net.minecraft.nord.pylon.arcade.category.ArcadeCategory;
 import net.minecraft.nord.pylon.arcade.room.map.location.SignedLocation;

@@ -12,6 +12,7 @@ import net.minecraft.nord.pylon.backend.data.list.profile.ProfileData;
 import net.minecraft.nord.pylon.backend.data.list.server.ServerData;
 import net.minecraft.nord.pylon.backend.database.type.mongo.MongoDatabase;
 import net.minecraft.nord.pylon.backend.database.type.redis.RedisDatabase;
+import net.minecraft.nord.pylon.controller.list.MemberController;
 import net.minecraft.nord.pylon.controller.list.ProfileController;
 import net.minecraft.nord.pylon.profile.metadata.tag.cache.TagCacheLoader;
 import net.minecraft.nord.pylon.server.Server;
@@ -71,6 +72,9 @@ public class Pylon {
 
     @Getter
     private final static ProfileController profileController = new ProfileController();
+
+    @Getter
+    private final static MemberController memberController = new MemberController();
 
     @Getter
     private final static MojangApi mojang = new MojangApi();

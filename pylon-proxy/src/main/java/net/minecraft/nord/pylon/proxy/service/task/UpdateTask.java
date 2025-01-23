@@ -1,10 +1,12 @@
 package net.minecraft.nord.pylon.proxy.service.task;
 
 import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import net.minecraft.nord.pylon.Constant;
 import net.minecraft.nord.pylon.Pylon;
 import net.minecraft.nord.pylon.proxy.ProxyPylon;
 import net.minecraft.nord.pylon.proxy.event.list.update.UpdateEvent;
+import net.minecraft.nord.pylon.proxy.service.config.ConfigHandler;
 import net.minecraft.nord.pylon.util.Util;
 
 import java.util.ArrayList;
@@ -18,8 +20,8 @@ public class UpdateTask implements Runnable {
 
     private int time = AUTO_MESSAGE_DELAY, index = 0;
 
-    public UpdateTask() {
-        JsonArray messages = ProxyPylon.getInstance().getConfig().getAsJsonArray("auto_messages");
+    public UpdateTask(JsonObject config) {
+        JsonArray messages = config.getAsJsonArray("auto_messages");
 
         messages.forEach(element -> this.messages.add(getWithPlaceholder(element.getAsString())));
     }

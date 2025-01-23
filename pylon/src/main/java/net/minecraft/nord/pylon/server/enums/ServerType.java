@@ -14,7 +14,8 @@ import static java.util.Collections.emptyList;
 @AllArgsConstructor
 public enum ServerType {
 
-    PROXY("Proxy", "proxy", ServerStyle.NORMAL, emptyList());
+    PROXY("Proxy", "proxy", ServerStyle.NORMAL, emptyList()),
+    HUB("Hub", "hub", ServerStyle.NORMAL, emptyList()),;
 
     private final String name, id;
     private final ServerStyle style;

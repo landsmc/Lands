@@ -50,7 +50,7 @@ public class ProxyPylon extends Plugin {
         new ProxyCommandHandler(this).handle(Constant.SOURCE_DIR + ".pylon.proxy.command.list");
         new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".pylon.proxy");
 
-        getProxy().getScheduler().schedule(this, new UpdateTask(), 0, 1, TimeUnit.SECONDS);
+        getProxy().getScheduler().schedule(this, new UpdateTask(config), 0, 1, TimeUnit.SECONDS);
 
         getLogger().info("Pylon inicializado com sucesso.");
     }
