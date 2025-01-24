@@ -3,8 +3,8 @@ plugins {
 }
 
 dependencies {
-    implementation(project(":pylon"))
-    implementation(project(":pylon-bukkit"))
+    implementation(project(":engine"))
+    implementation(project(":engine-bukkit"))
 
     compileOnly(
         files(

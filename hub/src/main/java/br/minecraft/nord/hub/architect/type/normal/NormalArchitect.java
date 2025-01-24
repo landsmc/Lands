@@ -2,11 +2,11 @@ package br.minecraft.nord.hub.architect.type.normal;
 
 import br.minecraft.nord.hub.architect.Architect;
 import br.minecraft.nord.hub.user.User;
-import br.minecraft.nord.pylon.Constant;
-import br.minecraft.nord.pylon.Pylon;
-import br.minecraft.nord.pylon.bukkit.api.sidebar.Sidebar;
-import br.minecraft.nord.pylon.profile.Profile;
-import br.minecraft.nord.pylon.server.enums.ServerType;
+import br.minecraft.nord.engine.Constant;
+import br.minecraft.nord.engine.Engine;
+import br.minecraft.nord.engine.bukkit.api.sidebar.Sidebar;
+import br.minecraft.nord.engine.profile.Profile;
+import br.minecraft.nord.engine.server.enums.ServerType;
 
 public class NormalArchitect extends Architect {
 
@@ -27,8 +27,8 @@ public class NormalArchitect extends Architect {
         sidebar.addRow("group", "Rank: " + profile.getGroup().getColoredName());
         sidebar.blankRow();
 
-        sidebar.addRow("lobby_id", "Sala: §7#" + Pylon.getServerId());
-        sidebar.addRow("players", "Players: §a" + Pylon.getServerData().getOnlinePlayers());
+        sidebar.addRow("lobby_id", "Sala: §7#" + Engine.getServerId());
+        sidebar.addRow("players", "Players: §a" + Engine.getServerData().getOnlinePlayers());
 
         sidebar.blankRow();
         sidebar.addWebsiteRow();

@@ -1,7 +1,7 @@
 rootProject.name = "Nord"
 
-include("pylon")
-include("pylon-proxy")
-include("pylon-bukkit")
+include("engine")
+include("engine-proxy")
+include("engine-bukkit")
 
 include("hub")

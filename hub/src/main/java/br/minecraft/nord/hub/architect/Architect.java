@@ -4,23 +4,23 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import br.minecraft.nord.hub.Hub;
 import br.minecraft.nord.hub.user.User;
-import br.minecraft.nord.pylon.Pylon;
-import br.minecraft.nord.pylon.arcade.category.ArcadeCategory;
-import br.minecraft.nord.pylon.arcade.room.map.location.SignedLocation;
-import br.minecraft.nord.pylon.bukkit.BukkitPylon;
-import br.minecraft.nord.pylon.bukkit.api.hologram.type.server.HologramServer;
-import br.minecraft.nord.pylon.bukkit.api.npc.action.NpcAction;
-import br.minecraft.nord.pylon.bukkit.api.npc.type.client.NpcClient;
-import br.minecraft.nord.pylon.bukkit.api.npc.type.server.NpcServer;
-import br.minecraft.nord.pylon.event.IgnoreEvent;
-import br.minecraft.nord.pylon.profile.Profile;
-import br.minecraft.nord.pylon.profile.metadata.tag.builder.TagBuilder;
-import br.minecraft.nord.pylon.profile.metadata.tag.builder.enums.TagCategory;
-import br.minecraft.nord.pylon.profile.metadata.toggle.Toggle;
-import br.minecraft.nord.pylon.server.enums.ServerType;
-import br.minecraft.nord.pylon.util.Util;
-import br.minecraft.nord.pylon.util.list.StringUtil;
-import br.minecraft.nord.pylon.util.list.WorldUtil;
+import br.minecraft.nord.engine.Engine;
+import br.minecraft.nord.engine.arcade.category.ArcadeCategory;
+import br.minecraft.nord.engine.arcade.room.map.location.SignedLocation;
+import br.minecraft.nord.engine.bukkit.BukkitEngine;
+import br.minecraft.nord.engine.bukkit.api.hologram.type.server.HologramServer;
+import br.minecraft.nord.engine.bukkit.api.npc.action.NpcAction;
+import br.minecraft.nord.engine.bukkit.api.npc.type.client.NpcClient;
+import br.minecraft.nord.engine.bukkit.api.npc.type.server.NpcServer;
+import br.minecraft.nord.engine.event.IgnoreEvent;
+import br.minecraft.nord.engine.profile.Profile;
+import br.minecraft.nord.engine.profile.metadata.tag.builder.TagBuilder;
+import br.minecraft.nord.engine.profile.metadata.tag.builder.enums.TagCategory;
+import br.minecraft.nord.engine.profile.metadata.toggle.Toggle;
+import br.minecraft.nord.engine.server.enums.ServerType;
+import br.minecraft.nord.engine.util.Util;
+import br.minecraft.nord.engine.util.list.StringUtil;
+import br.minecraft.nord.engine.util.list.WorldUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -40,7 +40,7 @@ import java.util.stream.Collectors;
 @IgnoreEvent
 public abstract class Architect implements Listener {
 
-    private final String id = StringUtil.generateLetterCode(4) + Pylon.getServerId();
+    private final String id = StringUtil.generateLetterCode(4) + Engine.getServerId();
     private final ServerType server;
 
     private final List<SignedLocation> locations = new ArrayList<>();
@@ -84,9 +84,9 @@ public abstract class Architect implements Listener {
             TagBuilder tag = account.getTag();
 
             if (!tag.isCategory(TagCategory.STAFF)) {
-                String message = JOIN_MESSAGES.get(Pylon.getRandom().nextInt(JOIN_MESSAGES.size()));
+                String message = JOIN_MESSAGES.get(Engine.getRandom().nextInt(JOIN_MESSAGES.size()));
 
-                Pylon.getProfileController().list().forEach(target -> target.send(tag.getPrefix() + account.getNickname() + "§6 " + message));
+                Engine.getProfileController().list().forEach(target -> target.send(tag.getPrefix() + account.getNickname() + "§6 " + message));
             }
         }
 
@@ -95,12 +95,12 @@ public abstract class Architect implements Listener {
         /* Renderizar NPC de suas estatísticas */
         if (location != null) {
             CompletableFuture.runAsync(() -> {
-                NpcClient stats = BukkitPylon.getManager().getNpc().spawnClient(player, location,
+                NpcClient stats = BukkitEngine.getManager().getNpc().spawnClient(player, location,
                         account.getSkin().getValue(), account.getSkin().getSignature());
 
                 stats.setContact(true);
                 stats.setAction((target, action) -> {
-                    Profile clicker = Pylon.getProfileController().of(target.getUniqueId());
+                    Profile clicker = Engine.getProfileController().of(target.getUniqueId());
 
                     if (clicker != null) {
                     }
@@ -167,7 +167,7 @@ public abstract class Architect implements Listener {
     }
 
     public void handleStatsNpc(Location location) {
-        HologramServer hologram = BukkitPylon.getManager().getHologram().spawnServer("stats_" + getServer().name().toLowerCase(), location);
+        HologramServer hologram = BukkitEngine.getManager().getHologram().spawnServer("stats_" + getServer().name().toLowerCase(), location);
 
         hologram.setText(Arrays.asList(
                 "§6§lSUAS ESTATÍSTICAS",
@@ -176,11 +176,11 @@ public abstract class Architect implements Listener {
     }
 
     public NpcServer handleNpc(String name, Location location, String value, String signature) {
-        NpcServer npc = BukkitPylon.getManager().getNpc().spawnServer(location, value, signature);
+        NpcServer npc = BukkitEngine.getManager().getNpc().spawnServer(location, value, signature);
 
         npc.display();
 
-        HologramServer hologram = BukkitPylon.getManager().getHologram().spawnServer(name.toLowerCase(), location);
+        HologramServer hologram = BukkitEngine.getManager().getHologram().spawnServer(name.toLowerCase(), location);
 
         hologram.setText(Arrays.asList(
                 "§6§l" + name.toUpperCase(),
@@ -191,7 +191,7 @@ public abstract class Architect implements Listener {
     }
 
     public void handleServerNpc(ServerType server, Location location, String value, String signature) {
-        NpcServer npc = BukkitPylon.getManager().getNpc().spawnServer(location, value, signature);
+        NpcServer npc = BukkitEngine.getManager().getNpc().spawnServer(location, value, signature);
 
         npc.setAction((player, action) -> {
             User user = (User) User.of(player.getUniqueId());
@@ -204,23 +204,23 @@ public abstract class Architect implements Listener {
 
         npc.display();
 
-        HologramServer hologram = BukkitPylon.getManager().getHologram().spawnServer(server.name().toLowerCase(), location);
+        HologramServer hologram = BukkitEngine.getManager().getHologram().spawnServer(server.name().toLowerCase(), location);
 
         hologram.setText(Arrays.asList(
                 "§6§l" + server.getName().toUpperCase(),
-                "§e" + Util.formatNumber(Pylon.getServerData().getOnlinePlayers(server)) + " jogando."
+                "§e" + Util.formatNumber(Engine.getServerData().getOnlinePlayers(server)) + " jogando."
         ));
     }
 
     public void handleArcadeNpc(ArcadeCategory arcade, Location location, NpcAction action, String value, String signature) {
-        NpcServer npc = BukkitPylon.getManager().getNpc().spawnServer(location, value, signature);
+        NpcServer npc = BukkitEngine.getManager().getNpc().spawnServer(location, value, signature);
 
         npc.setContact(true);
         npc.setAction(action);
 
         npc.display();
 
-        HologramServer hologram = BukkitPylon.getManager().getHologram().spawnServer(arcade.getId(), location);
+        HologramServer hologram = BukkitEngine.getManager().getHologram().spawnServer(arcade.getId(), location);
 
         hologram.setText(Arrays.asList(
                 "§6§l" + (arcade.equals(ArcadeCategory.NONE) ? "§k?????" : arcade.getName().toUpperCase()),

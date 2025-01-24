@@ -1,6 +1,0 @@
-name: pylon
-author: Cássio Martim
-version: 1.0.0
-main: br.minecraft.nord.pylon.bukkit.BukkitPylon
-depend:
-  - ProtocolLib

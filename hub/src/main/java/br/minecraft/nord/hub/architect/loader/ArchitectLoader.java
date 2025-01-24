@@ -6,11 +6,11 @@ import com.google.gson.JsonObject;
 import lombok.Getter;
 import br.minecraft.nord.hub.Hub;
 import br.minecraft.nord.hub.architect.Architect;
-import br.minecraft.nord.pylon.Constant;
-import br.minecraft.nord.pylon.Pylon;
-import br.minecraft.nord.pylon.arcade.room.map.location.SignedLocation;
-import br.minecraft.nord.pylon.server.enums.ServerType;
-import br.minecraft.nord.pylon.util.list.loader.ClassLoader;
+import br.minecraft.nord.engine.Constant;
+import br.minecraft.nord.engine.Engine;
+import br.minecraft.nord.engine.arcade.room.map.location.SignedLocation;
+import br.minecraft.nord.engine.server.enums.ServerType;
+import br.minecraft.nord.engine.util.list.loader.ClassLoader;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -21,7 +21,7 @@ import java.nio.file.Files;
 import java.util.*;
 import java.util.logging.Level;
 
-import static br.minecraft.nord.pylon.util.list.bukkit.MapUtil.getSignedLocation;
+import static br.minecraft.nord.engine.util.list.bukkit.MapUtil.getSignedLocation;
 
 @Getter
 public class ArchitectLoader {
@@ -38,7 +38,7 @@ public class ArchitectLoader {
 
                     architects.add(architect);
                 } catch (Exception e) {
-                    Pylon.getLogger().log(Level.WARNING, "Erro ao tentar registrar a arquitetura " + architectClass.getSimpleName(), e);
+                    Engine.getLogger().log(Level.WARNING, "Erro ao tentar registrar a arquitetura " + architectClass.getSimpleName(), e);
                 }
             }
         }
@@ -47,13 +47,13 @@ public class ArchitectLoader {
     public ArchitectLoader(JavaPlugin plugin) {
         File configFile = new File(plugin.getDataFolder(), "config.json");
 
-        Pylon.getLogger().info("Iniciando configuração...");
+        Engine.getLogger().info("Iniciando configuração...");
 
         List<SignedLocation> locationList = new ArrayList<>();
 
         try {
             if (!configFile.exists()) {
-                Pylon.getLogger().warning("O arquivo config.json não foi encontrado. Gerando um padrão...");
+                Engine.getLogger().warning("O arquivo config.json não foi encontrado. Gerando um padrão...");
 
                 plugin.getDataFolder().mkdirs();
 
@@ -62,23 +62,23 @@ public class ArchitectLoader {
                 if (configStream != null) {
                     Files.copy(configStream, configFile.toPath());
 
-                    Pylon.getLogger().info("O arquivo config.json foi gerado na pasta do plug-in.");
+                    Engine.getLogger().info("O arquivo config.json foi gerado na pasta do plug-in.");
                 } else {
-                    Pylon.getLogger().severe("Não foi possível encontrar o arquivo config.json.");
+                    Engine.getLogger().severe("Não foi possível encontrar o arquivo config.json.");
 
                     Bukkit.shutdown();
                     return;
                 }
             }
 
-            JsonObject json = Pylon.getParser().parse(new FileReader(configFile)).getAsJsonObject();
+            JsonObject json = Engine.getParser().parse(new FileReader(configFile)).getAsJsonObject();
 
             ServerType server = ServerType.fromName(json.get("server").getAsString());
 
             if (server == null) {
                 server = ServerType.HUB;
 
-                Pylon.getLogger().warning("Nenhum servidor encontrado, definindo padrão...");
+                Engine.getLogger().warning("Nenhum servidor encontrado, definindo padrão...");
             }
 
             JsonArray locations = json.getAsJsonArray("locations");
@@ -99,9 +99,9 @@ public class ArchitectLoader {
                 throw new IllegalArgumentException("Erro ao registrar a arquitetura. A arquitetura " + server + " não foi encontrada!");
             }
 
-            Pylon.getLogger().info("Configuração estabelecida com sucesso.");
+            Engine.getLogger().info("Configuração estabelecida com sucesso.");
         } catch (Exception e) {
-            Pylon.getLogger().severe("Erro ao carregar o arquivo config.json: " + e.getMessage());
+            Engine.getLogger().severe("Erro ao carregar o arquivo config.json: " + e.getMessage());
 
             e.printStackTrace();
         }

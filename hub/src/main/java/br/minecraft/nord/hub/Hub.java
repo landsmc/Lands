@@ -2,15 +2,15 @@ package br.minecraft.nord.hub;
 
 import lombok.Getter;
 import br.minecraft.nord.hub.architect.loader.ArchitectLoader;
-import br.minecraft.nord.pylon.Constant;
-import br.minecraft.nord.pylon.Pylon;
-import br.minecraft.nord.pylon.bukkit.BukkitPylon;
-import br.minecraft.nord.pylon.bukkit.api.option.ServerOptions;
-import br.minecraft.nord.pylon.bukkit.command.structure.BukkitCommandHandler;
-import br.minecraft.nord.pylon.bukkit.listener.ListenerHandler;
+import br.minecraft.nord.engine.Constant;
+import br.minecraft.nord.engine.Engine;
+import br.minecraft.nord.engine.bukkit.BukkitEngine;
+import br.minecraft.nord.engine.bukkit.api.option.ServerOptions;
+import br.minecraft.nord.engine.bukkit.command.structure.BukkitCommandHandler;
+import br.minecraft.nord.engine.bukkit.listener.ListenerHandler;
 import org.bukkit.Bukkit;
 
-public class Hub extends BukkitPylon {
+public class Hub extends BukkitEngine {
 
     @Getter
     private static ArchitectLoader loader;
@@ -23,7 +23,7 @@ public class Hub extends BukkitPylon {
 
         loader = new ArchitectLoader(this);
 
-        Pylon.setServerType(loader.getArchitect().getServer());
+        Engine.setServerType(loader.getArchitect().getServer());
 
         ServerOptions.SPAWN_CREATURES = true;
         ServerOptions.DEFAULT_CHAT = false;
