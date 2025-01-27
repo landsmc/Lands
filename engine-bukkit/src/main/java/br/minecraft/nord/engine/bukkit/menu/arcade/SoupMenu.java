@@ -1,7 +1,7 @@
 package br.minecraft.nord.engine.bukkit.menu.arcade;
 
 import br.minecraft.nord.engine.bukkit.api.menu.Menu;
-import br.minecraft.nord.engine.bukkit.api.menu.item.ItemBuilder;
+import br.minecraft.nord.engine.bukkit.api.menu.item.Item;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
@@ -16,7 +16,7 @@ public class SoupMenu extends Menu {
         clear();
 
         for (int slot = 0; slot < (getRows() * 9); slot++)
-            addItem(slot, ItemBuilder.of(Material.MUSHROOM_SOUP));
+            addItem(slot, Item.of(Material.MUSHROOM_SOUP));
 
         display();
     }

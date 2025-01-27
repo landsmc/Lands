@@ -3,7 +3,7 @@ package br.minecraft.nord.engine.bukkit.api.menu;
 import lombok.Getter;
 import lombok.Setter;
 import br.minecraft.nord.engine.bukkit.BukkitEngine;
-import br.minecraft.nord.engine.bukkit.api.menu.item.ItemBuilder;
+import br.minecraft.nord.engine.bukkit.api.menu.item.Item;
 import br.minecraft.nord.engine.bukkit.api.menu.page.ItemPageBuilder;
 import br.minecraft.nord.engine.bukkit.api.menu.sound.MenuSound;
 import net.minecraft.server.v1_8_R3.ChatMessage;
@@ -31,7 +31,7 @@ public abstract class Menu {
     private org.bukkit.inventory.Inventory holder;
 
     private final Menu last;
-    private final Map<Integer, ItemBuilder> contents;
+    private final Map<Integer, Item> contents;
 
     private final List<ItemStack> protectedContents;
     private final List<Integer> protectedSlots;
@@ -115,7 +115,7 @@ public abstract class Menu {
     public void clear(int... selectedSlots) {
         for (int slot : selectedSlots) {
 
-            ItemBuilder item = contents.get(slot);
+            Item item = contents.get(slot);
             if (item == null) continue;
 
             item.type(Material.AIR);
@@ -150,11 +150,11 @@ public abstract class Menu {
         entity.updateInventory(entity.activeContainer);
     }
 
-    public void addItem(int slot, ItemBuilder item) {
+    public void addItem(int slot, Item item) {
         addItem(slot, item, false);
     }
 
-    public void addItem(int slot, ItemBuilder item, boolean protection) {
+    public void addItem(int slot, Item item, boolean protection) {
         contents.put(slot, item);
 
         if (protection)
@@ -162,7 +162,7 @@ public abstract class Menu {
     }
 
     public void removeItem(int slot) {
-        holder.setItem(slot, ItemBuilder.of(Material.AIR));
+        holder.setItem(slot, Item.of(Material.AIR));
     }
 
     public <T> void buildPageItems(List<T> list, int initialSlot, ItemPageBuilder<T> itemPageBuilder) {
@@ -194,7 +194,7 @@ public abstract class Menu {
     public void addBorderPage() {
         // Adicionar botão de página anterior.
         if (pageNumber > 1) {
-            addItem(getTotalSlots() - 6, ItemBuilder.of(Material.ARROW, "§aPágina anterior",
+            addItem(getTotalSlots() - 6, Item.of(Material.ARROW, "§aPágina anterior",
                             "§ePágina " + (pageNumber - 1))
                     .click(event -> {
                         setPageNumber(pageNumber - 1);
@@ -209,7 +209,7 @@ public abstract class Menu {
 
         // Adicionar botão de próxima página.
         if (pageNumber < totalPages) {
-            addItem(getTotalSlots() - 4, ItemBuilder.of(Material.ARROW, "§aPróxima página",
+            addItem(getTotalSlots() - 4, Item.of(Material.ARROW, "§aPróxima página",
                             "§ePágina " + (pageNumber + 1))
                     .click(event -> {
                         setPageNumber(pageNumber + 1);
@@ -228,7 +228,7 @@ public abstract class Menu {
     }
 
     public void addCloseButton(int slot) {
-        addItem(slot, ItemBuilder.of(Material.ARROW, "§cFechar")
+        addItem(slot, Item.of(Material.ARROW, "§cFechar")
                 .click(event -> {
                     close();
                     sound(MenuSound.ERROR);
@@ -238,10 +238,10 @@ public abstract class Menu {
     public boolean hasBackButton() {
         boolean found = false;
 
-        for (Map.Entry<Integer, ItemBuilder> entry : contents.entrySet()) {
+        for (Map.Entry<Integer, Item> entry : contents.entrySet()) {
             int slot = entry.getKey();
 
-            ItemBuilder item = entry.getValue();
+            Item item = entry.getValue();
 
             if (slot == (getTotalSlots() - 5) && item.getType().equals(Material.ARROW)) {
                 found = true;
@@ -253,7 +253,7 @@ public abstract class Menu {
     }
 
     public void addBackButton(int slot) {
-        addItem(slot, ItemBuilder.of(Material.ARROW, "§aVoltar", last != null ? "§7Para " + last.getInitialTitle() : "")
+        addItem(slot, Item.of(Material.ARROW, "§aVoltar", last != null ? "§7Para " + last.getInitialTitle() : "")
                 .click(event -> {
                     if (last == null) {
                         sound(MenuSound.ERROR);
@@ -275,11 +275,11 @@ public abstract class Menu {
     }
 
     public void addErrorButton(int slot, String name) {
-        addItem(slot, ItemBuilder.of(Material.WEB, name), true);
+        addItem(slot, Item.of(Material.WEB, name), true);
     }
 
-    public ItemBuilder toggleButton(boolean preference, String name) {
-        return new ItemBuilder(Material.INK_SACK, 1, (preference ? 10 : 8))
+    public Item toggleButton(boolean preference, String name) {
+        return new Item(Material.INK_SACK, 1, (preference ? 10 : 8))
                 .name(getColorByToggle(preference) + name)
                 .lore("§7Estado: §f" + (preference ? "Ativo" : "Inativo"),
                         "",
@@ -301,8 +301,8 @@ public abstract class Menu {
     public int getItemSlot(Material material) {
         int slot = 0;
 
-        for (Map.Entry<Integer, ItemBuilder> entry : getContents().entrySet()) {
-            ItemBuilder item = entry.getValue();
+        for (Map.Entry<Integer, Item> entry : getContents().entrySet()) {
+            Item item = entry.getValue();
 
             if (item.getType().equals(material))
                 slot = entry.getKey();

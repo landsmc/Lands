@@ -2,7 +2,7 @@ package br.minecraft.nord.engine.bukkit.listener.list.server;
 
 import br.minecraft.nord.engine.bukkit.BukkitEngine;
 import br.minecraft.nord.engine.bukkit.api.menu.Menu;
-import br.minecraft.nord.engine.bukkit.api.menu.item.ItemBuilder;
+import br.minecraft.nord.engine.bukkit.api.menu.item.Item;
 import br.minecraft.nord.engine.bukkit.api.menu.item.objects.ItemClick;
 import br.minecraft.nord.engine.bukkit.event.list.update.type.UpdateType;
 import br.minecraft.nord.engine.bukkit.event.list.update.type.list.AsyncUpdateEvent;
@@ -44,7 +44,7 @@ public class MenuListener implements Listener {
 
                 if (menu == null || menu.getContents().isEmpty()) continue;
 
-                for (ItemBuilder item : menu.getContents().values()) {
+                for (Item item : menu.getContents().values()) {
                     if (item == null || item.getUpdater() == null) continue;
 
                     item.getUpdater().handle(player.getOpenInventory());
@@ -118,7 +118,7 @@ public class MenuListener implements Listener {
                     return;
                 }
 
-                ItemBuilder item = menu.getContents().get(event.getSlot());
+                Item item = menu.getContents().get(event.getSlot());
 
                 if (item == null)
                     return;
@@ -167,9 +167,9 @@ public class MenuListener implements Listener {
             ItemStack stack = event.getItem();
 
             if (stack == null || stack.getType().equals(Material.AIR) || !stack.hasItemMeta()) return;
-            if (!ItemBuilder.exists(stack)) return;
+            if (!Item.exists(stack)) return;
 
-            ItemBuilder item = ItemBuilder.convertItem(stack);
+            Item item = Item.convertItem(stack);
 
             if (event.getAction().name().startsWith("RIGHT") && item.getInteract() != null)
                 item.getInteract().handle(event);

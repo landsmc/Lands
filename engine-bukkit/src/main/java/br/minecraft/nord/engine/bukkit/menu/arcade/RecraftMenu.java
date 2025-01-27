@@ -1,7 +1,7 @@
 package br.minecraft.nord.engine.bukkit.menu.arcade;
 
 import br.minecraft.nord.engine.bukkit.api.menu.Menu;
-import br.minecraft.nord.engine.bukkit.api.menu.item.ItemBuilder;
+import br.minecraft.nord.engine.bukkit.api.menu.item.Item;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
@@ -16,13 +16,13 @@ public class RecraftMenu extends Menu {
         clear();
 
         for (int slot = 0; slot < 9; slot++)
-            addItem(slot, new ItemBuilder(Material.RED_MUSHROOM, 64));
+            addItem(slot, new Item(Material.RED_MUSHROOM, 64));
 
         for (int slot = 9; slot < 18; slot++)
-            addItem(slot, new ItemBuilder(Material.BROWN_MUSHROOM, 64));
+            addItem(slot, new Item(Material.BROWN_MUSHROOM, 64));
 
         for (int slot = 18; slot < 27; slot++)
-            addItem(slot, new ItemBuilder(Material.BOWL, 64));
+            addItem(slot, new Item(Material.BOWL, 64));
 
         display();
     }

@@ -1,9 +1,9 @@
 package br.minecraft.nord.engine.api.report;
 
+import br.minecraft.nord.engine.api.report.objects.ReportReview;
 import lombok.Getter;
 import br.minecraft.nord.engine.Engine;
 import br.minecraft.nord.engine.api.report.objects.ReportReason;
-import br.minecraft.nord.engine.api.report.objects.ReportStatus;
 import br.minecraft.nord.engine.profile.Profile;
 
 import java.util.List;
@@ -15,7 +15,7 @@ public class Report {
 
     private final UUID id;
 
-    private ReportStatus status;
+    private ReportReview review;
 
     private final List<ReportReason> reasons;
 
@@ -24,7 +24,7 @@ public class Report {
     public Report(UUID id) {
         this.id = id;
 
-        this.status = ReportStatus.OPEN;
+        this.review = ReportReview.builder().build();
 
         this.reasons = new CopyOnWriteArrayList<>();
 
@@ -35,20 +35,31 @@ public class Report {
         Engine.getReportData().update(this);
     }
 
+    public void cancel() {
+        Engine.getReportData().remove(id);
+    }
+
+    public int id() {
+        return Engine.getReportData().list().indexOf(this) + 1;
+    }
+
     public String getName() {
         Profile profile = Engine.getProfileData().of(id, false);
 
         return profile != null ? profile.getNickname() : "Não encontrado";
     }
 
-    /* Status */
-    public void setStatus(ReportStatus status) {
-        this.status = status;
+    /* Review */
+    public void setReview(UUID author) {
+        this.review = author != null
+                ? ReportReview.builder().author(author).startedAt(System.currentTimeMillis()).valid(true).build()
+                : ReportReview.builder().build();
+
         save();
     }
 
-    public boolean isStatus(ReportStatus status) {
-        return this.status == status;
+    public boolean hasReview() {
+        return review != null && review.isValid();
     }
 
     /* Reasons */

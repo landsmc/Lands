@@ -20,10 +20,10 @@ import java.lang.reflect.Field;
 import java.util.*;
 
 @Getter
-public class ItemBuilder extends ItemStack {
+public class Item extends ItemStack {
 
     @Getter
-    protected static final Set<ItemBuilder> itemList = new HashSet<>();
+    protected static final Set<Item> itemList = new HashSet<>();
 
     protected ItemMeta meta = getItemMeta();
 
@@ -32,56 +32,56 @@ public class ItemBuilder extends ItemStack {
 
     private ItemUpdater updater;
 
-    public ItemBuilder(Material type) {
+    public Item(Material type) {
         super(type);
     }
 
-    public ItemBuilder(String type) {
+    public Item(String type) {
         super(Material.getMaterial(type));
     }
 
-    public ItemBuilder(Material type, int amount) {
+    public Item(Material type, int amount) {
         super(type, amount);
     }
 
-    public ItemBuilder(Material type, int amount, int id) {
+    public Item(Material type, int amount, int id) {
         super(type, amount, (short) id);
     }
 
-    public static ItemBuilder of(Material type) {
-        return new ItemBuilder(type);
+    public static Item of(Material type) {
+        return new Item(type);
     }
 
-    public static ItemBuilder of(Material type, String name) {
-        return new ItemBuilder(type).name(name);
+    public static Item of(Material type, String name) {
+        return new Item(type).name(name);
     }
 
-    public static ItemBuilder of(Material type, int id) {
-        return new ItemBuilder(type, 1, id);
+    public static Item of(Material type, int id) {
+        return new Item(type, 1, id);
     }
 
-    public static ItemBuilder of(Material type, int id, String name, String... lore) {
-        return new ItemBuilder(type, 1, id).name(name).lore(lore);
+    public static Item of(Material type, int id, String name, String... lore) {
+        return new Item(type, 1, id).name(name).lore(lore);
     }
 
-    public static ItemBuilder of(Material type, int id, String name, List<String> lore) {
-        return new ItemBuilder(type, 1, id).name(name).lore(lore);
+    public static Item of(Material type, int id, String name, List<String> lore) {
+        return new Item(type, 1, id).name(name).lore(lore);
     }
 
-    public static ItemBuilder of(Material type, int id, String name) {
-        return new ItemBuilder(type, 1, id).name(name);
+    public static Item of(Material type, int id, String name) {
+        return new Item(type, 1, id).name(name);
     }
 
-    public static ItemBuilder of(Material type, String name, String... lore) {
-        return new ItemBuilder(type).name(name).lore(lore);
+    public static Item of(Material type, String name, String... lore) {
+        return new Item(type).name(name).lore(lore);
     }
 
-    public static ItemBuilder of(Material type, String name, List<String> lore) {
-        return new ItemBuilder(type).name(name).lore(lore);
+    public static Item of(Material type, String name, List<String> lore) {
+        return new Item(type).name(name).lore(lore);
     }
 
-    public ItemBuilder clone() {
-        ItemBuilder clone = new ItemBuilder(getType(), getAmount(), getDurability());
+    public Item clone() {
+        Item clone = new Item(getType(), getAmount(), getDurability());
 
         if (this.hasItemMeta()) {
             ItemMeta meta = this.getItemMeta().clone();
@@ -102,12 +102,12 @@ public class ItemBuilder extends ItemStack {
         setItemMeta(meta);
     }
 
-    public static ItemBuilder convertItem(ItemStack stack) {
+    public static Item convertItem(ItemStack stack) {
         return itemList.stream().filter(item -> item.isSimilar(stack)).findFirst().orElse(null);
     }
 
-    public static ItemBuilder fromStack(ItemStack stack) {
-        ItemBuilder item = new ItemBuilder(stack.getType());
+    public static Item fromStack(ItemStack stack) {
+        Item item = new Item(stack.getType());
 
         item.setAmount(stack.getAmount());
         item.setDurability(stack.getDurability());
@@ -150,21 +150,21 @@ public class ItemBuilder extends ItemStack {
         return getType().name();
     }
 
-    public ItemBuilder click(ItemClick click) {
+    public Item click(ItemClick click) {
         this.click = click;
 
         itemList.add(this);
         return this;
     }
 
-    public ItemBuilder interact(ItemInteract interact) {
+    public Item interact(ItemInteract interact) {
         this.interact = interact;
 
         itemList.add(this);
         return this;
     }
 
-    public ItemBuilder updater(ItemUpdater updater) {
+    public Item updater(ItemUpdater updater) {
         this.updater = updater;
 
         itemList.add(this);
@@ -172,25 +172,25 @@ public class ItemBuilder extends ItemStack {
     }
 
     /* Item Stack Methods */
-    public ItemBuilder type(Material type) {
+    public Item type(Material type) {
         setType(type);
         return this;
     }
 
-    public ItemBuilder name(String name) {
+    public Item name(String name) {
         meta.setDisplayName(Util.color(name));
 
         updateMeta(meta);
         return this;
     }
 
-    public ItemBuilder unbreakable() {
+    public Item unbreakable() {
         meta.spigot().setUnbreakable(true);
         updateMeta(meta);
         return this;
     }
 
-    public ItemBuilder leatherColor(Color color) {
+    public Item leatherColor(Color color) {
         LeatherArmorMeta armorMeta = (LeatherArmorMeta) meta;
 
         armorMeta.setLore(null);
@@ -200,17 +200,17 @@ public class ItemBuilder extends ItemStack {
         return this;
     }
 
-    public ItemBuilder amount(int amount) {
+    public Item amount(int amount) {
         setAmount(amount);
         return this;
     }
 
-    public ItemBuilder durability(int durability) {
+    public Item durability(int durability) {
         setDurability((short) durability);
         return this;
     }
 
-    public ItemBuilder lore(List<String> lore) {
+    public Item lore(List<String> lore) {
         List<String> translatedLore = new ArrayList<>();
 
         lore.forEach(line -> translatedLore.add(ChatColor.translateAlternateColorCodes('&', line)));
@@ -221,42 +221,42 @@ public class ItemBuilder extends ItemStack {
         return this;
     }
 
-    public ItemBuilder lore(String... lore) {
+    public Item lore(String... lore) {
         meta.setLore(Arrays.asList(lore));
 
         updateMeta(meta);
         return this;
     }
 
-    public ItemBuilder lore(String lore) {
+    public Item lore(String lore) {
         meta.setLore(StringUtil.formatForLore(lore));
 
         updateMeta(meta);
         return this;
     }
 
-    public ItemBuilder flags(ItemFlag... flags) {
+    public Item flags(ItemFlag... flags) {
         meta.addItemFlags(flags);
 
         updateMeta(meta);
         return this;
     }
 
-    public ItemBuilder enchantment(Enchantment enchantment, int level) {
+    public Item enchantment(Enchantment enchantment, int level) {
         meta.addEnchant(enchantment, level, true);
 
         updateMeta(meta);
         return this;
     }
 
-    public ItemBuilder unsafeEnchantment(Enchantment enchantment, int level) {
+    public Item unsafeEnchantment(Enchantment enchantment, int level) {
         addUnsafeEnchantment(enchantment, level);
 
         updateMeta(meta);
         return this;
     }
 
-    public ItemBuilder enchantmentBook(Enchantment enchantment, int level) {
+    public Item enchantmentBook(Enchantment enchantment, int level) {
         EnchantmentStorageMeta meta = (EnchantmentStorageMeta) this.meta;
 
         meta.addStoredEnchant(enchantment, level, true);
@@ -269,7 +269,7 @@ public class ItemBuilder extends ItemStack {
         return meta.hasEnchants();
     }
 
-    public ItemBuilder skullByName(String name) {
+    public Item skullByName(String name) {
         SkullMeta skullMeta = (SkullMeta) meta;
 
         skullMeta.setOwner(name);
@@ -278,7 +278,7 @@ public class ItemBuilder extends ItemStack {
         return this;
     }
 
-    public ItemBuilder skullByUrl(String url) {
+    public Item skullByUrl(String url) {
         SkullMeta skullMeta = (SkullMeta) meta;
 
         if (url != null) {
@@ -301,7 +301,7 @@ public class ItemBuilder extends ItemStack {
         return this;
     }
 
-    public ItemBuilder skullByBase64(String value) {
+    public Item skullByBase64(String value) {
         SkullMeta itemMeta = (SkullMeta) meta;
 
         GameProfile profile = new GameProfile(UUID.randomUUID(), null);

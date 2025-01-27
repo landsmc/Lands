@@ -1,5 +1,6 @@
 package br.minecraft.nord.engine.bukkit;
 
+import br.minecraft.nord.engine.util.list.bukkit.BukkitUtil;
 import lombok.Getter;
 import br.minecraft.nord.engine.Constant;
 import br.minecraft.nord.engine.Engine;
@@ -25,6 +26,26 @@ public class BukkitEngine extends JavaPlugin {
     @Getter
     private static Manager manager;
 
+    private final String[] COMMANDS_TO_DISABLE = new String[]{
+            "minecraft:",
+            "icanhasbukkit", "?", "about", "help", "ban", "ban-ip", "banlist", "clear", "deop",
+            "op", "difficulty", "effect", "enchant", "kick", "list", "me", "say", "gamerule",
+            "scoreboard", "seed", "spawnpoint", "spreadplayers", "summon", "tell", "tellraw", "testfor",
+            "testforblocks", "weather", "xp", "reload", "rl", "worldborder", "achievement",
+            "blockdata", "clone", "defaultgamemode", "entitydata", "execute", "fill", "gamemode",
+            "pardon", "pardon-ip", "replaceitem", "setidletimeout", "testforblock", "title",
+            "trigger", "viaver", "ps", "holograms", "hd", "holo", "hologram", "restart", "filter",
+            "packetlog", "?", "minecraft:gamerule", "minecraft:gm", "minecraft:gr",
+            "minecraft:kill", "minecraft:pl", "minecraft:plugin", "minecraft:plugins", "minecraft:save-all",
+            "give", "minecraft:give", "minecraft:list", "minecraft:save-off", "minecraft:save-on", "minecraft:setblock", "minecraft:setworldspawn",
+            "minecraft:time", "ver", "version", "minecraft:stop",
+            "minecraft:ver", "minecraft:version", "minecraft:playsound", "playsound", "particle", "minecraft:particle",
+            "packet", "packet_filter", "pl", "plugin", "plugins", "list", "minecraft:list",
+            "protocol", "protocollib:packet", "protocollib:packet_filter", "protocollib:protocol",
+            "viaversion:viaversion", "viaversion", "viaversion:vvbukkit", "vvbukkit", "save-on", "save-off", "setblock",
+            "setworldspawn", "kill", "minecraft:tp", "swm"
+    };
+
     @Override
     public void onLoad() {
         getLogger().info("Iniciando Bukkit...");
@@ -48,6 +69,8 @@ public class BukkitEngine extends JavaPlugin {
         new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".engine.bukkit");
 
         TaskManager.handle(this, Constant.SOURCE_DIR + ".engine.bukkit.service.task.list");
+
+        Engine.getService().runTask(() -> BukkitUtil.removeCommand(this, COMMANDS_TO_DISABLE), 3L);
 
         getLogger().info("Bukkit inicializado com sucesso.");
     }
