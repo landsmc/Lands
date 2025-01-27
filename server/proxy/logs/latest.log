@@ -25,7 +25,7 @@
 [12:58:41] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /tag Férias
 [12:58:43] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /tag
 [12:58:48] [Netty Worker IO Thread #1/INFO] [engine]: CassioMartim saiu.
-[12:58:48] [Netty Worker IO Thread #1/WARN]: Plugin listener br.minecraft.nord.engine.proxy.listener.list.user.ProfileListener took 54ms to process event PlayerDisconnectEvent(player=CassioMartim)!
+[12:58:48] [Netty Worker IO Thread #1/WARN]: Plugin listener br.com.nord.engine.proxy.listener.list.user.ProfileListener took 54ms to process event PlayerDisconnectEvent(player=CassioMartim)!
 [12:58:48] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:54212|CassioMartim] -> UpstreamBridge has disconnected
 [12:58:48] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:54212|CassioMartim] <-> DownstreamBridge <-> [lobby] has disconnected
 [12:58:48] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:54219] <-> InitialHandler has pinged

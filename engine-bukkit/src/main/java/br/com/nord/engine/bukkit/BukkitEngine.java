@@ -1,0 +1,86 @@
+package br.com.nord.engine.bukkit;
+
+import br.com.nord.engine.util.list.bukkit.BukkitUtil;
+import lombok.Getter;
+import br.com.nord.engine.Constant;
+import br.com.nord.engine.Engine;
+import br.com.nord.engine.backend.database.type.redis.listener.RedisListener;
+import br.com.nord.engine.bukkit.command.structure.BukkitCommandHandler;
+import br.com.nord.engine.bukkit.listener.ListenerHandler;
+import br.com.nord.engine.bukkit.service.BukkitService;
+import br.com.nord.engine.bukkit.service.filter.BukkitLogFilter;
+import br.com.nord.engine.bukkit.service.manager.Manager;
+import br.com.nord.engine.bukkit.service.manager.list.TaskManager;
+import br.com.nord.engine.bukkit.service.redis.RedisMessenger;
+import br.com.nord.engine.bukkit.service.server.BukkitServer;
+import org.bukkit.Bukkit;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.concurrent.CompletableFuture;
+
+public class BukkitEngine extends JavaPlugin {
+
+    @Getter
+    private static BukkitEngine instance;
+
+    @Getter
+    private static Manager manager;
+
+    private final String[] COMMANDS_TO_DISABLE = new String[]{
+            "minecraft:",
+            "icanhasbukkit", "?", "about", "help", "ban", "ban-ip", "banlist", "clear", "deop",
+            "op", "difficulty", "effect", "enchant", "kick", "list", "me", "say", "gamerule",
+            "scoreboard", "seed", "spawnpoint", "spreadplayers", "summon", "tell", "tellraw", "testfor",
+            "testforblocks", "weather", "xp", "reload", "rl", "worldborder", "achievement",
+            "blockdata", "clone", "defaultgamemode", "entitydata", "execute", "fill", "gamemode",
+            "pardon", "pardon-ip", "replaceitem", "setidletimeout", "testforblock", "title",
+            "trigger", "viaver", "ps", "holograms", "hd", "holo", "hologram", "restart", "filter",
+            "packetlog", "?", "minecraft:gamerule", "minecraft:gm", "minecraft:gr",
+            "minecraft:kill", "minecraft:pl", "minecraft:plugin", "minecraft:plugins", "minecraft:save-all",
+            "give", "minecraft:give", "minecraft:list", "minecraft:save-off", "minecraft:save-on", "minecraft:setblock", "minecraft:setworldspawn",
+            "minecraft:time", "ver", "version", "minecraft:stop",
+            "minecraft:ver", "minecraft:version", "minecraft:playsound", "playsound", "particle", "minecraft:particle",
+            "packet", "packet_filter", "pl", "plugin", "plugins", "list", "minecraft:list",
+            "protocol", "protocollib:packet", "protocollib:packet_filter", "protocollib:protocol",
+            "viaversion:viaversion", "viaversion", "viaversion:vvbukkit", "vvbukkit", "save-on", "save-off", "setblock",
+            "setworldspawn", "kill", "minecraft:tp", "swm"
+    };
+
+    @Override
+    public void onLoad() {
+        getLogger().info("Iniciando Bukkit...");
+
+        new BukkitLogFilter().handle();
+
+        instance = this;
+
+        Engine.load(getLogger(), new BukkitService(this), new BukkitServer());
+    }
+
+    @Override
+    public void onEnable() {
+        manager = new Manager();
+
+        Engine.getServerData().handle(Bukkit.getMaxPlayers());
+
+        CompletableFuture.runAsync(() -> new RedisListener(new RedisMessenger(), Constant.REDIS_CHANNELS_LIST).load());
+
+        new BukkitCommandHandler(this).handle(Constant.SOURCE_DIR + ".engine.bukkit.command.list");
+        new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".engine.bukkit");
+
+        TaskManager.handle(this, Constant.SOURCE_DIR + ".engine.bukkit.service.task.list");
+
+        Engine.getService().runTask(() -> BukkitUtil.removeCommand(this, COMMANDS_TO_DISABLE), 3L);
+
+        getLogger().info("Bukkit inicializado com sucesso.");
+    }
+
+    @Override
+    public void onDisable() {
+        TaskManager.unload();
+
+        Engine.unload();
+
+        getLogger().info("Bukkit desligado com sucesso.");
+    }
+}
