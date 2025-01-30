@@ -1,5 +1,15 @@
 package br.com.nord.engine.api.skin.enums;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
 public enum SkinCategory {
-    OWN, CUSTOM, LIBRARY
+
+    OWN("Própria"),
+    CUSTOM("Variada"),
+    LIBRARY("Biblioteca");
+
+    private final String name;
 }

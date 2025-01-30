@@ -409,17 +409,16 @@ public class Profile {
     }
 
     public Skin getMainSkin() {
-        try {
-            SkinTexture texture = Engine.getMojang().getSkinTexture(id);
+        SkinTexture texture = Engine.getMojang().getSkinTexture(id);
 
-            if (texture != null) {
-                return new Skin(SkinCategory.OWN, id, name, texture);
-            }
-
-        } catch (Exception ignored) {
-        }
+        if (texture != null)
+            return new Skin(SkinCategory.OWN, id, name, texture);
 
         return null;
+    }
+
+    public boolean isUsingOwnSkin() {
+        return isUsingSkin(getId());
     }
 
     public boolean isUsingSkin(String name) {
@@ -428,6 +427,10 @@ public class Profile {
 
     public boolean isUsingSkin(UUID id) {
         return getSkin().getId().equals(id);
+    }
+
+    public boolean isUsingSkin(SkinTexture texture) {
+        return getSkin().getTexture().equals(texture);
     }
 
     // Topic: Last Join

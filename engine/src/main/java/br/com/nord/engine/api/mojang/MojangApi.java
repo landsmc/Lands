@@ -61,10 +61,14 @@ public class MojangApi {
                 }
             });
 
-    public UUID getUuid(String name) throws Exception {
+    public UUID getUuid(String name) {
         Objects.requireNonNull(name, "O nome não pode ser nulo.");
 
-        return uuidCache.get(name);
+        try {
+            return uuidCache.get(name);
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     private UUID requestUuid(String name) {
@@ -127,10 +131,14 @@ public class MojangApi {
         return MojangStatus.UNKNOWN;
     }
 
-    public SkinTexture getSkinTexture(UUID id) throws Exception {
+    public SkinTexture getSkinTexture(UUID id) {
         Objects.requireNonNull(id, "O UUID não pode ser nulo.");
 
-        return skinCache.get(id);
+        try {
+            return skinCache.get(id);
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     private SkinTexture requestSkinTexture(UUID id) {

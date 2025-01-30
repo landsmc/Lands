@@ -1,0 +1,73 @@
+package br.com.nord.engine.bukkit.menu.server.skin;
+
+import br.com.nord.engine.Engine;
+import br.com.nord.engine.api.skin.Skin;
+import br.com.nord.engine.api.skin.enums.SkinCollection;
+import br.com.nord.engine.api.skin.library.SkinLibrary;
+import br.com.nord.engine.bukkit.api.menu.Menu;
+import br.com.nord.engine.bukkit.api.menu.item.Item;
+import br.com.nord.engine.bukkit.api.menu.sound.MenuSound;
+import br.com.nord.engine.bukkit.api.protocol.ProtocolHandler;
+import br.com.nord.engine.profile.Profile;
+import br.com.nord.engine.util.list.DateUtil;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+
+import java.util.List;
+
+public class SkinCollectionMenu extends Menu {
+
+    private final Profile profile;
+
+    private SkinCollection collection;
+
+    public SkinCollectionMenu(Player player, Menu last) {
+        super(player, "Biblioteca de skins", last, 6, 21);
+
+        this.profile = Engine.getProfileController().of(player.getUniqueId());
+    }
+
+    @Override
+    public void handle() {
+        clear();
+
+        List<SkinLibrary> list = SkinCollection.getTotalSkins();
+
+        if (list.isEmpty())
+            addErrorButton("§cNão há skins disponíveis...");
+        else {
+            buildPageItems(list, 10, (skin, slot) -> {
+                boolean isUsing = profile.isUsingSkin(skin.getTexture());
+
+                addItem(slot, Item.of(Material.SKULL_ITEM, 3, (isUsing ? "§c" : "§a") + skin.getName(),
+                                "§7Coleção: " + skin.getCollection().getColoredName(),
+                                "§7Postado em: §f" + DateUtil.getSimpleDate(skin.getCreatedAt()),
+                                "",
+                                (isUsing ? "§cSelecionada." : "§eClique para selecionar."))
+                        .click(event -> {
+
+                            if (isUsing) {
+                                sound(MenuSound.ERROR);
+                                return;
+                            }
+
+                            close();
+                            sound(MenuSound.DONE);
+
+                            Skin object = new Skin(skin.getCategory(), skin.getId(), skin.getName(), skin.getTexture());
+
+                            profile.setSkin(object);
+
+                            ProtocolHandler.changePlayerSkin(getPlayer(), object);
+
+                            profile.send("§aA skin " + skin.getName() + " foi selecionada.");
+                        }));
+            });
+        }
+
+        if (isReturnable())
+            addBackButton();
+
+        display();
+    }
+}

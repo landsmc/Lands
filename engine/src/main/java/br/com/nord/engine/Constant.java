@@ -61,6 +61,9 @@ public class Constant {
     public static final String TAG_COMMAND_COOLDOWN_KEY = "tag-cooldown";
     public static final String REPORT_COMMAND_COOLDOWN_KEY = "report-cooldown";
 
+    /* Permission Variables */
+    public static final String SKIN_ACCESS_PERMISSION = "engine.skin.access";
+
     /* Messages */
     public static final String PROFILE_LOAD_FAILED_MESSAGE = Constant.SERVER_TITLE + "\n\n"
             + "§cOcorreu um erro ao carregar a sua conta!"

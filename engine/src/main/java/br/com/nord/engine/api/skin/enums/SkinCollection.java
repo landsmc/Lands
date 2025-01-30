@@ -55,4 +55,11 @@ public enum SkinCollection {
     public String getColoredName() {
         return color + name;
     }
+
+    public String getIcon() {
+        if (skinList == null || skinList.isEmpty())
+            return getRandomSkin().getValue();
+
+        return skinList.get(0).getValue();
+    }
 }
