@@ -50,4 +50,8 @@ public enum GroupType {
     public String getColoredName() {
         return color + name;
     }
+
+    public GroupType bellow() {
+        return ordinal() > DEFAULT.ordinal() ? values()[ordinal() - 1] : DEFAULT;
+    }
 }

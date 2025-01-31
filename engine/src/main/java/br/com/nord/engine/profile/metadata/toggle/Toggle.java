@@ -13,5 +13,7 @@ public class Toggle {
     /* Staff Toggles */
     private boolean commandLogsEnabled = true, staffChatEnabled = false, staffChatMessagesEnabled = true;
 
+    private boolean autoVanishEnabled = false;
+
     private boolean buildEnabled = false, reportNotifyEnabled = true;
 }
