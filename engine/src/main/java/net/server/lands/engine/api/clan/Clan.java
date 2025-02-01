@@ -5,6 +5,7 @@ import net.server.lands.engine.api.clan.metadata.ClanMetadata;
 import net.server.lands.engine.api.clan.metadata.tag.ClanTag;
 import net.server.lands.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
 import lombok.Getter;
+import net.server.lands.engine.api.clan.metadata.toggle.ClanToggle;
 
 import java.util.UUID;
 
@@ -57,4 +58,13 @@ public class Clan {
         updateMetadata(metadata);
     }
 
+    // Toggle
+    public ClanToggle getToggle() {
+        return metadata.getToggle();
+    }
+
+    public void updateToggle(ClanToggle toggle) {
+        metadata.setToggle(toggle);
+        updateMetadata(metadata);
+    }
 }
