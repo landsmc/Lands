@@ -57,37 +57,34 @@ public class ModeratorCommands implements CommandInheritor {
             player.sendMessage("§aVocê entrou no modo " + name + ".");
 
             log(player.getName() + " entrou no modo " + name);
-            return;
+        } else {
+
+            Player target = context.getPlayer(args[1]);
+
+            if (target == null) {
+                player.sendMessage(TARGET_NOT_FOUND);
+                return;
+            }
+
+            if (player.getUniqueId().equals(target.getUniqueId())) {
+                player.sendMessage(SAME_SENDER);
+                return;
+            }
+
+            if (target.inGameMode(mode)) {
+                player.sendMessage("§cO jogador " + target.getName() + " já está no modo " + name + "!");
+                return;
+            }
+
+            target.setGameMode(mode);
+
+            target.sendMessage("§eO seu modo foi alterado para " + name + " por " + player.getName());
+            player.sendMessage("§eVocê alterou o modo de " + target.getName() + " para " + name);
+
+            log(player.getName() + " alterou o modo de " + target.getName() + " para " + name);
+
         }
 
-        if (args.length == 2) {
-            player.sendMessage("§cUso: /" + context.getLabel() + " (modo) (jogador).");
-            return;
-        }
-
-        Player target = context.getPlayer(args[1]);
-
-        if (target == null) {
-            player.sendMessage(TARGET_NOT_FOUND);
-            return;
-        }
-
-        if (player.equals(target)) {
-            player.sendMessage(SAME_SENDER);
-            return;
-        }
-
-        if (target.inGameMode(mode)) {
-            player.sendMessage("§cO jogador " + target.getName() + " já está no modo " + name + "!");
-            return;
-        }
-
-        target.setGameMode(mode);
-
-        target.sendMessage("§eO seu modo foi alterado para " + name + " por " + player.getName());
-        player.sendMessage("§eVocê alterou o modo de " + target.getName() + " para " + name);
-
-        log(player.getName() + " alterou o modo de " + target.getName() + " para " + name);
     }
 
     @Command(name = "teleport", aliases = {"tp"}, group = GroupType.TRIAL)
@@ -136,14 +133,14 @@ public class ModeratorCommands implements CommandInheritor {
             return;
         }
 
-        if (args.length <= 4) {
+        if (args.length == 2) {
             player.sendMessage("§cUso: " + label + " (x) (y) (z)");
             return;
         }
 
-        double posX = Double.parseDouble(args[1]),
-                posY = Double.parseDouble(args[2]),
-                posZ = Double.parseDouble(args[3]);
+        double posX = Double.parseDouble(args[0]),
+                posY = Double.parseDouble(args[1]),
+                posZ = Double.parseDouble(args[2]);
 
         player.teleport(new Location(
                 player.getWorld(), posX, posY, posZ, player.getLocation().getYaw(), player.getLocation().getPitch()));

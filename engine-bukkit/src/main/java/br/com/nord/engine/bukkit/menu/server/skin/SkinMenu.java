@@ -34,7 +34,8 @@ public class SkinMenu extends Menu {
                     "§7Fonte: §f" + skin.getName(),
                     "§7Tipo de skin: §f" + skin.getCategory().getName(),
                     "",
-                    "§7Última atualização: §f" + DateUtil.getSimpleDate(profile.getLastUpdateSkin())));
+                    "§7Última atualização: §f" + DateUtil.getSimpleDate(profile.getLastUpdateSkin()))
+                    .skullByBase64(skin.getValue()));
 
             addItem(29, Item.of(Material.BARRIER, "§cRestaurar",
                             "",

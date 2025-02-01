@@ -11,7 +11,7 @@ public class Constant {
 
     /* Server Information */
     public static final String ARROW_SYMBOL = "»";
-    public static final String SOURCE_DIR = System.getProperty("source_dir", "br.minecraft.nord");
+    public static final String SOURCE_DIR = System.getProperty("source_dir", "br.com.nord");
 
     public static final String SERVER_NAME = System.getProperty("server_name", "Nord");
     public static final String SERVER_TITLE = "§6§l" + SERVER_NAME.toUpperCase();

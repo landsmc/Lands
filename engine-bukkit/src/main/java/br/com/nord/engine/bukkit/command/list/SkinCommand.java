@@ -29,7 +29,7 @@ public class SkinCommand implements CommandInheritor {
             return;
         }
 
-        if (!profile.isVip() || !profile.hasPermission(Constant.SKIN_ACCESS_PERMISSION)) {
+        if (!(profile.isVip() || profile.hasPermission(Constant.SKIN_ACCESS_PERMISSION))) {
             profile.send("§cVocê não pode selecionar outra skin! Adquira o rank " + GroupType.PRO.getColoredName()
                     + "§c ou compre o acesso em: §e" + Constant.SERVER_STORE);
             return;

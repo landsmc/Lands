@@ -24,9 +24,11 @@ import static java.util.Arrays.asList;
 public class TagCacheLoader {
 
     @Getter
-    private static final Set<TagBuilder> builders = new HashSet<>();
+    private static final Set<TagBuilder> builders;
 
-    public static void handle() {
+    static {
+        builders = new HashSet<>();
+
         // Adicionando tags padrões
         asList(Tag.values()).forEach(tag -> addBuilder(tag.getBuilder()));
 

@@ -1,5 +1,6 @@
 package br.com.nord.engine;
 
+import br.com.nord.engine.backend.data.list.api.ClanData;
 import br.com.nord.engine.backend.data.list.api.PunishmentData;
 import com.google.gson.Gson;
 import com.google.gson.JsonParser;
@@ -86,6 +87,10 @@ public class Engine {
     private static PunishmentData punishmentData;
 
     @Getter
+    @Setter
+    private static ClanData clanData;
+
+    @Getter
     private final static ProfileController profileController = new ProfileController();
 
     @Getter
@@ -128,12 +133,10 @@ public class Engine {
         setReportData(new ReportData(redis));
         setArcadeData(new ArcadeData(redis));
         setPunishmentData(new PunishmentData(mongo));
+        setClanData(new ClanData(mongo, redis));
 
         // Users
         setProfileData(new ProfileData(mongo, redis, profileController));
-
-        // Iniciando cache de tags
-        TagCacheLoader.handle();
     }
 
     public static void unload() {

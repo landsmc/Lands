@@ -107,7 +107,6 @@ public class RegexPermissions implements Listener {
                     Permissible previousPerm = ((PermissiblePEX) currentPerm).getPreviousPermissible();
                     if (previousPerm != null) {
                         injector.inject(player, previousPerm);
-                        plugin.getLogger().info("Permissões restauradas para " + player.getName());
                     }
                 }
             }

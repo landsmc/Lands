@@ -44,6 +44,7 @@ public class SkinCollectionMenu extends Menu {
                                 "§7Postado em: §f" + DateUtil.getSimpleDate(skin.getCreatedAt()),
                                 "",
                                 (isUsing ? "§cSelecionada." : "§eClique para selecionar."))
+                        .skullByBase64(skin.getValue())
                         .click(event -> {
 
                             if (isUsing) {

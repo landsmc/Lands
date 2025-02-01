@@ -1,6 +1,9 @@
 package br.com.nord.engine.api.clan;
 
+import br.com.nord.engine.Engine;
 import br.com.nord.engine.api.clan.metadata.ClanMetadata;
+import br.com.nord.engine.api.clan.metadata.tag.ClanTag;
+import br.com.nord.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
 import lombok.Getter;
 
 import java.util.UUID;
@@ -24,9 +27,8 @@ public class Clan {
     }
 
     protected void save(String... fields) {
-        for (String field : fields) {
-
-        }
+        for (String field : fields)
+            Engine.getClanData().update(this, field);
     }
 
     public void setName(String name) {
@@ -44,4 +46,15 @@ public class Clan {
         this.metadata = metadata;
         save("metadata");
     }
+
+    // Clan Tag
+    public ClanTag getClanTag() {
+        return metadata.getClanTag();
+    }
+
+    public void setClanTag(ClanTagBuilder tag) {
+        getClanTag().change(tag.id());
+        updateMetadata(metadata);
+    }
+
 }

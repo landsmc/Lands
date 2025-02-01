@@ -47,8 +47,9 @@ public class VanishHandler {
     }
 
     private static void hideOrShow(Player player, boolean show) {
-        if (show) {
-            Profile profile = Engine.getProfileController().of(player.getUniqueId());
+        Profile profile = Engine.getProfileController().of(player.getUniqueId());
+
+        if (!show) {
 
             GroupType bellowGroup = profile.getGroup().getType().bellow();
 
@@ -57,13 +58,19 @@ public class VanishHandler {
                     .list(search -> search.player() != null && !search.hasGroup(bellowGroup))
                     .forEach(search -> search.player().hidePlayer(player));
 
-            player.sendMessage("§dVocê entrou no modo vanish. Agora você está invisível para " + bellowGroup.getName() + " e inferiores.");
+            profile.send("",
+                    "§dVocê entrou no modo vanish.",
+                    "§dAgora você está invisível para " + bellowGroup.getName() + " e inferiores.",
+                    "");
         } else {
 
             // Mostrar o jogador 'player' para todos os jogadores
             Bukkit.getOnlinePlayers().forEach(target -> target.showPlayer(player));
 
-            player.sendMessage("§cVocê saiu do modo vanish. Agora você está visível para todos.");
+            profile.send("",
+                    "§cVocê saiu do modo vanish.",
+                    "§cAgora você está visível para todos.",
+                    "");
         }
     }
 }
