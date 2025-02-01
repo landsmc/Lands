@@ -1,4 +1,4 @@
 name: hub
 author: Cassio Martim
 version: 1.0.0
-main: br.com.nord.hub.Hub
+main: net.server.lands.hub.Hub

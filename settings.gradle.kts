@@ -1,4 +1,4 @@
-rootProject.name = "Nord"
+rootProject.name = "Lands"
 
 include("engine")
 include("engine-proxy")

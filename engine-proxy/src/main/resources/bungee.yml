@@ -1,4 +1,4 @@
 name: engine
 author: Cássio Martim
 version: 1.0.0
-main: br.com.nord.engine.proxy.ProxyEngine
+main: net.server.lands.engine.proxy.ProxyEngine

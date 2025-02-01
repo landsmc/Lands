@@ -1,0 +1,158 @@
+package net.server.lands.engine.bukkit.command.list.multi;
+
+import net.server.lands.engine.bukkit.api.vanish.VanishHandler;
+import net.server.lands.engine.bukkit.command.structure.BukkitCommandContext;
+import net.server.lands.engine.bukkit.menu.server.report.ReportsMenu;
+import net.server.lands.engine.command.CommandInheritor;
+import net.server.lands.engine.command.annotation.Command;
+import net.server.lands.engine.profile.metadata.group.type.GroupType;
+import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.entity.Player;
+
+public class ModeratorCommands implements CommandInheritor {
+
+    @Command(name = "reports", aliases = {"reportlist"}, group = GroupType.CREATOR_PLUS)
+    public void reports(BukkitCommandContext context) {
+        new ReportsMenu(context.getPlayer()).handle();
+    }
+
+    @Command(name = "gamemode", aliases = {"gm"}, group = GroupType.TRIAL)
+    public void gameMode(BukkitCommandContext context) {
+        Player player = context.getPlayer();
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            player.sendMessage(new String[]{
+                    "§cUso do /" + context.getLabel() + ":",
+                    "§c* /" + context.getLabel() + " (modo)",
+                    "§c* /" + context.getLabel() + " (modo) (jogador)"
+            });
+            return;
+        }
+
+        GameMode mode = GameMode.getByObject(args[0]);
+
+        if (mode == null) {
+            player.sendMessage("§cO modo solicitado não foi encontrado.");
+            return;
+        }
+
+        String name = mode.getAliases().get(0);
+
+        if (args.length == 1) {
+
+            if (player.inGameMode(mode)) {
+                player.sendMessage("§cVocê já está no modo " + name + "!");
+                return;
+            }
+
+            player.setGameMode(mode);
+
+            player.sendMessage("§aVocê entrou no modo " + name + ".");
+
+            log(player.getName() + " entrou no modo " + name);
+        } else {
+
+            Player target = context.getPlayer(args[1]);
+
+            if (target == null) {
+                player.sendMessage(TARGET_NOT_FOUND);
+                return;
+            }
+
+            if (player.getUniqueId().equals(target.getUniqueId())) {
+                player.sendMessage(SAME_SENDER);
+                return;
+            }
+
+            if (target.inGameMode(mode)) {
+                player.sendMessage("§cO jogador " + target.getName() + " já está no modo " + name + "!");
+                return;
+            }
+
+            target.setGameMode(mode);
+
+            target.sendMessage("§eO seu modo foi alterado para " + name + " por " + player.getName());
+            player.sendMessage("§eVocê alterou o modo de " + target.getName() + " para " + name);
+
+            log(player.getName() + " alterou o modo de " + target.getName() + " para " + name);
+
+        }
+
+    }
+
+    @Command(name = "teleport", aliases = {"tp"}, group = GroupType.TRIAL)
+    public void teleport(BukkitCommandContext context) {
+        Player player = context.getPlayer();
+
+        String[] args = context.getArgs();
+
+        String label = "/" + context.getLabel();
+
+        if (args.length == 0) {
+            player.sendMessage(new String[]{
+                    "§cUso do " + label + ":",
+                    "§c* " + label + " (jogador/mundo)",
+                    "§c* " + label + " (x) (y) (z)"
+            });
+
+            return;
+        }
+
+        if (args.length == 1) {
+
+            World world = Bukkit.getWorld(args[0]);
+
+            if (world == null) {
+                Player target = context.getPlayer(args[0]);
+
+                if (target == null) {
+                    player.sendMessage("§cO jogador ou mundo não foi encontrado.");
+                    return;
+                }
+
+                player.teleport(target);
+
+                player.sendMessage("§aVocê foi teleportado até o jogador " + target.getName() + ".");
+
+                log(player.getName() + " se teletransportou até o jogador " + target.getName());
+                return;
+            }
+
+            player.teleport(world.getSpawnLocation());
+
+            player.sendMessage("§aVocê foi teleportado até o mundo " + world.getName() + "!");
+
+            log(player.getName() + " se teletransportou até o mundo " + world.getName());
+            return;
+        }
+
+        if (args.length == 2) {
+            player.sendMessage("§cUso: " + label + " (x) (y) (z)");
+            return;
+        }
+
+        double posX = Double.parseDouble(args[0]),
+                posY = Double.parseDouble(args[1]),
+                posZ = Double.parseDouble(args[2]);
+
+        player.teleport(new Location(
+                player.getWorld(), posX, posY, posZ, player.getLocation().getYaw(), player.getLocation().getPitch()));
+
+        player.sendMessage(String.format(
+                "§aVocê foi teleportado até as coordenadas (X: %s, Y: %s, Z: %s)",
+                posX, posY, posZ));
+
+        log(String.format("%s se teletransportou até as coordenadas (X: %s, Y: %s, Z: %s)",
+                player.getName(), posX, posY, posZ));
+    }
+
+    @Command(name = "vanish", aliases = {"admin", "v"}, group = GroupType.CREATOR_PLUS)
+    public void vanish(BukkitCommandContext context) {
+        VanishHandler.handle(context.getPlayer());
+    }
+}
