@@ -7,11 +7,9 @@ import net.md_5.bungee.api.ChatColor;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.profile.metadata.tag.Tag;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
+import net.server.lands.engine.util.list.JsonLoader;
 import net.server.lands.engine.util.list.TimeUtil;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -37,53 +35,34 @@ public class TagCacheLoader {
     }
 
     private static void handleExclusives() {
-        try (InputStream input = Engine.class.getResourceAsStream("/tags.json")) {
+        JsonArray elements = JsonLoader.getArrayFromResource("/tags.json");
+        if (elements == null) return;
 
-            if (input == null) return;
+        elements.forEach(element -> {
+            try {
+                JsonObject json = element.getAsJsonObject();
 
-            JsonArray elements = Engine.getParser().parse(new InputStreamReader(input)).getAsJsonArray();
-
-            if (elements == null || elements.size() == 0) return;
-
-            elements.forEach(element -> {
-                try {
-                    JsonObject json = element.getAsJsonObject();
-
-                    if (!json.has("name") || json.get("name").getAsString().isEmpty()) {
-                        throw new IllegalArgumentException("O campo 'name' é obrigatório e não pode estar vazio.");
-                    }
-
-                    String name = json.get("name").getAsString(),
-                            prefix = json.get("prefix").getAsString(),
-                            order = json.has("order") ? json.get("order").getAsString() : "X";
-
-                    ChatColor color;
-                    try {
-                        color = json.has("color") ? ChatColor.valueOf(json.get("color").getAsString()) : ChatColor.WHITE;
-                    } catch (IllegalArgumentException e) {
-                        color = ChatColor.WHITE;
-                        Engine.getLogger().log(Level.WARNING, "Cor inválida para tag: " + json.get("color"));
-                    }
-
-                    long createdAt = json.has("createdAt") ? TimeUtil.convertCreatedAt(json.get("createdAt").getAsString()) : System.currentTimeMillis();
-
-                    List<String> aliases = new ArrayList<>();
-
-                    if (json.has("aliases")) {
-                        JsonArray aliasesList = json.get("aliases").getAsJsonArray();
-
-                        aliasesList.forEach(alias -> aliases.add(alias.getAsString()));
-                    }
-
-                    addBuilder(TagBuilder.exclusive(name, prefix, order, color, aliases, createdAt));
-                } catch (Exception e) {
-                    Engine.getLogger().log(Level.SEVERE, "Erro ao tentar ler elemento das tags!", e);
+                if (!json.has("name") || json.get("name").getAsString().isEmpty()) {
+                    throw new IllegalArgumentException("O campo 'name' é obrigatório e não pode estar vazio.");
                 }
-            });
 
-        } catch (IOException e) {
-            Engine.getLogger().log(Level.SEVERE, "Erro ao tentar acessar arquivo \"tags.json\".", e);
-        }
+                String name = json.get("name").getAsString();
+                String prefix = json.get("prefix").getAsString();
+                String order = json.has("order") ? json.get("order").getAsString() : "X";
+
+                ChatColor color = ChatColor.valueOf(json.get("color").getAsString());
+
+                long createdAt = json.has("createdAt") ? TimeUtil.convertCreatedAt(json.get("createdAt").getAsString()) : System.currentTimeMillis();
+                List<String> aliases = new ArrayList<>();
+                if (json.has("aliases")) {
+                    json.getAsJsonArray("aliases").forEach(alias -> aliases.add(alias.getAsString()));
+                }
+
+                addBuilder(TagBuilder.exclusive(name, prefix, order, color, aliases, createdAt));
+            } catch (Exception e) {
+                Engine.getLogger().log(Level.SEVERE, "Erro ao tentar ler o elemento das tags!", e);
+            }
+        });
 
     }
 

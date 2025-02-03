@@ -6,6 +6,8 @@ import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.server.lands.engine.command.CommandContext;
 import net.server.lands.engine.proxy.ProxyEngine;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -36,6 +38,14 @@ public class ProxyCommandContext extends CommandContext {
 
                     return player.getName();
                 })
+                .collect(Collectors.toList());
+    }
+
+    public List<String> getSubCommands() {
+        return new ArrayList<>(ProxyCommandHandler.getCommandCache().keySet()).stream()
+                .filter(command -> command.startsWith(getLabel()) && command.split("\\.").length >= 2)
+                .map(command -> command.split("\\.")[1])
+                .sorted(Comparator.comparing(String::toLowerCase))
                 .collect(Collectors.toList());
     }
 }

@@ -10,7 +10,7 @@ public class ClanTag {
 
     private String lastTag = "", tag = "";
 
-    private List<String> clanTags = new ArrayList<>();
+    private final List<String> clanTags = new ArrayList<>();
 
     private long updatedAt = -1L;
 
@@ -19,5 +19,17 @@ public class ClanTag {
         this.tag = tag;
 
         this.updatedAt = System.currentTimeMillis();
+    }
+
+    public void addTag(String tag) {
+        clanTags.add(tag.toUpperCase());
+    }
+
+    public void removeTag(String tag) {
+        clanTags.removeIf(clanTag -> clanTag.equalsIgnoreCase(tag));
+    }
+
+    public boolean hasTag(String tag) {
+        return clanTags.stream().anyMatch(clanTag -> clanTag.equalsIgnoreCase(tag));
     }
 }

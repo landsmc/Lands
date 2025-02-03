@@ -210,7 +210,7 @@ public class ServerListener implements Listener {
             player.sendMessage("§cComando não encontrado.");
         }
 
-        if (!profile.hasGroup(GroupType.NORD))
+        if (!profile.hasGroup(GroupType.LANDS))
             profile.setCooldown("command-cooldown", TimeUnit.SECONDS.toMillis(3));
     }
 

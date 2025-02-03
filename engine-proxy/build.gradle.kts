@@ -6,6 +6,7 @@ dependencies {
     implementation(project(":engine"))
 
     compileOnly("redis.clients:jedis:5.1.2")
+    compileOnly("com.github.ben-manes.caffeine:caffeine:2.9.2")
 
     compileOnly(
         files(

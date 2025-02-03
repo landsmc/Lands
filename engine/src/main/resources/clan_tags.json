@@ -1,8 +1,8 @@
 [
   {
-    "name": "Deluxe",
-    "color": "LIGHT_PURPLE",
-    "group": "PRO",
+    "name": "Torneio",
+    "color": "GOLD",
+    "free": false,
     "createdAt": "01/02/2025"
   }
 ]

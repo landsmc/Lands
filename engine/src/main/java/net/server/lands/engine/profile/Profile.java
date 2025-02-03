@@ -1,5 +1,10 @@
 package net.server.lands.engine.profile;
 
+import net.server.lands.engine.Constant;
+import net.server.lands.engine.api.clan.Clan;
+import net.server.lands.engine.api.clan.metadata.tag.ClanTag;
+import net.server.lands.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
+import net.server.lands.engine.api.clan.metadata.tag.cache.ClanTagCacheLoader;
 import net.server.lands.engine.api.punishment.Punishment;
 import net.server.lands.engine.api.punishment.enums.PunishmentCategory;
 import lombok.Getter;
@@ -11,9 +16,11 @@ import net.server.lands.engine.api.geography.builder.GeographyBuilder;
 import net.server.lands.engine.api.skin.Skin;
 import net.server.lands.engine.api.skin.enums.SkinCategory;
 import net.server.lands.engine.api.skin.texture.SkinTexture;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanModifyMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.group.ProfileGroupChangeMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.tag.ProfileTagChangeMessage;
 import net.server.lands.engine.profile.metadata.ProfileMetadata;
+import net.server.lands.engine.profile.metadata.clan.ClanInfo;
 import net.server.lands.engine.profile.metadata.fake.Fake;
 import net.server.lands.engine.profile.metadata.group.Group;
 import net.server.lands.engine.profile.metadata.group.data.GroupData;
@@ -465,6 +472,59 @@ public class Profile {
     public void setOnline(boolean online) {
         metadata.setOnline(online);
         updateMetadata(metadata);
+    }
+
+    // Clan Tag
+    public ClanInfo getClanInfo() {
+        return metadata.getClanInfo();
+    }
+
+    public void setClan(UUID clanId) {
+        getClanInfo().setClanId(clanId);
+
+        Clan clan = Engine.getClanData().fromId(clanId, false);
+
+        new ProfileClanModifyMessage(this, clan).submit();
+
+        updateMetadata(metadata);
+    }
+
+    public Clan getClan() {
+        return Engine.getClanData().fromId(getClanInfo().getClanId(), false);
+    }
+
+    public boolean hasClan() {
+        return getClan() != null;
+    }
+
+    public ClanTag getClanTag() {
+        return metadata.getClanInfo().getClanTag();
+    }
+
+    public void setClanTag(ClanTagBuilder tag) {
+        getClanTag().change(tag.id());
+        updateMetadata(metadata);
+    }
+
+    public ClanTagBuilder getClanTagBuilder() {
+        return ClanTagCacheLoader.fromName(getClanTag().getTag());
+    }
+
+    public boolean isUsingClanTag(String name) {
+        return getClanTagBuilder() != null && getClanTagBuilder().getName().equalsIgnoreCase(name);
+    }
+
+    public List<ClanTagBuilder> getClanTags() {
+        List<ClanTagBuilder> list = new ArrayList<>();
+
+        for (String clanTag : getClanTag().getClanTags()) {
+            ClanTagBuilder builder = ClanTagCacheLoader.fromName(clanTag);
+
+            if (builder != null)
+                list.add(builder);
+        }
+
+        return list;
     }
 
     // Topic: Address

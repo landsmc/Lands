@@ -12,6 +12,7 @@ import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
+import org.bukkit.entity.Player;
 
 import java.util.UUID;
 import java.util.logging.Level;
@@ -21,6 +22,8 @@ public class SkinCommand implements CommandInheritor {
     @Command(name = "skin", runAsync = true)
     public void skin(BukkitCommandContext context) {
         Profile profile = context.getProfile();
+
+        Player player = context.getPlayer();
 
         String[] args = context.getArgs();
 
@@ -55,7 +58,7 @@ public class SkinCommand implements CommandInheritor {
 
                 profile.setSkin(main);
 
-                ProtocolHandler.changePlayerSkin(context.getPlayer(), main);
+                ProtocolHandler.changePlayerSkin(player, main);
 
                 profile.send("§aA sua skin foi redefinida com sucesso!");
             } catch (Exception e) {
@@ -93,7 +96,7 @@ public class SkinCommand implements CommandInheritor {
 
             profile.setSkin(skin);
 
-            ProtocolHandler.changePlayerSkin(context.getPlayer(), skin);
+            ProtocolHandler.changePlayerSkin(player, skin);
 
             profile.send("§aA sua skin foi alterada com sucesso!");
         } catch (Exception e) {

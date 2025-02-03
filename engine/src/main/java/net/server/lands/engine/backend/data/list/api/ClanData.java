@@ -95,6 +95,14 @@ public class ClanData {
         return clan;
     }
 
+    public boolean hasWithName(String name) {
+        return fromName(name, false) != null;
+    }
+
+    public boolean hasWithTag(String tag) {
+        return fromTag(tag, false) != null;
+    }
+
     public void delete(Clan clan) {
         Document element = collection.find(Filters.eq("id", clan.getId().toString())).first();
 

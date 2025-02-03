@@ -21,7 +21,7 @@ public enum GroupType {
 
     /* Special Vip Groups */
     AURA("Aura", ChatColor.DARK_PURPLE, new ArrayList<>()),
-    NORD("Nord", ChatColor.GOLD, new ArrayList<>()),
+    LANDS("Lands", ChatColor.GOLD, new ArrayList<>()),
 
     /* Special Groups */
     DESIGNER("Designer", ChatColor.DARK_GREEN, new ArrayList<>()),

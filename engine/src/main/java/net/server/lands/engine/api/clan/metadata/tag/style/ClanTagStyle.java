@@ -13,7 +13,7 @@ public enum ClanTagStyle {
 
     FIXED("Fixo", ChatColor.GREEN, Arrays.asList(
             "As clan tags ficarão fixas,",
-            "sendo determinadas com base da cor do clan."
+            "sendo determinadas com base na cor do clan."
     )),
     DYNAMIC("Dinâmico", ChatColor.GOLD, Arrays.asList(
             "As clan tags ficarão dinâmicas,",

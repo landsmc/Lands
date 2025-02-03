@@ -2,6 +2,8 @@ package net.server.lands.engine.profile.metadata;
 
 import lombok.Getter;
 import lombok.Setter;
+import net.server.lands.engine.api.clan.metadata.tag.ClanTag;
+import net.server.lands.engine.profile.metadata.clan.ClanInfo;
 import net.server.lands.engine.profile.metadata.fake.Fake;
 import net.server.lands.engine.profile.metadata.group.data.GroupData;
 import net.server.lands.engine.profile.metadata.permission.Permission;
@@ -25,6 +27,8 @@ public class ProfileMetadata {
     private SkinData skinData = new SkinData();
 
     private TagData tagData = new TagData();
+
+    private ClanInfo clanInfo = new ClanInfo();
 
     private Route route = Route.builder().build();
     private Fake fake = new Fake();

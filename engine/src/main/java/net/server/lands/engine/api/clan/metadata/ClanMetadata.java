@@ -4,14 +4,22 @@ import net.server.lands.engine.api.clan.metadata.tag.ClanTag;
 import lombok.Getter;
 import lombok.Setter;
 import net.server.lands.engine.api.clan.metadata.toggle.ClanToggle;
+import net.server.lands.engine.api.clan.metadata.user.ClanUser;
+
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Getter
 @Setter
 public class ClanMetadata {
 
-    private ClanTag clanTag = new ClanTag();
+    private UUID author;
 
+    private ClanTag clanTag = new ClanTag();
     private ClanToggle toggle = new ClanToggle();
+
+    private final Map<UUID, ClanUser> users = new ConcurrentHashMap<>();
 
     private final long createdAt = System.currentTimeMillis();
 }

@@ -47,6 +47,6 @@ disabled_commands:
 - disabledcommandhere
 servers:
   lobby:
-    motd: '&eNord Lobby'
+    motd: '&eLobby'
     address: localhost:25566
     restricted: false

@@ -1,7 +1,7 @@
 subprojects {
     apply(plugin = "java")
 
-    group = "br.com.nord"
+    group = "net.server.lands"
     version = "1.0.0-SNAPSHOT"
 
     tasks.withType<JavaCompile> {
