@@ -10,8 +10,13 @@ import net.server.lands.engine.backend.database.type.redis.message.list.profile.
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.proxy.event.list.profile.ProfileUpdateFieldEvent;
 import net.server.lands.engine.proxy.event.list.redis.RedisMessageEvent;
+import net.server.lands.engine.util.Util;
+import net.server.lands.engine.util.list.Validator;
+import redis.clients.jedis.Jedis;
 
 import java.lang.reflect.Field;
+import java.time.Instant;
+import java.util.UUID;
 import java.util.logging.Level;
 
 import static net.server.lands.engine.util.list.ReflectionUtil.getField;
@@ -23,6 +28,19 @@ public class RedisListener implements Listener {
         String channel = event.getChannel();
 
         switch (channel.toLowerCase()) {
+            case Constant.REDIS_CHANNEL_EXPIRATION: {
+                String key = event.getMessage();
+
+                if (key.toLowerCase().startsWith(Constant.REDIS_PROFILE_BACKUP_KEY)) {
+                    UUID id = UUID.fromString(key.substring(Constant.REDIS_PROFILE_BACKUP_KEY.length()));
+
+                    if (Validator.isValidUUID(id.toString()))
+                        Engine.getService().runTaskAsync(() -> Engine.getProfileData().refreshData(id));
+                }
+
+                break;
+            }
+
             case Constant.REDIS_CHANNEL_PROFILE_FIELD_UPDATE: {
                 ProfileUpdateFieldMessage message = event.getRedisMessage(ProfileUpdateFieldMessage.class);
 

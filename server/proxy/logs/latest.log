@@ -1,39 +1,22 @@
-[03:16:58] [main/INFO]: Using standard Java JCE cipher.
-[03:16:58] [main/INFO]: Using standard Java compressor.
-[03:16:58] [main/INFO]: Enabled Zartema version git:Zartema-Bootstrap:1.19-R0.1-SNAPSHOT:eda3e87:unknown
-[03:16:58] [main/WARN]: Couldn't detect bungee version. Custom build?
-[03:16:58] [main/INFO] [engine]: Iniciando Proxy...
-[03:16:58] [main/INFO] [engine]: Iniciando conexão com o MongoDB...
-[03:16:58] [main/INFO] [org.mongodb.driver.client]: MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync", "version": "5.1.0"}, "os": {"type": "Windows", "name": "Windows 10", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Oracle Corporation/1.8.0_202-b08"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=majority, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@7d3430a7, com.mongodb.Jep395RecordCodecProvider@6f603e89, com.mongodb.KotlinCodecProvider@2756c0a7]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[127.0.0.1:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=STANDARD, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
-[03:16:58] [main/INFO] [engine]: Conexão com MongoDB efetuada com sucesso. (Tempo médio: 133ms)
-[03:16:58] [main/INFO] [engine]: Iniciando conexão com o Redis...
-[03:16:58] [cluster-ClusterId{value='67a1a2ca168e7e24c2e144f7', description='null'}-127.0.0.1:27017/INFO] [org.mongodb.driver.cluster]: Monitor thread successfully connected to server with description ServerDescription{address=127.0.0.1:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=25, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=17236200}
-[03:16:59] [main/INFO] [engine]: Conexão com Redis efetuada com sucesso. (Tempo médio: 25ms)
-[03:16:59] [main/INFO]: Loaded plugin engine version 1.0.0 by Cássio Martim
-[03:16:59] [main/INFO] [engine]: [CommandHandler] Registrando comandos...
-[03:16:59] [main/INFO] [engine]: [CommandHandler] Registro de comandos concluído. (Total: 22 em 110ms)
-[03:16:59] [main/INFO] [engine]: [ListenerHandler] Registrando eventos...
-[03:16:59] [main/INFO] [engine]: [ListenerHandler] Registro de eventos concluído. (Total: 9 em 36ms)
-[03:16:59] [main/INFO] [engine]: Proxy inicializado com sucesso.
-[03:16:59] [main/INFO]: Enabled plugin engine version 1.0.0 by Cássio Martim
-[03:16:59] [Netty Boss IO Thread #0/INFO]: Listening on /0.0.0.0:25565
-[03:17:52] [Netty Worker IO Thread #0/WARN]: Event ConnectionInitEvent(remoteAddress=/127.0.0.1:52195, listener=ListenerInfo(socketAddress=/0.0.0.0:25565, motd=Another Bungee server, maxPlayers=800, tabListSize=60, serverPriority=[lobby], forceDefault=true, forcedHosts={0.0.0.0:25566=lobby}, tabListType=GLOBAL_PING, setLocalAddress=false, pingPassthrough=false, queryPort=25565, queryEnabled=false, proxyProtocol=false), isCancelled=false) took 252ms to process!
-[03:17:53] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:52195] <-> InitialHandler has pinged
-[03:17:54] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:52203] <-> InitialHandler has connected
-[03:18:03] [pool-4-thread-2/INFO] [engine]: [Profile] O perfil de CassioMartim foi inicializado. (Tempo médio: 4ms)
-[03:18:03] [Netty Worker IO Thread #1/INFO] [engine]: CassioMartim entrou.
-[03:18:03] [Netty Worker IO Thread #1/WARN]: Plugin listener net.server.lands.engine.proxy.listener.list.user.ProfileListener took 378ms to process event PostLoginEvent(player=CassioMartim)!
-[03:18:03] [Netty Worker IO Thread #1/WARN]: Event PostLoginEvent(player=CassioMartim) took 378ms to process!
-[03:18:04] [Netty Worker IO Thread #1/INFO]: [CassioMartim|/127.0.0.1:52203] <-> ServerConnector [lobby] has connected
-[03:18:07] [Netty Worker IO Thread #1/WARN]: [/127.0.0.1:52203|CassioMartim] -> UpstreamBridge - read timed out
-[03:18:07] [Netty Worker IO Thread #1/INFO]: [CassioMartim] disconnected with: ReadTimeoutException : null
-[03:18:07] [Netty Worker IO Thread #1/INFO] [engine]: CassioMartim saiu.
-[03:18:07] [Netty Worker IO Thread #1/WARN]: Plugin listener net.server.lands.engine.proxy.listener.list.user.ProfileListener took 134ms to process event PlayerDisconnectEvent(player=CassioMartim)!
-[03:18:07] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:52203|CassioMartim] -> UpstreamBridge has disconnected
-[03:18:07] [Netty Worker IO Thread #1/WARN]: No client connected for pending server!
-[03:18:07] [Netty Worker IO Thread #1/INFO]: [CassioMartim|/127.0.0.1:52203] <-> ServerConnector [lobby] has disconnected
-[03:18:09] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:52221] <-> InitialHandler has connected
-[03:18:14] [pool-4-thread-4/INFO] [engine]: [Profile] O perfil de CassioMartim foi inicializado. (Tempo médio: 1ms)
-[03:18:14] [Netty Worker IO Thread #2/INFO] [engine]: CassioMartim entrou.
-[03:18:14] [Netty Worker IO Thread #2/INFO]: [CassioMartim|/127.0.0.1:52221] <-> ServerConnector [lobby] has connected
-[03:20:10] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan ver lands
+[14:17:37] [main/INFO]: Using standard Java JCE cipher.
+[14:17:37] [main/INFO]: Using standard Java compressor.
+[14:17:37] [main/INFO]: Enabled Zartema version git:Zartema-Bootstrap:1.19-R0.1-SNAPSHOT:eda3e87:unknown
+[14:17:37] [main/WARN]: Couldn't detect bungee version. Custom build?
+[14:17:37] [main/INFO] [engine]: Iniciando Proxy...
+[14:17:37] [main/INFO] [engine]: Iniciando conexão com o MongoDB...
+[14:17:37] [main/INFO] [org.mongodb.driver.client]: MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync", "version": "5.1.0"}, "os": {"type": "Windows", "name": "Windows 10", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Oracle Corporation/1.8.0_202-b08"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=majority, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@350ec41e, com.mongodb.Jep395RecordCodecProvider@69637b10, com.mongodb.KotlinCodecProvider@71984c3]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[127.0.0.1:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=50, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=STANDARD, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
+[14:17:37] [main/INFO] [engine]: Conexão com MongoDB efetuada com sucesso. (Tempo médio: 136ms)
+[14:17:37] [main/INFO] [engine]: Iniciando conexão com o Redis...
+[14:17:37] [cluster-ClusterId{value='67a23da1e547c36f39e89def', description='null'}-127.0.0.1:27017/INFO] [org.mongodb.driver.cluster]: Monitor thread successfully connected to server with description ServerDescription{address=127.0.0.1:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=25, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=15904300}
+[14:17:37] [main/INFO] [engine]: Conexão com Redis efetuada com sucesso. (Tempo médio: 77ms)
+[14:17:37] [main/INFO]: Loaded plugin engine version 1.0.0 by Cássio Martim
+[14:17:37] [main/INFO] [engine]: [CommandHandler] Registrando comandos...
+[14:17:37] [main/INFO] [engine]: [CommandHandler] Registro de comandos concluído. (Total: 22 em 27ms)
+[14:17:37] [main/INFO] [engine]: [ListenerHandler] Registrando eventos...
+[14:17:37] [main/INFO] [engine]: [ListenerHandler] Registro de eventos concluído. (Total: 9 em 26ms)
+[14:17:37] [main/INFO] [engine]: Proxy inicializado com sucesso.
+[14:17:37] [main/INFO]: Enabled plugin engine version 1.0.0 by Cássio Martim
+[14:17:37] [Netty Boss IO Thread #0/INFO]: Listening on /0.0.0.0:25565
+[14:17:39] [Timer-0/INFO] [engine]: Aplicando atualização de online false para 0300ef8b-2dbc-4dc7-bf34-e37b70a04fde
+[14:17:49] [engine Pool Thread #1/INFO] [engine]: Perfil '0300ef8b-2dbc-4dc7-bf34-e37b70a04fde' atualizado no MongoDB.
+[14:19:18] [Thread-4/INFO]: Closing listener [id: 0x962c5136, L:/0:0:0:0:0:0:0:0:25565]

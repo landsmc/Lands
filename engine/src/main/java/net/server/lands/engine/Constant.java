@@ -51,6 +51,9 @@ public class Constant {
     public static final String SLIME_FILE_LOADER = "file";
 
     /* Redis Channels */
+    public static final String REDIS_PROFILE_BACKUP_KEY = "profile_backup:";
+
+    public static final String REDIS_CHANNEL_EXPIRATION = "__keyevent@0__:expired";
     public static final String REDIS_CHANNEL_PROFILE_FIELD_UPDATE = "redis-profile-field-update";
     public static final String REDIS_CHANNEL_PROFILE_GROUP_CHANGE = "redis-profile-group-change";
     public static final String REDIS_CHANNEL_PROFILE_TAG_CHANGE = "redis-profile-tag-change";
@@ -58,6 +61,7 @@ public class Constant {
     public static final String REDIS_CHANNEL_PROFILE_CLAN_INFO = "redis-profile-clan-info";
 
     public static final String[] REDIS_CHANNELS_LIST = new String[]{
+            REDIS_CHANNEL_EXPIRATION,
             REDIS_CHANNEL_PROFILE_FIELD_UPDATE, REDIS_CHANNEL_PROFILE_GROUP_CHANGE, REDIS_CHANNEL_PROFILE_TAG_CHANGE,
             REDIS_CHANNEL_PROFILE_CLAN_MODIFY, REDIS_CHANNEL_PROFILE_CLAN_INFO};
 

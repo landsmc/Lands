@@ -9,8 +9,6 @@ import net.server.lands.engine.util.list.JsonUtil;
 import redis.clients.jedis.Jedis;
 import redis.clients.jedis.JedisPool;
 import redis.clients.jedis.JedisPoolConfig;
-import redis.clients.jedis.params.ScanParams;
-import redis.clients.jedis.resps.ScanResult;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -51,6 +49,11 @@ public class RedisDatabase implements DatabaseService {
                 else
                     pool = new JedisPool(config, credential.getHost(), credential.getPort(), 0);
 
+                // Habilitando notificação de itens expirados
+                try (Jedis jedis = pool.getResource()) {
+                    jedis.configSet("notify-keyspace-events", "Ex");
+                }
+
                 break;
             } catch (Exception e) {
                 Engine.getLogger().warning("Erro ao estabelecer conexão com o Redis. Tentativa " + (i + 1) + " de " + maxRetries);
@@ -83,6 +86,7 @@ public class RedisDatabase implements DatabaseService {
         config.setMinEvictableIdleTime(Duration.ofSeconds(60));
         config.setTimeBetweenEvictionRuns(Duration.ofSeconds(30));
         config.setNumTestsPerEvictionRun(3);
+
         return config;
     }
 
@@ -217,28 +221,11 @@ public class RedisDatabase implements DatabaseService {
         return t;
     }
 
-    public Set<String> getKeys(String pattern) {
-        try (Jedis jedis = pool.getResource()) {
-            Set<String> keys = new HashSet<>();
-            String cursor = "0";
-
-            do {
-                ScanResult<String> scanResult = jedis.scan(cursor, new ScanParams().match(pattern).count(100));
-
-                keys.addAll(scanResult.getResult());
-
-                cursor = scanResult.getCursor();
-            } while (!cursor.equals("0"));
-
-            return keys;
-        }
-    }
-
     public <T> List<T> loadAll(String key, Class<T> type) {
         List<T> list = new ArrayList<>();
 
         try (Jedis jedis = pool.getResource()) {
-            Set<String> keys = getKeys(key);
+            Set<String> keys = jedis.keys(key + "*");
 
             if (keys == null || keys.isEmpty()) return list;
 

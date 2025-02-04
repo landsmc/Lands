@@ -1,5 +1,6 @@
 package net.server.lands.engine.backend.data.list.profile;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.*;
@@ -22,13 +23,11 @@ import java.util.stream.Collectors;
 public class ProfileData implements EntityTemplate<Profile> {
 
     private final MongoCollection<Document> collection;
-
     private final RedisDatabase redis;
 
     private final ProfileController controller;
 
     private final String PROFILE_REDIS_KEY = "profile:";
-
 
     public ProfileData(MongoDatabase mongo, RedisDatabase redis, ProfileController controller) {
         this.collection = mongo.getDatabase().getCollection("profile");
@@ -60,14 +59,10 @@ public class ProfileData implements EntityTemplate<Profile> {
 
     @Override
     public void delete(Profile profile) {
-        Document element = collection.find(Filters.eq("id", profile.getId().toString())).first();
+        collection.deleteOne(Filters.eq("id", profile.getId().toString()));
 
-        if (element != null) {
-            collection.deleteOne(element);
-
-            redis.delete(PROFILE_REDIS_KEY + profile.getId());
-            controller.remove(profile.getId());
-        }
+        redis.delete(PROFILE_REDIS_KEY + profile.getId());
+        controller.remove(profile.getId());
     }
 
     @Override
@@ -75,20 +70,47 @@ public class ProfileData implements EntityTemplate<Profile> {
         try {
             JsonObject tree = JsonUtil.jsonTree(profile);
 
-            Object value = tree.has(field) ? JsonUtil.elementToBson(tree.get(field)) : null;
+            // Salvar no Redis
+            redis.update(PROFILE_REDIS_KEY + profile.getId(), profile);
 
-            Document element = collection.find(Filters.eq("id", profile.getId().toString())).first();
+            // Armazenar backup para atualizar o MongoDB posteriormente
+            redis.saveDefault(Constant.REDIS_PROFILE_BACKUP_KEY + profile.getId(), profile.getId(), 10);
 
-            if (element != null) {
-                collection.updateOne(element, new Document(value != null ? "$set" : "$unset", new Document(field, value)));
-
-                redis.update(PROFILE_REDIS_KEY + profile.getId(), profile);
-
-                // Enviar mensagem para o Redis
-                new ProfileUpdateFieldMessage(profile, field, tree.get(field)).submit();
-            }
+            // Enviar mensagem para o Redis
+            new ProfileUpdateFieldMessage(profile, field, tree.get(field)).submit();
         } catch (Exception e) {
             Engine.getLogger().log(Level.SEVERE, "Não foi possível atualizar o campo \"" + field + "\" na conta de " + profile.getNickname(), e);
+        }
+    }
+
+    public synchronized void refreshData(UUID id) {
+        try {
+            Profile profile = redis.load(PROFILE_REDIS_KEY + id, Profile.class);
+
+            if (profile == null) {
+                Document element = collection.find(Filters.eq("id", id.toString())).first();
+
+                if (element != null) {
+                    profile = Engine.getGson().fromJson(Engine.getGson().toJson(element), Profile.class);
+
+                    redis.save(PROFILE_REDIS_KEY + id, profile);
+                }
+            }
+
+            JsonObject tree = JsonUtil.jsonTree(profile);
+
+            Document update = new Document();
+
+            for (Map.Entry<String, JsonElement> entry : tree.entrySet()) {
+                update.append(entry.getKey(), JsonUtil.elementToBson(tree.get(entry.getKey())));
+            }
+
+            collection.updateOne(
+                    Filters.eq("id", id.toString()),
+                    new Document("$set", update)
+            );
+        } catch (Exception e) {
+            Engine.getLogger().log(Level.SEVERE, "Erro ao tentar atualizar o perfíl '" + id + "' no MongoDB!", e);
         }
     }
 
@@ -164,7 +186,9 @@ public class ProfileData implements EntityTemplate<Profile> {
 
     @Override
     public void bulkWrite(List<UpdateManyModel<Document>> modelList) {
-        collection.bulkWrite(modelList);
+        if (!modelList.isEmpty()) {
+            collection.bulkWrite(modelList, new BulkWriteOptions().ordered(false).bypassDocumentValidation(true));
+        }
     }
 
     @Override
@@ -179,6 +203,7 @@ public class ProfileData implements EntityTemplate<Profile> {
 
     public List<Profile> getAlternatives(String address) {
         return collection.find(Filters.eq("metadata.address", address))
+                .projection(Projections.include("id", "name")) // Retorna apenas os campos necessários
                 .hint(Document.parse("{'metadata.address': 1}"))
                 .into(new ArrayList<>())
                 .stream()
