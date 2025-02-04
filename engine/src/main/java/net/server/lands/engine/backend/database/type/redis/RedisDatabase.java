@@ -9,6 +9,8 @@ import net.server.lands.engine.util.list.JsonUtil;
 import redis.clients.jedis.Jedis;
 import redis.clients.jedis.JedisPool;
 import redis.clients.jedis.JedisPoolConfig;
+import redis.clients.jedis.params.ScanParams;
+import redis.clients.jedis.resps.ScanResult;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -42,11 +44,9 @@ public class RedisDatabase implements DatabaseService {
         int maxRetries = 3;
         for (int i = 0; i < maxRetries; i++) {
             try {
-                JedisPoolConfig config = new JedisPoolConfig();
+                JedisPoolConfig config = getJedisPoolConfig();
 
-                config.setMaxTotal(128);
-
-                if (credential.getPassword() == null || !credential.getPassword().isEmpty())
+                if (credential.getPassword() != null && !credential.getPassword().isEmpty())
                     pool = new JedisPool(config, credential.getHost(), credential.getPort(), 0, credential.getPassword());
                 else
                     pool = new JedisPool(config, credential.getHost(), credential.getPort(), 0);
@@ -67,6 +67,23 @@ public class RedisDatabase implements DatabaseService {
             Engine.getLogger().severe("Não foi possível efetuar a conexão com o Redis após " + maxRetries + " tentativas. Verifique as credenciais.");
         else
             Engine.getLogger().info("Conexão com Redis efetuada com sucesso. (Tempo médio: " + Duration.between(now, Instant.now()).toMillis() + "ms)");
+    }
+
+    private static JedisPoolConfig getJedisPoolConfig() {
+        JedisPoolConfig config = new JedisPoolConfig();
+
+        config.setMaxTotal(128);
+        config.setMaxIdle(64);
+        config.setMinIdle(8);
+        config.setBlockWhenExhausted(true);
+        config.setMaxWait(Duration.ofMillis(5000));
+        config.setTestOnBorrow(true);
+        config.setTestOnReturn(true);
+        config.setTestWhileIdle(true);
+        config.setMinEvictableIdleTime(Duration.ofSeconds(60));
+        config.setTimeBetweenEvictionRuns(Duration.ofSeconds(30));
+        config.setNumTestsPerEvictionRun(3);
+        return config;
     }
 
     @Override
@@ -200,18 +217,35 @@ public class RedisDatabase implements DatabaseService {
         return t;
     }
 
+    public Set<String> getKeys(String pattern) {
+        try (Jedis jedis = pool.getResource()) {
+            Set<String> keys = new HashSet<>();
+            String cursor = "0";
+
+            do {
+                ScanResult<String> scanResult = jedis.scan(cursor, new ScanParams().match(pattern).count(100));
+
+                keys.addAll(scanResult.getResult());
+
+                cursor = scanResult.getCursor();
+            } while (!cursor.equals("0"));
+
+            return keys;
+        }
+    }
+
     public <T> List<T> loadAll(String key, Class<T> type) {
         List<T> list = new ArrayList<>();
 
         try (Jedis jedis = pool.getResource()) {
-            Set<String> keys = jedis.keys(key + "*");
+            Set<String> keys = getKeys(key);
 
             if (keys == null || keys.isEmpty()) return list;
 
             for (String keyName : keys) {
                 Map<String, String> fields = jedis.hgetAll(keyName);
 
-                if (fields == null || fields.isEmpty()) return list;
+                if (fields == null || fields.isEmpty()) continue;
 
                 fields.values().removeIf(Objects::isNull);
 

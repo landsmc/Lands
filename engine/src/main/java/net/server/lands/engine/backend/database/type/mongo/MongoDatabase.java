@@ -9,6 +9,7 @@ import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.backend.database.DatabaseCredentials;
 import net.server.lands.engine.backend.database.DatabaseService;
+import net.server.lands.engine.util.Util;
 import org.bson.UuidRepresentation;
 
 import java.time.Duration;
@@ -74,6 +75,7 @@ public class MongoDatabase implements DatabaseService {
 
                 MongoClientSettings settings = MongoClientSettings.builder()
                         .applyConnectionString(connectionString)
+                        .applyToConnectionPoolSettings(builder -> builder.maxSize(50)) // Ajustar conforme necessário
                         .uuidRepresentation(UuidRepresentation.STANDARD)
                         .build();
 
@@ -95,7 +97,7 @@ public class MongoDatabase implements DatabaseService {
         if (client == null)
             Engine.getLogger().severe("Não foi possível efetuar a conexão com o MongoDB após " + maxRetries + " tentativas. Verifique as credenciais.");
         else
-            Engine.getLogger().info("Conexão com MongoDB efetuada com sucesso. (Tempo médio: " + Duration.between(now, Instant.now()).toMillis() + "ms)");
+            Engine.getLogger().info("Conexão com MongoDB efetuada com sucesso. (Tempo médio: " + Util.formatInstant(now) + ")");
     }
 
     @Override
