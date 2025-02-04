@@ -1,18 +1,16 @@
 package net.server.lands.engine.api.geography;
 
-import com.google.common.cache.CacheBuilder;
-import com.google.common.cache.CacheLoader;
-import com.google.common.cache.LoadingCache;
 import com.google.gson.JsonObject;
 import lombok.NonNull;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.geography.builder.GeographyBuilder;
+import net.server.lands.engine.util.list.cache.CacheCreator;
 import net.server.lands.engine.util.list.http.HttpRequest;
 
+import java.time.Duration;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 
 import static net.server.lands.engine.util.list.JsonUtil.getAsInt;
@@ -22,21 +20,14 @@ public class GeographyApi {
 
     private static final String API_URL = "https://get.geojs.io/v1/ip/geo/%s.json";
 
-    private final LoadingCache<String, GeographyBuilder> cache = CacheBuilder.newBuilder()
-            .expireAfterWrite(5, TimeUnit.MINUTES)
-            .maximumSize(1000)
-            .build(new CacheLoader<String, GeographyBuilder>() {
-                public GeographyBuilder load(@NonNull String address) {
-                    return requestGeographySync(address);
-                }
-            });
+    private final CacheCreator<String, GeographyBuilder> cache = new CacheCreator<>(this::requestGeographySync, Duration.ofMinutes(5), 1000);
 
     public CompletableFuture<GeographyBuilder> getGeography(String address) {
         Objects.requireNonNull(address, "O endereço não pode ser nulo.");
 
         return CompletableFuture.supplyAsync(() -> {
             try {
-                return cache.get(address);
+                return cache.getCache().get(address);
             } catch (Exception e) {
                 Engine.getLogger().log(Level.WARNING, "[Geography] Erro ao obter geografia para: " + address, e);
                 return GeographyBuilder.builder().build();

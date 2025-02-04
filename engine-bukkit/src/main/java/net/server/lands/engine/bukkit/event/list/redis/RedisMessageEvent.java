@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.backend.database.type.redis.message.RedisMessage;
 import net.server.lands.engine.bukkit.event.EventHandler;
 
 @Getter
@@ -14,5 +15,9 @@ public class RedisMessageEvent extends EventHandler {
 
     public JsonObject getJson() {
         return Engine.getParser().parse(message).getAsJsonObject();
+    }
+
+    public <T extends RedisMessage> T getRedisMessage(Class<T> messageClass) {
+        return Engine.getGson().fromJson(getJson(), messageClass);
     }
 }

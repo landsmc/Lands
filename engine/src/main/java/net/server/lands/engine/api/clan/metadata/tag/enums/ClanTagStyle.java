@@ -1,4 +1,4 @@
-package net.server.lands.engine.api.clan.metadata.tag.style;
+package net.server.lands.engine.api.clan.metadata.tag.enums;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

@@ -13,13 +13,11 @@ import net.server.lands.engine.api.clan.metadata.user.role.ClanRole;
 import net.server.lands.engine.profile.Profile;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Getter
 public class Clan {
 
     private final UUID id;
-
     private String name, tag;
 
     private ClanMetadata metadata;
@@ -53,8 +51,17 @@ public class Clan {
         save("tag");
     }
 
+    public void setAuthor(UUID author) {
+        metadata.setAuthor(author);
+        updateMetadata(metadata);
+    }
+
     public boolean isAuthor(UUID author) {
         return metadata.getAuthor().equals(author);
+    }
+
+    public long getCreatedAt() {
+        return metadata.getCreatedAt();
     }
 
     public void disband() {
@@ -94,6 +101,50 @@ public class Clan {
         return getUsers().get(id);
     }
 
+    public ClanUser getUser(String name) {
+        return getUserList()
+                .stream()
+                .filter(user -> user.getName().equalsIgnoreCase(name))
+                .findFirst()
+                .orElse(null);
+    }
+
+    public void addUser(Profile user) {
+        if (isUser(user.getId())) return;
+
+        user.setClan(id);
+
+        send("§7" + user.getName() + " entrou no clã.");
+
+        getUsers().put(user.getId(), new ClanUser(user.getId()));
+        updateMetadata(metadata);
+    }
+
+    public void removeUser(Profile user) {
+        if (!isUser(user.getId())) return;
+
+        user.setClan(Constant.CONSOLE_ID);
+
+        send("§7" + user.getName() + " saiu do clã.");
+
+        getUsers().remove(user.getId());
+        updateMetadata(metadata);
+    }
+
+    public void setRole(Profile author, Profile user, ClanRole role) {
+        if (isUser(user.getId())) {
+
+            ClanUser clanUser = getUser(user.getId());
+
+            clanUser.setRole(role);
+
+            send("§7" + author.getName() + " atribuiu a função " + role.getColoredName() + "§7 para " + user.getName() + ".");
+
+            getUsers().put(user.getId(), clanUser);
+            updateMetadata(metadata);
+        }
+    }
+
     public boolean hasRole(UUID id, ClanRole role) {
         ClanUser user = getUser(id);
 
@@ -107,6 +158,40 @@ public class Clan {
             if (profile != null)
                 profile.send(Constant.CLAN_CHAT_PREFIX + message);
         });
+    }
+
+    // Slots
+    public int getMaxSlots() {
+        return metadata.getMaxSlots();
+    }
+
+    public void setMaxSlots(int maxSlots) {
+        metadata.setMaxSlots(maxSlots);
+        updateMetadata(metadata);
+    }
+
+    public boolean isFull() {
+        return getUsers().size() >= getMaxSlots();
+    }
+
+    // Power
+    public int getPower() {
+        return metadata.getPower();
+    }
+
+    public void setPower(int power) {
+        metadata.setPower(power);
+        updateMetadata(metadata);
+    }
+
+    public void addPower(int power) {
+        if (power > 0)
+            setPower(getPower() + power);
+    }
+
+    public void removePower(int power) {
+        if (power > 0 && getPower() >= power)
+            setPower(getPower() - power);
     }
 
     // Clan Tag
@@ -138,6 +223,10 @@ public class Clan {
         }
 
         return list;
+    }
+
+    public String getTagDisplay() {
+        return getClanTagBuilder().getColor() + "[" + tag + "]";
     }
 
     // Toggle

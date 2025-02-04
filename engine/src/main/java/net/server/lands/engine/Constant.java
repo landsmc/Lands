@@ -32,6 +32,15 @@ public class Constant {
     public static final String SERVER_STORE = System.getProperty("server_store", SERVER_WEBSITE + "/loja");
     public static final String SERVER_DISCORD = System.getProperty("server_discord", "discord.gg/" + SERVER_NAME.toLowerCase());
 
+    /* APIs URLs */
+    public static final String SESSION_SERVER_API_URL = "https://sessionserver.mojang.com/session/minecraft/profile/%s?unsigned=false";
+
+    public static final String[] PROFILE_APIS = new String[]{
+            "https://api.mojang.com/users/profiles/minecraft/%s",
+            "https://api.minetools.eu/uuid/%s",
+            "https://api.mcuuid.com/v1/uuid/%s"
+    };
+
     /* Server Prefixes */
     public static final String STAFF_CHAT_PREFIX = "§d[Staff] §r";
     public static final String CLAN_CHAT_PREFIX = "§8[Clan] §r";
@@ -45,10 +54,11 @@ public class Constant {
     public static final String REDIS_CHANNEL_PROFILE_GROUP_CHANGE = "redis-profile-group-change";
     public static final String REDIS_CHANNEL_PROFILE_TAG_CHANGE = "redis-profile-tag-change";
     public static final String REDIS_CHANNEL_PROFILE_CLAN_MODIFY = "redis-profile-clan-modify";
+    public static final String REDIS_CHANNEL_PROFILE_CLAN_INFO = "redis-profile-clan-info";
 
     public static final String[] REDIS_CHANNELS_LIST = new String[]{
             REDIS_CHANNEL_PROFILE_FIELD_UPDATE, REDIS_CHANNEL_PROFILE_GROUP_CHANGE, REDIS_CHANNEL_PROFILE_TAG_CHANGE,
-            REDIS_CHANNEL_PROFILE_CLAN_MODIFY};
+            REDIS_CHANNEL_PROFILE_CLAN_MODIFY, REDIS_CHANNEL_PROFILE_CLAN_INFO};
 
     /* Useful variables */
     public static final int ALT_LIMIT_SIZE = 3;

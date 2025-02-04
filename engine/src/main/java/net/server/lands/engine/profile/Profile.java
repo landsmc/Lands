@@ -289,6 +289,10 @@ public class Profile {
         return metadata.getTagData();
     }
 
+    public TagBuilder getOldTag() {
+        return TagCacheLoader.from(getTagData().getLastId());
+    }
+
     public TagBuilder getTag() {
         return TagCacheLoader.from(getTagData().getId());
     }
@@ -482,9 +486,7 @@ public class Profile {
     public void setClan(UUID clanId) {
         getClanInfo().setClanId(clanId);
 
-        Clan clan = Engine.getClanData().fromId(clanId, false);
-
-        new ProfileClanModifyMessage(this, clan).submit();
+        new ProfileClanModifyMessage(this, clanId).submit();
 
         updateMetadata(metadata);
     }

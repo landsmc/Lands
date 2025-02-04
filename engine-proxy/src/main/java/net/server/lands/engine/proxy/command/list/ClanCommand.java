@@ -6,8 +6,10 @@ import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.clan.Clan;
 import net.server.lands.engine.api.clan.metadata.invite.ClanInvite;
+import net.server.lands.engine.api.clan.metadata.user.ClanUser;
 import net.server.lands.engine.api.clan.metadata.user.role.ClanRole;
 import net.server.lands.engine.backend.data.list.api.ClanData;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanInfoMessage;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
 import net.server.lands.engine.profile.Profile;
@@ -15,7 +17,7 @@ import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
 import net.server.lands.engine.util.list.cache.CacheCreator;
 
-import java.util.ArrayList;
+import java.time.Duration;
 import java.util.List;
 import java.util.UUID;
 import java.util.regex.Pattern;
@@ -25,8 +27,7 @@ public class ClanCommand implements CommandInheritor {
     private final ClanData data = Engine.getClanData();
 
     // Caches
-    private final CacheCreator<UUID, Boolean> deleteCache = new CacheCreator<>(3, 100, id -> false);
-    private final CacheCreator<UUID, List<ClanInvite>> inviteCache = new CacheCreator<>(120, 100, id -> new ArrayList<>());
+    private final CacheCreator<UUID, Boolean> deleteCache = new CacheCreator<>(id -> false, Duration.ofSeconds(3), 100);
 
     // Validators
     private final Pattern VALIDATE_NAME = Pattern.compile("^[a-zA-Z0-9]{2,16}$"),
@@ -55,7 +56,7 @@ public class ClanCommand implements CommandInheritor {
                     "§c* " + label + " promover (jogador)",
                     "§c* " + label + " rebaixar (jogador)",
                     "§c* " + label + " sair",
-                    "§c* " + label + " entrar (nome/tag)",
+                    "§c* " + label + " entrar (jogador)",
                     "§c* " + label + " ver (nome/tag)",
                     "§c* " + label + " membros",
                     "§c* " + label + " tag");
@@ -67,8 +68,8 @@ public class ClanCommand implements CommandInheritor {
 
         String[] args = context.getArgs();
 
-        if (!profile.isVip() || !profile.hasPermission(Constant.CLAN_ACCESS_PERMISSION)) {
-            profile.send("§cVocê não pode criar clãs! Adquira o rank " + GroupType.ULTRA.getColoredName()
+        if (!profile.isVip() && !profile.hasPermission(Constant.CLAN_ACCESS_PERMISSION)) {
+            profile.send("§cVocê não pode criar clãs! Adquira o rank " + GroupType.LANDS.getColoredName()
                     + "§c ou compre o acesso em: §e" + Constant.SERVER_STORE);
             return;
         }
@@ -79,7 +80,7 @@ public class ClanCommand implements CommandInheritor {
         }
 
         if (args.length <= 1) {
-            profile.send("§cUso: /" + context.getLabel() + " criar (nome) (tag).");
+            profile.send("§cUso: /" + context.getCommandLabel() + " (nome) (tag).");
             return;
         }
 
@@ -185,20 +186,14 @@ public class ClanCommand implements CommandInheritor {
             return;
         }
 
-        List<ClanInvite> invites = inviteCache.getCache().getIfPresent(profile.getId());
-
-        if (invites == null)
-            invites = new ArrayList<>();
-
-        if (invites.stream().anyMatch(invite -> invite.getReceiver().equals(target.getId()))) {
-            profile.send("§cVocê já enviou um convite para " + target.getNickname() + ".");
+        if (data.hasInvite(target.getId(), profile.getId())) {
+            profile.send("§cVocê já enviou um convite de clã para " + target.getNickname() + ".");
             return;
         }
 
         ClanInvite invite = new ClanInvite(profile.getId(), target.getId(), clan.getId());
 
-        invites.add(invite);
-        inviteCache.getCache().put(profile.getId(), invites);
+        data.addInvite(invite);
 
         profile.send("§aVocê convidou " + target.getNickname() + " para o seu clã.");
 
@@ -214,5 +209,268 @@ public class ClanCommand implements CommandInheritor {
         message.addExtra("§e o convite?");
 
         target.send(message);
+    }
+
+    @Command(name = "clan.expulsar")
+    public void clanKick(ProxyCommandContext context) {
+        Profile profile = context.getProfile();
+
+        if (!profile.hasClan()) {
+            profile.send(NOT_ALREADY_CLAN_MESSAGE);
+            return;
+        }
+
+        Clan clan = profile.getClan();
+
+        if (!clan.hasRole(profile.getId(), ClanRole.INTEGRATOR)) {
+            profile.send("§cVocê não pode expulsar outros jogadores! É necessário ser " + ClanRole.INTEGRATOR.getColoredName() + "§c ou superior.");
+            return;
+        }
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            profile.send("§cUso: /" + context.getCommandLabel() + " (jogador).");
+            return;
+        }
+
+        Profile target = context.getProfile(args[0]);
+
+        if (target == null) {
+            profile.send(TARGET_NOT_FOUND);
+            return;
+        }
+
+        ClanUser user = clan.getUser(target.getId());
+
+        if (!clan.isUser(target.getId())) {
+            profile.send("§cO jogador não faz parte do seu clã.");
+            return;
+        }
+
+        if (!clan.hasRole(profile.getId(), user.getRole()) && !clan.isAuthor(profile.getId())) {
+            profile.send("§cVocê não pode expulsar membros superiores ou iguais à você.");
+            return;
+        }
+
+        clan.removeUser(target);
+
+        profile.send("§cVocê expulsou o jogador " + target.getName() + " do seu clã.");
+    }
+
+    @Command(name = "clan.promover")
+    public void clanPromote(ProxyCommandContext context) {
+        Profile profile = context.getProfile();
+
+        if (!profile.hasClan()) {
+            profile.send(NOT_ALREADY_CLAN_MESSAGE);
+            return;
+        }
+
+        Clan clan = profile.getClan();
+
+        if (!clan.hasRole(profile.getId(), ClanRole.ADMIN)) {
+            profile.send("§cVocê não pode promover outros membros do clã. É necessário ser " + ClanRole.ADMIN.getColoredName() + "§c ou superior.");
+            return;
+        }
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            profile.send("§cUso: /" + context.getCommandLabel() + " (jogador).");
+            return;
+        }
+
+        Profile target = context.getProfile(args[0]);
+
+        if (target == null) {
+            profile.send(TARGET_NOT_FOUND);
+            return;
+        }
+
+        ClanUser user = clan.getUser(target.getId());
+
+        if (user == null) {
+            profile.send("§cO jogador " + target.getNickname() + " não faz parte do seu clã.");
+            return;
+        }
+
+        if (clan.hasRole(user.getId(), ClanRole.ADMIN)) {
+            profile.send("§cO jogador " + target.getNickname() + " já está exercendo uma função superior.");
+            return;
+        }
+
+        ClanRole next = ClanRole.values()[user.getRole().ordinal() + 1];
+
+        clan.setRole(profile, target, next);
+
+        profile.send("§aVocê promoveu o jogador " + target.getNickname() + " para " + next.getColoredName() + "§a.");
+    }
+
+    @Command(name = "clan.rebaixar")
+    public void clanDemote(ProxyCommandContext context) {
+        Profile profile = context.getProfile();
+
+        if (!profile.hasClan()) {
+            profile.send(NOT_ALREADY_CLAN_MESSAGE);
+            return;
+        }
+
+        Clan clan = profile.getClan();
+
+        if (!clan.hasRole(profile.getId(), ClanRole.ADMIN)) {
+            profile.send("§cVocê não pode rebaixar outros membros do clã. É necessário ser " + ClanRole.ADMIN.getColoredName() + "§c ou superior.");
+            return;
+        }
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            profile.send("§cUso: /" + context.getCommandLabel() + " (jogador).");
+            return;
+        }
+
+        Profile target = context.getProfile(args[0]);
+
+        if (target == null) {
+            profile.send(TARGET_NOT_FOUND);
+            return;
+        }
+
+        ClanUser user = clan.getUser(target.getId());
+
+        if (user == null) {
+            profile.send("§cO jogador " + target.getNickname() + " não faz parte do seu clã.");
+            return;
+        }
+
+        if (clan.hasRole(user.getId(), ClanRole.DEFAULT)) {
+            profile.send("§cO jogador " + target.getNickname() + " já está exercendo uma função inferior.");
+            return;
+        }
+
+        ClanRole previous = ClanRole.values()[user.getRole().ordinal() - 1];
+
+        clan.setRole(profile, target, previous);
+
+        profile.send("§aVocê rebaixou o jogador " + target.getNickname() + " para " + previous.getColoredName() + "§a.");
+    }
+
+    @Command(name = "clan.sair")
+    public void clanLeave(ProxyCommandContext context) {
+        Profile profile = context.getProfile();
+
+        if (!profile.hasClan()) {
+            profile.send(NOT_ALREADY_CLAN_MESSAGE);
+            return;
+        }
+
+        Clan clan = profile.getClan();
+
+        if (clan.isAuthor(profile.getId())) {
+            profile.send("§cVocê não pode sair do seu clã. Utilize /clan apagar.");
+            return;
+        }
+
+        clan.removeUser(profile);
+
+        profile.send("§cVocê saiu do seu clã atual.");
+    }
+
+    @Command(name = "clan.entrar")
+    public void clanJoin(ProxyCommandContext context) {
+        Profile receiver = context.getProfile();
+
+        if (receiver.hasClan()) {
+            receiver.send(ALREADY_CLAN_MESSAGE);
+            return;
+        }
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            receiver.send("§cUso: /" + context.getCommandLabel() + " (nome/tag/jogador).");
+            return;
+        }
+
+        ClanInvite invite = data.getInvite(receiver.getId(), args[0]);
+
+        if (invite == null) {
+            Profile sender = context.getProfile(args[0]);
+
+            if (sender != null)
+                invite = data.getInvite(receiver.getId(), sender.getId());
+
+            if (invite == null) {
+                receiver.send("§cNão há convites de clã para você.");
+                return;
+            }
+        }
+
+        data.removeInvite(invite);
+
+        Clan clan = invite.getClan();
+
+        clan.addUser(receiver);
+
+        receiver.send("§aVocê aceitou o convite para entrar no clã '" + clan.getName() + "'.");
+    }
+
+    @Command(name = "clan.ver")
+    public void clanSee(ProxyCommandContext context) {
+        Profile profile = context.getProfile();
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            profile.send("§cUso: /" + context.getCommandLabel() + " (nome/tag).");
+            return;
+        }
+
+        Clan clan = data.fromName(args[0], false);
+
+        if (clan == null) {
+            clan = data.fromTag(args[0], false);
+
+            if (clan == null) {
+                profile.send("§cO clã solicitado não foi encontrado.");
+                return;
+            }
+        }
+
+        new ProfileClanInfoMessage(profile, clan, ProfileClanInfoMessage.InfoType.GENERAL).submit();
+    }
+
+    @Command(name = "clan.membros")
+    public void clanMembers(ProxyCommandContext context) {
+        Profile profile = context.getProfile();
+
+        if (!profile.hasClan()) {
+            profile.send(NOT_ALREADY_CLAN_MESSAGE);
+            return;
+        }
+
+        Clan clan = profile.getClan();
+
+        new ProfileClanInfoMessage(profile, clan, ProfileClanInfoMessage.InfoType.MEMBERS).submit();
+    }
+
+    @Command(name = "clan.tag")
+    public void clanTag(ProxyCommandContext context) {
+        Profile profile = context.getProfile();
+
+        if (!profile.hasClan()) {
+            profile.send(NOT_ALREADY_CLAN_MESSAGE);
+            return;
+        }
+
+        Clan clan = profile.getClan();
+
+        if (!clan.isAuthor(profile.getId())) {
+            profile.send("§cVocê não pode alterar a clã tag.");
+            return;
+        }
+
+        new ProfileClanInfoMessage(profile, clan, ProfileClanInfoMessage.InfoType.TAG).submit();
     }
 }

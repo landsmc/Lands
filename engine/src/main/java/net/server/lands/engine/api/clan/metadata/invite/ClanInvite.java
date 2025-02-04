@@ -17,6 +17,10 @@ public class ClanInvite {
 
     private final long sentAt = System.currentTimeMillis();
 
+    public String id() {
+        return String.format("%s:%s:%s", clanId.toString(), sender.toString(), receiver.toString()); // clan-invite:clanId:senderId:receiverId
+    }
+
     public Clan getClan() {
         return Engine.getClanData().fromId(clanId, false);
     }

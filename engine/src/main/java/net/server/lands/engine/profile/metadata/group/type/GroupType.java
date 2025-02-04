@@ -17,11 +17,10 @@ public enum GroupType {
 
     /* Vip Groups */
     PRO("Pro", ChatColor.GOLD, new ArrayList<>()),
-    ULTRA("Ultra", ChatColor.LIGHT_PURPLE, new ArrayList<>()),
+    LANDS("Lands", ChatColor.GOLD, new ArrayList<>()),
 
     /* Special Vip Groups */
     AURA("Aura", ChatColor.DARK_PURPLE, new ArrayList<>()),
-    LANDS("Lands", ChatColor.GOLD, new ArrayList<>()),
 
     /* Special Groups */
     DESIGNER("Designer", ChatColor.DARK_GREEN, new ArrayList<>()),

@@ -55,6 +55,31 @@ public class TagBuilder {
                 .build();
     }
 
+    public static TagBuilder exclusive(String name, String prefix, String order, GroupType group, ChatColor color, List<String> aliases) {
+        return TagBuilder.builder()
+                .name(name)
+                .prefix(prefix)
+                .order(order)
+                .color(color)
+                .category(TagCategory.EXCLUSIVE)
+                .aliases(aliases)
+                .group(group)
+                .build();
+    }
+
+    public static TagBuilder vip(String name, String prefix, String order, GroupType group, ChatColor color, List<String> aliases, long createdAt) {
+        return TagBuilder.builder()
+                .name(name)
+                .prefix(prefix)
+                .order(order)
+                .color(color)
+                .group(group)
+                .category(TagCategory.VIP)
+                .aliases(aliases)
+                .createdAt(createdAt)
+                .build();
+    }
+
     public String getId() {
         return getName().toUpperCase();
     }

@@ -12,9 +12,9 @@ public class CacheCreator<K, V> {
 
     private final LoadingCache<K, V> cache;
 
-    public CacheCreator(long expireAfterAccess, int maximumSize, CacheLoader<K, V> loader) {
+    public CacheCreator(CacheLoader<K, V> loader, Duration duration, int maximumSize) {
         this.cache = Caffeine.newBuilder()
-                .expireAfterAccess(Duration.ofSeconds(expireAfterAccess))
+                .expireAfterAccess(duration)
                 .maximumSize(maximumSize)
                 .build(loader);
     }

@@ -22,13 +22,9 @@ public class RedisListener implements Listener {
     public void onRedisMessage(RedisMessageEvent event) {
         String channel = event.getChannel();
 
-        JsonObject json = event.getJson();
-
-        Gson gson = Engine.getGson();
-
         switch (channel.toLowerCase()) {
             case Constant.REDIS_CHANNEL_PROFILE_FIELD_UPDATE: {
-                ProfileUpdateFieldMessage message = gson.fromJson(json, ProfileUpdateFieldMessage.class);
+                ProfileUpdateFieldMessage message = event.getRedisMessage(ProfileUpdateFieldMessage.class);
 
                 if (message == null) {
                     Engine.getLogger().warning("[Redis] Canal: " + channel + " - Mensagem nula.");
@@ -41,7 +37,7 @@ public class RedisListener implements Listener {
                     Field field = getField(Profile.class, message.getField());
 
                     Object oldValue = field.get(profile),
-                            newValue = gson.fromJson(message.getValue(), field.getGenericType());
+                            newValue = Engine.getGson().fromJson(message.getValue(), field.getGenericType());
 
                     field.setAccessible(true);
                     field.set(profile, newValue);

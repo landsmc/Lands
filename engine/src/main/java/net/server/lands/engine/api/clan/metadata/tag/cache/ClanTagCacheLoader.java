@@ -2,6 +2,7 @@ package net.server.lands.engine.api.clan.metadata.tag.cache;
 
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
+import net.server.lands.engine.api.clan.metadata.tag.enums.ClanTagCategory;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.util.list.JsonLoader;
 import net.server.lands.engine.util.list.TimeUtil;
@@ -10,10 +11,10 @@ import com.google.gson.JsonObject;
 import lombok.Getter;
 import net.md_5.bungee.api.ChatColor;
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
+import java.util.function.Predicate;
 import java.util.logging.Level;
+import java.util.stream.Collectors;
 
 import static net.server.lands.engine.util.list.JsonUtil.getAsBoolean;
 import static net.server.lands.engine.util.list.JsonUtil.getAsString;
@@ -24,7 +25,7 @@ public class ClanTagCacheLoader {
     private final static Set<ClanTagBuilder> cache;
 
     static {
-        cache = new HashSet<>();
+        cache = new HashSet<>(Collections.singletonList(ClanTagBuilder.normal()));
 
         handle();
     }
@@ -50,13 +51,24 @@ public class ClanTagCacheLoader {
                         .orElse(ChatColor.WHITE);
 
                 GroupType group = json.has("group") ? GroupType.fromName(getAsString(json, "group")) : GroupType.DEFAULT;
-                long createdAt = json.has("createdAt") ? TimeUtil.convertCreatedAt(getAsString(json, "createdAt")) : System.currentTimeMillis();
+
+                if (group == null)
+                    group = GroupType.DEFAULT;
+
+                ClanTagCategory category = json.has("category") ? ClanTagCategory.fromName(getAsString(json, "category")) : ClanTagCategory.ALL;
+
+                if (category == null)
+                    category = ClanTagCategory.ALL;
+
                 boolean free = !json.has("free") || getAsBoolean(json, "free");
+
+                long createdAt = json.has("createdAt") ? TimeUtil.convertCreatedAt(getAsString(json, "createdAt")) : System.currentTimeMillis();
 
                 cache.add(ClanTagBuilder.builder()
                         .name(name)
                         .color(color)
                         .group(group)
+                        .category(category)
                         .free(free)
                         .createdAt(createdAt)
                         .build());
@@ -67,10 +79,18 @@ public class ClanTagCacheLoader {
         });
     }
 
+    public static List<ClanTagBuilder> list(Predicate<ClanTagBuilder> builderPredicate) {
+        return cache.stream().filter(builderPredicate).collect(Collectors.toList());
+    }
+
     public static ClanTagBuilder fromName(String name) {
         return cache.stream()
                 .filter(tag -> tag.getName().equalsIgnoreCase(name))
                 .findFirst()
                 .orElse(null);
+    }
+
+    public static ClanTagBuilder normal() {
+        return fromName(ClanTagBuilder.normal().id());
     }
 }

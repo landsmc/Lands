@@ -2,6 +2,7 @@ package net.server.lands.engine.backend.data.list.api;
 
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.clan.Clan;
+import net.server.lands.engine.api.clan.metadata.invite.ClanInvite;
 import net.server.lands.engine.backend.database.type.mongo.MongoDatabase;
 import net.server.lands.engine.backend.database.type.redis.RedisDatabase;
 import net.server.lands.engine.util.list.JsonUtil;
@@ -24,7 +25,9 @@ public class ClanData {
     private final MongoCollection<Document> collection;
     private final RedisDatabase redis;
 
-    private final String CLAN_REDIS_KEY = "clan:";
+    private final String CLAN_REDIS_KEY = "clan:",
+            CLAN_INVITE_REDIS_KEY = "clan-invite:";
+
 
     public ClanData(MongoDatabase mongo, RedisDatabase redis) {
         this.collection = mongo.getDatabase().getCollection("clans");
@@ -133,5 +136,49 @@ public class ClanData {
                 .stream()
                 .map(element -> Engine.getGson().fromJson(Engine.getGson().toJson(element), Clan.class))
                 .collect(Collectors.toList());
+    }
+
+    /* Clan Invites */
+    public List<ClanInvite> inviteList() {
+        return redis.loadAll(CLAN_INVITE_REDIS_KEY, ClanInvite.class);
+    }
+
+    public ClanInvite getInvite(UUID receiver, String nameOrTag) {
+        return inviteList().stream()
+                .filter(search -> {
+                    Clan clan = search.getClan();
+
+                    return search.getReceiver().equals(receiver) && clan != null
+                            && (clan.getName().equalsIgnoreCase(nameOrTag) || clan.getTag().equalsIgnoreCase(nameOrTag));
+                })
+                .findFirst()
+                .orElse(null);
+    }
+
+    public ClanInvite getInvite(UUID receiver, UUID sender) {
+        return inviteList().stream()
+                .filter(search -> {
+                    Clan clan = search.getClan();
+
+                    return clan != null && search.getReceiver().equals(receiver) && search.getSender().equals(sender);
+                })
+                .findFirst()
+                .orElse(null);
+    }
+
+    public void addInvite(ClanInvite invite) {
+        redis.save(CLAN_INVITE_REDIS_KEY + invite.id(), invite, 60);
+    }
+
+    public void removeInvite(ClanInvite invite) {
+        redis.delete(CLAN_INVITE_REDIS_KEY + invite.id());
+    }
+
+    public boolean hasInvite(UUID receiver, String nameOrTag) {
+        return getInvite(receiver, nameOrTag) != null;
+    }
+
+    public boolean hasInvite(UUID receiver, UUID sender) {
+        return getInvite(receiver, sender) != null;
     }
 }

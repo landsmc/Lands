@@ -2,7 +2,7 @@ package net.server.lands.engine.api.clan.metadata.toggle;
 
 import lombok.Getter;
 import lombok.Setter;
-import net.server.lands.engine.api.clan.metadata.tag.style.ClanTagStyle;
+import net.server.lands.engine.api.clan.metadata.tag.enums.ClanTagStyle;
 
 @Getter
 @Setter

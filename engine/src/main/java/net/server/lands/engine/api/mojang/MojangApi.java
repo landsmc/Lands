@@ -1,8 +1,5 @@
 package net.server.lands.engine.api.mojang;
 
-import com.google.common.cache.CacheBuilder;
-import com.google.common.cache.CacheLoader;
-import com.google.common.cache.LoadingCache;
 import com.google.gson.JsonObject;
 import lombok.Getter;
 import net.server.lands.engine.Constant;
@@ -10,62 +7,27 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.mojang.status.MojangStatus;
 import net.server.lands.engine.api.skin.texture.SkinTexture;
 import net.server.lands.engine.util.list.Validator;
+import net.server.lands.engine.util.list.cache.CacheCreator;
 import net.server.lands.engine.util.list.http.HttpRequest;
 
+import java.time.Duration;
 import java.util.Objects;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 
+@Getter
 public class MojangApi {
 
-    /* API URLs */
-    private final String SESSION_SERVER_API_URL = "https://sessionserver.mojang.com/session/minecraft/profile/%s?unsigned=false";
-
-    private final String[] PROFILE_APIS = new String[]{
-            "https://api.mojang.com/users/profiles/minecraft/%s",
-            "https://api.minetools.eu/uuid/%s",
-            "https://api.mcuuid.com/v1/uuid/%s"
-    };
-
     /* API Caches */
-    @Getter
-    private final LoadingCache<UUID, SkinTexture> skinCache = CacheBuilder.newBuilder()
-            .expireAfterWrite(2, TimeUnit.MINUTES)
-            .maximumSize(1000)
-            .build(new CacheLoader<UUID, SkinTexture>() {
-                public SkinTexture load(UUID id) {
-                    return requestSkinTexture(id);
-                }
-            });
-
-    @Getter
-    private final LoadingCache<String, MojangStatus> originalCache = CacheBuilder.newBuilder()
-            .expireAfterWrite(10, TimeUnit.MINUTES)
-            .maximumSize(1000)
-            .build(new CacheLoader<String, MojangStatus>() {
-                @Override
-                public MojangStatus load(String name) {
-                    return requestOriginal(name);
-                }
-            });
-
-    @Getter
-    private final LoadingCache<String, UUID> uuidCache = CacheBuilder.newBuilder()
-            .expireAfterWrite(5, TimeUnit.MINUTES)
-            .maximumSize(1000)
-            .build(new CacheLoader<String, UUID>() {
-                @Override
-                public UUID load(String name) {
-                    return requestUuid(name);
-                }
-            });
+    private final CacheCreator<UUID, SkinTexture> skinCache = new CacheCreator<>(this::requestSkinTexture, Duration.ofMinutes(2), 500);
+    private final CacheCreator<String, MojangStatus> originalCache = new CacheCreator<>(this::requestOriginal, Duration.ofMinutes(10), 1000);
+    private final CacheCreator<String, UUID> uuidCache = new CacheCreator<>(this::requestUuid, Duration.ofMinutes(5), 100);
 
     public UUID getUuid(String name) {
         Objects.requireNonNull(name, "O nome não pode ser nulo.");
 
         try {
-            return uuidCache.get(name);
+            return uuidCache.getCache().get(name);
         } catch (Exception e) {
             return null;
         }
@@ -73,7 +35,7 @@ public class MojangApi {
 
     private UUID requestUuid(String name) {
         try {
-            for (String apiUrl : PROFILE_APIS) {
+            for (String apiUrl : Constant.PROFILE_APIS) {
                 HttpRequest request = HttpRequest.get(String.format(apiUrl, name))
                         .readTimeout(Constant.REQUEST_READ_TIMEOUT)
                         .connectTimeout(Constant.REQUEST_CONNECT_TIMEOUT)
@@ -101,12 +63,12 @@ public class MojangApi {
     public MojangStatus isOriginal(String name) throws Exception {
         Objects.requireNonNull(name, "O nome não pode ser nulo.");
 
-        return originalCache.get(name);
+        return originalCache.getCache().get(name);
     }
 
     private MojangStatus requestOriginal(String name) {
         try {
-            HttpRequest request = HttpRequest.get(String.format(PROFILE_APIS[1], name))
+            HttpRequest request = HttpRequest.get(String.format(Constant.PROFILE_APIS[1], name))
                     .readTimeout(Constant.REQUEST_READ_TIMEOUT)
                     .connectTimeout(Constant.REQUEST_CONNECT_TIMEOUT)
                     .userAgent(Constant.REQUEST_USER_AGENT)
@@ -135,14 +97,14 @@ public class MojangApi {
         Objects.requireNonNull(id, "O UUID não pode ser nulo.");
 
         try {
-            return skinCache.get(id);
+            return skinCache.getCache().get(id);
         } catch (Exception e) {
             return null;
         }
     }
 
     private SkinTexture requestSkinTexture(UUID id) {
-        HttpRequest request = HttpRequest.get(String.format(SESSION_SERVER_API_URL, id))
+        HttpRequest request = HttpRequest.get(String.format(Constant.SESSION_SERVER_API_URL, id))
                 .readTimeout(Constant.REQUEST_READ_TIMEOUT)
                 .connectTimeout(Constant.REQUEST_CONNECT_TIMEOUT)
                 .userAgent(Constant.REQUEST_USER_AGENT)

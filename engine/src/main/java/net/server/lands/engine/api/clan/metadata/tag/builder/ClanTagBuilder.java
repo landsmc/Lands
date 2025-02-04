@@ -1,5 +1,6 @@
 package net.server.lands.engine.api.clan.metadata.tag.builder;
 
+import net.server.lands.engine.api.clan.metadata.tag.enums.ClanTagCategory;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import lombok.Builder;
@@ -17,10 +18,22 @@ public class ClanTagBuilder {
     private final GroupType group = GroupType.DEFAULT;
 
     @Builder.Default
-    private final long createdAt = System.currentTimeMillis();
+    private final ClanTagCategory category = ClanTagCategory.ALL;
 
     @Builder.Default
     private final boolean free = true;
+
+    @Builder.Default
+    private final long createdAt = System.currentTimeMillis();
+
+    public static ClanTagBuilder normal() {
+        return ClanTagBuilder.builder()
+                .name("Padrão")
+                .color(ChatColor.DARK_GRAY)
+                .free(true)
+                .createdAt(-1)
+                .build();
+    }
 
     public String id() {
         return name.toUpperCase();
@@ -28,6 +41,10 @@ public class ClanTagBuilder {
 
     public String getPermission() {
         return "clan.tag." + name.toLowerCase();
+    }
+
+    public boolean isCategory(ClanTagCategory category) {
+        return this.category.equals(category);
     }
 
     public boolean has(Profile profile) {

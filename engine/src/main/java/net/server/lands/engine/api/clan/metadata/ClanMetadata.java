@@ -19,6 +19,8 @@ public class ClanMetadata {
     private ClanTag clanTag = new ClanTag();
     private ClanToggle toggle = new ClanToggle();
 
+    private int maxSlots = 12, power = 0;
+
     private final Map<UUID, ClanUser> users = new ConcurrentHashMap<>();
 
     private final long createdAt = System.currentTimeMillis();

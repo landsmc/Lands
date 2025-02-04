@@ -1,16 +1,18 @@
 package net.server.lands.engine.api.clan.metadata.tag;
 
 import lombok.Getter;
+import net.server.lands.engine.api.clan.metadata.tag.cache.ClanTagCacheLoader;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Getter
 public class ClanTag {
 
-    private String lastTag = "", tag = "";
+    private String lastTag = ClanTagCacheLoader.normal().id(), tag = ClanTagCacheLoader.normal().id();
 
-    private final List<String> clanTags = new ArrayList<>();
+    private final List<String> clanTags = new ArrayList<>(Collections.singletonList(ClanTagCacheLoader.normal().id()));
 
     private long updatedAt = -1L;
 
