@@ -27,4 +27,12 @@ public enum ClanRole {
     public String getColoredName() {
         return color + name;
     }
+
+    public ClanRole next() {
+        return this != ADMIN ? ClanRole.values()[ordinal() + 1] : ADMIN;
+    }
+
+    public ClanRole previous() {
+        return this != DEFAULT ? ClanRole.values()[ordinal() - 1] : DEFAULT;
+    }
 }

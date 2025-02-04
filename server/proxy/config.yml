@@ -9,7 +9,7 @@ listeners:
     0.0.0.0:25566: lobby
   ping_passthrough: false
   priorities:
-  - lobby
+  - hub
   bind_local_address: false
   host: 0.0.0.0:25565
   max_players: 800
@@ -46,7 +46,7 @@ forge_support: true
 disabled_commands:
 - disabledcommandhere
 servers:
-  lobby:
-    motd: '&eLobby'
+  hub:
+    motd: '&eHub'
     address: localhost:25566
     restricted: false

@@ -1,5 +1,6 @@
 package net.server.lands.engine;
 
+import com.google.gson.GsonBuilder;
 import net.server.lands.engine.backend.data.list.api.ClanData;
 import net.server.lands.engine.backend.data.list.api.PunishmentData;
 import com.google.gson.Gson;
@@ -102,7 +103,7 @@ public class Engine {
     private final static GeographyApi geography = new GeographyApi();
 
     @Getter
-    private final static Gson gson = new Gson();
+    private final static Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
     @Getter
     private final static JsonParser parser = new JsonParser();

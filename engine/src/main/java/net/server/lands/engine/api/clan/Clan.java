@@ -14,6 +14,7 @@ import net.server.lands.engine.api.clan.metadata.user.role.ClanRole;
 import net.server.lands.engine.profile.Profile;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Getter
 public class Clan {
@@ -88,6 +89,13 @@ public class Clan {
     // Users
     public Map<UUID, ClanUser> getUsers() {
         return metadata.getUsers();
+    }
+
+    public Set<ClanUser> getOnlineUsers() {
+        return getUserList()
+                .stream()
+                .filter(user -> user.getProfile() != null && user.getProfile().isOnline())
+                .collect(Collectors.toSet());
     }
 
     public Set<ClanUser> getUserList() {

@@ -4,8 +4,8 @@ import net.server.lands.engine.api.clan.Clan;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanInfoMessage;
 import net.server.lands.engine.bukkit.event.list.profile.objects.ProfileClanInfoEvent;
 import net.server.lands.engine.bukkit.menu.server.clan.ClanMenu;
-import net.server.lands.engine.bukkit.menu.server.clan.objects.ClanMembersMenu;
-import net.server.lands.engine.bukkit.menu.server.clan.objects.ClanTagMenu;
+import net.server.lands.engine.bukkit.menu.server.clan.objects.member.ClanUsersMenu;
+import net.server.lands.engine.bukkit.menu.server.clan.objects.tag.ClanTagMenu;
 import net.server.lands.engine.profile.Profile;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -31,7 +31,7 @@ public class ApiListener implements Listener {
             }
 
             case MEMBERS: {
-                new ClanMembersMenu(player, clan, null).handle();
+                new ClanUsersMenu(player, clan, null).handle();
                 break;
             }
 

@@ -6,8 +6,8 @@ import net.server.lands.engine.api.clan.Clan;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.bukkit.api.menu.item.Item;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
-import net.server.lands.engine.bukkit.menu.server.clan.objects.ClanMembersMenu;
-import net.server.lands.engine.bukkit.menu.server.clan.objects.ClanTagMenu;
+import net.server.lands.engine.bukkit.menu.server.clan.objects.member.ClanUsersMenu;
+import net.server.lands.engine.bukkit.menu.server.clan.objects.tag.ClanTagMenu;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.DateUtil;
@@ -30,15 +30,17 @@ public class ClanMenu extends Menu {
     public void handle() {
         clear();
 
+        boolean isAuthor = clan.isAuthor(profile.getId());
+
         addItem(13, Item.of(Material.ITEM_FRAME, "§aInformações",
+                "§7Nome: §f" + clan.getName(),
+                "§7Tag: " + clan.getTagDisplay(),
+                "§7Poder: §d" + Constant.STAR_SYMBOL + Util.formatNumber(clan.getPower()),
                 "",
-                "§fNome: §7" + clan.getName(),
-                "§fTag: " + clan.getTagDisplay(),
+                "§7Membros: §7" + clan.getUsers().size() + "/" + clan.getMaxSlots(),
+                " §7Online: §a" + Util.formatNumber(clan.getOnlineUsers().size()),
                 "",
-                "§fPoder: §d" + Constant.STAR_SYMBOL + Util.formatNumber(clan.getPower()),
-                "§fMembros: §7" + clan.getUsers().size() + "/" + clan.getMaxSlots(),
-                "",
-                "§fCriado em: §7" + DateUtil.getSimpleDate(clan.getCreatedAt())));
+                "§7Criado em: §7" + DateUtil.getSimpleDate(clan.getCreatedAt())));
 
         addItem(29, Item.of(Material.SKULL_ITEM, 3, "§aMembros",
                         "§7Veja a lista de membros",
@@ -48,7 +50,7 @@ public class ClanMenu extends Menu {
                 .skullByBase64("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmM2YWQ3MzE0OTg3OTY2MDlmZjA1ZDhjNmQ0OWE2ZGQ2ZTQyZjZkNTNjY2FkMDQxMWI3MmU2Y2IxODNmZmFkYiJ9fX0=")
                 .click(event -> {
                     sound(MenuSound.PAGINATED);
-                    new ClanMembersMenu(getPlayer(), clan, this).handle();
+                    new ClanUsersMenu(getPlayer(), clan, this).handle();
                 }));
 
         addItem(31, Item.of(Material.NAME_TAG, "§aTag do clã",
@@ -57,8 +59,24 @@ public class ClanMenu extends Menu {
                         "",
                         "§eClique para ver.")
                 .click(event -> {
+
+                    if (!isAuthor) {
+                        sound(MenuSound.ERROR);
+                        return;
+                    }
+
                     sound(MenuSound.PAGINATED);
                     new ClanTagMenu(getPlayer(), clan, this).handle();
+                }));
+
+        addItem(33, Item.of(Material.BARRIER, isAuthor ? "§cApagar clã" : "§cSair do clã",
+                        "",
+                        "§eClique para " + (isAuthor ? "apagar" : "sair") + ".")
+                .click(event -> {
+                    close();
+                    sound(MenuSound.DONE);
+
+                    getPlayer().performCommand("clan " + (isAuthor ? "apagar" : "sair"));
                 }));
 
         addCloseButton();

@@ -2,6 +2,7 @@ package net.server.lands.engine.profile.metadata;
 
 import lombok.Getter;
 import lombok.Setter;
+import net.server.lands.engine.Constant;
 import net.server.lands.engine.api.clan.metadata.tag.ClanTag;
 import net.server.lands.engine.profile.metadata.clan.ClanInfo;
 import net.server.lands.engine.profile.metadata.fake.Fake;
@@ -14,6 +15,7 @@ import net.server.lands.engine.profile.metadata.toggle.Toggle;
 
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArraySet;
 
@@ -37,6 +39,7 @@ public class ProfileMetadata {
 
     private final Map<String, Long> cooldown = new ConcurrentHashMap<>();
 
+    private UUID lastMessage = Constant.CONSOLE_ID;
     private String address = "127.0.0.1";
 
     private long lastJoin = System.currentTimeMillis();

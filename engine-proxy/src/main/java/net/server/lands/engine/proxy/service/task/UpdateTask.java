@@ -9,6 +9,7 @@ import net.server.lands.engine.util.Util;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 public class UpdateTask implements Runnable {
 
@@ -26,7 +27,7 @@ public class UpdateTask implements Runnable {
 
     @Override
     public void run() {
-        new UpdateEvent().call();
+        CompletableFuture.runAsync(() -> new UpdateEvent().call());
 
         // Mensagens automáticas
         time--;

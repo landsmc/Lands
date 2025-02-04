@@ -73,8 +73,8 @@ public class ProfileData implements EntityTemplate<Profile> {
             // Salvar no Redis
             redis.update(PROFILE_REDIS_KEY + profile.getId(), profile);
 
-            // Armazenar backup para atualizar o MongoDB posteriormente
-            redis.saveDefault(Constant.REDIS_PROFILE_BACKUP_KEY + profile.getId(), profile.getId(), 10);
+            // Armazenar backup para atualizar o MongoDB posteriormente após 1 minuto
+            redis.saveDefault(Constant.REDIS_PROFILE_BACKUP_KEY + profile.getId(), profile.getId(), 60);
 
             // Enviar mensagem para o Redis
             new ProfileUpdateFieldMessage(profile, field, tree.get(field)).submit();
@@ -109,9 +109,19 @@ public class ProfileData implements EntityTemplate<Profile> {
                     Filters.eq("id", id.toString()),
                     new Document("$set", update)
             );
+
+            redis.delete(Constant.REDIS_PROFILE_BACKUP_KEY + id);
         } catch (Exception e) {
             Engine.getLogger().log(Level.SEVERE, "Erro ao tentar atualizar o perfíl '" + id + "' no MongoDB!", e);
         }
+    }
+
+    public void refreshAll() {
+        listAllOfRedis().forEach(profile -> refreshData(profile.getId()));
+    }
+
+    public List<Profile> listAllOfRedis() {
+        return redis.loadAll(PROFILE_REDIS_KEY, Profile.class);
     }
 
     @Override

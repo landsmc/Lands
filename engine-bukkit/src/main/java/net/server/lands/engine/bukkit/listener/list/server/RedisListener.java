@@ -22,8 +22,6 @@ public class RedisListener implements Listener {
     public void onRedisMessage(RedisMessageEvent event) {
         String channel = event.getChannel();
 
-        JsonObject json = event.getJson();
-
         switch (channel.toLowerCase()) {
             case Constant.REDIS_CHANNEL_PROFILE_TAG_CHANGE: {
                 ProfileTagChangeMessage message = event.getRedisMessage(ProfileTagChangeMessage.class);

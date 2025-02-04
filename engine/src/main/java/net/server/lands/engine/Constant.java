@@ -11,7 +11,7 @@ public class Constant {
 
     /* Server Information */
     public static final String ARROW_SYMBOL = "»";
-    public static final String STAR_SYMBOL = "☆";
+    public static final String STAR_SYMBOL = "✦";
     public static final String SOURCE_DIR = System.getProperty("source_dir", "net.server.lands");
 
     public static final String SERVER_NAME = System.getProperty("server_name", "Lands");
@@ -89,4 +89,5 @@ public class Constant {
 
     public static final String WITHOUT_COMMAND_PERMISSION_MESSAGE = "§cVocê não possui permissão para executar este comando.";
     public static final String ONLY_PLAYERS_EXECUTE_MESSAGE = "§cApenas jogadores podem executar este comando.";
+    public static final String SERVER_NOT_FOUND_MESSAGE = "§cNenhum servidor de %s encontrado.";
 }

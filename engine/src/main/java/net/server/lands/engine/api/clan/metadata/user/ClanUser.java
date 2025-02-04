@@ -26,8 +26,12 @@ public class ClanUser {
         this.role = role;
     }
 
+    public Profile getProfile() {
+        return Engine.getProfileData().of(id, false);
+    }
+
     public String getName() {
-        Profile profile = Engine.getProfileData().of(id, false);
+        Profile profile = getProfile();
 
         return profile != null ? profile.getName() : "...";
     }

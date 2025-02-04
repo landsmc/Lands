@@ -1,6 +1,5 @@
 package net.server.lands.engine.profile;
 
-import net.server.lands.engine.Constant;
 import net.server.lands.engine.api.clan.Clan;
 import net.server.lands.engine.api.clan.metadata.tag.ClanTag;
 import net.server.lands.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
@@ -306,6 +305,11 @@ public class Profile {
         return tag;
     }
 
+
+    public String getColoredName() {
+        return getTag().getColor() + getNickname();
+    }
+
     public boolean hasTag(TagBuilder builder) {
         return builder.has(this);
     }
@@ -544,6 +548,21 @@ public class Profile {
     }
 
     public GeographyBuilder getGeography() {
-        return Engine.getGeography().getGeography("138.0.145.138").join();
+        return Engine.getGeography().getGeography(getAddress()).join();
     }
+
+    // Topic: Last Message
+    public Profile getLastMessage() {
+        return Engine.getProfileController().of(metadata.getLastMessage());
+    }
+
+    public boolean hasLastMessage() {
+        return getLastMessage() != null;
+    }
+
+    public void setLastMessage(UUID lastMessage) {
+        metadata.setLastMessage(lastMessage);
+        updateMetadata(metadata);
+    }
+
 }

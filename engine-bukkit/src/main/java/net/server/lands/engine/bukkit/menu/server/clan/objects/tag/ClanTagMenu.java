@@ -1,4 +1,4 @@
-package net.server.lands.engine.bukkit.menu.server.clan.objects;
+package net.server.lands.engine.bukkit.menu.server.clan.objects.tag;
 
 import net.server.lands.engine.api.clan.Clan;
 import net.server.lands.engine.api.clan.metadata.tag.ClanTag;

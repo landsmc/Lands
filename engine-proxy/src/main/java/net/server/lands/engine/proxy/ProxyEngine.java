@@ -58,6 +58,8 @@ public class ProxyEngine extends Plugin {
     public void onDisable() {
         Engine.getReportData().clear();
 
+        Engine.getProfileData().refreshAll();
+
         Engine.unload();
 
         getLogger().info("Proxy desligado com sucesso.");

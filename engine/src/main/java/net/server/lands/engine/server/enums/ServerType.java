@@ -13,6 +13,7 @@ import static java.util.Collections.emptyList;
 public enum ServerType {
 
     PROXY("Proxy", "proxy", ServerStyle.NORMAL, emptyList()),
+    AUTH("Auth", "auth", ServerStyle.NORMAL, emptyList()),
     HUB("Hub", "hub", ServerStyle.NORMAL, emptyList()),;
 
     private final String name, id;

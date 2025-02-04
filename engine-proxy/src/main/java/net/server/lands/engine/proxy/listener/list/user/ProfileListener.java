@@ -159,7 +159,7 @@ public class ProfileListener implements Listener {
 
                 controller.save(profile);
 
-                Engine.getLogger().info("[Profile] O perfil de " + name + " foi inicializado. (Tempo médio: " + formatInstant(start) + ")");
+                Engine.getLogger().info("[Profile] O perfil de " + name + " foi cadastrado. (Tempo médio: " + formatInstant(start) + ")");
             } catch (Exception e) {
                 data.removeCache(id);
 
@@ -199,7 +199,11 @@ public class ProfileListener implements Listener {
 
             profile.updateLastJoin();
 
-            data.startExpiration(profile);
+            Engine.getService().runTaskAsync(() -> {
+                data.refreshData(profile.getId());
+
+                data.startExpiration(profile);
+            });
 
             Engine.getLogger().info(player.getName() + " saiu.");
         }

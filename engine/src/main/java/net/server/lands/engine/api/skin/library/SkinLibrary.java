@@ -37,4 +37,8 @@ public class SkinLibrary extends Skin {
                 .findFirst()
                 .orElse(SkinCollectionCacheLoader.getRandomCollection());
     }
+
+    public boolean hasCollection(SkinCollection collection) {
+        return getCollection().getName().equalsIgnoreCase(collection.getName());
+    }
 }

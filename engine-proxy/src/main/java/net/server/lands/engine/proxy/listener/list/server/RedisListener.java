@@ -1,7 +1,5 @@
 package net.server.lands.engine.proxy.listener.list.server;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
 import net.md_5.bungee.api.plugin.Listener;
 import net.md_5.bungee.event.EventHandler;
 import net.server.lands.engine.Constant;
@@ -10,12 +8,9 @@ import net.server.lands.engine.backend.database.type.redis.message.list.profile.
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.proxy.event.list.profile.ProfileUpdateFieldEvent;
 import net.server.lands.engine.proxy.event.list.redis.RedisMessageEvent;
-import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.Validator;
-import redis.clients.jedis.Jedis;
 
 import java.lang.reflect.Field;
-import java.time.Instant;
 import java.util.UUID;
 import java.util.logging.Level;
 
@@ -32,10 +27,13 @@ public class RedisListener implements Listener {
                 String key = event.getMessage();
 
                 if (key.toLowerCase().startsWith(Constant.REDIS_PROFILE_BACKUP_KEY)) {
-                    UUID id = UUID.fromString(key.substring(Constant.REDIS_PROFILE_BACKUP_KEY.length()));
+                    String idFormat = key.substring(Constant.REDIS_PROFILE_BACKUP_KEY.length());
 
-                    if (Validator.isValidUUID(id.toString()))
+                    if (Validator.isValidUUID(idFormat)) {
+                        UUID id = UUID.fromString(idFormat);
+
                         Engine.getService().runTaskAsync(() -> Engine.getProfileData().refreshData(id));
+                    }
                 }
 
                 break;
