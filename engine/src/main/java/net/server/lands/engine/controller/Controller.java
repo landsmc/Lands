@@ -21,7 +21,11 @@ public abstract class Controller<K, V> {
     }
 
     public V of(Predicate<V> filter) {
-        return cache.values().stream().filter(filter).findFirst().orElse(null);
+        for (V value : cache.values()) {
+            if (filter.test(value)) return value;
+        }
+
+        return null;
     }
 
     public void remove(K key) {
@@ -37,7 +41,7 @@ public abstract class Controller<K, V> {
     }
 
     public List<V> list(Predicate<V> filter) {
-        return list().stream().filter(filter).collect(Collectors.toList());
+        return cache.values().stream().filter(filter).collect(Collectors.toList());
     }
 
     public int size() {

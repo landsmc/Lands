@@ -19,18 +19,18 @@ public class ProfileController extends Controller<UUID, Profile> {
     }
 
     public void send(String... message) {
-        list().forEach(profile -> profile.send(message));
+        getCache().values().forEach(profile -> profile.send(message));
     }
 
     public void send(BaseComponent... message) {
-        list().forEach(profile -> profile.send(message));
+        getCache().values().forEach(profile -> profile.send(message));
     }
 
     public void send(Predicate<Profile> filter, String... message) {
-        list(filter).forEach(profile -> profile.send(message));
+        getCache().values().stream().filter(filter).forEach(profile -> profile.send(message));
     }
 
     public void send(Predicate<Profile> filter, BaseComponent... message) {
-        list(filter).forEach(profile -> profile.send(message));
+        getCache().values().stream().filter(filter).forEach(profile -> profile.send(message));
     }
 }
