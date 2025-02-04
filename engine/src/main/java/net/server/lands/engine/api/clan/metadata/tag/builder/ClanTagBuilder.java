@@ -7,6 +7,9 @@ import lombok.Builder;
 import lombok.Getter;
 import net.md_5.bungee.api.ChatColor;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Getter
 @Builder
 public class ClanTagBuilder {
@@ -19,6 +22,9 @@ public class ClanTagBuilder {
 
     @Builder.Default
     private final ClanTagCategory category = ClanTagCategory.ALL;
+
+    @Builder.Default
+    private final List<String> lore = new ArrayList<>();
 
     @Builder.Default
     private final boolean free = true;
@@ -37,6 +43,10 @@ public class ClanTagBuilder {
 
     public String id() {
         return name.toUpperCase();
+    }
+
+    public String getColoredName() {
+        return color + name;
     }
 
     public String getPermission() {

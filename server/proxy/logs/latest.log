@@ -1,66 +1,39 @@
-[23:09:54] [main/INFO]: Using standard Java JCE cipher.
-[23:09:54] [main/INFO]: Using standard Java compressor.
-[23:09:54] [main/INFO]: Enabled Zartema version git:Zartema-Bootstrap:1.19-R0.1-SNAPSHOT:eda3e87:unknown
-[23:09:55] [main/WARN]: Couldn't detect bungee version. Custom build?
-[23:09:55] [main/INFO] [engine]: Iniciando Proxy...
-[23:09:55] [main/INFO] [engine]: Iniciando conexão com o MongoDB...
-[23:09:55] [main/INFO] [org.mongodb.driver.client]: MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync", "version": "5.1.0"}, "os": {"type": "Windows", "name": "Windows 10", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Oracle Corporation/1.8.0_202-b08"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=majority, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@7d3430a7, com.mongodb.Jep395RecordCodecProvider@6f603e89, com.mongodb.KotlinCodecProvider@2756c0a7]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[127.0.0.1:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=STANDARD, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
-[23:09:55] [main/INFO] [engine]: Conexão com MongoDB efetuada com sucesso. (Tempo médio: 171ms)
-[23:09:55] [main/INFO] [engine]: Iniciando conexão com o Redis...
-[23:09:55] [cluster-ClusterId{value='67a168e33ea4f4274545e999', description='null'}-127.0.0.1:27017/INFO] [org.mongodb.driver.cluster]: Monitor thread successfully connected to server with description ServerDescription{address=127.0.0.1:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=25, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=17457200}
-[23:09:55] [main/INFO] [engine]: Conexão com Redis efetuada com sucesso. (Tempo médio: 21ms)
-[23:09:55] [main/INFO]: Loaded plugin engine version 1.0.0 by Cássio Martim
-[23:09:55] [main/INFO] [engine]: [CommandHandler] Registrando comandos...
-[23:09:55] [main/INFO] [engine]: [CommandHandler] Registro de comandos concluído. (Total: 21 em 27ms)
-[23:09:55] [main/INFO] [engine]: [ListenerHandler] Registrando eventos...
-[23:09:56] [main/INFO] [engine]: [ListenerHandler] Registro de eventos concluído. (Total: 9 em 35ms)
-[23:09:56] [main/INFO] [engine]: Proxy inicializado com sucesso.
-[23:09:56] [main/INFO]: Enabled plugin engine version 1.0.0 by Cássio Martim
-[23:09:56] [Netty Boss IO Thread #0/INFO]: Listening on /0.0.0.0:25565
-[23:10:44] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:57279] <-> InitialHandler has pinged
-[23:10:46] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:57287] <-> InitialHandler has connected
-[23:10:54] [pool-4-thread-2/INFO] [engine]: [Profile] O perfil de CassioMartim foi inicializado. (Tempo médio: 3ms)
-[23:10:56] [Netty Worker IO Thread #1/INFO] [engine]: CassioMartim entrou.
-[23:10:56] [Netty Worker IO Thread #1/WARN]: Plugin listener net.server.lands.engine.proxy.listener.list.user.ProfileListener took 1.061ms to process event PostLoginEvent(player=CassioMartim)!
-[23:10:56] [Netty Worker IO Thread #1/WARN]: Event PostLoginEvent(player=CassioMartim) took 1.116ms to process!
-[23:10:56] [Netty Worker IO Thread #1/INFO]: [CassioMartim|/127.0.0.1:57287] <-> ServerConnector [lobby] has connected
-[23:10:59] [Netty Worker IO Thread #1/WARN]: [/127.0.0.1:57287|CassioMartim] -> UpstreamBridge - read timed out
-[23:10:59] [Netty Worker IO Thread #1/INFO]: [CassioMartim] disconnected with: ReadTimeoutException : null
-[23:10:59] [Netty Worker IO Thread #1/INFO] [engine]: CassioMartim saiu.
-[23:10:59] [Netty Worker IO Thread #1/WARN]: Plugin listener net.server.lands.engine.proxy.listener.list.user.ProfileListener took 280ms to process event PlayerDisconnectEvent(player=CassioMartim)!
-[23:10:59] [Netty Worker IO Thread #1/WARN]: Event PlayerDisconnectEvent(player=CassioMartim) took 280ms to process!
-[23:10:59] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:57287|CassioMartim] -> UpstreamBridge has disconnected
-[23:10:59] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:57287|CassioMartim] <-> DownstreamBridge <-> [lobby] has disconnected
-[23:11:04] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:57346] <-> InitialHandler has connected
-[23:11:10] [pool-4-thread-4/INFO] [engine]: [Profile] O perfil de CassioMartim foi inicializado. (Tempo médio: 1ms)
-[23:11:10] [Netty Worker IO Thread #2/INFO] [engine]: CassioMartim entrou.
-[23:11:10] [Netty Worker IO Thread #2/INFO]: [CassioMartim|/127.0.0.1:57346] <-> ServerConnector [lobby] has connected
-[23:11:22] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan
-[23:11:25] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan criar
-[23:11:47] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan criar Lands LANDS
-[23:11:54] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan ver lands
-[23:12:02] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan ver lands
-[23:12:15] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan membros
-[23:12:19] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan convidar
-[23:12:21] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan sair
-[23:12:23] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan apagar
-[23:12:27] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan apagar
-[23:12:28] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan apagar
-[23:12:29] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan apagar
-[23:12:31] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan
-[23:12:33] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan ver lands
-[23:12:52] [Netty Worker IO Thread #2/INFO] [engine]: CassioMartim saiu.
-[23:12:52] [Netty Worker IO Thread #2/WARN]: Plugin listener net.server.lands.engine.proxy.listener.list.user.ProfileListener took 81ms to process event PlayerDisconnectEvent(player=CassioMartim)!
-[23:12:52] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:57346|CassioMartim] -> UpstreamBridge has disconnected
-[23:12:52] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:57346|CassioMartim] <-> DownstreamBridge <-> [lobby] has disconnected
-[23:12:52] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:57447] <-> InitialHandler has pinged
-[23:12:53] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:57462] <-> InitialHandler has connected
-[23:13:00] [pool-4-thread-6/INFO] [engine]: [Profile] O perfil de CassioMartim foi inicializado. (Tempo médio: 2ms)
-[23:13:00] [Netty Worker IO Thread #4/INFO] [engine]: CassioMartim entrou.
-[23:13:00] [Netty Worker IO Thread #4/INFO]: [CassioMartim|/127.0.0.1:57462] <-> ServerConnector [lobby] has connected
-[23:13:53] [Netty Worker IO Thread #4/INFO] [engine]: CassioMartim saiu.
-[23:13:53] [Netty Worker IO Thread #4/WARN]: Plugin listener net.server.lands.engine.proxy.listener.list.user.ProfileListener took 80ms to process event PlayerDisconnectEvent(player=CassioMartim)!
-[23:13:53] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:57462|CassioMartim] -> UpstreamBridge has disconnected
-[23:13:53] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:57462|CassioMartim] <-> DownstreamBridge <-> [lobby] has disconnected
-[23:13:53] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:57486] <-> InitialHandler has pinged
-[23:14:08] [Thread-4/INFO]: Closing listener [id: 0xfa102be3, L:/0:0:0:0:0:0:0:0:25565]
+[03:16:58] [main/INFO]: Using standard Java JCE cipher.
+[03:16:58] [main/INFO]: Using standard Java compressor.
+[03:16:58] [main/INFO]: Enabled Zartema version git:Zartema-Bootstrap:1.19-R0.1-SNAPSHOT:eda3e87:unknown
+[03:16:58] [main/WARN]: Couldn't detect bungee version. Custom build?
+[03:16:58] [main/INFO] [engine]: Iniciando Proxy...
+[03:16:58] [main/INFO] [engine]: Iniciando conexão com o MongoDB...
+[03:16:58] [main/INFO] [org.mongodb.driver.client]: MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync", "version": "5.1.0"}, "os": {"type": "Windows", "name": "Windows 10", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Oracle Corporation/1.8.0_202-b08"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=majority, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@7d3430a7, com.mongodb.Jep395RecordCodecProvider@6f603e89, com.mongodb.KotlinCodecProvider@2756c0a7]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[127.0.0.1:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=STANDARD, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
+[03:16:58] [main/INFO] [engine]: Conexão com MongoDB efetuada com sucesso. (Tempo médio: 133ms)
+[03:16:58] [main/INFO] [engine]: Iniciando conexão com o Redis...
+[03:16:58] [cluster-ClusterId{value='67a1a2ca168e7e24c2e144f7', description='null'}-127.0.0.1:27017/INFO] [org.mongodb.driver.cluster]: Monitor thread successfully connected to server with description ServerDescription{address=127.0.0.1:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=25, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=17236200}
+[03:16:59] [main/INFO] [engine]: Conexão com Redis efetuada com sucesso. (Tempo médio: 25ms)
+[03:16:59] [main/INFO]: Loaded plugin engine version 1.0.0 by Cássio Martim
+[03:16:59] [main/INFO] [engine]: [CommandHandler] Registrando comandos...
+[03:16:59] [main/INFO] [engine]: [CommandHandler] Registro de comandos concluído. (Total: 22 em 110ms)
+[03:16:59] [main/INFO] [engine]: [ListenerHandler] Registrando eventos...
+[03:16:59] [main/INFO] [engine]: [ListenerHandler] Registro de eventos concluído. (Total: 9 em 36ms)
+[03:16:59] [main/INFO] [engine]: Proxy inicializado com sucesso.
+[03:16:59] [main/INFO]: Enabled plugin engine version 1.0.0 by Cássio Martim
+[03:16:59] [Netty Boss IO Thread #0/INFO]: Listening on /0.0.0.0:25565
+[03:17:52] [Netty Worker IO Thread #0/WARN]: Event ConnectionInitEvent(remoteAddress=/127.0.0.1:52195, listener=ListenerInfo(socketAddress=/0.0.0.0:25565, motd=Another Bungee server, maxPlayers=800, tabListSize=60, serverPriority=[lobby], forceDefault=true, forcedHosts={0.0.0.0:25566=lobby}, tabListType=GLOBAL_PING, setLocalAddress=false, pingPassthrough=false, queryPort=25565, queryEnabled=false, proxyProtocol=false), isCancelled=false) took 252ms to process!
+[03:17:53] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:52195] <-> InitialHandler has pinged
+[03:17:54] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:52203] <-> InitialHandler has connected
+[03:18:03] [pool-4-thread-2/INFO] [engine]: [Profile] O perfil de CassioMartim foi inicializado. (Tempo médio: 4ms)
+[03:18:03] [Netty Worker IO Thread #1/INFO] [engine]: CassioMartim entrou.
+[03:18:03] [Netty Worker IO Thread #1/WARN]: Plugin listener net.server.lands.engine.proxy.listener.list.user.ProfileListener took 378ms to process event PostLoginEvent(player=CassioMartim)!
+[03:18:03] [Netty Worker IO Thread #1/WARN]: Event PostLoginEvent(player=CassioMartim) took 378ms to process!
+[03:18:04] [Netty Worker IO Thread #1/INFO]: [CassioMartim|/127.0.0.1:52203] <-> ServerConnector [lobby] has connected
+[03:18:07] [Netty Worker IO Thread #1/WARN]: [/127.0.0.1:52203|CassioMartim] -> UpstreamBridge - read timed out
+[03:18:07] [Netty Worker IO Thread #1/INFO]: [CassioMartim] disconnected with: ReadTimeoutException : null
+[03:18:07] [Netty Worker IO Thread #1/INFO] [engine]: CassioMartim saiu.
+[03:18:07] [Netty Worker IO Thread #1/WARN]: Plugin listener net.server.lands.engine.proxy.listener.list.user.ProfileListener took 134ms to process event PlayerDisconnectEvent(player=CassioMartim)!
+[03:18:07] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:52203|CassioMartim] -> UpstreamBridge has disconnected
+[03:18:07] [Netty Worker IO Thread #1/WARN]: No client connected for pending server!
+[03:18:07] [Netty Worker IO Thread #1/INFO]: [CassioMartim|/127.0.0.1:52203] <-> ServerConnector [lobby] has disconnected
+[03:18:09] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:52221] <-> InitialHandler has connected
+[03:18:14] [pool-4-thread-4/INFO] [engine]: [Profile] O perfil de CassioMartim foi inicializado. (Tempo médio: 1ms)
+[03:18:14] [Netty Worker IO Thread #2/INFO] [engine]: CassioMartim entrou.
+[03:18:14] [Netty Worker IO Thread #2/INFO]: [CassioMartim|/127.0.0.1:52221] <-> ServerConnector [lobby] has connected
+[03:20:10] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan ver lands

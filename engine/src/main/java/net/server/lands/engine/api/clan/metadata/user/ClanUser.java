@@ -31,4 +31,8 @@ public class ClanUser {
 
         return profile != null ? profile.getName() : "...";
     }
+
+    public String getColoredName() {
+        return role.getColor() + getName();
+    }
 }

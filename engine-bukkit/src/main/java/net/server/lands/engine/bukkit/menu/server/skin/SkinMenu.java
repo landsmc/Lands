@@ -15,7 +15,7 @@ public class SkinMenu extends Menu {
     private final Profile profile;
 
     public SkinMenu(Player player) {
-        super(player, "Sua skin", 5);
+        super(player, "Sua skin", 6);
 
         this.profile = Engine.getProfileController().of(player.getUniqueId());
     }
@@ -30,15 +30,13 @@ public class SkinMenu extends Menu {
             Skin skin = profile.getSkin();
 
             addItem(13, Item.of(Material.SKULL_ITEM, 3, "§aSuas informações",
-                    "",
-                    "§7Fonte: §f" + skin.getName(),
-                    "§7Tipo de skin: §f" + skin.getCategory().getName(),
-                    "",
-                    "§7Última atualização: §f" + DateUtil.getSimpleDate(profile.getLastUpdateSkin()))
+                            "§7Fonte: §f" + skin.getName(),
+                            "§7Tipo de skin: §f" + skin.getCategory().getName(),
+                            "",
+                            "§7Última atualização: §f" + DateUtil.getSimpleDate(profile.getLastUpdateSkin()))
                     .skullByBase64(skin.getValue()));
 
             addItem(29, Item.of(Material.BARRIER, "§cRestaurar",
-                            "",
                             "§7Cansado das skins variadas?",
                             "",
                             "§eClique para voltar a skin padrão.")
@@ -50,11 +48,10 @@ public class SkinMenu extends Menu {
                     }));
 
             addItem(31, Item.of(Material.ITEM_FRAME, "§aBiblioteca de skins",
-                    "",
-                    "§7Acesse a biblioteca de skins e",
-                    "§7tenha acesso a diversos estilos.",
-                    "",
-                    "§eClique para ver.")
+                            "§7Acesse a biblioteca de skins e",
+                            "§7tenha acesso a diversos estilos.",
+                            "",
+                            "§eClique para ver.")
                     .click(event -> {
                         sound(MenuSound.PAGINATED);
                         new SkinCollectionMenu(getPlayer(), this).handle();

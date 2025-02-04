@@ -45,8 +45,10 @@ public class ClanTagCacheLoader {
 
                 String name = getAsString(json, "name");
 
+                String colorName = getAsString(json, "color");
+
                 ChatColor color = Arrays.stream(ChatColor.values())
-                        .filter(search -> search.name().equalsIgnoreCase(getAsString(json, "color")) || search.getName().equalsIgnoreCase(getAsString(json, "color")))
+                        .filter(c -> c.name().equalsIgnoreCase(colorName) || c.getName().equalsIgnoreCase(colorName))
                         .findFirst()
                         .orElse(ChatColor.WHITE);
 
@@ -60,6 +62,14 @@ public class ClanTagCacheLoader {
                 if (category == null)
                     category = ClanTagCategory.ALL;
 
+                List<String> lore = new ArrayList<>();
+
+                if (json.has("lore")) {
+                    JsonArray loreArray = json.getAsJsonArray("lore");
+
+                    loreArray.forEach(item -> lore.add(item.getAsString()));
+                }
+
                 boolean free = !json.has("free") || getAsBoolean(json, "free");
 
                 long createdAt = json.has("createdAt") ? TimeUtil.convertCreatedAt(getAsString(json, "createdAt")) : System.currentTimeMillis();
@@ -69,6 +79,7 @@ public class ClanTagCacheLoader {
                         .color(color)
                         .group(group)
                         .category(category)
+                        .lore(lore)
                         .free(free)
                         .createdAt(createdAt)
                         .build());

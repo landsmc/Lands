@@ -10,14 +10,12 @@ import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import net.server.lands.engine.util.list.JsonLoader;
 import net.server.lands.engine.util.list.TimeUtil;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.function.Predicate;
 import java.util.logging.Level;
 
 import static java.util.Arrays.asList;
+import static net.server.lands.engine.util.list.JsonUtil.getAsString;
 
 public class TagCacheLoader {
 
@@ -50,9 +48,15 @@ public class TagCacheLoader {
                 String prefix = json.get("prefix").getAsString();
                 String order = json.has("order") ? json.get("order").getAsString() : "X";
 
-                ChatColor color = ChatColor.valueOf(json.get("color").getAsString());
+                String colorName = getAsString(json, "color");
+
+                ChatColor color = Arrays.stream(ChatColor.values())
+                        .filter(c -> c.name().equalsIgnoreCase(colorName) || c.getName().equalsIgnoreCase(colorName))
+                        .findFirst()
+                        .orElse(ChatColor.WHITE);
 
                 long createdAt = json.has("createdAt") ? TimeUtil.convertCreatedAt(json.get("createdAt").getAsString()) : System.currentTimeMillis();
+
                 List<String> aliases = new ArrayList<>();
                 if (json.has("aliases")) {
                     json.getAsJsonArray("aliases").forEach(alias -> aliases.add(alias.getAsString()));

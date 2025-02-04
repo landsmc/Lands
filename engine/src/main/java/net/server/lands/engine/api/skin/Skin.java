@@ -3,7 +3,7 @@ package net.server.lands.engine.api.skin;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import net.server.lands.engine.api.skin.enums.SkinCategory;
-import net.server.lands.engine.api.skin.enums.SkinCollection;
+import net.server.lands.engine.api.skin.library.collection.cache.SkinCollectionCacheLoader;
 import net.server.lands.engine.api.skin.texture.SkinTexture;
 
 import java.util.UUID;
@@ -20,7 +20,7 @@ public class Skin {
     private final SkinTexture texture;
 
     public static Skin random() {
-        return SkinCollection.getRandomSkin();
+        return SkinCollectionCacheLoader.getRandomSkin();
     }
 
     public String getValue() {

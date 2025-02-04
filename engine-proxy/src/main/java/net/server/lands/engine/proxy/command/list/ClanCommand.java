@@ -49,17 +49,18 @@ public class ClanCommand implements CommandInheritor {
 
         if (args.length == 0 || subCommands.stream().noneMatch(subCommand -> subCommand.equalsIgnoreCase(args[0])))
             profile.send("§cUso do " + label + ":",
-                    "§c* " + label + " criar (nome) (tag)",
-                    "§c* " + label + " apagar",
-                    "§c* " + label + " convidar (jogador)",
-                    "§c* " + label + " expulsar (jogador)",
-                    "§c* " + label + " promover (jogador)",
-                    "§c* " + label + " rebaixar (jogador)",
-                    "§c* " + label + " sair",
-                    "§c* " + label + " entrar (jogador)",
-                    "§c* " + label + " ver (nome/tag)",
-                    "§c* " + label + " membros",
-                    "§c* " + label + " tag");
+                    "§c* " + label + " criar (nome) (tag) - §eCrie um clã para você.",
+                    "§c* " + label + " apagar - §eApague o seu clã.",
+                    "§c* " + label + " convidar (jogador) - §eConvide um jogador para o clã.",
+                    "§c* " + label + " expulsar (jogador) - §eExpulse um membro do clã.",
+                    "§c* " + label + " promover (jogador) - §ePromova um membro de função.",
+                    "§c* " + label + " rebaixar (jogador) - §eRebaixe um membro de função.",
+                    "§c* " + label + " sair - §eSaia do seu clã.",
+                    "§c* " + label + " entrar (nome/tag/jogador) - §eAceite um convite de clã.",
+                    "§c* " + label + " ver (nome/tag) - §eVeja as informações de um clã.",
+                    "§c* " + label + " membros - §eVeja os membros do seu clã.",
+                    "§c* " + label + " tag - §eCustomize a tag do seu clã.",
+                    "§c* " + label + " chat (mensagem) - §eEnvie uma mensagem para os membros.");
     }
 
     @Command(name = "clan.criar")
@@ -472,5 +473,30 @@ public class ClanCommand implements CommandInheritor {
         }
 
         new ProfileClanInfoMessage(profile, clan, ProfileClanInfoMessage.InfoType.TAG).submit();
+    }
+
+    @Command(name = "clan.chat")
+    public void clanChat(ProxyCommandContext context) {
+        Profile profile = context.getProfile();
+
+        if (!profile.hasClan()) {
+            profile.send(NOT_ALREADY_CLAN_MESSAGE);
+            return;
+        }
+
+        Clan clan = profile.getClan();
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            profile.send("§cUso: /" + context.getCommandLabel() + " (mensagem).");
+            return;
+        }
+
+        ClanUser user = clan.getUser(profile.getId());
+
+        String message = context.getMessage(0, args);
+
+        clan.send(user.getColoredName() + ": §f" + message);
     }
 }

@@ -1,6 +1,7 @@
 package net.server.lands.engine.api.clan.metadata.tag;
 
 import lombok.Getter;
+import net.server.lands.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
 import net.server.lands.engine.api.clan.metadata.tag.cache.ClanTagCacheLoader;
 
 import java.util.ArrayList;
@@ -23,15 +24,15 @@ public class ClanTag {
         this.updatedAt = System.currentTimeMillis();
     }
 
-    public void addTag(String tag) {
-        clanTags.add(tag.toUpperCase());
+    public void addTag(ClanTagBuilder tag) {
+        clanTags.add(tag.id());
     }
 
     public void removeTag(String tag) {
         clanTags.removeIf(clanTag -> clanTag.equalsIgnoreCase(tag));
     }
 
-    public boolean hasTag(String tag) {
-        return clanTags.stream().anyMatch(clanTag -> clanTag.equalsIgnoreCase(tag));
+    public boolean hasTag(ClanTagBuilder tag) {
+        return clanTags.stream().anyMatch(clanTag -> clanTag.equalsIgnoreCase(tag.id()));
     }
 }

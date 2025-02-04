@@ -7,6 +7,7 @@ import net.server.lands.engine.api.clan.metadata.tag.ClanTag;
 import net.server.lands.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
 import lombok.Getter;
 import net.server.lands.engine.api.clan.metadata.tag.cache.ClanTagCacheLoader;
+import net.server.lands.engine.api.clan.metadata.tag.enums.ClanTagStyle;
 import net.server.lands.engine.api.clan.metadata.toggle.ClanToggle;
 import net.server.lands.engine.api.clan.metadata.user.ClanUser;
 import net.server.lands.engine.api.clan.metadata.user.role.ClanRole;
@@ -237,5 +238,14 @@ public class Clan {
     public void updateToggle(ClanToggle toggle) {
         metadata.setToggle(toggle);
         updateMetadata(metadata);
+    }
+
+    public ClanTagStyle getStyle() {
+        return getToggle().getStyle();
+    }
+
+    public void setStyle(ClanTagStyle style) {
+        getToggle().setStyle(style);
+        updateToggle(getToggle());
     }
 }

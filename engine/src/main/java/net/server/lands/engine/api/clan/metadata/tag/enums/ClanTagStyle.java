@@ -12,12 +12,12 @@ import java.util.List;
 public enum ClanTagStyle {
 
     FIXED("Fixo", ChatColor.GREEN, Arrays.asList(
-            "As clan tags ficarão fixas,",
-            "sendo determinadas com base na cor do clan."
+            "§7As clã tags ficarão fixas,",
+            "§7determinadas com a tag do clã."
     )),
     DYNAMIC("Dinâmico", ChatColor.GOLD, Arrays.asList(
-            "As clan tags ficarão dinâmicas,",
-            "ou seja, o membro escolherá a cor que deseja usar."
+            "§7As clã tags ficarão dinâmicas,",
+            "§7ou seja, o membro escolherá a tag que deseja usar."
     ));
 
     private final String name;
@@ -30,5 +30,9 @@ public enum ClanTagStyle {
                 .filter(style -> style.name().equalsIgnoreCase(name) || style.getName().equalsIgnoreCase(name))
                 .findFirst()
                 .orElse(null);
+    }
+
+    public ClanTagStyle next() {
+        return this == FIXED ? DYNAMIC : FIXED;
     }
 }

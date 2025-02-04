@@ -1,13 +1,13 @@
 package net.server.lands.engine.api.skin.library;
 
-import net.server.lands.engine.api.skin.enums.SkinCollection;
 import lombok.Getter;
 import net.server.lands.engine.api.skin.Skin;
 import net.server.lands.engine.api.skin.enums.SkinCategory;
 import net.server.lands.engine.api.skin.enums.SkinGender;
+import net.server.lands.engine.api.skin.library.collection.SkinCollection;
+import net.server.lands.engine.api.skin.library.collection.cache.SkinCollectionCacheLoader;
 import net.server.lands.engine.api.skin.texture.SkinTexture;
 
-import java.util.Arrays;
 import java.util.UUID;
 
 @Getter
@@ -25,14 +25,16 @@ public class SkinLibrary extends Skin {
         super(SkinCategory.LIBRARY, UUID.randomUUID(), name, new SkinTexture(value, signature));
 
         this.gender = gender;
+
         this.createdAt = createdAt;
     }
 
     public SkinCollection getCollection() {
-        return Arrays.stream(SkinCollection.values())
-                .filter(collection -> !collection.getSkinList().isEmpty()
-                        && collection.getSkinList().stream().anyMatch(skin -> skin.getTexture().equals(getTexture())))
+        return SkinCollectionCacheLoader.getCollections()
+                .stream()
+                .filter(collection -> !collection.getSkins().isEmpty()
+                        && collection.getSkins().stream().anyMatch(skin -> skin.getTexture().equals(getTexture())))
                 .findFirst()
-                .orElse(SkinCollection.values()[0]);
+                .orElse(SkinCollectionCacheLoader.getRandomCollection());
     }
 }
