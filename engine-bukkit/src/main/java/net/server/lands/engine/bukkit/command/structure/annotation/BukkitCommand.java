@@ -74,7 +74,13 @@ public class BukkitCommand extends org.bukkit.command.Command {
             if (!cache.containsKey(commandLabel)) continue;
 
             Map.Entry<Method, Object> entry = cache.get(commandLabel);
+
             Command command = entry.getKey().getAnnotation(Command.class);
+
+            if (command == null) {
+                Engine.getLogger().info("Anotação @Command não encontrada.");
+                return false;
+            }
 
             if (!canExecuteCommand(sender, command)) return false;
 

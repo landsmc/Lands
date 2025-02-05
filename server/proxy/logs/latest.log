@@ -1,33 +1,171 @@
-[15:41:40] [main/INFO]: Using standard Java JCE cipher.
-[15:41:40] [main/INFO]: Using standard Java compressor.
-[15:41:40] [main/INFO]: Enabled Zartema version git:Zartema-Bootstrap:1.19-R0.1-SNAPSHOT:eda3e87:unknown
-[15:41:40] [main/WARN]: Couldn't detect bungee version. Custom build?
-[15:41:40] [main/INFO] [engine]: Iniciando Proxy...
-[15:41:40] [main/INFO] [engine]: Iniciando conexão com o MongoDB...
-[15:41:41] [main/INFO] [org.mongodb.driver.client]: MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync", "version": "5.1.0"}, "os": {"type": "Windows", "name": "Windows 10", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Oracle Corporation/1.8.0_202-b08"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=majority, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@350ec41e, com.mongodb.Jep395RecordCodecProvider@69637b10, com.mongodb.KotlinCodecProvider@71984c3]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[127.0.0.1:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=50, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=STANDARD, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
-[15:41:41] [main/INFO] [engine]: Conexão com MongoDB efetuada com sucesso. (Tempo médio: 172ms)
-[15:41:41] [main/INFO] [engine]: Iniciando conexão com o Redis...
-[15:41:41] [cluster-ClusterId{value='67a3a2d5889ed14221e09fec', description='null'}-127.0.0.1:27017/INFO] [org.mongodb.driver.cluster]: Monitor thread successfully connected to server with description ServerDescription{address=127.0.0.1:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=25, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=16488800}
-[15:41:41] [main/INFO] [engine]: Conexão com Redis efetuada com sucesso. (Tempo médio: 82ms)
-[15:41:41] [main/INFO]: Loaded plugin engine version 1.0.0 by Cássio Martim
-[15:41:41] [main/WARN]: Forced host server lobby is not defined
-[15:41:41] [main/INFO] [engine]: [CommandHandler] Registrando comandos...
-[15:41:41] [main/INFO] [engine]: [CommandHandler] Registro de comandos concluído. (Total: 25 em 78ms)
-[15:41:41] [main/INFO] [engine]: [ListenerHandler] Registrando eventos...
-[15:41:41] [main/INFO] [engine]: [ListenerHandler] Registro de eventos concluído. (Total: 11 em 95ms)
-[15:41:41] [main/INFO] [engine]: Proxy inicializado com sucesso.
-[15:41:41] [main/INFO]: Enabled plugin engine version 1.0.0 by Cássio Martim
-[15:41:41] [Netty Boss IO Thread #0/INFO]: Listening on /0.0.0.0:25565
-[15:42:00] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:55608] <-> InitialHandler has pinged
-[15:42:01] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:55615] <-> InitialHandler has connected
-[15:42:09] [pool-4-thread-2/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 5ms)
-[15:42:09] [Netty Worker IO Thread #1/INFO] [engine]: CassioMartim entrou.
-[15:42:09] [Netty Worker IO Thread #1/INFO]: [CassioMartim|/127.0.0.1:55615] <-> ServerConnector [hub] has connected
-[15:42:11] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /acc
-[15:43:29] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /acc
-[15:43:43] [Netty Worker IO Thread #1/WARN]: [/127.0.0.1:55615|CassioMartim] -> UpstreamBridge - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
-[15:43:43] [Netty Worker IO Thread #1/INFO]: [CassioMartim] disconnected with: IOException : Foi forçado o cancelamento de uma conexão existente pelo host remoto @ sun.nio.ch.SocketDispatcher:-2
-[15:43:43] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:55615|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
-[15:43:43] [Netty Worker IO Thread #1/INFO] [engine]: CassioMartim saiu.
-[15:43:43] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:55615|CassioMartim] -> UpstreamBridge has disconnected
-[15:43:46] [Thread-3/INFO]: Closing listener [id: 0xf3242d2a, L:/0:0:0:0:0:0:0:0:25565]
+[18:30:56] [main/INFO]: Using standard Java JCE cipher.
+[18:30:56] [main/INFO]: Using standard Java compressor.
+[18:30:56] [main/INFO]: Enabled Zartema version git:Zartema-Bootstrap:1.19-R0.1-SNAPSHOT:eda3e87:unknown
+[18:30:56] [main/WARN]: Couldn't detect bungee version. Custom build?
+[18:30:56] [main/INFO] [engine]: Iniciando Proxy...
+[18:30:56] [main/INFO] [engine]: Iniciando conexão com o MongoDB...
+[18:30:56] [main/INFO] [org.mongodb.driver.client]: MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync", "version": "5.1.0"}, "os": {"type": "Windows", "name": "Windows 10", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Oracle Corporation/1.8.0_202-b08"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=majority, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@350ec41e, com.mongodb.Jep395RecordCodecProvider@69637b10, com.mongodb.KotlinCodecProvider@71984c3]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[127.0.0.1:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=50, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=STANDARD, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
+[18:30:56] [main/INFO] [engine]: Conexão com MongoDB efetuada com sucesso. (Tempo médio: 140ms)
+[18:30:56] [main/INFO] [engine]: Iniciando conexão com o Redis...
+[18:30:56] [cluster-ClusterId{value='67a3ca800c72cd499725410f', description='null'}-127.0.0.1:27017/INFO] [org.mongodb.driver.cluster]: Monitor thread successfully connected to server with description ServerDescription{address=127.0.0.1:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=25, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=16415100}
+[18:30:56] [main/INFO] [engine]: Conexão com Redis efetuada com sucesso. (Tempo médio: 72ms)
+[18:30:56] [main/INFO]: Loaded plugin engine version 1.0.0 by Cássio Martim
+[18:30:56] [main/WARN]: Forced host server lobby is not defined
+[18:30:56] [main/INFO] [engine]: [CommandHandler] Registrando comandos...
+[18:30:56] [main/INFO] [engine]: [CommandHandler] Registro de comandos concluído. (Total: 25 em 19ms)
+[18:30:56] [main/INFO] [engine]: [ListenerHandler] Registrando eventos...
+[18:30:56] [main/INFO] [engine]: [ListenerHandler] Registro de eventos concluído. (Total: 11 em 17ms)
+[18:30:56] [main/INFO] [engine]: Proxy inicializado com sucesso.
+[18:30:56] [main/INFO]: Enabled plugin engine version 1.0.0 by Cássio Martim
+[18:30:56] [Netty Boss IO Thread #0/INFO]: Listening on /0.0.0.0:25565
+[18:31:00] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:54215] <-> InitialHandler has pinged
+[18:31:03] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:54238] <-> InitialHandler has connected
+[18:31:11] [pool-4-thread-2/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 3ms)
+[18:31:11] [Netty Worker IO Thread #1/INFO] [engine]: CassioMartim entrou.
+[18:31:11] [Netty Worker IO Thread #1/INFO]: [CassioMartim|/127.0.0.1:54238] <-> ServerConnector [hub] has connected
+[18:31:18] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CONSOLE executou: /acc CassioMartim group add admin
+[18:31:18] [main/INFO]: O grupo Admin foi atribuído na conta de CassioMartim.
+[18:31:24] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CONSOLE executou: /acc CassioMartim group remove admin
+[18:31:24] [main/INFO]: O grupo Admin foi removido da conta de CassioMartim!
+[18:31:29] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /tag
+[18:31:29] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /acc
+[18:32:08] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CONSOLE executou: /acc CassioMartim group add admin
+[18:32:08] [main/INFO]: O grupo Admin foi atribuído na conta de CassioMartim.
+[18:32:13] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CONSOLE executou: /acc CassioMartim group remove admin
+[18:32:13] [main/INFO]: O grupo Admin foi removido da conta de CassioMartim!
+[18:32:30] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CONSOLE executou: /acc CassioMartim group add admin
+[18:32:30] [main/INFO]: O grupo Admin foi atribuído na conta de CassioMartim.
+[18:32:32] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CONSOLE executou: /acc CassioMartim group add admin
+[18:32:32] [main/INFO]: O jogador CassioMartim já tem o grupo Admin.
+[18:32:46] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CONSOLE executou: /acc CassioMartim group remove admin
+[18:32:46] [main/INFO]: O grupo Admin foi removido da conta de CassioMartim!
+[18:33:00] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CONSOLE executou: /acc CassioMartim group add admin
+[18:33:00] [main/INFO]: O grupo Admin foi atribuído na conta de CassioMartim.
+[18:33:05] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CONSOLE executou: /acc CassioMartim group add aura
+[18:33:05] [main/INFO]: O grupo Aura foi atribuído na conta de CassioMartim.
+[18:33:10] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /acc
+[18:33:59] [Netty Worker IO Thread #1/INFO] [engine]: CassioMartim saiu.
+[18:33:59] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:54238|CassioMartim] -> UpstreamBridge has disconnected
+[18:33:59] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:54238|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
+[18:33:59] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:54312] <-> InitialHandler has pinged
+[18:34:00] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:54320] <-> InitialHandler has connected
+[18:34:06] [pool-4-thread-4/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 1ms)
+[18:34:06] [Netty Worker IO Thread #3/INFO] [engine]: CassioMartim entrou.
+[18:34:06] [Netty Worker IO Thread #3/INFO]: [CassioMartim|/127.0.0.1:54320] <-> ServerConnector [hub] has connected
+[18:34:50] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan criar Lands LANDS
+[18:34:52] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan ver lands
+[18:35:04] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan membros
+[18:35:59] [Netty Worker IO Thread #3/INFO] [engine]: CassioMartim saiu.
+[18:35:59] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:54320|CassioMartim] -> UpstreamBridge has disconnected
+[18:35:59] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:54320|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
+[18:35:59] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:54418] <-> InitialHandler has pinged
+[18:36:17] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:54441] <-> InitialHandler has connected
+[18:36:23] [pool-4-thread-6/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 241ms)
+[18:36:23] [Netty Worker IO Thread #5/INFO] [engine]: CassioMartim entrou.
+[18:36:23] [Netty Worker IO Thread #5/INFO]: [CassioMartim|/127.0.0.1:54441] <-> ServerConnector [hub] has connected
+[18:37:50] [Netty Worker IO Thread #5/INFO]: [CassioMartim] disconnected with: LANDS
+
+Os servidores foram fechados no momento.
+Tente entrar novamente mais tarde!
+
+Para dúvidas, consulte: www.landsmc.com
+[18:37:50] [Netty Worker IO Thread #5/INFO] [engine]: CassioMartim saiu.
+[18:37:50] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:54441|CassioMartim] -> UpstreamBridge has disconnected
+[18:37:50] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:54441|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
+[18:38:08] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:54529] <-> InitialHandler has connected
+[18:38:16] [pool-4-thread-8/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 1ms)
+[18:38:16] [Netty Worker IO Thread #6/INFO] [engine]: CassioMartim entrou.
+[18:38:16] [Netty Worker IO Thread #6/INFO]: [CassioMartim|/127.0.0.1:54529] <-> ServerConnector [hub] has connected
+[18:39:18] [Netty Worker IO Thread #6/WARN]: [/127.0.0.1:54529|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
+[18:39:18] [Netty Worker IO Thread #6/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
+[18:39:18] [Netty Worker IO Thread #6/INFO] [engine]: CassioMartim saiu.
+[18:39:18] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:54529|CassioMartim] -> UpstreamBridge has disconnected
+[18:39:18] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:54529|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
+[18:39:43] [Netty Worker IO Thread #7/INFO]: [/127.0.0.1:54599] <-> InitialHandler has connected
+[18:39:49] [pool-4-thread-10/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 2ms)
+[18:39:49] [Netty Worker IO Thread #7/INFO] [engine]: CassioMartim entrou.
+[18:39:49] [Netty Worker IO Thread #7/INFO]: [CassioMartim|/127.0.0.1:54599] <-> ServerConnector [hub] has connected
+[18:41:57] [Netty Worker IO Thread #7/WARN]: [/127.0.0.1:54599|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
+[18:41:57] [Netty Worker IO Thread #7/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
+[18:41:57] [Netty Worker IO Thread #7/INFO] [engine]: CassioMartim saiu.
+[18:41:57] [Netty Worker IO Thread #7/INFO]: [/127.0.0.1:54599|CassioMartim] -> UpstreamBridge has disconnected
+[18:41:57] [Netty Worker IO Thread #7/INFO]: [/127.0.0.1:54599|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
+[18:42:13] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:54692] <-> InitialHandler has connected
+[18:42:18] [pool-4-thread-2/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 0ms)
+[18:42:18] [Netty Worker IO Thread #0/INFO] [engine]: CassioMartim entrou.
+[18:42:18] [Netty Worker IO Thread #0/INFO]: [CassioMartim|/127.0.0.1:54692] <-> ServerConnector [hub] has connected
+[18:43:04] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan criar Lands LANDS
+[18:43:29] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CONSOLE executou: /acc CassioMartim packet add aura
+[18:43:29] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CONSOLE executou: /acc CassioMartim group add aura
+[18:43:29] [main/INFO]: O grupo Aura foi atribuído na conta de CassioMartim.
+[18:43:29] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CONSOLE executou: /acc CassioMartim medal add aura
+[18:43:29] [main/INFO]: O jogador CassioMartim já possui a medalha Aura.
+[18:43:29] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CONSOLE executou: /acc CassioMartim title add aura
+[18:43:29] [main/INFO]: Uso do /acc:
+[18:43:29] [main/INFO]: * /acc (jogador) group
+[18:43:29] [main/INFO]: * /acc (jogador) permission
+[18:43:29] [main/INFO]: * /acc (jogador) packet
+[18:43:29] [main/INFO]: * /acc (jogador) tag
+[18:43:29] [main/INFO]: * /acc (jogador) clantag
+[18:43:29] [main/INFO]: * /acc (jogador) medal
+[18:43:29] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CONSOLE executou: /acc CassioMartim clantag add aura
+[18:43:29] [main/INFO]: Você atribuiu a clã tag Aura na conta de CassioMartim.
+[18:43:29] [main/INFO]: Você ativou o pacote Aura na conta de CassioMartim.
+[18:43:32] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /acc
+[18:43:43] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /medal
+[18:44:04] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /medal
+[18:44:06] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /medal Aura
+[18:45:05] [Netty Worker IO Thread #0/WARN]: [/127.0.0.1:54692|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
+[18:45:05] [Netty Worker IO Thread #0/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
+[18:45:05] [Netty Worker IO Thread #0/INFO] [engine]: CassioMartim saiu.
+[18:45:05] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:54692|CassioMartim] -> UpstreamBridge has disconnected
+[18:45:05] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:54692|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
+[18:45:59] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:54850] <-> InitialHandler has connected
+[18:46:05] [pool-4-thread-4/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 1ms)
+[18:46:05] [Netty Worker IO Thread #1/INFO] [engine]: CassioMartim entrou.
+[18:46:05] [Netty Worker IO Thread #1/INFO]: [CassioMartim|/127.0.0.1:54850] <-> ServerConnector [hub] has connected
+[18:49:48] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /tag
+[18:49:55] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /tag Goat
+[18:50:34] [Netty Worker IO Thread #1/INFO]: [CassioMartim] disconnected with: LANDS
+
+Os servidores foram fechados no momento.
+Tente entrar novamente mais tarde!
+
+Para dúvidas, consulte: www.landsmc.com
+[18:50:34] [Netty Worker IO Thread #1/INFO] [engine]: CassioMartim saiu.
+[18:50:34] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:54850|CassioMartim] -> UpstreamBridge has disconnected
+[18:50:34] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:54850|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
+[18:50:58] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:55039] <-> InitialHandler has connected
+[18:51:04] [pool-4-thread-6/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 1ms)
+[18:51:04] [Netty Worker IO Thread #2/INFO] [engine]: CassioMartim entrou.
+[18:51:04] [Netty Worker IO Thread #2/INFO]: [CassioMartim|/127.0.0.1:55039] <-> ServerConnector [hub] has connected
+[18:51:22] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /tag aura
+[18:52:55] [Netty Worker IO Thread #2/WARN]: [/127.0.0.1:55039|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
+[18:52:55] [Netty Worker IO Thread #2/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
+[18:52:55] [Netty Worker IO Thread #2/INFO] [engine]: CassioMartim saiu.
+[18:52:55] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:55039|CassioMartim] -> UpstreamBridge has disconnected
+[18:52:55] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:55039|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
+[18:53:25] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:55131] <-> InitialHandler has connected
+[18:53:31] [pool-4-thread-8/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 1ms)
+[18:53:31] [Netty Worker IO Thread #3/INFO] [engine]: CassioMartim entrou.
+[18:53:31] [Netty Worker IO Thread #3/INFO]: [CassioMartim|/127.0.0.1:55131] <-> ServerConnector [hub] has connected
+[18:56:25] [Netty Worker IO Thread #3/WARN]: [/127.0.0.1:55131|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
+[18:56:25] [Netty Worker IO Thread #3/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
+[18:56:25] [Netty Worker IO Thread #3/INFO] [engine]: CassioMartim saiu.
+[18:56:25] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:55131|CassioMartim] -> UpstreamBridge has disconnected
+[18:56:25] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:55131|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
+[18:56:47] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:55251] <-> InitialHandler has connected
+[18:56:52] [pool-4-thread-10/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 0ms)
+[18:56:52] [Netty Worker IO Thread #4/INFO] [engine]: CassioMartim entrou.
+[18:56:53] [Netty Worker IO Thread #4/INFO]: [CassioMartim|/127.0.0.1:55251] <-> ServerConnector [hub] has connected
+[18:56:57] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan ver lands
+[18:57:06] [Netty Worker IO Thread #4/INFO] [engine]: CassioMartim saiu.
+[18:57:06] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:55251|CassioMartim] -> UpstreamBridge has disconnected
+[18:57:06] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:55251|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
+[18:57:06] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:55262] <-> InitialHandler has pinged
+[18:57:07] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:55270] <-> InitialHandler has connected
+[18:57:12] [pool-4-thread-2/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 0ms)
+[18:57:12] [Netty Worker IO Thread #6/INFO] [engine]: CassioMartim entrou.
+[18:57:12] [Netty Worker IO Thread #6/INFO]: [CassioMartim|/127.0.0.1:55270] <-> ServerConnector [hub] has connected
+[18:57:47] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /tag
+[19:03:49] [Thread-3/INFO]: Closing listener [id: 0xb959ea69, L:/0:0:0:0:0:0:0:0:25565]

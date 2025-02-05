@@ -34,7 +34,11 @@ public class UpdateListener implements Listener {
 
         // Troca de cargo superior, necessária atualização
         if (event.isRefresh()) {
-            TagHandler.updateTag(profile);
+            TagBuilder mainTag = profile.getMainTag();
+
+            profile.setTag(mainTag);
+
+            TagHandler.updateTag(profile, mainTag);
         }
 
         if (player != null)

@@ -73,6 +73,8 @@ public class ClanTagBuilder {
     public boolean has(Profile profile) {
         if (isFree()) return true;
 
+        if (profile.hasClanTag(this)) return true;
+
         return profile.hasPermission(getPermission()) || profile.hasGroup(group);
     }
 }

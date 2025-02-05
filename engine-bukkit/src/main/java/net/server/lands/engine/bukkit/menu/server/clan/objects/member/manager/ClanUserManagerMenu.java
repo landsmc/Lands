@@ -39,10 +39,11 @@ public class ClanUserManagerMenu extends Menu {
             addErrorButton("§cNão foi possível carregar o perfíl...");
         else {
             addItem(13, Item.of(Material.SKULL_ITEM, 3, "§aInformações",
-                    "§7Usuário: §f" + user.getName(),
-                    "§7Cargo: " + user.getRole().getColoredName(),
-                    "",
-                    "§7Entrou em: §f" + DateUtil.getSimpleDate(user.getJoinedAt())));
+                            "§7Usuário: §f" + user.getName(),
+                            "§7Cargo: " + user.getRole().getColoredName(),
+                            "",
+                            "§7Entrou em: §f" + DateUtil.getSimpleDate(user.getJoinedAt()))
+                    .skullByBase64(profile.getSkin().getValue()));
 
             addItem(29, buildModifyOffice());
 
@@ -84,6 +85,8 @@ public class ClanUserManagerMenu extends Menu {
     protected Item buildModifyOffice() {
         Profile profile = user.getProfile();
 
+        ClanUser clickerUser = clan.getUser(manager.getId());
+
         return Item.of(Material.BREWING_STAND_ITEM, "§aModificar cargo",
                         "§7Promova, ou rebaixe o usuário",
                         "§7na hierarquia do clã.",
@@ -105,12 +108,12 @@ public class ClanUserManagerMenu extends Menu {
                         sound(MenuSound.DONE);
                         handle();
                     } else if (event.isRightClick()) {
-                        if (user.getRole().equals(ClanRole.DEFAULT)) {
+                        if (clan.isAuthor(user.getId()) || user.getRole().equals(ClanRole.DEFAULT) || clickerUser.getRole().ordinal() <= user.getRole().ordinal()) {
                             sound(MenuSound.ERROR);
                             return;
                         }
 
-                        clan.setRole(manager, profile, user.getRole().next());
+                        clan.setRole(manager, profile, user.getRole().previous());
 
                         sound(MenuSound.DONE);
                         handle();

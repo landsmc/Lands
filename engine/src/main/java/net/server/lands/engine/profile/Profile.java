@@ -4,6 +4,7 @@ import net.server.lands.engine.api.clan.Clan;
 import net.server.lands.engine.api.clan.metadata.tag.ClanTag;
 import net.server.lands.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
 import net.server.lands.engine.api.clan.metadata.tag.cache.ClanTagCacheLoader;
+import net.server.lands.engine.api.clan.metadata.tag.enums.ClanTagStyle;
 import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.api.medal.cache.MedalCacheLoader;
 import net.server.lands.engine.api.packet.PacketBuilder;
@@ -24,6 +25,7 @@ import net.server.lands.engine.backend.database.type.redis.message.list.profile.
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.tag.ProfileTagChangeMessage;
 import net.server.lands.engine.profile.metadata.ProfileMetadata;
 import net.server.lands.engine.profile.metadata.clan.ClanInfo;
+import net.server.lands.engine.profile.metadata.clan.display.ClanDisplay;
 import net.server.lands.engine.profile.metadata.fake.Fake;
 import net.server.lands.engine.profile.metadata.group.Group;
 import net.server.lands.engine.profile.metadata.group.data.GroupData;
@@ -202,20 +204,8 @@ public class Profile {
         metadata.setGroupData(data);
         updateMetadata(metadata);
 
-        ProfileGroupChangeMessage message = new ProfileGroupChangeMessage(this, ProfileGroupChangeMessage.ChangeType.ASSIGNMENT, mainGroup, group,
-                group.getType().ordinal() > mainGroup.getType().ordinal());
-
-        if (message.isRefresh()) {
-            TagBuilder tag = TagCacheLoader.from(builder -> builder.getGroup().equals(group.getType()));
-
-            if (tag != null) {
-                setTag(tag);
-
-                Engine.getLogger().info("Alterando tag para " + tag.getName());
-            }
-        }
-
-        message.submit();
+        new ProfileGroupChangeMessage(this, ProfileGroupChangeMessage.ChangeType.ASSIGNMENT, mainGroup, group,
+                group.getType().ordinal() > mainGroup.getType().ordinal()).submit();
     }
 
     public void removeGroup(String id) {
@@ -229,24 +219,10 @@ public class Profile {
         data.setUpdatedAt(System.currentTimeMillis());
 
         metadata.setGroupData(data);
-
-        ProfileGroupChangeMessage message = new ProfileGroupChangeMessage(this, ProfileGroupChangeMessage.ChangeType.REMOVAL, mainGroup, null,
-                id.equalsIgnoreCase(mainGroup.getId()));
-
-        // Se estiver removendo o maior grupo, buscar a tag do novo
-        if (message.isRefresh()) {
-            TagBuilder tag = getMainTag();
-
-            if (tag != null) {
-                getTagData().change(tag);
-
-                Engine.getLogger().info("Alterando tag para " + tag.getName());
-            }
-        }
-
         updateMetadata(metadata);
 
-        message.submit();
+        new ProfileGroupChangeMessage(this, ProfileGroupChangeMessage.ChangeType.REMOVAL, mainGroup, null,
+                id.equalsIgnoreCase(mainGroup.getId())).submit();
     }
 
     // Topic: Packet
@@ -601,10 +577,30 @@ public class Profile {
 
     public void setClan(UUID clanId) {
         getClanInfo().setClanId(clanId);
+        updateMetadata(metadata);
 
         new ProfileClanModifyMessage(this, clanId).submit();
+    }
 
+    public String getClanTagDisplay() {
+        Clan clan = getClan();
+
+        return clan.getToggle().getStyle().equals(ClanTagStyle.FIXED)
+                ? clan.getTagDisplay()
+                : getClanTagBuilder().getColor() + "[" + clan.getTag() + "]";
+    }
+
+    public ClanDisplay getClanDisplay() {
+        return getClanInfo().getDisplay();
+    }
+
+    public void setClanDisplay(ClanDisplay display) {
+        getClanInfo().setDisplay(display);
         updateMetadata(metadata);
+    }
+
+    public boolean isUsingDisplay(ClanDisplay display) {
+        return getClanDisplay().equals(display);
     }
 
     public Clan getClan() {

@@ -16,6 +16,8 @@ public class ProfileGroupChangeMessage extends RedisMessage {
 
     private final Group mainGroup, group;
 
+    private final boolean refresh;
+
     public ProfileGroupChangeMessage(Profile profile, ChangeType change, Group mainGroup, Group group, boolean refresh) {
         super(Constant.REDIS_CHANNEL_PROFILE_GROUP_CHANGE);
 
@@ -24,13 +26,11 @@ public class ProfileGroupChangeMessage extends RedisMessage {
 
         this.mainGroup = mainGroup;
         this.group = group;
+
+        this.refresh = refresh;
     }
 
     public enum ChangeType {
         ASSIGNMENT, REMOVAL
-    }
-
-    public boolean isRefresh() {
-        return group != null && group.getType().ordinal() > mainGroup.getType().ordinal();
     }
 }

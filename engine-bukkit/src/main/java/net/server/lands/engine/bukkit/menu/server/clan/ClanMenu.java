@@ -31,7 +31,7 @@ public class ClanMenu extends Menu {
     public void handle() {
         clear();
 
-        boolean isAuthor = clan.isAuthor(profile.getId());
+        boolean isAuthor = clan.isAuthor(profile.getId()), isMember = clan.isUser(profile.getId());
 
         addItem(13, Item.of(Material.ITEM_FRAME, "§aInformações",
                 "§7Nome: §f" + clan.getName(),
@@ -54,34 +54,32 @@ public class ClanMenu extends Menu {
                     new ClanUsersMenu(getPlayer(), clan, this).handle();
                 }));
 
-        addItem(31, Item.of(Material.NAME_TAG, "§aTag do clã",
-                        "§7Gerencie e visualize a tag",
-                        "§7do seu clã.",
-                        "",
-                        "§eClique para ver.")
-                .click(event -> {
+        if (isMember) {
 
-                    if (!isAuthor) {
-                        sound(MenuSound.ERROR);
-                        return;
-                    }
+            if (isAuthor)
+                addItem(31, Item.of(Material.NAME_TAG, "§aTag do clã",
+                                "§7Gerencie e visualize a tag",
+                                "§7do seu clã.",
+                                "",
+                                "§eClique para ver.")
+                        .click(event -> {
+                            sound(MenuSound.PAGINATED);
+                            new ClanTagMenu(getPlayer(), clan, this).handle();
+                        }));
 
-                    sound(MenuSound.PAGINATED);
-                    new ClanTagMenu(getPlayer(), clan, this).handle();
-                }));
+            addItem(isAuthor ? 33 : 31, Item.of(Material.BARRIER, isAuthor ? "§cApagar clã" : "§cSair do clã",
+                            "",
+                            "§eClique para " + (isAuthor ? "apagar" : "sair") + ".")
+                    .click(event -> {
+                        close();
+                        sound(MenuSound.DONE);
 
-        addItem(33, Item.of(Material.BARRIER, isAuthor ? "§cApagar clã" : "§cSair do clã",
-                        "",
-                        "§eClique para " + (isAuthor ? "apagar" : "sair") + ".")
-                .click(event -> {
-                    close();
-                    sound(MenuSound.DONE);
-
-                    new ProfileCommandProcessMessage(
-                            profile.getId(),
-                            "clan " + (isAuthor ? "apagar" : "sair"),
-                            ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
-                }));
+                        new ProfileCommandProcessMessage(
+                                profile.getId(),
+                                "clan " + (isAuthor ? "apagar" : "sair"),
+                                ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
+                    }));
+        }
 
         addCloseButton();
 

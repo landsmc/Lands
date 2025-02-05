@@ -1,5 +1,6 @@
 package net.server.lands.engine.bukkit;
 
+import net.server.lands.engine.bukkit.service.packet.PacketHandler;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import lombok.Getter;
 import net.server.lands.engine.Constant;
@@ -69,6 +70,7 @@ public class BukkitEngine extends JavaPlugin {
         new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".engine.bukkit");
 
         TaskManager.handle(this, Constant.SOURCE_DIR + ".engine.bukkit.service.task.list");
+        PacketHandler.handle();
 
         Engine.getService().runTask(() -> BukkitUtil.removeCommand(this, COMMANDS_TO_DISABLE), 3L);
 

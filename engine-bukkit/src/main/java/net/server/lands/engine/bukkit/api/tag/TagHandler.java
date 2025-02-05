@@ -33,7 +33,7 @@ public class TagHandler {
         String order = "tag:" + tag.getOrder() + ":" + player.getEntityId();
 
         String prefix = getAdjustedPrefix(profile.getTagPrefix(), tag);
-        String suffix = !profile.isUsingFake() ? (profile.hasClan() && profile.getToggle().isClanTagEnabled() ? " " + profile.getClan().getTagDisplay() : "") : "";
+        String suffix = !profile.isUsingFake() ? (profile.hasClan() && profile.getToggle().isClanTagEnabled() ? " " + profile.getClanTagDisplay() : "") : "";
 
         // Limpar equipes antigas do jogador
         for (Team old : player.getScoreboard().getTeams()) {
@@ -73,14 +73,14 @@ public class TagHandler {
 
         // Verifica a própria tag de clã do viewer
         String viewerClanTag = !viewerProfile.isUsingFake() ? (viewerProfile.hasClan() && viewerProfile.getToggle().isClanTagEnabled()
-                ? " " + viewerProfile.getClan().getTagDisplay()
+                ? " " + viewerProfile.getClanTagDisplay()
                 : "") : "";
 
         // Verifica a tag de clã do player
         Profile playerProfile = Engine.getProfileController().of(player.getUniqueId());
 
         String playerClanTag = playerProfile != null && !playerProfile.isUsingFake() ? (playerProfile.hasClan() && playerProfile.getToggle().isClanTagEnabled()
-                ? " " + playerProfile.getClan().getTagDisplay()
+                ? " " + playerProfile.getClanTagDisplay()
                 : "") : "";
 
         // Gerar ordem para o time específico do visualizador

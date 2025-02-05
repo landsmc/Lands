@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 @Setter
 public class GroupData {
 
-    private Set<Group> groups = new CopyOnWriteArraySet<>(Collections.singletonList(
+    private Set<Group> groups = new LinkedHashSet<>(Collections.singletonList(
             Group.builder().id(GroupType.DEFAULT.name()).build()
     )); // Grupo "DEFAULT" adicionado como padrão
 
