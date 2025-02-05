@@ -155,8 +155,6 @@ public class ProfileListener implements Listener {
 
                 profile.proxyEvaluation(connection);
 
-                data.cancelExpiration(profile);
-
                 controller.save(profile);
 
                 Engine.getLogger().info("[Profile] O perfil de " + name + " foi cadastrado. (Tempo médio: " + formatInstant(start) + ")");

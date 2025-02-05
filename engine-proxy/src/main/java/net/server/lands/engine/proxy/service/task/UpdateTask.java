@@ -27,7 +27,7 @@ public class UpdateTask implements Runnable {
 
     @Override
     public void run() {
-        CompletableFuture.runAsync(() -> new UpdateEvent().call());
+        new UpdateEvent().call();
 
         // Mensagens automáticas
         time--;

@@ -156,6 +156,19 @@ public class RedisDatabase implements DatabaseService {
         }
     }
 
+    public void update(String key, Object object, int expireSeconds) {
+        try (Jedis jedis = pool.getResource()) {
+            if (!jedis.exists(key)) return;
+
+            Map<String, String> fields = JsonUtil.objectToMap(object);
+
+            fields.values().removeIf(Objects::isNull);
+
+            jedis.hmset(key, fields);
+            jedis.expire(key, expireSeconds);
+        }
+    }
+
     public void flush() {
         try (Jedis jedis = pool.getResource()) {
             jedis.flushAll();

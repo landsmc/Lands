@@ -1,6 +1,8 @@
 package net.server.lands.hub.listener;
 
 import net.server.lands.engine.bukkit.api.menu.item.Item;
+import net.server.lands.engine.bukkit.event.list.profile.objects.ProfileGroupChangeEvent;
+import net.server.lands.engine.profile.metadata.group.Group;
 import net.server.lands.hub.user.User;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -11,6 +13,16 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 
 public class ServerListener implements Listener {
+
+    @EventHandler
+    public void onProfileGroupChange(ProfileGroupChangeEvent event) {
+        User user = (User) User.of(event.getProfile().getId());
+
+        Group group = event.getGroup();
+
+        if (user != null && event.isRefresh())
+            user.getSidebar().updateRow("rank", "Rank: " + group.getColoredName());
+    }
 
     @EventHandler
     public void onPlayersVisibility(PlayerInteractEvent event) {

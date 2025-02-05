@@ -34,8 +34,13 @@ public class Medal {
         return Medal.builder()
                 .name("Nenhuma")
                 .symbol("")
-                .color(ChatColor.WHITE)
+                .color(ChatColor.GRAY)
+                .free(true)
                 .build();
+    }
+
+    public boolean isNone() {
+        return name.equalsIgnoreCase(none().getName());
     }
 
     public String id() {
@@ -45,7 +50,9 @@ public class Medal {
     public boolean has(Profile profile) {
         if (isFree()) return true;
 
-        return profile.hasGroup(group) || profile.hasPermission(getPermission());
+        if (!profile.hasPermission(getPermission()) && !profile.hasGroup(GroupType.ADMIN)) return false;
+
+        return profile.hasGroup(group);
     }
 
     public PacketBuilder getPacket() {
@@ -65,7 +72,7 @@ public class Medal {
     }
 
     public String getColoredSymbol() {
-        return color + symbol;
+        return color + (symbol == null || symbol.isEmpty() ? name : symbol);
     }
 
     public String getFullName() {

@@ -113,7 +113,7 @@ public class TagCommand implements CommandInheritor {
 
         component.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, TextComponent.fromLegacyText(
                 "§7Prévia:"
-                        + "\n§8" + Constant.ARROW_SYMBOL + " " + tag.getPrefix() + profile.getNickname()
+                        + "\n§8* " + tag.getPrefix() + profile.getNickname()
                         + "\n\n" + (profile.isUsingTag(tag) ? "§cSelecionada." : "§eClique para usar!")
         )));
 

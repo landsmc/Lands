@@ -58,6 +58,10 @@ public abstract class CommandContext {
     }
 
     public Profile getProfile(String name) {
-        return Engine.getProfileData().of(name);
+        return getProfile(name, false);
+    }
+
+    public Profile getProfile(String name, boolean cache) {
+        return Engine.getProfileData().of(name, cache);
     }
 }

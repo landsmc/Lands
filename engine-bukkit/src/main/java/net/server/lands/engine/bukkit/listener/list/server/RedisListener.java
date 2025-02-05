@@ -1,6 +1,5 @@
 package net.server.lands.engine.bukkit.listener.list.server;
 
-import com.google.gson.JsonObject;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanInfoMessage;
@@ -48,7 +47,9 @@ public class RedisListener implements Listener {
 
                 if (profile == null) return;
 
-                new ProfileGroupChangeEvent(profile, message.getChange(), message.getGroup()).call();
+                Engine.getLogger().info("Mensagem recebida no bukkit, chamando evento");
+
+                new ProfileGroupChangeEvent(profile, message.getChange(), message.getGroup(), message.isRefresh()).call();
                 break;
             }
 

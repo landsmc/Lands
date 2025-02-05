@@ -22,6 +22,17 @@ public class GroupData {
 
     private long updatedAt = System.currentTimeMillis();
 
+    public static GroupData copy(GroupData data) {
+        GroupData newData = new GroupData();
+
+        newData.getGroups().clear();
+        newData.getGroups().addAll(data.getGroups());
+
+        newData.setUpdatedAt(data.getUpdatedAt());
+
+        return newData;
+    }
+
     public Group getGroup() {
         return groups.stream()
                 .max(Comparator.comparingInt(group -> group.getType().ordinal()))

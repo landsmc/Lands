@@ -49,7 +49,7 @@ public class ProfileData implements EntityTemplate<Profile> {
         if (element == null) {
             collection.insertOne(Document.parse(Engine.getGson().toJson(profile)));
 
-            redis.save(PROFILE_REDIS_KEY + profile.getId(), profile);
+            redis.save(PROFILE_REDIS_KEY + profile.getId(), profile, 60 * 5);
             controller.save(profile);
         } else
             profile = Engine.getGson().fromJson(Engine.getGson().toJson(element), Profile.class);
@@ -71,7 +71,7 @@ public class ProfileData implements EntityTemplate<Profile> {
             JsonObject tree = JsonUtil.jsonTree(profile);
 
             // Salvar no Redis
-            redis.update(PROFILE_REDIS_KEY + profile.getId(), profile);
+            redis.update(PROFILE_REDIS_KEY + profile.getId(), profile, 60 * 5);
 
             // Armazenar backup para atualizar o MongoDB posteriormente após 1 minuto
             redis.saveDefault(Constant.REDIS_PROFILE_BACKUP_KEY + profile.getId(), profile.getId(), 60);
@@ -93,7 +93,12 @@ public class ProfileData implements EntityTemplate<Profile> {
                 if (element != null) {
                     profile = Engine.getGson().fromJson(Engine.getGson().toJson(element), Profile.class);
 
-                    redis.save(PROFILE_REDIS_KEY + id, profile);
+                    redis.save(PROFILE_REDIS_KEY + id, profile, 60 * 5);
+                }
+
+                if (profile == null) {
+                    Engine.getLogger().info("[ProfileData] A conta de " + id + " não foi encontrada.");
+                    return;
                 }
             }
 
@@ -109,6 +114,9 @@ public class ProfileData implements EntityTemplate<Profile> {
                     Filters.eq("id", id.toString()),
                     new Document("$set", update)
             );
+
+            if (Engine.getService().isOnlinePlayer(profile.getId()))
+                controller.save(profile);
 
             redis.delete(Constant.REDIS_PROFILE_BACKUP_KEY + id);
         } catch (Exception e) {
@@ -161,7 +169,7 @@ public class ProfileData implements EntityTemplate<Profile> {
                     if (profile != null && save) {
                         controller.save(profile);
 
-                        redis.save(PROFILE_REDIS_KEY + id, profile);
+                        redis.save(PROFILE_REDIS_KEY + id, profile, 60 * 5);
                     }
 
                 }
@@ -181,6 +189,29 @@ public class ProfileData implements EntityTemplate<Profile> {
             if (element != null)
                 profile = Engine.getGson().fromJson(Engine.getGson().toJson(element), Profile.class);
         }
+
+        return profile;
+    }
+
+    public Profile of(String name, boolean cache) {
+        Profile profile = controller.of(name);
+
+        if (profile == null) {
+            profile = listAllOfRedis().stream()
+                    .filter(search -> search.getNickname().equalsIgnoreCase(name))
+                    .findFirst()
+                    .orElse(null);
+
+            if (profile == null) {
+                Document element = collection.find(Filters.regex("name", Validator.caseInsensitive(name))).first();
+
+                if (element != null)
+                    profile = Engine.getGson().fromJson(Engine.getGson().toJson(element), Profile.class);
+            }
+        }
+
+        if (profile != null && cache)
+            redis.save(PROFILE_REDIS_KEY + profile.getId(), profile, 60 * 5);
 
         return profile;
     }

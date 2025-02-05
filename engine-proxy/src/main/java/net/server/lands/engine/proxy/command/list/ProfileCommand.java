@@ -27,6 +27,7 @@ import net.server.lands.engine.util.list.TimeUtil;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public class ProfileCommand implements CommandInheritor {
@@ -63,7 +64,7 @@ public class ProfileCommand implements CommandInheritor {
             return;
         }
 
-        Profile profile = context.getProfile(args[0]);
+        Profile profile = context.getProfile(args[0], true);
 
         if (profile == null) {
             sender.send(TARGET_NOT_FOUND);
@@ -457,6 +458,11 @@ public class ProfileCommand implements CommandInheritor {
                                 .filter(tag -> profile.hasPermission(tag.getPermission()))
                                 .collect(Collectors.toList());
 
+                        if (tagList.isEmpty()) {
+                            sender.send("§cNenhuma tag foi adquirida até o momento.");
+                            return;
+                        }
+
                         StringBuilder builder = new StringBuilder("§aTags adquiridas: ");
 
                         int index = 1;
@@ -542,6 +548,11 @@ public class ProfileCommand implements CommandInheritor {
 
                     case "list": {
                         List<ClanTagBuilder> tagList = profile.getClanTags();
+
+                        if (tagList.isEmpty()) {
+                            sender.send("§cNenhuma clã tag foi adquirida até o momento.");
+                            return;
+                        }
 
                         StringBuilder builder = new StringBuilder("§aClã tags adquiridas: ");
 
@@ -631,7 +642,12 @@ public class ProfileCommand implements CommandInheritor {
                     }
 
                     case "list": {
-                        List<Medal> medals = profile.getMedals();
+                        Set<Medal> medals = profile.getMedals();
+
+                        if (medals.isEmpty()) {
+                            sender.send("§cNenhuma medalha foi adquirida até o momento.");
+                            return;
+                        }
 
                         StringBuilder builder = new StringBuilder("§aMedalhas adquiridas: ");
 

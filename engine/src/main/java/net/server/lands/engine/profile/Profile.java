@@ -192,7 +192,9 @@ public class Profile {
     public void setGroup(Group group) {
         if (hasOnlyGroup(group.getType())) return;
 
-        GroupData data = getGroupData();
+        Group mainGroup = getGroup();
+
+        GroupData data = GroupData.copy(getGroupData());
 
         data.addGroup(group);
         data.setUpdatedAt(System.currentTimeMillis());
@@ -200,21 +202,51 @@ public class Profile {
         metadata.setGroupData(data);
         updateMetadata(metadata);
 
-        new ProfileGroupChangeMessage(this, ProfileGroupChangeMessage.ChangeType.ASSIGNMENT, group).submit();
+        ProfileGroupChangeMessage message = new ProfileGroupChangeMessage(this, ProfileGroupChangeMessage.ChangeType.ASSIGNMENT, mainGroup, group,
+                group.getType().ordinal() > mainGroup.getType().ordinal());
+
+        if (message.isRefresh()) {
+            TagBuilder tag = TagCacheLoader.from(builder -> builder.getGroup().equals(group.getType()));
+
+            if (tag != null) {
+                setTag(tag);
+
+                Engine.getLogger().info("Alterando tag para " + tag.getName());
+            }
+        }
+
+        message.submit();
     }
 
     public void removeGroup(String id) {
         if (!isPresentGroup(id)) return;
 
-        GroupData data = getGroupData();
+        Group mainGroup = getGroup();
+
+        GroupData data = GroupData.copy(getGroupData());
 
         data.removeGroup(id);
         data.setUpdatedAt(System.currentTimeMillis());
 
         metadata.setGroupData(data);
+
+        ProfileGroupChangeMessage message = new ProfileGroupChangeMessage(this, ProfileGroupChangeMessage.ChangeType.REMOVAL, mainGroup, null,
+                id.equalsIgnoreCase(mainGroup.getId()));
+
+        // Se estiver removendo o maior grupo, buscar a tag do novo
+        if (message.isRefresh()) {
+            TagBuilder tag = getMainTag();
+
+            if (tag != null) {
+                getTagData().change(tag);
+
+                Engine.getLogger().info("Alterando tag para " + tag.getName());
+            }
+        }
+
         updateMetadata(metadata);
 
-        new ProfileGroupChangeMessage(this, ProfileGroupChangeMessage.ChangeType.REMOVAL, null).submit();
+        message.submit();
     }
 
     // Topic: Packet
@@ -276,7 +308,9 @@ public class Profile {
     }
 
     public List<String> getPermissionsKeys() {
-        List<String> keys = new ArrayList<>(getGroup().getType().getPermissions());
+        List<String> keys = new ArrayList<>();
+
+        getGroups().forEach(group -> keys.addAll(group.getPermissions()));
 
         keys.addAll(getPermissions().stream().map(Permission::getKey).collect(Collectors.toSet()));
 
@@ -386,11 +420,15 @@ public class Profile {
         return MedalCacheLoader.fromName(getMedalData().getLastId());
     }
 
-    public List<Medal> getMedals() {
+    public Set<Medal> getMedals() {
         return MedalCacheLoader.getMedalList()
                 .stream()
                 .filter(medal -> medal.has(this))
-                .collect(Collectors.toList());
+                .collect(Collectors.toCollection(LinkedHashSet::new));
+    }
+
+    public boolean isUsingMedal(Medal medal) {
+        return getMedal().getName().equalsIgnoreCase(medal.getName());
     }
 
     public boolean hasMedal(Medal medal) {

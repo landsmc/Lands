@@ -6,10 +6,12 @@ import net.md_5.bungee.event.EventHandler;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.proxy.event.list.update.UpdateEvent;
 
+import java.util.concurrent.CompletableFuture;
+
 public class UpdateListener implements Listener {
 
     @EventHandler
     public void onUpdate(UpdateEvent event) {
-        Engine.getServerData().updatePlayerList(ProxyServer.getInstance().getOnlineCount());
+        CompletableFuture.runAsync(() -> Engine.getServerData().updatePlayerList(ProxyServer.getInstance().getOnlineCount()));
     }
 }
