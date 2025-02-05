@@ -20,9 +20,7 @@ public enum Tag {
     PRO(TagBuilder.vip("Pro", "§6§lPRO §r§6", "K", GroupType.PRO, ChatColor.GOLD, new ArrayList<>(), -1)),
     LANDS(TagBuilder.vip("Lands", "§d§lLANDS §r§d", "J", GroupType.LANDS, ChatColor.LIGHT_PURPLE, new ArrayList<>(), -1)),
     AURA(TagBuilder.vip("Aura", "§5§lAURA §r§5", "I", GroupType.AURA, ChatColor.DARK_PURPLE, new ArrayList<>(), -1)),
-
-    /* Special Tags */
-    CREATOR(TagBuilder.exclusive("Creator", "§b§lCREATOR §r§b", "H", GroupType.CREATOR, ChatColor.AQUA, new ArrayList<>())),
+    CREATOR(TagBuilder.vip("Creator", "§b§lCREATOR §r§b", "H", GroupType.CREATOR, ChatColor.AQUA, new ArrayList<>(), -1)),
 
     /* Staff Tags */
     CREATOR_PLUS(TagBuilder.staff("Creator+", "§3§lCREATOR§3+ ", "G", GroupType.CREATOR_PLUS, ChatColor.DARK_AQUA, new ArrayList<>())),

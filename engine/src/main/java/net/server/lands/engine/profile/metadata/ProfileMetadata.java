@@ -7,6 +7,7 @@ import net.server.lands.engine.api.clan.metadata.tag.ClanTag;
 import net.server.lands.engine.profile.metadata.clan.ClanInfo;
 import net.server.lands.engine.profile.metadata.fake.Fake;
 import net.server.lands.engine.profile.metadata.group.data.GroupData;
+import net.server.lands.engine.profile.metadata.medal.MedalData;
 import net.server.lands.engine.profile.metadata.permission.Permission;
 import net.server.lands.engine.profile.metadata.route.Route;
 import net.server.lands.engine.profile.metadata.skin.SkinData;
@@ -30,6 +31,7 @@ public class ProfileMetadata {
     private SkinData skinData = new SkinData();
 
     private TagData tagData = new TagData();
+    private MedalData medalData = new MedalData();
 
     private ClanInfo clanInfo = new ClanInfo();
 

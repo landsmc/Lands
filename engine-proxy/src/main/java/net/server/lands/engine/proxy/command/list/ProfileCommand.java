@@ -1,7 +1,12 @@
 package net.server.lands.engine.proxy.command.list;
 
 import net.md_5.bungee.api.ProxyServer;
+import net.server.lands.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
+import net.server.lands.engine.api.clan.metadata.tag.cache.ClanTagCacheLoader;
+import net.server.lands.engine.api.clan.metadata.tag.enums.ClanTagCategory;
 import net.server.lands.engine.api.geography.builder.GeographyBuilder;
+import net.server.lands.engine.api.medal.Medal;
+import net.server.lands.engine.api.medal.cache.MedalCacheLoader;
 import net.server.lands.engine.api.packet.PacketBuilder;
 import net.server.lands.engine.api.packet.cache.PacketCacheLoader;
 import net.server.lands.engine.command.CommandInheritor;
@@ -13,16 +18,20 @@ import net.server.lands.engine.profile.metadata.assignment.Assignment;
 import net.server.lands.engine.profile.metadata.group.Group;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.profile.metadata.permission.Permission;
+import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
+import net.server.lands.engine.profile.metadata.tag.builder.enums.TagCategory;
+import net.server.lands.engine.profile.metadata.tag.cache.TagCacheLoader;
 import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
 import net.server.lands.engine.util.list.DateUtil;
 import net.server.lands.engine.util.list.TimeUtil;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class ProfileCommand implements CommandInheritor {
 
-    protected final List<String> subCommandList = Arrays.asList("group", "permission", "packet");
+    protected final List<String> subCommandList = Arrays.asList("group", "permission", "packet", "tag", "clantag", "medal");
 
     @Completer(name = "account", subCommands = {"acc", "profile", "perfil"})
     public List<String> completer(ProxyCommandContext context) {
@@ -187,19 +196,99 @@ public class ProfileCommand implements CommandInheritor {
                 break;
             }
 
+            case "permission": {
+                if (args.length == 2) {
+                    sender.send("§cUso do /" + label + " permission:",
+                            "§c* /" + label + " (jogador) permission add (chave) [tempo]",
+                            "§c* /" + label + " (jogador) permission remove (chave)",
+                            "§c* /" + label + " (jogador) permission list");
+                    return;
+                }
+
+                switch (args[2].toLowerCase()) {
+                    case "add": {
+                        if (args.length == 3) {
+                            sender.send("§cUso: /" + label + " (jogador) permission add (chave) [tempo]");
+                            return;
+                        }
+
+                        String key = args[3];
+
+                        if (profile.hasPermission(key)) {
+                            sender.send("§cO jogador " + profile.getNickname() + " já tem a permissão \"" + key + "\"!");
+                            return;
+                        }
+
+                        long expiresAt = -1L;
+                        if (args.length >= 5)
+                            expiresAt = TimeUtil.getTime(args[4]);
+
+                        profile.setPermission(new Permission(key.toLowerCase(), sender.getId(), expiresAt));
+
+                        sender.send("§aA permissão \"" + key.toLowerCase() + "\" foi adicionada na conta de " + profile.getNickname() + "!");
+                        break;
+                    }
+
+                    case "remove": {
+                        if (args.length == 3) {
+                            sender.send("§cUso: /" + label + " (jogador) permission remove (chave).");
+                            return;
+                        }
+
+                        String key = args[3];
+
+                        if (!profile.hasPermission(key)) {
+                            sender.send("§cO jogador " + profile.getNickname() + " não possui a permissão \"" + key + "\".");
+                            return;
+                        }
+
+                        profile.removePermission(key);
+
+                        sender.send("§eA permissão \"§b" + key + "§e\" foi removida da conta de " + profile.getNickname() + "!");
+                        break;
+                    }
+
+                    case "list": {
+                        List<String> keys = profile.getPermissionsKeys();
+
+                        if (keys.isEmpty()) {
+                            sender.send("§cNão há permissões disponíveis.");
+                            return;
+                        }
+
+                        StringBuilder builder = new StringBuilder("§aPermissões (" + keys.size() + "): ");
+
+                        int index = 1;
+                        boolean end = false;
+                        for (String key : keys) {
+                            if (index >= keys.size())
+                                end = true;
+
+                            builder.append("§f").append(key).append(end ? "." : ", ");
+
+                            index++;
+                        }
+
+                        sender.send(builder.toString());
+                        break;
+                    }
+                }
+                break;
+            }
+
             case "packet": {
                 if (args.length == 2) {
                     sender.send("§cUso do /" + label + " packet:",
-                            "§c* /" + label + " (jogador) packet set (nome/id)",
+                            "§c* /" + label + " (jogador) packet add (nome/id)",
                             "§c* /" + label + " (jogador) packet remove (nome/id)",
                             "§c* /" + label + " (jogador) packet list");
                     return;
                 }
 
                 switch (args[2].toLowerCase()) {
-                    case "set": {
+                    case "add": {
                         if (args.length == 3) {
-                            sender.send("§cUso: /" + label + " (jogador) packet set (nome/id).");
+                            sender.send("§cUso: /" + label + " (jogador) packet add (nome/id).");
                             return;
                         }
 
@@ -296,26 +385,31 @@ public class ProfileCommand implements CommandInheritor {
                 break;
             }
 
-            case "permission": {
+            case "tag": {
                 if (args.length == 2) {
-                    sender.send("§cUso do /" + label + " permission:",
-                            "§c* /" + label + " (jogador) permission add (chave) [tempo]",
-                            "§c* /" + label + " (jogador) permission remove (chave)",
-                            "§c* /" + label + " (jogador) permission list");
+                    sender.send("§cUso do /" + label + " tag:",
+                            "§c* /" + label + " (jogador) tag add (nome) [tempo]",
+                            "§c* /" + label + " (jogador) tag remove (nome)",
+                            "§c* /" + label + " (jogador) tag list");
                     return;
                 }
 
                 switch (args[2].toLowerCase()) {
                     case "add": {
                         if (args.length == 3) {
-                            sender.send("§cUso: /" + label + " (jogador) permission add (chave) [tempo]");
+                            sender.send("§cUso: /" + label + " (jogador) tag add (nome) [tempo].");
                             return;
                         }
 
-                        String key = args[3];
+                        TagBuilder tag = TagCacheLoader.from(args[3]);
 
-                        if (profile.hasPermission(key)) {
-                            sender.send("§cO jogador " + profile.getNickname() + " já tem a permissão \"" + key + "\"!");
+                        if (tag == null || !tag.isCategory(TagCategory.EXCLUSIVE)) {
+                            sender.send("§cA tag solicitada não foi encontrada ou não é exclusiva.");
+                            return;
+                        }
+
+                        if (tag.has(profile)) {
+                            sender.send("§cO jogador " + profile.getNickname() + " já possui a tag " + tag.getColoredName() + "§c.");
                             return;
                         }
 
@@ -323,48 +417,231 @@ public class ProfileCommand implements CommandInheritor {
                         if (args.length >= 5)
                             expiresAt = TimeUtil.getTime(args[4]);
 
-                        profile.setPermission(new Permission(key.toLowerCase(), sender.getId(), expiresAt));
+                        profile.setPermission(new Permission(tag.getPermission(), sender.getId(), expiresAt));
 
-                        sender.send("§aA permissão \"" + key.toLowerCase() + "\" foi adicionada na conta de " + profile.getNickname() + "!");
+                        sender.send("§aVocê atribuiu a tag " + tag.getColoredName() + "§a na conta de " + profile.getName() + ".");
+
+                        log(sender.getName() + " atribuiu a tag " + tag.getName() + " para " + profile.getName());
                         break;
                     }
 
                     case "remove": {
                         if (args.length == 3) {
-                            sender.send("§cUso: /" + label + " (jogador) permission remove (chave).");
+                            sender.send("§cUso: /" + label + " (jogador) tag remove (nome).");
                             return;
                         }
 
-                        String key = args[3];
+                        TagBuilder tag = TagCacheLoader.from(args[3]);
 
-                        if (!profile.hasPermission(key)) {
-                            sender.send("§cO jogador " + profile.getNickname() + " não possui a permissão \"" + key + "\".");
+                        if (tag == null || !tag.isCategory(TagCategory.EXCLUSIVE)) {
+                            sender.send("§cA tag solicitada não foi encontrada ou não é exclusiva.");
                             return;
                         }
 
-                        profile.removePermission(key);
+                        if (!profile.hasPermission(tag.getPermission())) {
+                            sender.send("§cO jogador " + profile.getNickname() + " não possui a tag " + tag.getColoredName() + "§c.");
+                            return;
+                        }
 
-                        sender.send("§eA permissão \"§b" + key + "§e\" foi removida da conta de " + profile.getNickname() + "!");
+                        profile.removePermission(tag.getPermission());
+
+                        sender.send("§eA tag " + tag.getColoredName() + "§e foi removida da conta de " + profile.getName() + ".");
+
+                        log(sender.getName() + " removeu a tag " + tag.getName() + " da conta de " + profile.getName());
                         break;
                     }
 
                     case "list": {
-                        List<String> keys = profile.getPermissionsKeys();
+                        List<TagBuilder> tagList = TagCacheLoader.getBuilders()
+                                .stream()
+                                .filter(tag -> profile.hasPermission(tag.getPermission()))
+                                .collect(Collectors.toList());
 
-                        if (keys.isEmpty()) {
-                            sender.send("§cNão há permissões disponíveis.");
-                            return;
-                        }
-
-                        StringBuilder builder = new StringBuilder("§aPermissões (" + keys.size() + "): ");
+                        StringBuilder builder = new StringBuilder("§aTags adquiridas: ");
 
                         int index = 1;
                         boolean end = false;
-                        for (String key : keys) {
-                            if (index >= keys.size())
+                        for (TagBuilder tag : tagList) {
+                            if (index >= tagList.size())
                                 end = true;
 
-                            builder.append("§f").append(key).append(end ? "." : ", ");
+                            builder.append(tag.getColoredName()).append("§f").append(end ? "." : ", ");
+
+                            index++;
+                        }
+
+                        sender.send(builder.toString());
+                        break;
+                    }
+                }
+
+                break;
+            }
+
+            case "clantag": {
+                if (args.length == 2) {
+                    sender.send("§cUso do /" + label + " clantag:",
+                            "§c* /" + label + " (jogador) clantag add (nome)",
+                            "§c* /" + label + " (jogador) clantag remove (nome)",
+                            "§c* /" + label + " (jogador) clantag list");
+                    return;
+                }
+
+                switch (args[2].toLowerCase()) {
+                    case "add": {
+                        if (args.length == 3) {
+                            sender.send("§cUso: /" + label + " (jogador) clantag add (nome).");
+                            return;
+                        }
+
+                        ClanTagBuilder tag = ClanTagCacheLoader.fromName(args[3]);
+
+                        if (tag == null || tag.isCategory(ClanTagCategory.CLAN)) {
+                            sender.send("§cA tag solicitada não foi encontrada ou não é para jogadores.");
+                            return;
+                        }
+
+                        if (profile.hasClanTag(tag)) {
+                            sender.send("§cO jogador " + profile.getNickname() + " já possui a clã tag " + tag.getColoredName() + "§c.");
+                            return;
+                        }
+
+                        profile.addClanTag(tag);
+
+                        sender.send("§aVocê atribuiu a clã tag " + tag.getColoredName() + "§a na conta de " + profile.getName() + ".");
+
+                        log(sender.getName() + " atribuiu a clã tag " + tag.getName() + " para " + profile.getName());
+                        break;
+                    }
+
+                    case "remove": {
+                        if (args.length == 3) {
+                            sender.send("§cUso: /" + label + " (jogador) clantag remove (nome).");
+                            return;
+                        }
+
+                        ClanTagBuilder tag = ClanTagCacheLoader.fromName(args[3]);
+
+                        if (tag == null || tag.isCategory(ClanTagCategory.CLAN)) {
+                            sender.send("§cA tag solicitada não foi encontrada ou não é para jogadores.");
+                            return;
+                        }
+
+                        if (!profile.hasClanTag(tag)) {
+                            sender.send("§cO jogador " + profile.getNickname() + " não possui a clã tag " + tag.getColoredName() + "§c.");
+                            return;
+                        }
+
+                        profile.removeClanTag(tag);
+
+                        sender.send("§eVocê removeu a clã tag " + tag.getColoredName() + "§e da conta de " + profile.getName() + ".");
+
+                        log(sender.getName() + " removeu a clã tag " + tag.getName() + " de " + profile.getName());
+                        break;
+                    }
+
+                    case "list": {
+                        List<ClanTagBuilder> tagList = profile.getClanTags();
+
+                        StringBuilder builder = new StringBuilder("§aClã tags adquiridas: ");
+
+                        int index = 1;
+                        boolean end = false;
+                        for (ClanTagBuilder tag : tagList) {
+                            if (index >= tagList.size())
+                                end = true;
+
+                            builder.append(tag.getColoredName()).append("§f").append(end ? "." : ", ");
+
+                            index++;
+                        }
+
+                        sender.send(builder.toString());
+                        break;
+                    }
+                }
+
+                break;
+            }
+
+            case "medal": {
+                if (args.length == 2) {
+                    sender.send("§cUso do /" + label + " medal:",
+                            "§c* /" + label + " (jogador) medal add (nome) [tempo]",
+                            "§c* /" + label + " (jogador) medal remove (nome)",
+                            "§c* /" + label + " (jogador) medal list");
+                    return;
+                }
+
+                switch (args[2].toLowerCase()) {
+                    case "add": {
+                        if (args.length == 3) {
+                            sender.send("§cUso: /" + label + " (jogador) medal add (nome) [tempo].");
+                            return;
+                        }
+
+                        Medal medal = MedalCacheLoader.fromName(args[3]);
+
+                        if (medal == null) {
+                            sender.send("§cA medalha solicitada não foi encontrada.");
+                            return;
+                        }
+
+                        if (profile.hasMedal(medal)) {
+                            sender.send("§cO jogador " + profile.getName() + " já possui a medalha " + medal.getColoredName() + "§c.");
+                            return;
+                        }
+
+                        long expiresAt = -1L;
+                        if (args.length >= 5)
+                            expiresAt = TimeUtil.getTime(args[4]);
+
+                        profile.setPermission(new Permission(medal.getPermission(), sender.getId(), expiresAt));
+
+                        sender.send("§aVocê atribuíu a medalha " + medal.getColoredName() + "§a na conta de " + profile.getName());
+
+                        log(sender.getName() + " atribuiu a medalha " + medal.getName() + " na conta de " + profile.getName());
+                        break;
+                    }
+
+                    case "remove": {
+                        if (args.length == 3) {
+                            sender.send("§cUso: /" + label + " (jogador) medal remove (nome).");
+                            return;
+                        }
+
+                        Medal medal = MedalCacheLoader.fromName(args[3]);
+
+                        if (medal == null) {
+                            sender.send("§cA medalha solicitada não foi encontrada.");
+                            return;
+                        }
+
+                        if (!profile.hasPermission(medal.getPermission())) {
+                            sender.send("§cO jogador " + profile.getName() + " não possui a medalha " + medal.getColoredName() + "§c.");
+                            return;
+                        }
+
+                        profile.removePermission(medal.getPermission());
+
+                        sender.send("§aVocê removeu a medalha " + medal.getColoredName() + "§a da conta de " + profile.getName());
+
+                        log(sender.getName() + " removeu a medalha " + medal.getName() + " da conta de " + profile.getName());
+                        break;
+                    }
+
+                    case "list": {
+                        List<Medal> medals = profile.getMedals();
+
+                        StringBuilder builder = new StringBuilder("§aMedalhas adquiridas: ");
+
+                        int index = 1;
+                        boolean end = false;
+                        for (Medal medal : medals) {
+                            if (index >= medals.size())
+                                end = true;
+
+                            builder.append(medal.getColoredName()).append("§f").append(end ? "." : ", ");
 
                             index++;
                         }

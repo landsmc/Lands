@@ -38,6 +38,10 @@ public class Medal {
                 .build();
     }
 
+    public String id() {
+        return name.toUpperCase();
+    }
+
     public boolean has(Profile profile) {
         if (isFree()) return true;
 

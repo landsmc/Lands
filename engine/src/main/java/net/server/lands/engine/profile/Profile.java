@@ -4,6 +4,8 @@ import net.server.lands.engine.api.clan.Clan;
 import net.server.lands.engine.api.clan.metadata.tag.ClanTag;
 import net.server.lands.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
 import net.server.lands.engine.api.clan.metadata.tag.cache.ClanTagCacheLoader;
+import net.server.lands.engine.api.medal.Medal;
+import net.server.lands.engine.api.medal.cache.MedalCacheLoader;
 import net.server.lands.engine.api.packet.PacketBuilder;
 import net.server.lands.engine.api.packet.cache.PacketCacheLoader;
 import net.server.lands.engine.api.punishment.Punishment;
@@ -26,6 +28,7 @@ import net.server.lands.engine.profile.metadata.fake.Fake;
 import net.server.lands.engine.profile.metadata.group.Group;
 import net.server.lands.engine.profile.metadata.group.data.GroupData;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
+import net.server.lands.engine.profile.metadata.medal.MedalData;
 import net.server.lands.engine.profile.metadata.permission.Permission;
 import net.server.lands.engine.profile.metadata.route.Route;
 import net.server.lands.engine.profile.metadata.skin.SkinData;
@@ -370,6 +373,35 @@ public class Profile {
         new ProfileTagChangeMessage(this, old, tag).submit();
     }
 
+    // Topic: Medal
+    public MedalData getMedalData() {
+        return metadata.getMedalData();
+    }
+
+    public Medal getMedal() {
+        return MedalCacheLoader.fromName(getMedalData().getId());
+    }
+
+    public Medal getLastMedal() {
+        return MedalCacheLoader.fromName(getMedalData().getLastId());
+    }
+
+    public List<Medal> getMedals() {
+        return MedalCacheLoader.getMedalList()
+                .stream()
+                .filter(medal -> medal.has(this))
+                .collect(Collectors.toList());
+    }
+
+    public boolean hasMedal(Medal medal) {
+        return medal.has(this);
+    }
+
+    public void setMedal(Medal medal) {
+        getMedalData().change(medal);
+        updateMetadata(metadata);
+    }
+
     // Topic: Route
     public Route getRoute() {
         return metadata.getRoute();
@@ -552,6 +584,20 @@ public class Profile {
     public void setClanTag(ClanTagBuilder tag) {
         getClanTag().change(tag.id());
         updateMetadata(metadata);
+    }
+
+    public void addClanTag(ClanTagBuilder tag) {
+        getClanTag().addTag(tag);
+        updateMetadata(metadata);
+    }
+
+    public void removeClanTag(ClanTagBuilder tag) {
+        getClanTag().removeTag(tag.id());
+        updateMetadata(metadata);
+    }
+
+    public boolean hasClanTag(ClanTagBuilder tag) {
+        return getClanTag().hasTag(tag);
     }
 
     public ClanTagBuilder getClanTagBuilder() {
