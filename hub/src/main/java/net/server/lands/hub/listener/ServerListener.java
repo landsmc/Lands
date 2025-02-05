@@ -1,0 +1,41 @@
+package net.server.lands.hub.listener;
+
+import net.server.lands.engine.bukkit.api.menu.item.Item;
+import net.server.lands.hub.user.User;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.ItemStack;
+
+public class ServerListener implements Listener {
+
+    @EventHandler
+    public void onPlayersVisibility(PlayerInteractEvent event) {
+        Player player = event.getPlayer();
+
+        User user = (User) User.of(player.getUniqueId());
+
+        if (event.hasItem() && event.getAction().name().contains("RIGHT")) {
+
+            ItemStack item = event.getItem();
+
+            if (item != null && item.isType(Material.INK_SACK)) {
+
+                user.setVisiblePlayers(!user.isVisiblePlayers());
+
+                if (user.isVisiblePlayers())
+                    Bukkit.getOnlinePlayers().forEach(player::showPlayer);
+                else
+                    Bukkit.getOnlinePlayers().forEach(player::hidePlayer);
+
+                player.setItemInHand(Item.of(Material.INK_SACK, user.isVisiblePlayers() ? 10 : 8,
+                        "§fJogadores: " + (user.isVisiblePlayers() ? "§aVisíveis" : "§cInvisíveis")));
+
+                player.updateInventory();
+            }
+        }
+    }
+}

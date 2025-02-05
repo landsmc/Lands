@@ -1,5 +1,6 @@
 package net.server.lands.engine.util.list;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
@@ -27,6 +28,10 @@ public class JsonUtil {
 
     public static boolean getAsBoolean(JsonObject data, String key) {
         return data.has(key) && data.get(key).getAsBoolean();
+    }
+
+    public static JsonArray getAsArray(JsonObject data, String key) {
+        return data.has(key) ? data.get(key).getAsJsonArray() : null;
     }
 
     public static Object elementToBson(JsonElement element) {

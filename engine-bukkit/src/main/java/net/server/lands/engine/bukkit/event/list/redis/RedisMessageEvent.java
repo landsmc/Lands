@@ -18,6 +18,6 @@ public class RedisMessageEvent extends EventHandler {
     }
 
     public <T extends RedisMessage> T getRedisMessage(Class<T> messageClass) {
-        return Engine.getGson().fromJson(getJson(), messageClass);
+        return Engine.getGson().fromJson(message, messageClass);
     }
 }

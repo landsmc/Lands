@@ -1,10 +1,13 @@
 package net.server.lands.engine.proxy.listener.list.server;
 
+import net.md_5.bungee.api.ProxyServer;
+import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Listener;
 import net.md_5.bungee.event.EventHandler;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.ProfileUpdateFieldMessage;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.proxy.event.list.profile.ProfileUpdateFieldEvent;
 import net.server.lands.engine.proxy.event.list.redis.RedisMessageEvent;
@@ -63,6 +66,23 @@ public class RedisListener implements Listener {
                     Engine.getLogger().log(Level.SEVERE, "[Redis] Erro ao realizar atualização de perfíl.", e);
                 }
 
+                break;
+            }
+
+            case Constant.REDIS_CHANNEL_PROFILE_COMMAND_PROCESS: {
+                // Chamando quando um jogador tenta executar um comando
+
+                ProfileCommandProcessMessage message = event.getRedisMessage(ProfileCommandProcessMessage.class);
+
+                if (message == null || !message.isServer(ProfileCommandProcessMessage.CommandServerType.PROXY)) return;
+
+                ProxiedPlayer player = ProxyServer.getInstance().getPlayer(message.getSender());
+
+                if (player == null) return;
+
+                String command = message.getCommand().replace("/", "");
+
+                ProxyServer.getInstance().getPluginManager().dispatchCommand(player, command);
                 break;
             }
         }

@@ -21,7 +21,12 @@ public class Validator {
     }
 
     public static Pattern caseInsensitive(String content) {
-        return Pattern.compile("^" + content + "$", Pattern.CASE_INSENSITIVE);
+        if (content == null || content.isEmpty()) {
+            return Pattern.compile(".*", Pattern.CASE_INSENSITIVE); // Evita erro e permite qualquer string
+        }
+        // Escapa caracteres especiais do regex
+        String escapedContent = Pattern.quote(content);
+        return Pattern.compile("^" + escapedContent + "$", Pattern.CASE_INSENSITIVE);
     }
 
     public static UUID parseUUID(String id) {

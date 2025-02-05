@@ -2,7 +2,13 @@
   {
     "name": "Torneio",
     "color": "GOLD",
-    "free": false,
     "createdAt": "01/02/2025"
+  },
+  {
+    "name": "Aura",
+    "color": "DARK_PURPLE",
+    "category": "PLAYER",
+    "packet": "gfhd6",
+    "createdAt": "05/02/2025"
   }
 ]

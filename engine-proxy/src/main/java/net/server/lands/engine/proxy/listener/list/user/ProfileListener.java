@@ -185,6 +185,9 @@ public class ProfileListener implements Listener {
 
         profile.setOnline(true);
 
+        player.setTabHeader(TextComponent.fromLegacyText(Constant.SERVER_TAB_HEADER),
+                TextComponent.fromLegacyText(Constant.SERVER_TAB_FOOTER));
+
         Engine.getLogger().info(player.getName() + " entrou.");
     }
 

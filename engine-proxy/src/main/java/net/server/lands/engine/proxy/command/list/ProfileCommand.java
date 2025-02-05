@@ -1,6 +1,9 @@
 package net.server.lands.engine.proxy.command.list;
 
+import net.md_5.bungee.api.ProxyServer;
 import net.server.lands.engine.api.geography.builder.GeographyBuilder;
+import net.server.lands.engine.api.packet.PacketBuilder;
+import net.server.lands.engine.api.packet.cache.PacketCacheLoader;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.CommandSender;
 import net.server.lands.engine.command.annotation.Command;
@@ -19,7 +22,7 @@ import java.util.List;
 
 public class ProfileCommand implements CommandInheritor {
 
-    protected final List<String> subCommandList = Arrays.asList("group", "permission");
+    protected final List<String> subCommandList = Arrays.asList("group", "permission", "packet");
 
     @Completer(name = "account", subCommands = {"acc", "profile", "perfil"})
     public List<String> completer(ProxyCommandContext context) {
@@ -129,7 +132,7 @@ public class ProfileCommand implements CommandInheritor {
 
                         profile.setGroup(group);
 
-                        sender.send("§aO grupo " + group.getName() + " foi atribuído na conta de " + profile.getNickname() + "!");
+                        sender.send("§aO grupo " + group.getName() + " foi atribuído na conta de " + profile.getNickname() + ".");
                         break;
                     }
 
@@ -172,7 +175,7 @@ public class ProfileCommand implements CommandInheritor {
                                 "§aLista de grupos:");
 
                         profile.getGroupData().getOrderedGroups().forEach(group ->
-                                sender.send("§aGrupo: §f" + group.getName(),
+                                sender.send("§aRank: §f" + group.getName(),
                                         " §7Autor: " + group.getAuthorName(),
                                         " §7Atribuído em " + DateUtil.getSimpleDate(group.getCreatedAt()),
                                         " §7§o" + group.getAssignment().getMessage()
@@ -181,6 +184,115 @@ public class ProfileCommand implements CommandInheritor {
                         break;
                     }
                 }
+                break;
+            }
+
+            case "packet": {
+                if (args.length == 2) {
+                    sender.send("§cUso do /" + label + " packet:",
+                            "§c* /" + label + " (jogador) packet set (nome/id)",
+                            "§c* /" + label + " (jogador) packet remove (nome/id)",
+                            "§c* /" + label + " (jogador) packet list");
+                    return;
+                }
+
+                switch (args[2].toLowerCase()) {
+                    case "set": {
+                        if (args.length == 3) {
+                            sender.send("§cUso: /" + label + " (jogador) packet set (nome/id).");
+                            return;
+                        }
+
+                        PacketBuilder packet = PacketCacheLoader.fromNameOrId(args[3]);
+
+                        if (packet == null) {
+                            sender.send("§cO pacote solicitado não foi encontrado.");
+                            return;
+                        }
+
+                        if (profile.hasPacket(packet)) {
+                            sender.send("§cO jogador " + profile.getName() + " já possui o pacote " + packet.getColoredName() + "§c!");
+                            return;
+                        }
+
+                        profile.setPacket(packet);
+
+                        // Rodar os comandos de benefícios
+                        packet.getBenefits().getGiveCommands()
+                                .forEach(command -> ProxyServer.getInstance().getPluginManager().dispatchCommand(
+                                        ProxyServer.getInstance().getConsole(),
+                                        command.replace("{player}", profile.getName())));
+
+                        profile.send("§aO pacote " + packet.getColoredName() + "§a foi ativado em sua conta.");
+
+                        sender.send("§aVocê ativou o pacote " + packet.getColoredName() + "§a na conta de " + profile.getName() + ".");
+
+                        log(sender.getName() + " ativou o pacote " + packet.getName() + " na conta de " + profile.getName());
+                        break;
+                    }
+
+                    case "remove": {
+                        if (args.length == 3) {
+                            sender.send("§cUso: /" + label + " (jogador) packet remove (nome/id).");
+                            return;
+                        }
+
+                        PacketBuilder packet = PacketCacheLoader.fromNameOrId(args[3]);
+
+                        if (packet == null) {
+                            sender.send("§cO pacote solicitado não foi encontrado.");
+                            return;
+                        }
+
+                        if (!profile.hasPacket(packet)) {
+                            sender.send("§cO jogador " + profile.getName() + " não possui o pacote " + packet.getColoredName() + "§c!");
+                            return;
+                        }
+
+                        profile.removePacket(packet);
+
+                        // Rodar os comandos de benefícios
+                        packet.getBenefits().getRemoveCommands()
+                                .forEach(command -> ProxyServer.getInstance().getPluginManager().dispatchCommand(
+                                        ProxyServer.getInstance().getConsole(),
+                                        command.replace("{player}", profile.getName())));
+
+                        profile.send("§cO pacote " + packet.getColoredName() + "§c foi removido da sua conta.");
+
+                        sender.send("§eVocê removeu o pacote " + packet.getColoredName() + "§e da conta de " + profile.getName() + ".");
+
+                        log(sender.getName() + " removeu o pacote " + packet.getName() + " da conta de " + profile.getName());
+                        break;
+                    }
+
+                    case "list": {
+                        List<PacketBuilder> packets = profile.getPacketsBuilders();
+
+                        if (packets.isEmpty()) {
+                            sender.send("§cNenhum pacote foi adquirido até o momento.");
+                            return;
+                        }
+
+                        StringBuilder builder = new StringBuilder("§aPacotes adquiridos: ");
+
+                        int index = 1;
+                        boolean end = false;
+                        for (PacketBuilder packet : packets) {
+                            if (index >= packets.size())
+                                end = true;
+
+                            builder.append("§f")
+                                    .append(packet.getName()).append(" (").append(packet.id()).append(")")
+                                    .append(end ? "." : ", ");
+
+                            index++;
+                        }
+
+                        sender.send(builder.toString());
+                        break;
+                    }
+                }
+
                 break;
             }
 

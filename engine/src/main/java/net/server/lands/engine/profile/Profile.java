@@ -4,6 +4,8 @@ import net.server.lands.engine.api.clan.Clan;
 import net.server.lands.engine.api.clan.metadata.tag.ClanTag;
 import net.server.lands.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
 import net.server.lands.engine.api.clan.metadata.tag.cache.ClanTagCacheLoader;
+import net.server.lands.engine.api.packet.PacketBuilder;
+import net.server.lands.engine.api.packet.cache.PacketCacheLoader;
 import net.server.lands.engine.api.punishment.Punishment;
 import net.server.lands.engine.api.punishment.enums.PunishmentCategory;
 import lombok.Getter;
@@ -31,6 +33,7 @@ import net.server.lands.engine.profile.metadata.tag.Tag;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import net.server.lands.engine.profile.metadata.tag.cache.TagCacheLoader;
 import net.server.lands.engine.profile.metadata.tag.data.TagData;
+import net.server.lands.engine.profile.metadata.tag.prefix.TagPrefix;
 import net.server.lands.engine.profile.metadata.toggle.Toggle;
 import net.server.lands.engine.server.Server;
 import net.server.lands.engine.server.enums.ServerType;
@@ -184,7 +187,7 @@ public class Profile {
     }
 
     public void setGroup(Group group) {
-        if (hasGroup(group.getType())) return;
+        if (hasOnlyGroup(group.getType())) return;
 
         GroupData data = getGroupData();
 
@@ -211,6 +214,32 @@ public class Profile {
         new ProfileGroupChangeMessage(this, ProfileGroupChangeMessage.ChangeType.REMOVAL, null).submit();
     }
 
+    // Topic: Packet
+    public Set<String> getPackets() {
+        return metadata.getPackets();
+    }
+
+    public List<PacketBuilder> getPacketsBuilders() {
+        return PacketCacheLoader.getPacketList()
+                .stream()
+                .filter(packet -> metadata.getPackets().stream().anyMatch(name -> packet.id().equalsIgnoreCase(name)))
+                .collect(Collectors.toList());
+    }
+
+    public boolean hasPacket(PacketBuilder packet) {
+        return getPackets().stream().anyMatch(id -> id.equalsIgnoreCase(packet.id()));
+    }
+
+    public void setPacket(PacketBuilder packet) {
+        getPackets().add(packet.id());
+        updateMetadata(metadata);
+    }
+
+    public void removePacket(PacketBuilder packet) {
+        getPackets().remove(packet.id());
+        updateMetadata(metadata);
+    }
+
     // Topic: Toggle
     public Toggle getToggle() {
         return metadata.getToggle();
@@ -223,6 +252,19 @@ public class Profile {
 
     public void resetToggle() {
         updateToggle(new Toggle());
+    }
+
+    public TagPrefix getTagPrefix() {
+        return getToggle().getTagPrefix();
+    }
+
+    public void setTagPrefix(TagPrefix prefix) {
+        getToggle().setTagPrefix(prefix);
+        updateToggle(getToggle());
+    }
+
+    public boolean isUsingTagPrefix(TagPrefix prefix) {
+        return getTagPrefix().equals(prefix);
     }
 
     // Topic: Permissions

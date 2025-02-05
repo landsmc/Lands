@@ -15,6 +15,7 @@ import java.util.function.Predicate;
 import java.util.logging.Level;
 
 import static java.util.Arrays.asList;
+import static net.server.lands.engine.util.list.JsonUtil.getAsArray;
 import static net.server.lands.engine.util.list.JsonUtil.getAsString;
 
 public class TagCacheLoader {
@@ -23,7 +24,7 @@ public class TagCacheLoader {
     private static final Set<TagBuilder> builders;
 
     static {
-        builders = new HashSet<>();
+        builders = new LinkedHashSet<>();
 
         // Adicionando tags padrões
         asList(Tag.values()).forEach(tag -> addBuilder(tag.getBuilder()));
@@ -44,22 +45,24 @@ public class TagCacheLoader {
                     throw new IllegalArgumentException("O campo 'name' é obrigatório e não pode estar vazio.");
                 }
 
-                String name = json.get("name").getAsString();
-                String prefix = json.get("prefix").getAsString();
-                String order = json.has("order") ? json.get("order").getAsString() : "X";
-
-                String colorName = getAsString(json, "color");
+                String name = getAsString(json, "name"),
+                        prefix = getAsString(json, "prefix"),
+                        order = json.has("order") ? getAsString(json, "order") : "X",
+                        colorName = getAsString(json, "color");
 
                 ChatColor color = Arrays.stream(ChatColor.values())
                         .filter(c -> c.name().equalsIgnoreCase(colorName) || c.getName().equalsIgnoreCase(colorName))
                         .findFirst()
                         .orElse(ChatColor.WHITE);
 
-                long createdAt = json.has("createdAt") ? TimeUtil.convertCreatedAt(json.get("createdAt").getAsString()) : System.currentTimeMillis();
+                long createdAt = json.has("createdAt") ? TimeUtil.convertCreatedAt(getAsString(json, "createdAt")) : System.currentTimeMillis();
 
                 List<String> aliases = new ArrayList<>();
                 if (json.has("aliases")) {
-                    json.getAsJsonArray("aliases").forEach(alias -> aliases.add(alias.getAsString()));
+                    JsonArray aliasesArray = getAsArray(json, "aliases");
+
+                    if (aliasesArray != null)
+                        aliasesArray.forEach(alias -> aliases.add(alias.getAsString()));
                 }
 
                 addBuilder(TagBuilder.exclusive(name, prefix, order, color, aliases, createdAt));

@@ -25,7 +25,7 @@ public class ClanTagCacheLoader {
     private final static Set<ClanTagBuilder> cache;
 
     static {
-        cache = new HashSet<>(Collections.singletonList(ClanTagBuilder.normal()));
+        cache = new LinkedHashSet<>(Collections.singletonList(ClanTagBuilder.normal()));
 
         handle();
     }
@@ -57,6 +57,8 @@ public class ClanTagCacheLoader {
                 if (group == null)
                     group = GroupType.DEFAULT;
 
+                String packet = json.has("packet") ? getAsString(json, "packet") : "";
+
                 ClanTagCategory category = json.has("category") ? ClanTagCategory.fromName(getAsString(json, "category")) : ClanTagCategory.ALL;
 
                 if (category == null)
@@ -78,6 +80,7 @@ public class ClanTagCacheLoader {
                         .name(name)
                         .color(color)
                         .group(group)
+                        .packet(packet)
                         .category(category)
                         .lore(lore)
                         .free(free)

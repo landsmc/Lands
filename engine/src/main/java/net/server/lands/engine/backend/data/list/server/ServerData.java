@@ -8,6 +8,7 @@ import net.server.lands.engine.server.payload.ServerPayload;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
@@ -45,7 +46,7 @@ public abstract class ServerData {
     }
 
     public void update(Server server) {
-        Engine.getRedis().update(REDIS_SERVER_KEY + server.getIdentifier(), server);
+        CompletableFuture.runAsync(() -> Engine.getRedis().update(REDIS_SERVER_KEY + server.getIdentifier(), server));
     }
 
     public void updatePlayerList(int players) {

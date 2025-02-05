@@ -3,6 +3,7 @@ package net.server.lands.engine.bukkit.menu.server.clan;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.clan.Clan;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.bukkit.api.menu.item.Item;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
@@ -76,7 +77,10 @@ public class ClanMenu extends Menu {
                     close();
                     sound(MenuSound.DONE);
 
-                    getPlayer().performCommand("clan " + (isAuthor ? "apagar" : "sair"));
+                    new ProfileCommandProcessMessage(
+                            profile.getId(),
+                            "clan " + (isAuthor ? "apagar" : "sair"),
+                            ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
                 }));
 
         addCloseButton();

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "gfhd6",
+    "name": "Aura",
+    "color": "DARK_PURPLE",
+    "lore": [
+      "&7... +9999 aura"
+    ],
+    "price": 32.5,
+    "createdAt": "05/02/2025",
+    "benefits": {
+      "giveCommands": [
+        "acc {player} group add aura",
+        "acc {player} medal add aura",
+        "acc {player} title add aura",
+        "acc {player} clantag add aura"
+      ],
+      "removeCommands": [
+        "acc {player} group remove aura",
+        "acc {player} medal remove aura",
+        "acc {player} title remove aura",
+        "acc {player} clantag remove aura"
+      ]
+    }
+  }
+]

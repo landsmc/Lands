@@ -2,13 +2,16 @@ package net.server.lands.engine.profile.metadata.toggle;
 
 import lombok.Getter;
 import lombok.Setter;
+import net.server.lands.engine.profile.metadata.tag.prefix.TagPrefix;
 
 @Getter
 @Setter
 public class Toggle {
 
     /* Normal Toggles */
-    private boolean directEnabled = true;
+    private TagPrefix tagPrefix = TagPrefix.DEFAULT;
+
+    private boolean directEnabled = true, clanTagEnabled = true;
 
     /* Staff Toggles */
     private boolean commandLogsEnabled = true, staffChatEnabled = false, staffChatMessagesEnabled = true;

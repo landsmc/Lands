@@ -13,6 +13,7 @@ import net.server.lands.engine.profile.metadata.skin.SkinData;
 import net.server.lands.engine.profile.metadata.tag.data.TagData;
 import net.server.lands.engine.profile.metadata.toggle.Toggle;
 
+import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -36,6 +37,8 @@ public class ProfileMetadata {
     private Fake fake = new Fake();
 
     private final Set<Permission> permissions = new CopyOnWriteArraySet<>();
+
+    private final Set<String> packets = new LinkedHashSet<>();
 
     private final Map<String, Long> cooldown = new ConcurrentHashMap<>();
 

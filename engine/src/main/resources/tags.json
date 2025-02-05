@@ -20,5 +20,11 @@
     "prefix": "&c&lNATAL &r&c",
     "color": "RED",
     "createdAt": "25/12/2024"
+  },
+  {
+    "name": "2025",
+    "prefix": "§3§l2025 §r§3",
+    "color": "DARK_AQUA",
+    "created": "01/01/2025"
   }
 ]

@@ -4,6 +4,7 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.clan.Clan;
 import net.server.lands.engine.api.clan.metadata.user.ClanUser;
 import net.server.lands.engine.api.clan.metadata.user.role.ClanRole;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.bukkit.api.menu.item.Item;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
@@ -61,7 +62,9 @@ public class ClanUserManagerMenu extends Menu {
 
                         sound(MenuSound.DONE);
 
-                        clan.removeUser(profile);
+                        new ProfileCommandProcessMessage(manager.getId(),
+                                "clan expulsar " + user.getName(),
+                                ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
 
                         if (isReturnable())
                             getLast().handle();

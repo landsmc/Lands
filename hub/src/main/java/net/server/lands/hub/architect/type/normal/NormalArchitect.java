@@ -1,5 +1,6 @@
 package net.server.lands.hub.architect.type.normal;
 
+import net.server.lands.engine.bukkit.api.tag.TagHandler;
 import net.server.lands.hub.architect.Architect;
 import net.server.lands.hub.user.User;
 import net.server.lands.engine.Constant;
@@ -34,5 +35,6 @@ public class NormalArchitect extends Architect {
         sidebar.addWebsiteRow();
 
         sidebar.display();
+        TagHandler.updateTag(profile);
     }
 }

@@ -1,0 +1,35 @@
+package net.server.lands.engine.bukkit.menu.profile;
+
+import net.server.lands.engine.Engine;
+import net.server.lands.engine.bukkit.api.menu.Menu;
+import net.server.lands.engine.bukkit.api.menu.item.Item;
+import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.util.list.DateUtil;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+
+public class ProfileMenu extends Menu {
+
+    private final Profile profile;
+
+    public ProfileMenu(Player player) {
+        super(player, "Minha conta", 6);
+
+        this.profile = Engine.getProfileController().of(player.getUniqueId());
+    }
+
+    @Override
+    public void handle() {
+        clear();
+
+        addItem(13, Item.of(Material.SKULL_ITEM, 3, "§aSuas informações",
+                        "§7Rank: " + profile.getGroup().getColoredName(),
+                        " §7§o" + profile.getGroup().getAssignment().getMessage(),
+                        "",
+                        "§7Primeiro login: §f" + DateUtil.getSimpleDate(profile.getCreatedAt()),
+                        "§7Último login: §f" + DateUtil.getSimpleDate(profile.getLastJoin()))
+                .skullByBase64(profile.getSkin().getValue()));
+
+        display();
+    }
+}

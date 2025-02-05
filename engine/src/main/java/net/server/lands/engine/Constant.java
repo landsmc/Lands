@@ -12,19 +12,14 @@ public class Constant {
     /* Server Information */
     public static final String ARROW_SYMBOL = "»";
     public static final String STAR_SYMBOL = "✦";
-    public static final String SOURCE_DIR = System.getProperty("source_dir", "net.server.lands");
-
-    public static final String SERVER_NAME = System.getProperty("server_name", "Lands");
-    public static final String SERVER_TITLE = "§6§l" + SERVER_NAME.toUpperCase();
-    public static final String SERVER_PREFIX = SERVER_TITLE + " §7" + ARROW_SYMBOL + " §r";
 
     public static final ChatColor SERVER_COLOR = ChatColor.GOLD;
 
-    /* Server Request */
-    public static final String REQUEST_USER_AGENT = "Mozilla/5.0 (compatible; " + SERVER_NAME + "/1.0)";
+    public static final String SOURCE_DIR = System.getProperty("source_dir", "net.server.lands");
 
-    public static final int REQUEST_READ_TIMEOUT = 2000;
-    public static final int REQUEST_CONNECT_TIMEOUT = 5000;
+    public static final String SERVER_NAME = System.getProperty("server_name", "Lands");
+    public static final String SERVER_TITLE = SERVER_COLOR + "§l" + SERVER_NAME.toUpperCase();
+    public static final String SERVER_PREFIX = SERVER_TITLE + " §7" + ARROW_SYMBOL + " §r";
 
     /* Server URLs */
     public static final String SERVER_DOMAIN = System.getProperty("server_domain", SERVER_NAME.toLowerCase() + "mc.com");
@@ -32,6 +27,15 @@ public class Constant {
 
     public static final String SERVER_STORE = System.getProperty("server_store", SERVER_WEBSITE + "/loja");
     public static final String SERVER_DISCORD = System.getProperty("server_discord", "discord.gg/" + SERVER_NAME.toLowerCase());
+
+    public static final String SERVER_TAB_HEADER = "\n " + SERVER_TITLE + " \n §e" + SERVER_WEBSITE + " \n";
+    public static final String SERVER_TAB_FOOTER = "\n §6Loja: §f" + SERVER_STORE + " \n§6Discord: §f" + SERVER_DISCORD + " \n";
+
+    /* Server Request */
+    public static final String REQUEST_USER_AGENT = "Mozilla/5.0 (compatible; " + SERVER_NAME + "/1.0)";
+
+    public static final int REQUEST_READ_TIMEOUT = 2000;
+    public static final int REQUEST_CONNECT_TIMEOUT = 5000;
 
     /* APIs URLs */
     public static final String SESSION_SERVER_API_URL = "https://sessionserver.mojang.com/session/minecraft/profile/%s?unsigned=false";
@@ -59,9 +63,10 @@ public class Constant {
     public static final String REDIS_CHANNEL_PROFILE_TAG_CHANGE = "redis-profile-tag-change";
     public static final String REDIS_CHANNEL_PROFILE_CLAN_MODIFY = "redis-profile-clan-modify";
     public static final String REDIS_CHANNEL_PROFILE_CLAN_INFO = "redis-profile-clan-info";
+    public static final String REDIS_CHANNEL_PROFILE_COMMAND_PROCESS = "redis-profile-command-process";
 
     public static final String[] REDIS_CHANNELS_LIST = new String[]{
-            REDIS_CHANNEL_EXPIRATION,
+            REDIS_CHANNEL_EXPIRATION, REDIS_CHANNEL_PROFILE_COMMAND_PROCESS,
             REDIS_CHANNEL_PROFILE_FIELD_UPDATE, REDIS_CHANNEL_PROFILE_GROUP_CHANGE, REDIS_CHANNEL_PROFILE_TAG_CHANGE,
             REDIS_CHANNEL_PROFILE_CLAN_MODIFY, REDIS_CHANNEL_PROFILE_CLAN_INFO};
 

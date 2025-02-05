@@ -14,20 +14,20 @@ import java.util.List;
 @AllArgsConstructor
 public enum Tag {
 
-    DEFAULT(TagBuilder.builder().name("Membro").prefix("§7").order("Z").color(ChatColor.GRAY).category(TagCategory.NONE).build()),
+    DEFAULT(TagBuilder.builder().name("Membro").prefix("§7").order("Z").color(ChatColor.GRAY.name()).category(TagCategory.NONE).build()),
 
     /* Vip Tags */
     PRO(TagBuilder.vip("Pro", "§6§lPRO §r§6", "K", GroupType.PRO, ChatColor.GOLD, new ArrayList<>(), -1)),
-    LANDS(TagBuilder.vip("Lands", "§6§lLANDS §r§6", "J", GroupType.LANDS, ChatColor.GOLD, new ArrayList<>(), -1)),
+    LANDS(TagBuilder.vip("Lands", "§d§lLANDS §r§d", "J", GroupType.LANDS, ChatColor.LIGHT_PURPLE, new ArrayList<>(), -1)),
     AURA(TagBuilder.vip("Aura", "§5§lAURA §r§5", "I", GroupType.AURA, ChatColor.DARK_PURPLE, new ArrayList<>(), -1)),
 
     /* Special Tags */
-    DESIGNER(TagBuilder.exclusive("Designer", "§2§lDESIGNER §2", "H", GroupType.DESIGNER, ChatColor.DARK_GREEN, new ArrayList<>())),
-    CREATOR(TagBuilder.exclusive("Creator", "§b§lCREATOR §r§3", "G", GroupType.CREATOR, ChatColor.AQUA, new ArrayList<>())),
+    CREATOR(TagBuilder.exclusive("Creator", "§b§lCREATOR §r§b", "H", GroupType.CREATOR, ChatColor.AQUA, new ArrayList<>())),
 
     /* Staff Tags */
-    CREATOR_PLUS(TagBuilder.staff("Creator+", "§3§lCREATOR§3+ §3", "F", GroupType.CREATOR_PLUS, ChatColor.DARK_AQUA, new ArrayList<>())),
-    BUILDER(TagBuilder.staff("Builder", "§e§lBUILDER §r§e", "E", GroupType.BUILDER, ChatColor.YELLOW, new ArrayList<>())),
+    CREATOR_PLUS(TagBuilder.staff("Creator+", "§3§lCREATOR§3+ ", "G", GroupType.CREATOR_PLUS, ChatColor.DARK_AQUA, new ArrayList<>())),
+    STUDIO(TagBuilder.staff("Studio", "§2§lSTUDIO §2", "F", GroupType.STUDIO, ChatColor.DARK_GREEN, new ArrayList<>())),
+    BUILDER(TagBuilder.staff("Builder", "§2§lBUILDER §r§2", "E", GroupType.BUILDER, ChatColor.DARK_GREEN, new ArrayList<>())),
     TRIAL(TagBuilder.staff("Trial", "§5§lTRIAL §r§5", "D", GroupType.TRIAL, ChatColor.DARK_PURPLE, new ArrayList<>())),
     MOD(TagBuilder.staff("Mod", "§5§lMOD §r§5", "C", GroupType.MOD, ChatColor.DARK_PURPLE, new ArrayList<>())),
     MOD_PLUS(TagBuilder.staff("Mod+", "§5§lMOD§5+ §r§5", "B", GroupType.MOD_PLUS, ChatColor.DARK_PURPLE, new ArrayList<>())),

@@ -2,6 +2,8 @@ package net.server.lands.hub.architect;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import net.server.lands.engine.bukkit.api.menu.item.Item;
+import net.server.lands.engine.bukkit.menu.profile.ProfileMenu;
 import net.server.lands.hub.Hub;
 import net.server.lands.hub.user.User;
 import net.server.lands.engine.Engine;
@@ -23,6 +25,7 @@ import net.server.lands.engine.util.list.StringUtil;
 import net.server.lands.engine.util.list.WorldUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
@@ -164,6 +167,20 @@ public abstract class Architect implements Listener {
 
         inv.clear();
         inv.setArmorContents(null);
+
+        inv.setItem(0, Item.of(Material.COMPASS, "§aSelecionar modo"));
+
+        inv.setItem(1, Item.of(Material.SKULL_ITEM, 3, "§aMinha conta")
+                .skullByBase64(profile.getSkin().getValue())
+                .interact(event -> new ProfileMenu(event.getPlayer()).handle()));
+
+        inv.setItem(4, Item.of(Material.CHEST, "§aColecionáveis"));
+
+        inv.setItem(7, Item.of(Material.INK_SACK, user.isVisiblePlayers() ? 10 : 8,
+                "§fJogadores: " + (user.isVisiblePlayers() ? "§aVisíveis" : "§cInvisíveis")));
+
+        inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§aSelecionar lobby")
+                .interact(event -> {}));
     }
 
     public void handleStatsNpc(Location location) {

@@ -5,6 +5,7 @@ import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanInfoMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanModifyMessage;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.group.ProfileGroupChangeMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.tag.ProfileTagChangeMessage;
 import net.server.lands.engine.bukkit.event.list.profile.objects.ProfileClanInfoEvent;
@@ -13,6 +14,8 @@ import net.server.lands.engine.bukkit.event.list.profile.objects.ProfileGroupCha
 import net.server.lands.engine.bukkit.event.list.profile.objects.ProfileTagChangeEvent;
 import net.server.lands.engine.bukkit.event.list.redis.RedisMessageEvent;
 import net.server.lands.engine.profile.Profile;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
@@ -46,6 +49,23 @@ public class RedisListener implements Listener {
                 if (profile == null) return;
 
                 new ProfileGroupChangeEvent(profile, message.getChange(), message.getGroup()).call();
+                break;
+            }
+
+            case Constant.REDIS_CHANNEL_PROFILE_COMMAND_PROCESS: {
+                // Chamando quando um jogador tenta executar um comando
+
+                ProfileCommandProcessMessage message = event.getRedisMessage(ProfileCommandProcessMessage.class);
+
+                if (message == null || !message.isServer(ProfileCommandProcessMessage.CommandServerType.BUKKIT)) return;
+
+                Player player = Bukkit.getPlayer(message.getSender());
+
+                if (player == null) return;
+
+                String command = message.getCommand().replace("/", "");
+
+                player.performCommand(command);
                 break;
             }
 

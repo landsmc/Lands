@@ -1,6 +1,8 @@
 package net.server.lands.engine.api.clan.metadata.tag.builder;
 
 import net.server.lands.engine.api.clan.metadata.tag.enums.ClanTagCategory;
+import net.server.lands.engine.api.packet.PacketBuilder;
+import net.server.lands.engine.api.packet.cache.PacketCacheLoader;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import lombok.Builder;
@@ -24,10 +26,13 @@ public class ClanTagBuilder {
     private final ClanTagCategory category = ClanTagCategory.ALL;
 
     @Builder.Default
+    private final String packet = "";
+
+    @Builder.Default
     private final List<String> lore = new ArrayList<>();
 
     @Builder.Default
-    private final boolean free = true;
+    private final boolean free = false;
 
     @Builder.Default
     private final long createdAt = System.currentTimeMillis();
@@ -51,6 +56,14 @@ public class ClanTagBuilder {
 
     public String getPermission() {
         return "clan.tag." + name.toLowerCase();
+    }
+
+    public PacketBuilder getPacket() {
+        return PacketCacheLoader.fromNameOrId(this.packet);
+    }
+
+    public boolean hasPacket() {
+        return getPacket() != null;
     }
 
     public boolean isCategory(ClanTagCategory category) {
