@@ -14,6 +14,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class ClanUsersMenu extends Menu {
@@ -35,17 +36,22 @@ public class ClanUsersMenu extends Menu {
         if (userList.isEmpty())
             addErrorButton("§cNão há usuários...");
         else {
+            boolean isMember = clan.isUser(getPlayer().getUniqueId());
 
             buildPageItems(userList, 10, (user, slot) -> {
                 Profile profile = Engine.getProfileData().of(user.getId(), false);
 
                 if (profile == null) return;
 
-                addItem(slot, Item.of(Material.SKULL_ITEM, 3, (profile.isOnline() ? "§a" : "§c") + profile.getName(),
-                                "§7Cargo: " + user.getRole().getColoredName(),
-                                "§7Entrou em: §f" + DateUtil.getSimpleDate(user.getJoinedAt()),
-                                "",
-                                "§eClique para gerenciar.")
+                List<String> lore = new ArrayList<>(Arrays.asList(
+                        "§7Cargo: " + user.getRole().getColoredName(),
+                        "§7Entrou em: §f" + DateUtil.getSimpleDate(user.getJoinedAt()),
+                        ""));
+
+                if (isMember)
+                    lore.add("§eClique para gerenciar.");
+
+                addItem(slot, Item.of(Material.SKULL_ITEM, 3, (profile.isOnline() ? "§a" : "§c") + profile.getName(), lore)
                         .skullByBase64(profile.getSkin().getValue())
                         .click(event -> {
 

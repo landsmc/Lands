@@ -256,4 +256,8 @@ public class Clan {
         getToggle().setStyle(style);
         updateToggle(getToggle());
     }
+
+    public boolean isStyle(ClanTagStyle style) {
+        return getStyle().equals(style);
+    }
 }

@@ -1,395 +1,229 @@
-[18:56:43] [Server thread/INFO]: Starting minecraft server version 1.8.8
-[18:56:43] [Server thread/INFO]: Loading properties
-[18:56:43] [Server thread/INFO]: Default game type: SURVIVAL
-[18:56:43] [Server thread/INFO]: This server is running PandaSpigot version git-PandaSpigot-"566e766" (MC: 1.8.8) (Implementing API version 1.8.8-R0.1-SNAPSHOT) (Git: 566e766)
-[18:56:43] [Server thread/INFO]: Debug logging is enabled
-[18:56:43] [Server thread/INFO]: Spigot Timings: true - Verbose: true - Interval: 5m - Length: 60m
-[18:56:43] [Server thread/INFO]: Server Ping Player Sample Count: 12
-[18:56:43] [Server thread/INFO]: Using 4 threads for Netty based IO
-[18:56:43] [Server thread/INFO]: Data value allowed items: 
-[18:56:43] [Server thread/INFO]: Generating keypair
-[18:56:43] [Server thread/INFO]: Starting Minecraft server on *:25566
-[18:56:43] [Server thread/DEBUG]: -Dio.netty.noUnsafe: false
-[18:56:43] [Server thread/DEBUG]: Java version: 8
-[18:56:43] [Server thread/DEBUG]: sun.misc.Unsafe.theUnsafe: available
-[18:56:43] [Server thread/DEBUG]: sun.misc.Unsafe.copyMemory: available
-[18:56:43] [Server thread/DEBUG]: sun.misc.Unsafe.storeFence: available
-[18:56:43] [Server thread/DEBUG]: java.nio.Buffer.address: available
-[18:56:43] [Server thread/DEBUG]: direct buffer constructor: available
-[18:56:43] [Server thread/DEBUG]: java.nio.Bits.unaligned: available, true
-[18:56:43] [Server thread/DEBUG]: jdk.internal.misc.Unsafe.allocateUninitializedArray(int): unavailable prior to Java9
-[18:56:43] [Server thread/DEBUG]: java.nio.DirectByteBuffer.<init>(long, int): available
-[18:56:43] [Server thread/DEBUG]: sun.misc.Unsafe: available
-[18:56:43] [Server thread/DEBUG]: -Dio.netty.tmpdir: C:\Users\umgcq\AppData\Local\Temp (java.io.tmpdir)
-[18:56:43] [Server thread/DEBUG]: -Dio.netty.bitMode: 64 (sun.arch.data.model)
-[18:56:43] [Server thread/DEBUG]: Platform: Windows
-[18:56:43] [Server thread/DEBUG]: -Dio.netty.maxDirectMemory: 2852126720 bytes
-[18:56:43] [Server thread/DEBUG]: -Dio.netty.uninitializedArrayAllocationThreshold: -1
-[18:56:43] [Server thread/DEBUG]: java.nio.ByteBuffer.cleaner(): available
-[18:56:43] [Server thread/DEBUG]: -Dio.netty.noPreferDirect: false
-[18:56:43] [Server thread/INFO]: Using default channel type
-[18:56:43] [Server thread/DEBUG]: -Dio.netty.eventLoopThreads: 4
-[18:56:43] [Server thread/DEBUG]: -Dio.netty.globalEventExecutor.quietPeriodSeconds: 1
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.threadLocalMap.stringBuilder.initialSize: 1024
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.threadLocalMap.stringBuilder.maxSize: 4096
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.noKeySetOptimization: false
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.selectorAutoRebuildThreshold: 512
-[18:56:44] [Server thread/DEBUG]: org.jctools-core.MpscChunkedArrayQueue: available
-[18:56:44] [Server thread/TRACE]: instrumented a special java.util.Set into: sun.nio.ch.WindowsSelectorImpl@1b8a6aa3
-[18:56:44] [Server thread/TRACE]: instrumented a special java.util.Set into: sun.nio.ch.WindowsSelectorImpl@582e760e
-[18:56:44] [Server thread/TRACE]: instrumented a special java.util.Set into: sun.nio.ch.WindowsSelectorImpl@10b9d0da
-[18:56:44] [Server thread/TRACE]: instrumented a special java.util.Set into: sun.nio.ch.WindowsSelectorImpl@371d842a
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.processId: 15536 (auto-detected)
-[18:56:44] [Server thread/DEBUG]: -Djava.net.preferIPv4Stack: false
-[18:56:44] [Server thread/DEBUG]: -Djava.net.preferIPv6Addresses: false
-[18:56:44] [Server thread/DEBUG]: Loopback interface: lo (Software Loopback Interface 1, 127.0.0.1)
-[18:56:44] [Server thread/DEBUG]: Failed to get SOMAXCONN from sysctl and file \proc\sys\net\core\somaxconn. Default: 200
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.machineId: 94:c6:91:ff:fe:ce:9c:83 (auto-detected)
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.allocator.numHeapArenas: 8
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.allocator.numDirectArenas: 8
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.allocator.pageSize: 8192
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.allocator.maxOrder: 9
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.allocator.chunkSize: 4194304
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.allocator.smallCacheSize: 256
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.allocator.normalCacheSize: 64
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.allocator.maxCachedBufferCapacity: 32768
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.allocator.cacheTrimInterval: 8192
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.allocator.cacheTrimIntervalMillis: 0
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.allocator.useCacheForAllThreads: false
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.allocator.maxCachedByteBuffersPerChunk: 1023
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.allocator.type: pooled
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.threadLocalDirectBufferSize: 0
-[18:56:44] [Server thread/DEBUG]: -Dio.netty.maxThreadLocalCharBufferSize: 16384
-[18:56:44] [Server thread/INFO]: Set PluginClassLoader as parallel capable
-[18:56:44] [Server thread/INFO]: [hub] Loading hub v1.0.0
-[18:56:44] [Server thread/INFO]: [hub] Iniciando Bukkit...
-[18:56:44] [Server thread/INFO]: [hub] Iniciando conexão com o MongoDB...
-[18:56:44] [Server thread/DEBUG]: Connection pool created for 127.0.0.1:27017 using options maxIdleTimeMS=0, minPoolSize=0, maxPoolSize=50, maxConnecting=2, waitQueueTimeoutMS=120000
-[18:56:44] [Server thread/DEBUG]: Updating cluster description to  {type=UNKNOWN, servers=[{address=127.0.0.1:27017, type=UNKNOWN, state=CONNECTING}]
-[18:56:44] [Server thread/INFO]: MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync", "version": "5.1.0"}, "os": {"type": "Windows", "name": "Windows 10", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Oracle Corporation/1.8.0_202-b08"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=majority, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@23efa7f7, com.mongodb.Jep395RecordCodecProvider@67fbf723, com.mongodb.KotlinCodecProvider@4bffbc65]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[127.0.0.1:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=50, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=STANDARD, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
-[18:56:44] [Server thread/INFO]: [hub] Conexão com MongoDB efetuada com sucesso. (Tempo médio: 253ms)
-[18:56:44] [Server thread/INFO]: [hub] Iniciando conexão com o Redis...
-[17:56:44] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/INFO]: Monitor thread successfully connected to server with description ServerDescription{address=127.0.0.1:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=25, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=44857600}
-[17:56:44] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Connection pool ready for 127.0.0.1:27017
-[17:56:44] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=44.9 ms, state=CONNECTED}]
-[17:56:44] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:56:44] [Server thread/INFO]: [hub] Conexão com Redis efetuada com sucesso. (Tempo médio: 432ms)
-[18:56:44] [Server thread/DEBUG]: Server selection started for operation with ID 3. Selector: WritableServerSelector, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=44.9 ms, state=CONNECTED}]
-[18:56:44] [Server thread/DEBUG]: Server selection succeeded for operation with ID 3. Selected server: 127.0.0.1:27017. Selector: WritableServerSelector, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=44.9 ms, state=CONNECTED}]
-[18:56:44] [Server thread/DEBUG]: Checkout started for connection to 127.0.0.1:27017
-[18:56:44] [Server thread/DEBUG]: Connection created: address=127.0.0.1:27017, driver-generated ID=3
-[18:56:44] [Server thread/DEBUG]: Connection ready: address=127.0.0.1:27017, driver-generated ID=3, established in=2 ms
-[18:56:44] [Server thread/DEBUG]: Connection checked out: address=127.0.0.1:27017, driver-generated ID=3, duration=6 ms
-[18:56:44] [Server thread/DEBUG]: Command "createIndexes" started on database "lands_storage" using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 5 and the operation ID is 3. Command: {"createIndexes": "punishments", "indexes": [{"key": {"code": 1}, "name": "code_1"}, {"key": {"id": 1}, "name": "id_1"}], "writeConcern": {"w": "majority"}, "$db": "lands_storage", "lsid": {"id": {"$binary": {"base64": "839NYLukQT2a6560oCgQ0g==", "subType": "04"}}}}
-[18:56:44] [Server thread/DEBUG]: Command "createIndexes" succeeded on database "lands_storage" in 5.8402 ms using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 5 and the operation ID is 3. Command reply: {"numIndexesBefore": 3, "numIndexesAfter": 3, "note": "all indexes already exist", "ok": 1.0}
-[18:56:44] [Server thread/DEBUG]: Connection checked in: address=127.0.0.1:27017, driver-generated ID=3
-[18:56:44] [Server thread/DEBUG]: Server selection started for operation with ID 5. Selector: ReadPreferenceServerSelector{readPreference=primary}, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=44.9 ms, state=CONNECTED}]
-[18:56:44] [Server thread/DEBUG]: Server selection succeeded for operation with ID 5. Selected server: 127.0.0.1:27017. Selector: ReadPreferenceServerSelector{readPreference=primary}, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=44.9 ms, state=CONNECTED}]
-[18:56:44] [Server thread/DEBUG]: Checkout started for connection to 127.0.0.1:27017
-[18:56:44] [Server thread/DEBUG]: Connection checked out: address=127.0.0.1:27017, driver-generated ID=3, duration=0 ms
-[18:56:44] [Server thread/DEBUG]: Command "find" started on database "lands_storage" using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 6 and the operation ID is 5. Command: {"find": "punishments", "filter": {}, "$db": "lands_storage", "lsid": {"id": {"$binary": {"base64": "839NYLukQT2a6560oCgQ0g==", "subType": "04"}}}}
-[18:56:44] [Server thread/DEBUG]: Command "find" succeeded on database "lands_storage" in 1.096 ms using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 6 and the operation ID is 5. Command reply: {"cursor": {"firstBatch": [], "id": 0, "ns": "lands_storage.punishments"}, "ok": 1.0}
-[18:56:45] [Server thread/DEBUG]: Received batch of 0 documents with cursorId 0 from server 127.0.0.1:27017
-[18:56:45] [Server thread/DEBUG]: Connection checked in: address=127.0.0.1:27017, driver-generated ID=3
-[18:56:45] [Server thread/DEBUG]: Server selection started for operation with ID 6. Selector: WritableServerSelector, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=44.9 ms, state=CONNECTED}]
-[18:56:45] [Server thread/DEBUG]: Server selection succeeded for operation with ID 6. Selected server: 127.0.0.1:27017. Selector: WritableServerSelector, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=44.9 ms, state=CONNECTED}]
-[18:56:45] [Server thread/DEBUG]: Checkout started for connection to 127.0.0.1:27017
-[18:56:45] [Server thread/DEBUG]: Connection checked out: address=127.0.0.1:27017, driver-generated ID=3, duration=0 ms
-[18:56:45] [Server thread/DEBUG]: Command "createIndexes" started on database "lands_storage" using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 7 and the operation ID is 6. Command: {"createIndexes": "clans", "indexes": [{"key": {"id": 1}, "name": "id_1"}, {"key": {"name": 1}, "name": "name_1"}, {"key": {"tag": 1}, "name": "tag_1"}], "writeConcern": {"w": "majority"}, "$db": "lands_storage", "lsid": {"id": {"$binary": {"base64": "839NYLukQT2a6560oCgQ0g==", "subType": "04"}}}}
-[18:56:45] [Server thread/DEBUG]: Command "createIndexes" succeeded on database "lands_storage" in 1.5329 ms using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 7 and the operation ID is 6. Command reply: {"numIndexesBefore": 4, "numIndexesAfter": 4, "note": "all indexes already exist", "ok": 1.0}
-[18:56:45] [Server thread/DEBUG]: Connection checked in: address=127.0.0.1:27017, driver-generated ID=3
-[18:56:45] [Server thread/DEBUG]: Server selection started for operation with ID 7. Selector: WritableServerSelector, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=44.9 ms, state=CONNECTED}]
-[18:56:45] [Server thread/DEBUG]: Server selection succeeded for operation with ID 7. Selected server: 127.0.0.1:27017. Selector: WritableServerSelector, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=44.9 ms, state=CONNECTED}]
-[18:56:45] [Server thread/DEBUG]: Checkout started for connection to 127.0.0.1:27017
-[18:56:45] [Server thread/DEBUG]: Connection checked out: address=127.0.0.1:27017, driver-generated ID=3, duration=0 ms
-[18:56:45] [Server thread/DEBUG]: Command "createIndexes" started on database "lands_storage" using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 8 and the operation ID is 7. Command: {"createIndexes": "profile", "indexes": [{"key": {"id": 1}, "name": "id_1", "unique": true}, {"key": {"name": 1}, "name": "name_1"}, {"key": {"metadata.address": 1}, "name": "metadata.address_1"}], "writeConcern": {"w": "majority"}, "$db": "lands_storage", "lsid": {"id": {"$binary": {"base64": "839NYLukQT2a6560oCgQ0g==", "subType": "04"}}}}
-[18:56:45] [Server thread/DEBUG]: Command "createIndexes" succeeded on database "lands_storage" in 1.2772 ms using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 8 and the operation ID is 7. Command reply: {"numIndexesBefore": 4, "numIndexesAfter": 4, "note": "all indexes already exist", "ok": 1.0}
-[18:56:45] [Server thread/DEBUG]: Connection checked in: address=127.0.0.1:27017, driver-generated ID=3
-[18:56:45] [Server thread/INFO]: [hub] Iniciando Hub...
-[18:56:45] [Server thread/INFO]: [hub] Iniciando configuração...
-[18:56:45] [Server thread/INFO]: [hub] Configuração estabelecida com sucesso.
-[18:56:45] [Server thread/INFO]: [ProtocolLib] Loading ProtocolLib v5.2.0-SNAPSHOT-679
-[18:56:45] [Server thread/INFO]: [ProtocolLib] Enabling ProtocolLib v5.2.0-SNAPSHOT-679
-[18:56:45] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[18:56:45] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
-[18:56:45] [Server thread/WARN]: Whilst this makes it possible to use BungeeCord, unless access to your server is properly restricted, it also opens up the ability for hackers to connect with any username they choose.
-[18:56:45] [Server thread/WARN]: Please see http://www.spigotmc.org/wiki/firewall-guide/ for further information.
-[18:56:45] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
-[18:56:45] [Server thread/INFO]: **** Beginning UUID conversion, this may take A LONG time ****
-[18:56:45] [Server thread/INFO]: Preparing level "spawn"
-[18:56:45] [Server thread/INFO]: -------- World Settings For [spawn] --------
-[18:56:45] [Server thread/INFO]: Max TNT Explosions: 100
-[18:56:45] [Server thread/INFO]: Tile Max Tick Time: 50ms Entity max Tick Time: 50ms
-[18:56:45] [Server thread/INFO]: Arrow Despawn Rate: 1200
-[18:56:45] [Server thread/INFO]: Item Despawn Rate: 6000
-[18:56:45] [Server thread/INFO]: Item Merge Radius: 2.5
-[18:56:45] [Server thread/INFO]: Chunks to Grow per Tick: 650
-[18:56:45] [Server thread/INFO]: Clear tick list: false
-[18:56:45] [Server thread/INFO]: Experience Merge Radius: 3.0
-[18:56:45] [Server thread/INFO]: Zombie Aggressive Towards Villager: true
-[18:56:45] [Server thread/INFO]: Allow Zombie Pigmen to spawn from portal blocks: true
-[18:56:45] [Server thread/INFO]: View Distance: 10
-[18:56:45] [Server thread/INFO]: Sending up to 10 chunks per packet
-[18:56:45] [Server thread/INFO]: Entity Activation Range: An 32 / Mo 32 / Mi 16
-[18:56:45] [Server thread/INFO]: Entity Tracking Range: Pl 48 / An 48 / Mo 48 / Mi 32 / Other 64
-[18:56:45] [Server thread/INFO]: Hopper Transfer: 8 Hopper Check: 8 Hopper Amount: 1
-[18:56:45] [Server thread/INFO]: Mob Spawn Range: 4
-[18:56:45] [Server thread/INFO]: Anti X-Ray: true
-[18:56:45] [Server thread/INFO]: 	Engine Mode: 1
-[18:56:45] [Server thread/INFO]: 	Hidden Blocks: [14, 15, 16, 21, 48, 49, 54, 56, 73, 74, 82, 129, 130]
-[18:56:45] [Server thread/INFO]: 	Replace Blocks: [1, 5]
-[18:56:45] [Server thread/INFO]: Nerfing mobs spawned from spawners: false
-[18:56:45] [Server thread/INFO]: Cactus Growth Modifier: 100%
-[18:56:45] [Server thread/INFO]: Cane Growth Modifier: 100%
-[18:56:45] [Server thread/INFO]: Melon Growth Modifier: 100%
-[18:56:45] [Server thread/INFO]: Mushroom Growth Modifier: 100%
-[18:56:45] [Server thread/INFO]: Pumpkin Growth Modifier: 100%
-[18:56:45] [Server thread/INFO]: Sapling Growth Modifier: 100%
-[18:56:45] [Server thread/INFO]: Wheat Growth Modifier: 100%
-[18:56:45] [Server thread/INFO]: NetherWart Growth Modifier: 100%
-[18:56:45] [Server thread/INFO]: Random Lighting Updates: false
-[18:56:45] [Server thread/INFO]: Structure Info Saving: true
-[18:56:45] [Server thread/INFO]: Custom Map Seeds:  Village: 10387312 Feature: 14357617
-[18:56:45] [Server thread/INFO]: Max Entity Collisions: 8
-[18:56:45] [Server thread/INFO]: -------- World Settings For [spawn] --------
-[18:56:45] [Server thread/INFO]: Fix TNT cannons: false
-[18:56:45] [Server thread/INFO]: Water over lava flow speed: 5
-[18:56:45] [Server thread/INFO]: World async lighting: false
-[18:56:45] [Server thread/INFO]: WorldServer TickNextTick cap set at 10000
-[18:56:45] [Server thread/INFO]: WorldServer TickNextTickList cap always processes redstone: false
-[18:56:45] [Server thread/INFO]: Allow undead horse types to be leashed: false
-[18:56:45] [Server thread/INFO]: Keep spawn chunk loaded: true
-[18:56:45] [Server thread/INFO]: Squids will spawn between Y: 45.0 and Y: 63.0
-[18:56:45] [Server thread/INFO]: Living Entity Despawn Ranges:  Soft: 32 Hard: 128
-[18:56:45] [Server thread/INFO]: Remove invalid mob spawner tile entities: true
-[18:56:45] [Server thread/INFO]: Max height for cactus growth 3. Max height for reed growth 3
-[18:56:45] [Server thread/INFO]: Player blocking damage multiplier set to 0.5
-[18:56:46] [Server thread/INFO]: Preparing start region for level 0 (Seed: 8615592524658203554)
-[18:56:46] [Server thread/INFO]: [hub] Enabling hub v1.0.0
-[18:56:46] [Server thread/INFO]: [hub] [CommandHandler] Registrando comandos...
-[18:56:46] [Server thread/INFO]: [hub] [CommandHandler] Registro de comandos concluído. (Total de comandos registrados: 12 em 16ms)
-[18:56:46] [Server thread/INFO]: [hub] [ListenerHandler] Registrando eventos...
-[18:56:46] [Server thread/INFO]: [hub] [ListenerHandler] Registro de eventos concluído. (Total de eventos registrados: 52 em 113ms)
-[18:56:46] [Server thread/INFO]: [hub] Registrando tasks...
-[18:56:46] [Server thread/INFO]: [hub] Registro de tasks concluído com sucesso. (Total de tasks registradas: 2 em 10ms)
-[18:56:46] [Server thread/INFO]: [hub] Os packets foram iniciados.
-[18:56:46] [Server thread/INFO]: [hub] Bukkit inicializado com sucesso.
-[18:56:46] [Server thread/INFO]: [hub] [CommandHandler] Registrando comandos...
-[18:56:46] [Server thread/INFO]: [hub] [CommandHandler] Não há comandos para registrar.
-[18:56:46] [Server thread/INFO]: [hub] [ListenerHandler] Registrando eventos...
-[18:56:46] [Server thread/INFO]: [hub] [ListenerHandler] Registro de eventos concluído. (Total de eventos registrados: 7 em 13ms)
-[18:56:46] [Server thread/INFO]: [hub] Hub inicializado com sucesso.
-[18:56:46] [Server thread/INFO]: Server permissions file permissions.yml is empty, ignoring it
-[18:56:46] [Server thread/INFO]: Done (0,519s)! For help, type "help" or "?"
-[18:56:46] [Server thread/INFO]: Timings Reset
-[17:56:53] [Netty Server IO #1/DEBUG]: Set listener of net.minecraft.server.v1_8_R3.NetworkManager@69eb3046 to net.minecraft.server.v1_8_R3.HandshakeListener@74a64a08
-[17:56:53] [Netty Server IO #1/DEBUG]: Enabled auto read
-[17:56:53] [Netty Server IO #1/DEBUG]: -Dio.netty.recycler.maxCapacityPerThread: 4096
-[17:56:53] [Netty Server IO #1/DEBUG]: -Dio.netty.recycler.ratio: 8
-[17:56:53] [Netty Server IO #1/DEBUG]: -Dio.netty.recycler.chunkSize: 32
-[17:56:53] [Netty Server IO #1/DEBUG]: -Dio.netty.recycler.blocking: false
-[17:56:53] [Netty Server IO #1/DEBUG]: -Dio.netty.recycler.batchFastThreadLocalOnly: true
-[17:56:53] [Netty Server IO #1/DEBUG]: -Dio.netty.buffer.checkAccessible: true
-[17:56:53] [Netty Server IO #1/DEBUG]: -Dio.netty.buffer.checkBounds: true
-[17:56:53] [Netty Server IO #1/DEBUG]: Loaded default ResourceLeakDetector: io.netty.util.ResourceLeakDetector@1107f10e
-[17:56:53] [Netty Server IO #1/DEBUG]: Enabled auto read
-[17:56:53] [Netty Server IO #1/DEBUG]: Set listener of net.minecraft.server.v1_8_R3.NetworkManager@69eb3046 to net.minecraft.server.v1_8_R3.LoginListener@4959be39
-[17:56:53] [User Authenticator #1/INFO]: [hub] [Profile] A conta de CassioMartim foi inicializada. (2ms)
-[18:56:53] [Server thread/DEBUG]: Set listener of net.minecraft.server.v1_8_R3.NetworkManager@69eb3046 to net.minecraft.server.v1_8_R3.PlayerConnection@2d74c931
-[18:56:53] [Server thread/DEBUG]: Disabled auto read
-[17:56:53] [Netty Server IO #1/DEBUG]: Enabled auto read
-[18:56:53] [Server thread/INFO]: [hub] CassioMartim entrou.
-[18:56:53] [Server thread/DEBUG]: Server selection started for operation with ID 8. Selector: ReadPreferenceServerSelector{readPreference=primary}, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=44.9 ms, state=CONNECTED}]
-[18:56:53] [Server thread/DEBUG]: Server selection succeeded for operation with ID 8. Selected server: 127.0.0.1:27017. Selector: ReadPreferenceServerSelector{readPreference=primary}, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=44.9 ms, state=CONNECTED}]
-[18:56:53] [Server thread/DEBUG]: Checkout started for connection to 127.0.0.1:27017
-[18:56:53] [Server thread/DEBUG]: Connection checked out: address=127.0.0.1:27017, driver-generated ID=3, duration=0 ms
-[18:56:53] [Server thread/DEBUG]: Command "find" started on database "lands_storage" using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 9 and the operation ID is 8. Command: {"find": "clans", "filter": {"id": "023ad669-5c64-4bc2-a6ce-de4cf82dbd5e"}, "limit": 1, "singleBatch": true, "$db": "lands_storage", "lsid": {"id": {"$binary": {"base64": "839NYLukQT2a6560oCgQ0g==", "subType": "04"}}}}
-[18:56:53] [Server thread/DEBUG]: Command "find" succeeded on database "lands_storage" in 16.4026 ms using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 9 and the operation ID is 8. Command reply: {"cursor": {"firstBatch": [{"_id": {"$oid": "67a3cd580c72cd4997254112"}, "id": "023ad669-5c64-4bc2-a6ce-de4cf82dbd5e", "name": "Lands", "tag": "LANDS", "metadata": {"author": "0300ef8b-2dbc-4dc7-bf34-e37b70a04fde", "clanTag": {"lastTag": "PADRÃO", "tag": "PADRÃO", "clanTags": ["PADRÃO"], "updatedAt": -1}, "toggle": {"style": "FIXED", "invitesEnabled": true}, "maxSlots": 12, "power": 0, "users": {"0300ef8b-2dbc-4dc7-bf34-e37b70a04fde": {"id": "0300ef8b-2dbc-4dc7-bf34-e37b70a04fde", "role": "ADMIN", "joinedAt": 1738788184860}}, "createdAt": 1738788184860}}], "id": 0, "ns": "lands_storage.clans"}, "ok": 1.0}
-[18:56:53] [Server thread/DEBUG]: Received batch of 1 documents with cursorId 0 from server 127.0.0.1:27017
-[18:56:53] [Server thread/DEBUG]: Connection checked in: address=127.0.0.1:27017, driver-generated ID=3
-[18:56:53] [Server thread/DEBUG]: Server selection started for operation with ID 9. Selector: ReadPreferenceServerSelector{readPreference=primary}, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=44.9 ms, state=CONNECTED}]
-[18:56:53] [Server thread/DEBUG]: Server selection succeeded for operation with ID 9. Selected server: 127.0.0.1:27017. Selector: ReadPreferenceServerSelector{readPreference=primary}, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=44.9 ms, state=CONNECTED}]
-[18:56:53] [Server thread/DEBUG]: Checkout started for connection to 127.0.0.1:27017
-[18:56:53] [Server thread/DEBUG]: Connection checked out: address=127.0.0.1:27017, driver-generated ID=3, duration=0 ms
-[18:56:53] [Server thread/DEBUG]: Command "find" started on database "lands_storage" using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 10 and the operation ID is 9. Command: {"find": "clans", "filter": {"id": "023ad669-5c64-4bc2-a6ce-de4cf82dbd5e"}, "limit": 1, "singleBatch": true, "$db": "lands_storage", "lsid": {"id": {"$binary": {"base64": "839NYLukQT2a6560oCgQ0g==", "subType": "04"}}}}
-[18:56:53] [Server thread/DEBUG]: Command "find" succeeded on database "lands_storage" in 8.0999 ms using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 10 and the operation ID is 9. Command reply: {"cursor": {"firstBatch": [{"_id": {"$oid": "67a3cd580c72cd4997254112"}, "id": "023ad669-5c64-4bc2-a6ce-de4cf82dbd5e", "name": "Lands", "tag": "LANDS", "metadata": {"author": "0300ef8b-2dbc-4dc7-bf34-e37b70a04fde", "clanTag": {"lastTag": "PADRÃO", "tag": "PADRÃO", "clanTags": ["PADRÃO"], "updatedAt": -1}, "toggle": {"style": "FIXED", "invitesEnabled": true}, "maxSlots": 12, "power": 0, "users": {"0300ef8b-2dbc-4dc7-bf34-e37b70a04fde": {"id": "0300ef8b-2dbc-4dc7-bf34-e37b70a04fde", "role": "ADMIN", "joinedAt": 1738788184860}}, "createdAt": 1738788184860}}], "id": 0, "ns": "lands_storage.clans"}, "ok": 1.0}
-[18:56:53] [Server thread/DEBUG]: Received batch of 1 documents with cursorId 0 from server 127.0.0.1:27017
-[18:56:53] [Server thread/DEBUG]: Connection checked in: address=127.0.0.1:27017, driver-generated ID=3
-[17:56:55] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=80.0 ms, state=CONNECTED}]
-[17:56:55] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:56:58] [Server thread/DEBUG]: Server selection started for operation with ID 11. Selector: ReadPreferenceServerSelector{readPreference=primary}, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=80.0 ms, state=CONNECTED}]
-[18:56:58] [Server thread/DEBUG]: Server selection succeeded for operation with ID 11. Selected server: 127.0.0.1:27017. Selector: ReadPreferenceServerSelector{readPreference=primary}, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=80.0 ms, state=CONNECTED}]
-[18:56:58] [Server thread/DEBUG]: Checkout started for connection to 127.0.0.1:27017
-[18:56:58] [Server thread/DEBUG]: Connection checked out: address=127.0.0.1:27017, driver-generated ID=3, duration=0 ms
-[18:56:58] [Server thread/DEBUG]: Command "find" started on database "lands_storage" using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 12 and the operation ID is 11. Command: {"find": "clans", "filter": {"id": "023ad669-5c64-4bc2-a6ce-de4cf82dbd5e"}, "limit": 1, "singleBatch": true, "$db": "lands_storage", "lsid": {"id": {"$binary": {"base64": "839NYLukQT2a6560oCgQ0g==", "subType": "04"}}}}
-[18:56:58] [Server thread/DEBUG]: Command "find" succeeded on database "lands_storage" in 1.3964 ms using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 12 and the operation ID is 11. Command reply: {"cursor": {"firstBatch": [{"_id": {"$oid": "67a3cd580c72cd4997254112"}, "id": "023ad669-5c64-4bc2-a6ce-de4cf82dbd5e", "name": "Lands", "tag": "LANDS", "metadata": {"author": "0300ef8b-2dbc-4dc7-bf34-e37b70a04fde", "clanTag": {"lastTag": "PADRÃO", "tag": "PADRÃO", "clanTags": ["PADRÃO"], "updatedAt": -1}, "toggle": {"style": "FIXED", "invitesEnabled": true}, "maxSlots": 12, "power": 0, "users": {"0300ef8b-2dbc-4dc7-bf34-e37b70a04fde": {"id": "0300ef8b-2dbc-4dc7-bf34-e37b70a04fde", "role": "ADMIN", "joinedAt": 1738788184860}}, "createdAt": 1738788184860}}], "id": 0, "ns": "lands_storage.clans"}, "ok": 1.0}
-[18:56:58] [Server thread/DEBUG]: Received batch of 1 documents with cursorId 0 from server 127.0.0.1:27017
-[18:56:58] [Server thread/DEBUG]: Connection checked in: address=127.0.0.1:27017, driver-generated ID=3
-[18:56:58] [Server thread/DEBUG]: Server selection started for operation with ID 12. Selector: WritableServerSelector, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=80.0 ms, state=CONNECTED}]
-[18:56:58] [Server thread/DEBUG]: Server selection succeeded for operation with ID 12. Selected server: 127.0.0.1:27017. Selector: WritableServerSelector, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=80.0 ms, state=CONNECTED}]
-[18:56:58] [Server thread/DEBUG]: Checkout started for connection to 127.0.0.1:27017
-[18:56:58] [Server thread/DEBUG]: Connection checked out: address=127.0.0.1:27017, driver-generated ID=3, duration=0 ms
-[18:56:58] [Server thread/DEBUG]: retryWrites set to true but the server is a standalone server.
-[18:56:58] [Server thread/DEBUG]: retryWrites set to true but the server is a standalone server.
-[18:56:58] [Server thread/DEBUG]: Command "update" started on database "lands_storage" using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 13 and the operation ID is 12. Command: {"update": "clans", "ordered": true, "writeConcern": {"w": "majority"}, "$db": "lands_storage", "lsid": {"id": {"$binary": {"base64": "839NYLukQT2a6560oCgQ0g==", "subType": "04"}}}, "updates": [{"q": {"_id": {"$oid": "67a3cd580c72cd4997254112"}, "id": "023ad669-5c64-4bc2-a6ce-de4cf82dbd5e", "name": "Lands", "tag": "LANDS", "metadata": {"author": "0300ef8b-2dbc-4dc7-bf34-e37b70a04fde", "clanTag": {"lastTag": "PADRÃO", "tag": "PADRÃO", "clanTags": ["PADRÃO"], "updatedAt": -1}, "toggle": {"style": "FIXED", "invitesEnabled": true}, "maxSlots": 12, "power": 0, "users": {"0300ef8b-2dbc-4dc7-bf34-e37b70a04fde": {"id": "0300ef8b-2dbc-4dc7-bf34-e37b70a04fde", "role": "ADMIN", "joinedAt": 1738788184860}}, "createdAt": 1738788184860}}, "u": {"$set": {"metadata": {"author": "0300ef8b-2dbc-4dc7-bf34-e37b70a04fde", "clanTag": {"lastTag": "PADRÃO", "tag": "PADRÃO", "clanTags": ["PADRÃO"], "updatedAt": -1}, "toggle": {"style": "DYNAMIC", "invitesEnabled": true}, "maxSlots": 12, "power": 0, "users": {" ...
-[18:56:58] [Server thread/DEBUG]: Command "update" succeeded on database "lands_storage" in 12.0606 ms using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 13 and the operation ID is 12. Command reply: {"n": 1, "nModified": 1, "ok": 1.0}
-[18:56:58] [Server thread/DEBUG]: Connection checked in: address=127.0.0.1:27017, driver-generated ID=3
-[18:57:02] [Server thread/INFO]: CassioMartim executou: /clantag PADRÃO
-[18:57:02] [Server thread/FATAL]: Error executing task
-java.util.concurrent.ExecutionException: java.lang.NullPointerException
-	at java.util.concurrent.FutureTask.report(FutureTask.java:122) ~[?:1.8.0_202]
-	at java.util.concurrent.FutureTask.get(FutureTask.java:192) ~[?:1.8.0_202]
-	at net.minecraft.server.v1_8_R3.SystemUtils.a(SystemUtils.java:12) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.MinecraftServer.B(MinecraftServer.java:881) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.DedicatedServer.B(DedicatedServer.java:412) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.MinecraftServer.A(MinecraftServer.java:815) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.MinecraftServer.run(MinecraftServer.java:648) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.MinecraftServer.lambda$spin$0(MinecraftServer.java:133) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_202]
-Caused by: java.lang.NullPointerException
-	at org.bukkit.command.SimpleCommandMap.dispatch(SimpleCommandMap.java:152) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at org.bukkit.craftbukkit.v1_8_R3.CraftServer.dispatchCommand(CraftServer.java:700) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.PlayerConnection.handleCommand(PlayerConnection.java:1213) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.PlayerConnection.a(PlayerConnection.java:1025) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.PacketPlayInChat.a(PacketPlayInChat.java:45) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.PacketPlayInChat.a(PacketPlayInChat.java:5) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.PlayerConnectionUtils$1.run(PlayerConnectionUtils.java:9) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:511) ~[?:1.8.0_202]
-	at java.util.concurrent.FutureTask.run(FutureTask.java:266) ~[?:1.8.0_202]
-	at net.minecraft.server.v1_8_R3.SystemUtils.a(SystemUtils.java:11) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	... 6 more
-[18:57:04] [Server thread/INFO]: CassioMartim executou: /clantag AURA
-[18:57:04] [Server thread/FATAL]: Error executing task
-java.util.concurrent.ExecutionException: java.lang.NullPointerException
-	at java.util.concurrent.FutureTask.report(FutureTask.java:122) ~[?:1.8.0_202]
-	at java.util.concurrent.FutureTask.get(FutureTask.java:192) ~[?:1.8.0_202]
-	at net.minecraft.server.v1_8_R3.SystemUtils.a(SystemUtils.java:12) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.MinecraftServer.B(MinecraftServer.java:881) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.DedicatedServer.B(DedicatedServer.java:412) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.MinecraftServer.A(MinecraftServer.java:815) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.MinecraftServer.run(MinecraftServer.java:648) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.MinecraftServer.lambda$spin$0(MinecraftServer.java:133) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_202]
-Caused by: java.lang.NullPointerException
-	at org.bukkit.command.SimpleCommandMap.dispatch(SimpleCommandMap.java:152) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at org.bukkit.craftbukkit.v1_8_R3.CraftServer.dispatchCommand(CraftServer.java:700) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.PlayerConnection.handleCommand(PlayerConnection.java:1213) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.PlayerConnection.a(PlayerConnection.java:1025) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.PacketPlayInChat.a(PacketPlayInChat.java:45) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.PacketPlayInChat.a(PacketPlayInChat.java:5) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at net.minecraft.server.v1_8_R3.PlayerConnectionUtils$1.run(PlayerConnectionUtils.java:9) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:511) ~[?:1.8.0_202]
-	at java.util.concurrent.FutureTask.run(FutureTask.java:266) ~[?:1.8.0_202]
-	at net.minecraft.server.v1_8_R3.SystemUtils.a(SystemUtils.java:11) ~[spigot.jar:git-PandaSpigot-"566e766"]
-	... 6 more
-[17:57:05] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=64.1 ms, state=CONNECTED}]
-[17:57:05] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:57:06] [Server thread/INFO]: [hub] CassioMartim saiu.
-[17:57:12] [Netty Server IO #2/DEBUG]: Set listener of net.minecraft.server.v1_8_R3.NetworkManager@96b3037 to net.minecraft.server.v1_8_R3.HandshakeListener@4c69bf7e
-[17:57:12] [Netty Server IO #2/DEBUG]: Enabled auto read
-[17:57:12] [Netty Server IO #2/DEBUG]: Enabled auto read
-[17:57:12] [Netty Server IO #2/DEBUG]: Set listener of net.minecraft.server.v1_8_R3.NetworkManager@96b3037 to net.minecraft.server.v1_8_R3.LoginListener@55399cd7
-[17:57:12] [User Authenticator #1/INFO]: [hub] [Profile] A conta de CassioMartim foi inicializada. (2ms)
-[18:57:13] [Server thread/DEBUG]: Set listener of net.minecraft.server.v1_8_R3.NetworkManager@96b3037 to net.minecraft.server.v1_8_R3.PlayerConnection@631ff292
-[18:57:13] [Server thread/DEBUG]: Disabled auto read
-[17:57:13] [Netty Server IO #2/DEBUG]: Enabled auto read
-[18:57:13] [Server thread/INFO]: [hub] CassioMartim entrou.
-[18:57:13] [Server thread/DEBUG]: Server selection started for operation with ID 14. Selector: ReadPreferenceServerSelector{readPreference=primary}, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=64.1 ms, state=CONNECTED}]
-[18:57:13] [Server thread/DEBUG]: Server selection succeeded for operation with ID 14. Selected server: 127.0.0.1:27017. Selector: ReadPreferenceServerSelector{readPreference=primary}, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=64.1 ms, state=CONNECTED}]
-[18:57:13] [Server thread/DEBUG]: Checkout started for connection to 127.0.0.1:27017
-[18:57:13] [Server thread/DEBUG]: Connection checked out: address=127.0.0.1:27017, driver-generated ID=3, duration=0 ms
-[18:57:13] [Server thread/DEBUG]: Command "find" started on database "lands_storage" using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 15 and the operation ID is 14. Command: {"find": "clans", "filter": {"id": "023ad669-5c64-4bc2-a6ce-de4cf82dbd5e"}, "limit": 1, "singleBatch": true, "$db": "lands_storage", "lsid": {"id": {"$binary": {"base64": "839NYLukQT2a6560oCgQ0g==", "subType": "04"}}}}
-[18:57:13] [Server thread/DEBUG]: Command "find" succeeded on database "lands_storage" in 1.187 ms using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 15 and the operation ID is 14. Command reply: {"cursor": {"firstBatch": [{"_id": {"$oid": "67a3cd580c72cd4997254112"}, "id": "023ad669-5c64-4bc2-a6ce-de4cf82dbd5e", "name": "Lands", "tag": "LANDS", "metadata": {"author": "0300ef8b-2dbc-4dc7-bf34-e37b70a04fde", "clanTag": {"lastTag": "PADRÃO", "tag": "PADRÃO", "clanTags": ["PADRÃO"], "updatedAt": -1}, "toggle": {"style": "DYNAMIC", "invitesEnabled": true}, "maxSlots": 12, "power": 0, "users": {"0300ef8b-2dbc-4dc7-bf34-e37b70a04fde": {"id": "0300ef8b-2dbc-4dc7-bf34-e37b70a04fde", "role": "ADMIN", "joinedAt": 1738788184860}}, "createdAt": 1738788184860}}], "id": 0, "ns": "lands_storage.clans"}, "ok": 1.0}
-[18:57:13] [Server thread/DEBUG]: Received batch of 1 documents with cursorId 0 from server 127.0.0.1:27017
-[18:57:13] [Server thread/DEBUG]: Connection checked in: address=127.0.0.1:27017, driver-generated ID=3
-[18:57:13] [Server thread/DEBUG]: Server selection started for operation with ID 15. Selector: ReadPreferenceServerSelector{readPreference=primary}, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=64.1 ms, state=CONNECTED}]
-[18:57:13] [Server thread/DEBUG]: Server selection succeeded for operation with ID 15. Selected server: 127.0.0.1:27017. Selector: ReadPreferenceServerSelector{readPreference=primary}, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=64.1 ms, state=CONNECTED}]
-[18:57:13] [Server thread/DEBUG]: Checkout started for connection to 127.0.0.1:27017
-[18:57:13] [Server thread/DEBUG]: Connection checked out: address=127.0.0.1:27017, driver-generated ID=3, duration=0 ms
-[18:57:13] [Server thread/DEBUG]: Command "find" started on database "lands_storage" using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 16 and the operation ID is 15. Command: {"find": "clans", "filter": {"id": "023ad669-5c64-4bc2-a6ce-de4cf82dbd5e"}, "limit": 1, "singleBatch": true, "$db": "lands_storage", "lsid": {"id": {"$binary": {"base64": "839NYLukQT2a6560oCgQ0g==", "subType": "04"}}}}
-[18:57:13] [Server thread/DEBUG]: Command "find" succeeded on database "lands_storage" in 18.5883 ms using a connection with driver-generated ID 3 and server-generated ID 97 to 127.0.0.1:27017. The request ID is 16 and the operation ID is 15. Command reply: {"cursor": {"firstBatch": [{"_id": {"$oid": "67a3cd580c72cd4997254112"}, "id": "023ad669-5c64-4bc2-a6ce-de4cf82dbd5e", "name": "Lands", "tag": "LANDS", "metadata": {"author": "0300ef8b-2dbc-4dc7-bf34-e37b70a04fde", "clanTag": {"lastTag": "PADRÃO", "tag": "PADRÃO", "clanTags": ["PADRÃO"], "updatedAt": -1}, "toggle": {"style": "DYNAMIC", "invitesEnabled": true}, "maxSlots": 12, "power": 0, "users": {"0300ef8b-2dbc-4dc7-bf34-e37b70a04fde": {"id": "0300ef8b-2dbc-4dc7-bf34-e37b70a04fde", "role": "ADMIN", "joinedAt": 1738788184860}}, "createdAt": 1738788184860}}], "id": 0, "ns": "lands_storage.clans"}, "ok": 1.0}
-[18:57:13] [Server thread/DEBUG]: Received batch of 1 documents with cursorId 0 from server 127.0.0.1:27017
-[18:57:13] [Server thread/DEBUG]: Connection checked in: address=127.0.0.1:27017, driver-generated ID=3
-[17:57:15] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=51.5 ms, state=CONNECTED}]
-[17:57:15] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[17:57:25] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=41.3 ms, state=CONNECTED}]
-[17:57:25] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[17:57:35] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=33.2 ms, state=CONNECTED}]
-[17:57:35] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[17:57:45] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=26.6 ms, state=CONNECTED}]
-[17:57:45] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:57:48] [Server thread/INFO]: CassioMartim executou: /gm
-[18:57:48] [Server thread/INFO]: Entrada > public void net.server.lands.engine.bukkit.command.list.multi.ModeratorCommands.gameMode(net.server.lands.engine.bukkit.command.structure.BukkitCommandContext)=net.server.lands.engine.bukkit.command.list.multi.ModeratorCommands@42fc1150
-[17:57:55] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=21.4 ms, state=CONNECTED}]
-[17:57:55] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[17:58:05] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=17.3 ms, state=CONNECTED}]
-[17:58:05] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[17:58:15] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=13.9 ms, state=CONNECTED}]
-[17:58:15] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[17:58:25] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=11.3 ms, state=CONNECTED}]
-[17:58:25] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[17:58:35] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=9.1 ms, state=CONNECTED}]
-[17:58:35] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[17:58:45] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=7.5 ms, state=CONNECTED}]
-[17:58:45] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[17:58:55] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=6.1 ms, state=CONNECTED}]
-[17:58:55] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[17:59:05] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=5.0 ms, state=CONNECTED}]
-[17:59:05] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[17:59:15] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=4.1 ms, state=CONNECTED}]
-[17:59:15] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[17:59:25] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=3.4 ms, state=CONNECTED}]
-[17:59:25] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[17:59:35] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=2.8 ms, state=CONNECTED}]
-[17:59:35] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[17:59:45] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=2.4 ms, state=CONNECTED}]
-[17:59:45] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[17:59:55] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=2.0 ms, state=CONNECTED}]
-[17:59:55] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:00:05] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=1.7 ms, state=CONNECTED}]
-[18:00:05] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:00:15] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=1.5 ms, state=CONNECTED}]
-[18:00:15] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:00:25] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=1.3 ms, state=CONNECTED}]
-[18:00:25] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:00:35] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=1.2 ms, state=CONNECTED}]
-[18:00:35] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:00:45] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=1.1 ms, state=CONNECTED}]
-[18:00:45] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:00:55] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=1.0 ms, state=CONNECTED}]
-[18:00:55] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:01:05] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=0.9 ms, state=CONNECTED}]
-[18:01:05] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:01:15] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=0.8 ms, state=CONNECTED}]
-[18:01:15] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:01:25] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=0.7 ms, state=CONNECTED}]
-[18:01:25] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:01:35] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=0.7 ms, state=CONNECTED}]
-[18:01:35] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:01:46] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=0.6 ms, state=CONNECTED}]
-[18:01:46] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:01:56] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=0.6 ms, state=CONNECTED}]
-[18:01:56] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:02:06] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=0.6 ms, state=CONNECTED}]
-[18:02:06] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:02:16] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=0.6 ms, state=CONNECTED}]
-[18:02:16] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:02:26] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=0.6 ms, state=CONNECTED}]
-[18:02:26] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:02:36] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=0.6 ms, state=CONNECTED}]
-[18:02:36] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:02:46] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=0.6 ms, state=CONNECTED}]
-[18:02:46] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:02:56] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=0.5 ms, state=CONNECTED}]
-[18:02:56] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:03:06] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=0.5 ms, state=CONNECTED}]
-[18:03:06] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:03:16] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=0.5 ms, state=CONNECTED}]
-[18:03:16] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:03:26] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=0.5 ms, state=CONNECTED}]
-[18:03:26] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:03:36] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=0.5 ms, state=CONNECTED}]
-[18:03:36] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:03:46] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=0.5 ms, state=CONNECTED}]
-[18:03:46] [cluster-ClusterId{value='67a3d08c93b3c331539c4b2a', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
-[18:03:49] [Thread-2/INFO]: Stopping server
+[22:24:28] [Server thread/INFO]: Starting minecraft server version 1.8.8
+[22:24:28] [Server thread/INFO]: Loading properties
+[22:24:28] [Server thread/INFO]: Default game type: SURVIVAL
+[22:24:29] [Server thread/INFO]: This server is running PandaSpigot version git-PandaSpigot-"566e766" (MC: 1.8.8) (Implementing API version 1.8.8-R0.1-SNAPSHOT) (Git: 566e766)
+[22:24:29] [Server thread/INFO]: Debug logging is enabled
+[22:24:29] [Server thread/INFO]: Spigot Timings: true - Verbose: true - Interval: 5m - Length: 60m
+[22:24:29] [Server thread/INFO]: Using 4 threads for Netty based IO
+[22:24:29] [Server thread/INFO]: Server Ping Player Sample Count: 12
+[22:24:29] [Server thread/INFO]: Data value allowed items: 
+[22:24:29] [Server thread/INFO]: Generating keypair
+[22:24:29] [Server thread/INFO]: Starting Minecraft server on *:25566
+[22:24:29] [Server thread/DEBUG]: -Dio.netty.noUnsafe: false
+[22:24:29] [Server thread/DEBUG]: Java version: 8
+[22:24:29] [Server thread/DEBUG]: sun.misc.Unsafe.theUnsafe: available
+[22:24:29] [Server thread/DEBUG]: sun.misc.Unsafe.copyMemory: available
+[22:24:29] [Server thread/DEBUG]: sun.misc.Unsafe.storeFence: available
+[22:24:29] [Server thread/DEBUG]: java.nio.Buffer.address: available
+[22:24:29] [Server thread/DEBUG]: direct buffer constructor: available
+[22:24:29] [Server thread/DEBUG]: java.nio.Bits.unaligned: available, true
+[22:24:29] [Server thread/DEBUG]: jdk.internal.misc.Unsafe.allocateUninitializedArray(int): unavailable prior to Java9
+[22:24:29] [Server thread/DEBUG]: java.nio.DirectByteBuffer.<init>(long, int): available
+[22:24:29] [Server thread/DEBUG]: sun.misc.Unsafe: available
+[22:24:29] [Server thread/DEBUG]: -Dio.netty.tmpdir: C:\Users\umgcq\AppData\Local\Temp (java.io.tmpdir)
+[22:24:29] [Server thread/DEBUG]: -Dio.netty.bitMode: 64 (sun.arch.data.model)
+[22:24:29] [Server thread/DEBUG]: Platform: Windows
+[22:24:29] [Server thread/DEBUG]: -Dio.netty.maxDirectMemory: 2852126720 bytes
+[22:24:29] [Server thread/DEBUG]: -Dio.netty.uninitializedArrayAllocationThreshold: -1
+[22:24:29] [Server thread/DEBUG]: java.nio.ByteBuffer.cleaner(): available
+[22:24:29] [Server thread/DEBUG]: -Dio.netty.noPreferDirect: false
+[22:24:29] [Server thread/INFO]: Using default channel type
+[22:24:29] [Server thread/DEBUG]: -Dio.netty.eventLoopThreads: 4
+[22:24:29] [Server thread/DEBUG]: -Dio.netty.globalEventExecutor.quietPeriodSeconds: 1
+[22:24:29] [Server thread/DEBUG]: -Dio.netty.threadLocalMap.stringBuilder.initialSize: 1024
+[22:24:29] [Server thread/DEBUG]: -Dio.netty.threadLocalMap.stringBuilder.maxSize: 4096
+[22:24:29] [Server thread/DEBUG]: -Dio.netty.noKeySetOptimization: false
+[22:24:29] [Server thread/DEBUG]: -Dio.netty.selectorAutoRebuildThreshold: 512
+[22:24:29] [Server thread/DEBUG]: org.jctools-core.MpscChunkedArrayQueue: available
+[22:24:29] [Server thread/TRACE]: instrumented a special java.util.Set into: sun.nio.ch.WindowsSelectorImpl@5b20cb1c
+[22:24:29] [Server thread/TRACE]: instrumented a special java.util.Set into: sun.nio.ch.WindowsSelectorImpl@6050848b
+[22:24:29] [Server thread/TRACE]: instrumented a special java.util.Set into: sun.nio.ch.WindowsSelectorImpl@3d75cbb6
+[22:24:29] [Server thread/TRACE]: instrumented a special java.util.Set into: sun.nio.ch.WindowsSelectorImpl@5612e3f6
+[22:24:29] [Server thread/DEBUG]: -Dio.netty.processId: 7592 (auto-detected)
+[22:24:29] [Server thread/DEBUG]: -Djava.net.preferIPv4Stack: false
+[22:24:29] [Server thread/DEBUG]: -Djava.net.preferIPv6Addresses: false
+[22:24:30] [Server thread/DEBUG]: Loopback interface: lo (Software Loopback Interface 1, 127.0.0.1)
+[22:24:30] [Server thread/DEBUG]: Failed to get SOMAXCONN from sysctl and file \proc\sys\net\core\somaxconn. Default: 200
+[22:24:30] [Server thread/DEBUG]: -Dio.netty.machineId: 94:c6:91:ff:fe:ce:9c:83 (auto-detected)
+[22:24:30] [Server thread/DEBUG]: -Dio.netty.allocator.numHeapArenas: 8
+[22:24:30] [Server thread/DEBUG]: -Dio.netty.allocator.numDirectArenas: 8
+[22:24:30] [Server thread/DEBUG]: -Dio.netty.allocator.pageSize: 8192
+[22:24:30] [Server thread/DEBUG]: -Dio.netty.allocator.maxOrder: 9
+[22:24:30] [Server thread/DEBUG]: -Dio.netty.allocator.chunkSize: 4194304
+[22:24:30] [Server thread/DEBUG]: -Dio.netty.allocator.smallCacheSize: 256
+[22:24:30] [Server thread/DEBUG]: -Dio.netty.allocator.normalCacheSize: 64
+[22:24:30] [Server thread/DEBUG]: -Dio.netty.allocator.maxCachedBufferCapacity: 32768
+[22:24:30] [Server thread/DEBUG]: -Dio.netty.allocator.cacheTrimInterval: 8192
+[22:24:30] [Server thread/DEBUG]: -Dio.netty.allocator.cacheTrimIntervalMillis: 0
+[22:24:30] [Server thread/DEBUG]: -Dio.netty.allocator.useCacheForAllThreads: false
+[22:24:30] [Server thread/DEBUG]: -Dio.netty.allocator.maxCachedByteBuffersPerChunk: 1023
+[22:24:30] [Server thread/DEBUG]: -Dio.netty.allocator.type: pooled
+[22:24:30] [Server thread/DEBUG]: -Dio.netty.threadLocalDirectBufferSize: 0
+[22:24:30] [Server thread/DEBUG]: -Dio.netty.maxThreadLocalCharBufferSize: 16384
+[22:24:30] [Server thread/INFO]: Set PluginClassLoader as parallel capable
+[22:24:30] [Server thread/INFO]: [hub] Loading hub v1.0.0
+[22:24:30] [Server thread/INFO]: [hub] Iniciando Bukkit...
+[22:24:30] [Server thread/INFO]: [hub] Iniciando conexão com o MongoDB...
+[22:24:30] [Server thread/DEBUG]: Connection pool created for 127.0.0.1:27017 using options maxIdleTimeMS=0, minPoolSize=0, maxPoolSize=50, maxConnecting=2, waitQueueTimeoutMS=120000
+[22:24:30] [Server thread/DEBUG]: Updating cluster description to  {type=UNKNOWN, servers=[{address=127.0.0.1:27017, type=UNKNOWN, state=CONNECTING}]
+[22:24:30] [Server thread/INFO]: MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync", "version": "5.1.0"}, "os": {"type": "Windows", "name": "Windows 10", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Oracle Corporation/1.8.0_202-b08"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=majority, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@6e2408e1, com.mongodb.Jep395RecordCodecProvider@4d0440e8, com.mongodb.KotlinCodecProvider@65d18ff7]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[127.0.0.1:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=50, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=STANDARD, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
+[22:24:30] [Server thread/INFO]: [hub] Conexão com MongoDB efetuada com sucesso. (Tempo médio: 193ms)
+[22:24:30] [Server thread/INFO]: [hub] Iniciando conexão com o Redis...
+[21:24:30] [cluster-ClusterId{value='67a4013e00f8fc4f1dae85ab', description='null'}-127.0.0.1:27017/INFO]: Monitor thread successfully connected to server with description ServerDescription{address=127.0.0.1:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=25, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=162613599}
+[21:24:30] [cluster-ClusterId{value='67a4013e00f8fc4f1dae85ab', description='null'}-127.0.0.1:27017/DEBUG]: Connection pool ready for 127.0.0.1:27017
+[21:24:30] [cluster-ClusterId{value='67a4013e00f8fc4f1dae85ab', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=162.6 ms, state=CONNECTED}]
+[21:24:30] [cluster-ClusterId{value='67a4013e00f8fc4f1dae85ab', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
+[22:24:30] [Server thread/INFO]: [hub] Conexão com Redis efetuada com sucesso. (Tempo médio: 204ms)
+[22:24:31] [Server thread/DEBUG]: Server selection started for operation with ID 3. Selector: WritableServerSelector, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=162.6 ms, state=CONNECTED}]
+[22:24:31] [Server thread/DEBUG]: Server selection succeeded for operation with ID 3. Selected server: 127.0.0.1:27017. Selector: WritableServerSelector, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=162.6 ms, state=CONNECTED}]
+[22:24:31] [Server thread/DEBUG]: Checkout started for connection to 127.0.0.1:27017
+[22:24:31] [Server thread/DEBUG]: Connection created: address=127.0.0.1:27017, driver-generated ID=3
+[22:24:31] [Server thread/DEBUG]: Connection ready: address=127.0.0.1:27017, driver-generated ID=3, established in=191 ms
+[22:24:31] [Server thread/DEBUG]: Connection checked out: address=127.0.0.1:27017, driver-generated ID=3, duration=197 ms
+[22:24:31] [Server thread/DEBUG]: Command "createIndexes" started on database "lands_storage" using a connection with driver-generated ID 3 and server-generated ID 57 to 127.0.0.1:27017. The request ID is 5 and the operation ID is 3. Command: {"createIndexes": "punishments", "indexes": [{"key": {"code": 1}, "name": "code_1"}, {"key": {"id": 1}, "name": "id_1"}], "writeConcern": {"w": "majority"}, "$db": "lands_storage", "lsid": {"id": {"$binary": {"base64": "RuxsUus2RPWMNydyeW/pBw==", "subType": "04"}}}}
+[22:24:31] [Server thread/DEBUG]: Command "createIndexes" succeeded on database "lands_storage" in 263.3889 ms using a connection with driver-generated ID 3 and server-generated ID 57 to 127.0.0.1:27017. The request ID is 5 and the operation ID is 3. Command reply: {"numIndexesBefore": 3, "numIndexesAfter": 3, "note": "all indexes already exist", "ok": 1.0}
+[22:24:31] [Server thread/DEBUG]: Connection checked in: address=127.0.0.1:27017, driver-generated ID=3
+[22:24:31] [Server thread/DEBUG]: Server selection started for operation with ID 5. Selector: ReadPreferenceServerSelector{readPreference=primary}, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=162.6 ms, state=CONNECTED}]
+[22:24:31] [Server thread/DEBUG]: Server selection succeeded for operation with ID 5. Selected server: 127.0.0.1:27017. Selector: ReadPreferenceServerSelector{readPreference=primary}, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=162.6 ms, state=CONNECTED}]
+[22:24:31] [Server thread/DEBUG]: Checkout started for connection to 127.0.0.1:27017
+[22:24:31] [Server thread/DEBUG]: Connection checked out: address=127.0.0.1:27017, driver-generated ID=3, duration=0 ms
+[22:24:31] [Server thread/DEBUG]: Command "find" started on database "lands_storage" using a connection with driver-generated ID 3 and server-generated ID 57 to 127.0.0.1:27017. The request ID is 6 and the operation ID is 5. Command: {"find": "punishments", "filter": {}, "$db": "lands_storage", "lsid": {"id": {"$binary": {"base64": "RuxsUus2RPWMNydyeW/pBw==", "subType": "04"}}}}
+[22:24:31] [Server thread/DEBUG]: Command "find" succeeded on database "lands_storage" in 19.1697 ms using a connection with driver-generated ID 3 and server-generated ID 57 to 127.0.0.1:27017. The request ID is 6 and the operation ID is 5. Command reply: {"cursor": {"firstBatch": [], "id": 0, "ns": "lands_storage.punishments"}, "ok": 1.0}
+[22:24:31] [Server thread/DEBUG]: Received batch of 0 documents with cursorId 0 from server 127.0.0.1:27017
+[22:24:31] [Server thread/DEBUG]: Connection checked in: address=127.0.0.1:27017, driver-generated ID=3
+[22:24:31] [Server thread/DEBUG]: Server selection started for operation with ID 6. Selector: WritableServerSelector, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=162.6 ms, state=CONNECTED}]
+[22:24:31] [Server thread/DEBUG]: Server selection succeeded for operation with ID 6. Selected server: 127.0.0.1:27017. Selector: WritableServerSelector, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=162.6 ms, state=CONNECTED}]
+[22:24:31] [Server thread/DEBUG]: Checkout started for connection to 127.0.0.1:27017
+[22:24:31] [Server thread/DEBUG]: Connection checked out: address=127.0.0.1:27017, driver-generated ID=3, duration=0 ms
+[22:24:31] [Server thread/DEBUG]: Command "createIndexes" started on database "lands_storage" using a connection with driver-generated ID 3 and server-generated ID 57 to 127.0.0.1:27017. The request ID is 7 and the operation ID is 6. Command: {"createIndexes": "clans", "indexes": [{"key": {"id": 1}, "name": "id_1"}, {"key": {"name": 1}, "name": "name_1"}, {"key": {"tag": 1}, "name": "tag_1"}], "writeConcern": {"w": "majority"}, "$db": "lands_storage", "lsid": {"id": {"$binary": {"base64": "RuxsUus2RPWMNydyeW/pBw==", "subType": "04"}}}}
+[22:24:31] [Server thread/DEBUG]: Command "createIndexes" succeeded on database "lands_storage" in 12.419599 ms using a connection with driver-generated ID 3 and server-generated ID 57 to 127.0.0.1:27017. The request ID is 7 and the operation ID is 6. Command reply: {"numIndexesBefore": 4, "numIndexesAfter": 4, "note": "all indexes already exist", "ok": 1.0}
+[22:24:31] [Server thread/DEBUG]: Connection checked in: address=127.0.0.1:27017, driver-generated ID=3
+[22:24:31] [Server thread/DEBUG]: Server selection started for operation with ID 7. Selector: WritableServerSelector, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=162.6 ms, state=CONNECTED}]
+[22:24:31] [Server thread/DEBUG]: Server selection succeeded for operation with ID 7. Selected server: 127.0.0.1:27017. Selector: WritableServerSelector, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=162.6 ms, state=CONNECTED}]
+[22:24:31] [Server thread/DEBUG]: Checkout started for connection to 127.0.0.1:27017
+[22:24:31] [Server thread/DEBUG]: Connection checked out: address=127.0.0.1:27017, driver-generated ID=3, duration=0 ms
+[22:24:31] [Server thread/DEBUG]: Command "createIndexes" started on database "lands_storage" using a connection with driver-generated ID 3 and server-generated ID 57 to 127.0.0.1:27017. The request ID is 8 and the operation ID is 7. Command: {"createIndexes": "profile", "indexes": [{"key": {"id": 1}, "name": "id_1", "unique": true}, {"key": {"name": 1}, "name": "name_1"}, {"key": {"metadata.address": 1}, "name": "metadata.address_1"}], "writeConcern": {"w": "majority"}, "$db": "lands_storage", "lsid": {"id": {"$binary": {"base64": "RuxsUus2RPWMNydyeW/pBw==", "subType": "04"}}}}
+[22:24:31] [Server thread/DEBUG]: Command "createIndexes" succeeded on database "lands_storage" in 10.225501 ms using a connection with driver-generated ID 3 and server-generated ID 57 to 127.0.0.1:27017. The request ID is 8 and the operation ID is 7. Command reply: {"numIndexesBefore": 4, "numIndexesAfter": 4, "note": "all indexes already exist", "ok": 1.0}
+[22:24:31] [Server thread/DEBUG]: Connection checked in: address=127.0.0.1:27017, driver-generated ID=3
+[22:24:31] [Server thread/INFO]: [hub] Iniciando Hub...
+[22:24:31] [Server thread/INFO]: [hub] Iniciando configuração...
+[22:24:31] [Server thread/INFO]: [hub] Configuração estabelecida com sucesso.
+[22:24:31] [Server thread/INFO]: [ProtocolLib] Loading ProtocolLib v5.2.0-SNAPSHOT-679
+[22:24:32] [Server thread/INFO]: [ProtocolLib] Enabling ProtocolLib v5.2.0-SNAPSHOT-679
+[22:24:32] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[22:24:32] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[22:24:32] [Server thread/WARN]: Whilst this makes it possible to use BungeeCord, unless access to your server is properly restricted, it also opens up the ability for hackers to connect with any username they choose.
+[22:24:32] [Server thread/WARN]: Please see http://www.spigotmc.org/wiki/firewall-guide/ for further information.
+[22:24:32] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[22:24:32] [Server thread/INFO]: **** Beginning UUID conversion, this may take A LONG time ****
+[22:24:32] [Server thread/INFO]: Preparing level "spawn"
+[22:24:33] [Server thread/INFO]: -------- World Settings For [spawn] --------
+[22:24:33] [Server thread/INFO]: Allow Zombie Pigmen to spawn from portal blocks: true
+[22:24:33] [Server thread/INFO]: Item Despawn Rate: 6000
+[22:24:33] [Server thread/INFO]: Item Merge Radius: 2.5
+[22:24:33] [Server thread/INFO]: Arrow Despawn Rate: 1200
+[22:24:33] [Server thread/INFO]: Experience Merge Radius: 3.0
+[22:24:33] [Server thread/INFO]: Chunks to Grow per Tick: 650
+[22:24:33] [Server thread/INFO]: Clear tick list: false
+[22:24:33] [Server thread/INFO]: Zombie Aggressive Towards Villager: true
+[22:24:33] [Server thread/INFO]: Custom Map Seeds:  Village: 10387312 Feature: 14357617
+[22:24:33] [Server thread/INFO]: View Distance: 10
+[22:24:33] [Server thread/INFO]: Max Entity Collisions: 8
+[22:24:33] [Server thread/INFO]: Tile Max Tick Time: 50ms Entity max Tick Time: 50ms
+[22:24:33] [Server thread/INFO]: Random Lighting Updates: false
+[22:24:33] [Server thread/INFO]: Entity Tracking Range: Pl 48 / An 48 / Mo 48 / Mi 32 / Other 64
+[22:24:33] [Server thread/INFO]: Mob Spawn Range: 4
+[22:24:33] [Server thread/INFO]: Structure Info Saving: true
+[22:24:33] [Server thread/INFO]: Nerfing mobs spawned from spawners: false
+[22:24:33] [Server thread/INFO]: Cactus Growth Modifier: 100%
+[22:24:33] [Server thread/INFO]: Cane Growth Modifier: 100%
+[22:24:33] [Server thread/INFO]: Melon Growth Modifier: 100%
+[22:24:33] [Server thread/INFO]: Mushroom Growth Modifier: 100%
+[22:24:33] [Server thread/INFO]: Pumpkin Growth Modifier: 100%
+[22:24:33] [Server thread/INFO]: Sapling Growth Modifier: 100%
+[22:24:33] [Server thread/INFO]: Wheat Growth Modifier: 100%
+[22:24:33] [Server thread/INFO]: NetherWart Growth Modifier: 100%
+[22:24:33] [Server thread/INFO]: Max TNT Explosions: 100
+[22:24:33] [Server thread/INFO]: Sending up to 10 chunks per packet
+[22:24:33] [Server thread/INFO]: Anti X-Ray: true
+[22:24:33] [Server thread/INFO]: 	Engine Mode: 1
+[22:24:33] [Server thread/INFO]: 	Hidden Blocks: [14, 15, 16, 21, 48, 49, 54, 56, 73, 74, 82, 129, 130]
+[22:24:33] [Server thread/INFO]: 	Replace Blocks: [1, 5]
+[22:24:33] [Server thread/INFO]: Hopper Transfer: 8 Hopper Check: 8 Hopper Amount: 1
+[22:24:33] [Server thread/INFO]: Entity Activation Range: An 32 / Mo 32 / Mi 16
+[22:24:33] [Server thread/INFO]: -------- World Settings For [spawn] --------
+[22:24:33] [Server thread/INFO]: Water over lava flow speed: 5
+[22:24:33] [Server thread/INFO]: Fix TNT cannons: false
+[22:24:33] [Server thread/INFO]: World async lighting: false
+[22:24:33] [Server thread/INFO]: WorldServer TickNextTick cap set at 10000
+[22:24:33] [Server thread/INFO]: WorldServer TickNextTickList cap always processes redstone: false
+[22:24:33] [Server thread/INFO]: Keep spawn chunk loaded: true
+[22:24:33] [Server thread/INFO]: Allow undead horse types to be leashed: false
+[22:24:33] [Server thread/INFO]: Max height for cactus growth 3. Max height for reed growth 3
+[22:24:33] [Server thread/INFO]: Player blocking damage multiplier set to 0.5
+[22:24:33] [Server thread/INFO]: Remove invalid mob spawner tile entities: true
+[22:24:33] [Server thread/INFO]: Squids will spawn between Y: 45.0 and Y: 63.0
+[22:24:33] [Server thread/INFO]: Living Entity Despawn Ranges:  Soft: 32 Hard: 128
+[22:24:33] [Server thread/INFO]: Preparing start region for level 0 (Seed: 8615592524658203554)
+[22:24:33] [Server thread/INFO]: [hub] Enabling hub v1.0.0
+[22:24:33] [Server thread/INFO]: [hub] [CommandHandler] Registrando comandos...
+[22:24:33] [Server thread/INFO]: [hub] [CommandHandler] Registro de comandos concluído. (Total de comandos registrados: 12 em 10ms)
+[22:24:33] [Server thread/INFO]: [hub] [ListenerHandler] Registrando eventos...
+[22:24:33] [Server thread/INFO]: [hub] [ListenerHandler] Registro de eventos concluído. (Total de eventos registrados: 53 em 75ms)
+[22:24:33] [Server thread/INFO]: [hub] Registrando tasks...
+[22:24:33] [Server thread/INFO]: [hub] Registro de tasks concluído com sucesso. (Total de tasks registradas: 2 em 7ms)
+[22:24:33] [Server thread/INFO]: [hub] Os packets foram iniciados.
+[22:24:33] [Server thread/INFO]: [hub] Bukkit inicializado com sucesso.
+[22:24:33] [Server thread/INFO]: [hub] [CommandHandler] Registrando comandos...
+[22:24:33] [Server thread/INFO]: [hub] [CommandHandler] Não há comandos para registrar.
+[22:24:33] [Server thread/INFO]: [hub] [ListenerHandler] Registrando eventos...
+[22:24:33] [Server thread/INFO]: [hub] [ListenerHandler] Registro de eventos concluído. (Total de eventos registrados: 9 em 8ms)
+[22:24:33] [Server thread/INFO]: [hub] Hub inicializado com sucesso.
+[22:24:33] [Server thread/INFO]: Server permissions file permissions.yml is empty, ignoring it
+[22:24:33] [Server thread/INFO]: Done (0,597s)! For help, type "help" or "?"
+[22:24:33] [Server thread/INFO]: Timings Reset
+[21:24:40] [Netty Server IO #1/DEBUG]: Set listener of net.minecraft.server.v1_8_R3.NetworkManager@60ce5d01 to net.minecraft.server.v1_8_R3.HandshakeListener@6d6bee40
+[21:24:40] [Netty Server IO #1/DEBUG]: Enabled auto read
+[21:24:40] [Netty Server IO #1/DEBUG]: -Dio.netty.recycler.maxCapacityPerThread: 4096
+[21:24:40] [Netty Server IO #1/DEBUG]: -Dio.netty.recycler.ratio: 8
+[21:24:40] [Netty Server IO #1/DEBUG]: -Dio.netty.recycler.chunkSize: 32
+[21:24:40] [Netty Server IO #1/DEBUG]: -Dio.netty.recycler.blocking: false
+[21:24:40] [Netty Server IO #1/DEBUG]: -Dio.netty.recycler.batchFastThreadLocalOnly: true
+[21:24:40] [Netty Server IO #1/DEBUG]: -Dio.netty.buffer.checkAccessible: true
+[21:24:40] [Netty Server IO #1/DEBUG]: -Dio.netty.buffer.checkBounds: true
+[21:24:40] [Netty Server IO #1/DEBUG]: Loaded default ResourceLeakDetector: io.netty.util.ResourceLeakDetector@33c836ef
+[21:24:40] [Netty Server IO #1/DEBUG]: Enabled auto read
+[21:24:40] [Netty Server IO #1/DEBUG]: Set listener of net.minecraft.server.v1_8_R3.NetworkManager@60ce5d01 to net.minecraft.server.v1_8_R3.LoginListener@461aeb37
+[21:24:40] [User Authenticator #1/INFO]: [hub] [Profile] A conta de CassioMartim foi inicializada. (3ms)
+[22:24:40] [Server thread/DEBUG]: Set listener of net.minecraft.server.v1_8_R3.NetworkManager@60ce5d01 to net.minecraft.server.v1_8_R3.PlayerConnection@414343d
+[22:24:40] [Server thread/DEBUG]: Disabled auto read
+[21:24:40] [Netty Server IO #1/DEBUG]: Enabled auto read
+[22:24:40] [Server thread/INFO]: [hub] CassioMartim entrou.
+[22:24:40] [Server thread/DEBUG]: Server selection started for operation with ID 8. Selector: ReadPreferenceServerSelector{readPreference=primary}, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=162.6 ms, state=CONNECTED}]
+[22:24:40] [Server thread/DEBUG]: Server selection succeeded for operation with ID 8. Selected server: 127.0.0.1:27017. Selector: ReadPreferenceServerSelector{readPreference=primary}, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=162.6 ms, state=CONNECTED}]
+[22:24:40] [Server thread/DEBUG]: Checkout started for connection to 127.0.0.1:27017
+[22:24:40] [Server thread/DEBUG]: Connection checked out: address=127.0.0.1:27017, driver-generated ID=3, duration=0 ms
+[22:24:40] [Server thread/DEBUG]: Command "find" started on database "lands_storage" using a connection with driver-generated ID 3 and server-generated ID 57 to 127.0.0.1:27017. The request ID is 9 and the operation ID is 8. Command: {"find": "clans", "filter": {"id": "023ad669-5c64-4bc2-a6ce-de4cf82dbd5e"}, "limit": 1, "singleBatch": true, "$db": "lands_storage", "lsid": {"id": {"$binary": {"base64": "RuxsUus2RPWMNydyeW/pBw==", "subType": "04"}}}}
+[22:24:40] [Server thread/DEBUG]: Command "find" succeeded on database "lands_storage" in 3.973 ms using a connection with driver-generated ID 3 and server-generated ID 57 to 127.0.0.1:27017. The request ID is 9 and the operation ID is 8. Command reply: {"cursor": {"firstBatch": [{"_id": {"$oid": "67a3cd580c72cd4997254112"}, "id": "023ad669-5c64-4bc2-a6ce-de4cf82dbd5e", "name": "Lands", "tag": "LANDS", "metadata": {"author": "0300ef8b-2dbc-4dc7-bf34-e37b70a04fde", "clanTag": {"lastTag": "PADRÃO", "tag": "PADRÃO", "clanTags": ["PADRÃO"], "updatedAt": -1}, "toggle": {"style": "FIXED", "invitesEnabled": true}, "maxSlots": 12, "power": 0, "users": {"0300ef8b-2dbc-4dc7-bf34-e37b70a04fde": {"id": "0300ef8b-2dbc-4dc7-bf34-e37b70a04fde", "role": "ADMIN", "joinedAt": 1738788184860}}, "createdAt": 1738788184860}}], "id": 0, "ns": "lands_storage.clans"}, "ok": 1.0}
+[22:24:41] [Server thread/DEBUG]: Received batch of 1 documents with cursorId 0 from server 127.0.0.1:27017
+[22:24:41] [Server thread/DEBUG]: Connection checked in: address=127.0.0.1:27017, driver-generated ID=3
+[22:24:41] [Server thread/DEBUG]: Server selection started for operation with ID 9. Selector: ReadPreferenceServerSelector{readPreference=primary}, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=162.6 ms, state=CONNECTED}]
+[22:24:41] [Server thread/DEBUG]: Server selection succeeded for operation with ID 9. Selected server: 127.0.0.1:27017. Selector: ReadPreferenceServerSelector{readPreference=primary}, topology description: {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=162.6 ms, state=CONNECTED}]
+[22:24:41] [Server thread/DEBUG]: Checkout started for connection to 127.0.0.1:27017
+[22:24:41] [Server thread/DEBUG]: Connection checked out: address=127.0.0.1:27017, driver-generated ID=3, duration=0 ms
+[22:24:41] [Server thread/DEBUG]: Command "find" started on database "lands_storage" using a connection with driver-generated ID 3 and server-generated ID 57 to 127.0.0.1:27017. The request ID is 10 and the operation ID is 9. Command: {"find": "clans", "filter": {"id": "023ad669-5c64-4bc2-a6ce-de4cf82dbd5e"}, "limit": 1, "singleBatch": true, "$db": "lands_storage", "lsid": {"id": {"$binary": {"base64": "RuxsUus2RPWMNydyeW/pBw==", "subType": "04"}}}}
+[22:24:41] [Server thread/DEBUG]: Command "find" succeeded on database "lands_storage" in 46.2433 ms using a connection with driver-generated ID 3 and server-generated ID 57 to 127.0.0.1:27017. The request ID is 10 and the operation ID is 9. Command reply: {"cursor": {"firstBatch": [{"_id": {"$oid": "67a3cd580c72cd4997254112"}, "id": "023ad669-5c64-4bc2-a6ce-de4cf82dbd5e", "name": "Lands", "tag": "LANDS", "metadata": {"author": "0300ef8b-2dbc-4dc7-bf34-e37b70a04fde", "clanTag": {"lastTag": "PADRÃO", "tag": "PADRÃO", "clanTags": ["PADRÃO"], "updatedAt": -1}, "toggle": {"style": "FIXED", "invitesEnabled": true}, "maxSlots": 12, "power": 0, "users": {"0300ef8b-2dbc-4dc7-bf34-e37b70a04fde": {"id": "0300ef8b-2dbc-4dc7-bf34-e37b70a04fde", "role": "ADMIN", "joinedAt": 1738788184860}}, "createdAt": 1738788184860}}], "id": 0, "ns": "lands_storage.clans"}, "ok": 1.0}
+[22:24:41] [Server thread/DEBUG]: Received batch of 1 documents with cursorId 0 from server 127.0.0.1:27017
+[22:24:41] [Server thread/DEBUG]: Connection checked in: address=127.0.0.1:27017, driver-generated ID=3
+[21:24:41] [cluster-ClusterId{value='67a4013e00f8fc4f1dae85ab', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=148.1 ms, state=CONNECTED}]
+[21:24:41] [cluster-ClusterId{value='67a4013e00f8fc4f1dae85ab', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
+[21:24:51] [cluster-ClusterId{value='67a4013e00f8fc4f1dae85ab', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=118.6 ms, state=CONNECTED}]
+[21:24:51] [cluster-ClusterId{value='67a4013e00f8fc4f1dae85ab', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
+[21:25:01] [cluster-ClusterId{value='67a4013e00f8fc4f1dae85ab', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=95.0 ms, state=CONNECTED}]
+[21:25:01] [cluster-ClusterId{value='67a4013e00f8fc4f1dae85ab', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
+[21:25:11] [cluster-ClusterId{value='67a4013e00f8fc4f1dae85ab', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=76.1 ms, state=CONNECTED}]
+[21:25:11] [cluster-ClusterId{value='67a4013e00f8fc4f1dae85ab', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
+[21:25:21] [cluster-ClusterId{value='67a4013e00f8fc4f1dae85ab', description='null'}-127.0.0.1:27017/DEBUG]: Updating cluster description to  {type=STANDALONE, servers=[{address=127.0.0.1:27017, type=STANDALONE, roundTripTime=61.0 ms, state=CONNECTED}]
+[21:25:21] [cluster-ClusterId{value='67a4013e00f8fc4f1dae85ab', description='null'}-127.0.0.1:27017/DEBUG]: Checking status of 127.0.0.1:27017
+[22:25:22] [Server thread/INFO]: [hub] CassioMartim saiu.
+[21:25:23] [Thread-2/INFO]: Stopping server

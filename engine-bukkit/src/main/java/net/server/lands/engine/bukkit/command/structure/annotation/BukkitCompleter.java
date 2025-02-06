@@ -20,65 +20,51 @@ public class BukkitCompleter implements TabCompleter {
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String label, String[] args) {
         Profile profile = Engine.getProfileController().of(sender.getName());
-
         if (profile == null) return Collections.emptyList();
 
         Map<String, Map.Entry<Method, Object>> cache = BukkitCommandHandler.getCompleterCache();
 
         for (int i = args.length; i >= 0; i--) {
-            StringBuilder builder = new StringBuilder();
-
-            builder.append(label.toLowerCase());
-
-            for (int x = 0; x < i; x++) {
-                if (!args[x].isEmpty())
-                    builder.append(".").append(args[x].toLowerCase());
-            }
-
-            String commandLabel = builder.toString();
+            String commandLabel = label.toLowerCase() + (i > 0 ? "." + String.join(".", Arrays.copyOf(args, i)).toLowerCase() : "");
 
             if (cache.containsKey(commandLabel)) {
                 Map.Entry<Method, Object> entry = cache.get(commandLabel);
+                Method method = entry.getKey();
+                Object instance = entry.getValue();
 
-                Completer completer = entry.getKey().getAnnotation(Completer.class);
-
+                Completer completer = method.getAnnotation(Completer.class);
                 if (completer == null) {
                     Engine.getLogger().severe("[Command] Não foi possível encontrar o Completer \"" + commandLabel + "\".");
                     return Collections.emptyList();
                 }
 
                 if (!completer.permission().isEmpty()) {
-                    if (!profile.hasPermission(completer.permission()) && !profile.hasGroup(completer.group()))
+                    if (!profile.hasPermission(completer.permission()) && !profile.hasGroup(completer.group())) {
                         return Collections.emptyList();
-
+                    }
                 } else if (!completer.group().equals(GroupType.DEFAULT)) {
-                    if (!profile.hasGroup(completer.group()))
+                    if (!profile.hasGroup(completer.group())) {
                         return Collections.emptyList();
+                    }
                 }
 
                 try {
-                    Object result = entry.getKey().invoke(entry.getValue(),
-                            new BukkitCommandContext(sender, args, label, commandLabel.split("\\.").length - 1));
+                    Object result = method.invoke(instance, new BukkitCommandContext(sender, args, label, commandLabel.split("\\.").length - 1));
 
-                    if (result instanceof List) {
-                        @SuppressWarnings("unchecked") // Suprime o aviso de casting
-                        List<String> completions = (List<String>) result;
-
-                        return completions;
+                    if (result instanceof List<?>) {
+                        return (List<String>) result;
                     } else {
                         Engine.getLogger().warning("[Command] O método Completer de " + commandLabel + " não retornou um List<String>.");
                     }
-
                 } catch (Exception e) {
-                    Engine.getLogger().log(Level.WARNING, "[Command] Erro ao implementar Completer de " + commandLabel, e);
+                    Engine.getLogger().log(Level.WARNING, "[Command] Erro ao executar Completer de " + commandLabel, e);
                 }
             }
         }
-
         return Collections.emptyList();
     }
 
     public void add(String label, Method method, CommandInheritor inheritor) {
-        BukkitCommandHandler.getCompleterCache().put(label, new AbstractMap.SimpleEntry<>(method, inheritor));
+        BukkitCommandHandler.getCompleterCache().putIfAbsent(label, new AbstractMap.SimpleEntry<>(method, inheritor));
     }
 }

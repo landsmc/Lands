@@ -68,9 +68,9 @@ public class ClanTagMenu extends Menu {
 
                             sound(MenuSound.DONE);
 
-                            new ClanTagChangeEvent(clan, clan.getClanTagBuilder(), tag).call();
-
                             clan.setClanTag(tag);
+
+                            new ClanTagChangeEvent(clan, clan.getClanTagBuilder(), tag).call();
 
                             getPlayer().sendMessage("§aA tag " + tag.getColoredName() + "§a foi selecionada para o seu clã.");
 
@@ -101,12 +101,13 @@ public class ClanTagMenu extends Menu {
 
         return Item.of(Material.ANVIL, "§aEstilo: " + style.getName(), lore)
                 .click(event -> {
-                    sound(MenuSound.DONE);
-
                     ClanTagStyle next = style.next();
 
                     clan.setStyle(next);
 
+                    new ClanTagChangeEvent(clan, clan.getClanTagBuilder(), clan.getClanTagBuilder()).call();
+
+                    sound(MenuSound.DONE);
                     handle();
                 });
     }

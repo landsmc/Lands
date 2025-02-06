@@ -3,6 +3,9 @@ package net.server.lands.engine.bukkit.menu.profile;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.bukkit.api.menu.item.Item;
+import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
+import net.server.lands.engine.bukkit.menu.server.skin.SkinCollectionMenu;
+import net.server.lands.engine.bukkit.menu.server.skin.SkinMenu;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.util.list.DateUtil;
 import org.bukkit.Material;
@@ -24,11 +27,19 @@ public class ProfileMenu extends Menu {
 
         addItem(13, Item.of(Material.SKULL_ITEM, 3, "§aSuas informações",
                         "§7Rank: " + profile.getGroup().getColoredName(),
-                        " §7§o" + profile.getGroup().getAssignment().getMessage(),
-                        "",
                         "§7Primeiro login: §f" + DateUtil.getSimpleDate(profile.getCreatedAt()),
                         "§7Último login: §f" + DateUtil.getSimpleDate(profile.getLastJoin()))
                 .skullByBase64(profile.getSkin().getValue()));
+
+        addItem(29, Item.of(Material.ITEM_FRAME, "§aMinha skin",
+                        "§7Veja informações da sua skin,",
+                        "§7e acesse a biblioteca de skins.",
+                        "",
+                        "§eClique para ver.")
+                .click(event -> {
+                    sound(MenuSound.PAGINATED);
+                    new SkinMenu(getPlayer(), this).handle();
+                }));
 
         display();
     }

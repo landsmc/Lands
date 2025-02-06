@@ -5,16 +5,23 @@ import net.server.lands.engine.bukkit.api.menu.item.Item;
 import net.server.lands.engine.bukkit.event.list.profile.objects.ProfileGroupChangeEvent;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.Group;
+import net.server.lands.hub.Hub;
+import net.server.lands.hub.architect.Architect;
 import net.server.lands.hub.user.User;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.inventory.ItemStack;
 
 public class ServerListener implements Listener {
+
+    private final Architect architect = Hub.getLoader().getArchitect();
 
     @EventHandler
     public void onProfileGroupChange(ProfileGroupChangeEvent event) {
@@ -26,6 +33,26 @@ public class ServerListener implements Listener {
 
         if (user != null && event.isRefresh())
             user.getSidebar().updateRow("rank", "Rank: " + group.getColoredName());
+    }
+
+    @EventHandler
+    public void onAsyncChat(AsyncPlayerChatEvent event) {
+        Player player = event.getPlayer();
+
+        architect.chat(player, event.getMessage());
+    }
+
+    @EventHandler
+    public void onSlimeJump(PlayerMoveEvent event) {
+        Player player = event.getPlayer();
+
+        Material down = player.getLocation().subtract(0.0, 1.0, 0.0).getBlock().getType();
+
+        if (down.isType(Material.SLIME_BLOCK)) {
+            player.setVelocity(architect.getSlimeJump(player.getLocation().getDirection()));
+
+            player.playSound(Sound.FIREWORK_LAUNCH, 2, 1);
+        }
     }
 
     @EventHandler

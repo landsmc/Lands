@@ -36,6 +36,7 @@ import net.server.lands.engine.profile.metadata.route.Route;
 import net.server.lands.engine.profile.metadata.skin.SkinData;
 import net.server.lands.engine.profile.metadata.tag.Tag;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
+import net.server.lands.engine.profile.metadata.tag.builder.enums.TagCategory;
 import net.server.lands.engine.profile.metadata.tag.cache.TagCacheLoader;
 import net.server.lands.engine.profile.metadata.tag.data.TagData;
 import net.server.lands.engine.profile.metadata.tag.prefix.TagPrefix;
@@ -95,6 +96,12 @@ public class Profile {
     public void check() {
         checkGroupsExpiration();
         checkPermissionsExpiration();
+    }
+
+    public boolean isAllowColoredChat() {
+        if (isUsingFake()) return false;
+
+        return !getTag().isCategory(TagCategory.NONE);
     }
 
     public void proxyEvaluation(PendingConnection connection) {

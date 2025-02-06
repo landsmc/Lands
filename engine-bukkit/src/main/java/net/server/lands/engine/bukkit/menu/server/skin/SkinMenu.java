@@ -14,8 +14,8 @@ public class SkinMenu extends Menu {
 
     private final Profile profile;
 
-    public SkinMenu(Player player) {
-        super(player, "Sua skin", 6);
+    public SkinMenu(Player player, Menu last) {
+        super(player, "Sua skin", last, 6);
 
         this.profile = Engine.getProfileController().of(player.getUniqueId());
     }
@@ -47,7 +47,7 @@ public class SkinMenu extends Menu {
                         getPlayer().performCommand("skin #");
                     }));
 
-            addItem(31, Item.of(Material.ITEM_FRAME, "§aBiblioteca de skins",
+            addItem(31, Item.of(Material.PAINTING, "§aBiblioteca de skins",
                             "§7Acesse a biblioteca de skins e",
                             "§7tenha acesso a diversos estilos.",
                             "",
@@ -57,7 +57,10 @@ public class SkinMenu extends Menu {
                         new SkinCollectionMenu(getPlayer(), this).handle();
                     }));
 
-            addCloseButton();
+            if (isReturnable())
+                addBackButton();
+            else
+                addCloseButton();
         }
 
         display();

@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import net.server.lands.engine.bukkit.api.menu.item.Item;
 import net.server.lands.engine.bukkit.menu.profile.ProfileMenu;
 import net.server.lands.hub.Hub;
+import net.server.lands.hub.menu.NavigationMenu;
 import net.server.lands.hub.user.User;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.arcade.category.ArcadeCategory;
@@ -86,7 +87,7 @@ public abstract class Architect implements Listener {
 
             TagBuilder tag = account.getTag();
 
-            if (!tag.isCategory(TagCategory.STAFF)) {
+            if (!tag.isCategory(TagCategory.STAFF) && !tag.isCategory(TagCategory.NONE)) {
                 String message = JOIN_MESSAGES.get(Engine.getRandom().nextInt(JOIN_MESSAGES.size()));
 
                 Engine.getProfileController().list().forEach(target -> target.send(tag.getPrefix() + account.getNickname() + "§6 " + message));
@@ -168,7 +169,8 @@ public abstract class Architect implements Listener {
         inv.clear();
         inv.setArmorContents(null);
 
-        inv.setItem(0, Item.of(Material.COMPASS, "§aSelecionar modo"));
+        inv.setItem(0, Item.of(Material.COMPASS, "§aSelecionar modo")
+                .interact(event -> new NavigationMenu(event.getPlayer(), NavigationMenu.NavigationType.SERVER).handle()));
 
         inv.setItem(1, Item.of(Material.SKULL_ITEM, 3, "§aMinha conta")
                 .skullByBase64(profile.getSkin().getValue())
@@ -180,7 +182,8 @@ public abstract class Architect implements Listener {
                 "§fJogadores: " + (user.isVisiblePlayers() ? "§aVisíveis" : "§cInvisíveis")));
 
         inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§aSelecionar lobby")
-                .interact(event -> {}));
+                .interact(event -> {
+                }));
     }
 
     public void handleStatsNpc(Location location) {

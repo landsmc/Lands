@@ -32,17 +32,17 @@ public class BukkitCommandHandler implements CommandHandler {
     private final static Map<String, Map.Entry<Method, Object>> commandCache = new HashMap<>(),
             completerCache = new HashMap<>();
 
-    private final BukkitEngine pylon;
+    private final BukkitEngine engine;
 
     private final CommandMap map;
 
     private Map<String, org.bukkit.command.Command> knownCommands;
 
     @SuppressWarnings("unchecked")
-    public BukkitCommandHandler(BukkitEngine pylon) {
-        this.pylon = pylon;
+    public BukkitCommandHandler(BukkitEngine engine) {
+        this.engine = engine;
 
-        this.map = pylon.getServer().getCommandMap();
+        this.map = engine.getServer().getCommandMap();
 
         try {
             Field field = map.getClass().getDeclaredField("knownCommands");
@@ -50,7 +50,7 @@ public class BukkitCommandHandler implements CommandHandler {
 
             knownCommands = (HashMap<String, org.bukkit.command.Command>) field.get(map);
         } catch (Exception e) {
-            pylon.getLogger().log(Level.SEVERE, "Erro ao tentar acessar os comandos conhecidos!", e);
+            engine.getLogger().log(Level.SEVERE, "Erro ao tentar acessar os comandos conhecidos!", e);
         }
     }
 
@@ -60,9 +60,9 @@ public class BukkitCommandHandler implements CommandHandler {
 
         int success = 0;
 
-        pylon.getLogger().info("[CommandHandler] Registrando comandos...");
+        engine.getLogger().info("[CommandHandler] Registrando comandos...");
 
-        for (Class<?> commandClass : ClassLoader.getClassesForPackage(pylon, commandDir)) {
+        for (Class<?> commandClass : ClassLoader.getClassesForPackage(engine, commandDir)) {
             if (CommandInheritor.class.isAssignableFrom(commandClass)) {
                 try {
                     CommandInheritor inheritor = (CommandInheritor) commandClass.newInstance();
@@ -74,15 +74,15 @@ public class BukkitCommandHandler implements CommandHandler {
                             success++;
                     }
                 } catch (Exception e) {
-                    pylon.getLogger().log(Level.WARNING, "[CommandHandler] Erro ao tentar registrar o comando " + commandClass.getSimpleName(), e);
+                    engine.getLogger().log(Level.WARNING, "[CommandHandler] Erro ao tentar registrar o comando " + commandClass.getSimpleName(), e);
                 }
             }
         }
 
         if (success > 0)
-            pylon.getLogger().info("[CommandHandler] Registro de comandos concluído. (Total de comandos registrados: " + success + " em " + Util.formatInstant(now) + ")");
+            engine.getLogger().info("[CommandHandler] Registro de comandos concluído. (Total de comandos registrados: " + success + " em " + Util.formatInstant(now) + ")");
         else
-            pylon.getLogger().info("[CommandHandler] Não há comandos para registrar.");
+            engine.getLogger().info("[CommandHandler] Não há comandos para registrar.");
     }
 
     @Override
@@ -137,36 +137,34 @@ public class BukkitCommandHandler implements CommandHandler {
         }
 
         Map.Entry<Method, Object> entry = new AbstractMap.SimpleEntry<>(method, inheritor);
+
         commandCache.put(label.toLowerCase(), entry);
 
         String commandLabel = label.split("\\.")[0].toLowerCase();
 
-        org.bukkit.command.Command existingCommand = map.getCommand(commandLabel);
+        if (map.getCommand(commandLabel) == null) {
+            BukkitCommand cmd = new BukkitCommand(engine, commandLabel, command.group());
 
-        if (existingCommand == null) {
-            BukkitCommand cmd = new BukkitCommand(pylon, commandLabel, command.group());
             map.register(commandLabel, cmd);
-        } else if (existingCommand instanceof BukkitCommand) {
-            ((BukkitCommand) existingCommand).setGroup(command.group());
+        } else if (map.getCommand(commandLabel) instanceof BukkitCommand) {
+            BukkitCommand bukkitCommand = (BukkitCommand) map.getCommand(commandLabel);
+
+            if (bukkitCommand != null)
+                bukkitCommand.setGroup(command.group());
         }
     }
 
-    private void handleCompleter(String label, Method method, CommandInheritor inheritor) {
-        if (label == null || method == null || inheritor == null) {
-            Engine.getLogger().log(Level.SEVERE, "[CommandHandler] Argumentos inválidos ao registrar o comando!");
-            return;
+    private void handleCompleter(String label, Method method , CommandInheritor inheritor) {
+        String cmdLabel = label.split("\\.")[0].toLowerCase();
+
+        if (map.getCommand(cmdLabel) == null) {
+            org.bukkit.command.Command command = new BukkitCommand(engine, cmdLabel, GroupType.DEFAULT);
+
+            knownCommands.put(cmdLabel, command);
         }
 
-        String commandLabel = label.split("\\.")[0].toLowerCase();
-
-        if (map.getCommand(commandLabel) == null) {
-            org.bukkit.command.Command command = new BukkitCommand(pylon, commandLabel, GroupType.DEFAULT);
-
-            knownCommands.put(commandLabel, command);
-        }
-
-        if (map.getCommand(commandLabel) instanceof BukkitCommand) {
-            BukkitCommand command = (BukkitCommand) map.getCommand(commandLabel);
+        if (map.getCommand(cmdLabel) instanceof BukkitCommand) {
+            BukkitCommand command = (BukkitCommand) map.getCommand(cmdLabel);
 
             if (command.getCompleter() == null) {
                 command.setCompleter(new BukkitCompleter());
@@ -175,9 +173,9 @@ public class BukkitCommandHandler implements CommandHandler {
             command.getCompleter().add(label, method, inheritor);
         }
 
-        if (map.getCommand(commandLabel) instanceof PluginCommand) {
+        if (map.getCommand(cmdLabel) instanceof PluginCommand) {
             try {
-                org.bukkit.command.Command command = map.getCommand(commandLabel);
+                org.bukkit.command.Command command = map.getCommand(cmdLabel);
 
                 Field field = command.getClass().getDeclaredField("completer");
                 field.setAccessible(true);
@@ -194,13 +192,14 @@ public class BukkitCommandHandler implements CommandHandler {
 
                     completer.add(label, method, inheritor);
                 } else {
-                    pylon.getLogger().info("[CommandHandler] Não foi possível registrar o completer " + method.getName()
+                    Engine.getLogger().info("Não foi possível registrar o completer " + method.getName()
                             + ". Um completer já está registrado para esse comando!");
                 }
 
             } catch (Exception e) {
-                pylon.getLogger().log(Level.WARNING, "[CommandHandler] Não foi possível registrar o completador...", e);
+                Engine.getLogger().log(Level.WARNING, "Não foi possível registrar o completador...", e);
             }
         }
     }
+
 }

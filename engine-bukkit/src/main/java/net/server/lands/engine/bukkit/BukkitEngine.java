@@ -66,13 +66,13 @@ public class BukkitEngine extends JavaPlugin {
 
         CompletableFuture.runAsync(() -> new RedisListener(new RedisMessenger(), Constant.REDIS_CHANNELS_LIST).load());
 
+        Engine.getService().runTask(() -> BukkitUtil.removeCommand(this, COMMANDS_TO_DISABLE), 3L);
+
         new BukkitCommandHandler(this).handle(Constant.SOURCE_DIR + ".engine.bukkit.command.list");
         new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".engine.bukkit");
 
         TaskManager.handle(this, Constant.SOURCE_DIR + ".engine.bukkit.service.task.list");
         PacketHandler.handle();
-
-        Engine.getService().runTask(() -> BukkitUtil.removeCommand(this, COMMANDS_TO_DISABLE), 3L);
 
         getLogger().info("Bukkit inicializado com sucesso.");
     }
