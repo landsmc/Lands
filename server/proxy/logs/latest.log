@@ -1,189 +1,280 @@
-[21:25:05] [main/INFO]: Using standard Java JCE cipher.
-[21:25:05] [main/INFO]: Using standard Java compressor.
-[21:25:05] [main/INFO]: Enabled Zartema version git:Zartema-Bootstrap:1.19-R0.1-SNAPSHOT:eda3e87:unknown
-[21:25:06] [main/WARN]: Couldn't detect bungee version. Custom build?
-[21:25:06] [main/INFO] [engine]: Iniciando Proxy...
-[21:25:06] [main/INFO] [engine]: Iniciando conexão com o MongoDB...
-[21:25:06] [main/INFO] [org.mongodb.driver.client]: MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync", "version": "5.1.0"}, "os": {"type": "Windows", "name": "Windows 10", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Oracle Corporation/1.8.0_202-b08"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=majority, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@5f031ebd, com.mongodb.Jep395RecordCodecProvider@4ee37ca3, com.mongodb.KotlinCodecProvider@45c8d09f]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[127.0.0.1:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=50, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=STANDARD, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
-[21:25:06] [main/INFO] [engine]: Conexão com MongoDB efetuada com sucesso. (Tempo médio: 191ms)
-[21:25:06] [main/INFO] [engine]: Iniciando conexão com o Redis...
-[21:25:06] [cluster-ClusterId{value='67a3f352c1c52e33a2b067b7', description='null'}-127.0.0.1:27017/INFO] [org.mongodb.driver.cluster]: Monitor thread successfully connected to server with description ServerDescription{address=127.0.0.1:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=25, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=37889500}
-[21:25:06] [main/INFO] [engine]: Conexão com Redis efetuada com sucesso. (Tempo médio: 298ms)
-[21:25:07] [main/INFO]: Loaded plugin engine version 1.0.0 by Cássio Martim
-[21:25:07] [main/WARN]: Forced host server lobby is not defined
-[21:25:07] [main/INFO] [engine]: [CommandHandler] Registrando comandos...
-[21:25:07] [main/INFO] [engine]: [CommandHandler] Registro de comandos concluído. (Total: 25 em 24ms)
-[21:25:07] [main/INFO] [engine]: [ListenerHandler] Registrando eventos...
-[21:25:07] [main/INFO] [engine]: [ListenerHandler] Registro de eventos concluído. (Total: 11 em 32ms)
-[21:25:07] [main/INFO] [engine]: Proxy inicializado com sucesso.
-[21:25:07] [main/INFO]: Enabled plugin engine version 1.0.0 by Cássio Martim
-[21:25:08] [Netty Boss IO Thread #0/INFO]: Listening on /0.0.0.0:25565
-[21:25:38] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:50231] <-> InitialHandler has pinged
-[21:25:43] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:50248] <-> InitialHandler has connected
-[21:25:45] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:50253] <-> InitialHandler has pinged
-[21:26:10] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:50315] <-> InitialHandler has connected
-[21:26:16] [pool-4-thread-3/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 21ms)
-[21:26:16] [Netty Worker IO Thread #3/INFO] [engine]: CassioMartim entrou.
-[21:26:16] [Netty Worker IO Thread #3/INFO]: [CassioMartim|/127.0.0.1:50315] <-> ServerConnector [hub] has connected
-[21:26:28] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan tag
-[21:26:38] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan tag
-[21:26:48] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /tag
-[21:26:51] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /tag Creator
-[21:27:37] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /tag
-[21:27:39] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan tag
-[21:31:01] [Netty Worker IO Thread #3/WARN]: [/127.0.0.1:50315|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
-[21:31:01] [Netty Worker IO Thread #3/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
-[21:31:01] [Netty Worker IO Thread #3/INFO] [engine]: CassioMartim saiu.
-[21:31:01] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:50315|CassioMartim] -> UpstreamBridge has disconnected
-[21:31:01] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:50315|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
-[21:31:35] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:50494] <-> InitialHandler has connected
-[21:31:41] [pool-4-thread-5/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 1ms)
-[21:31:41] [Netty Worker IO Thread #4/INFO] [engine]: CassioMartim entrou.
-[21:31:41] [Netty Worker IO Thread #4/INFO]: [CassioMartim|/127.0.0.1:50494] <-> ServerConnector [hub] has connected
-[21:35:30] [Netty Worker IO Thread #4/WARN]: [/127.0.0.1:50494|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
-[21:35:30] [Netty Worker IO Thread #4/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
-[21:35:30] [Netty Worker IO Thread #4/INFO] [engine]: CassioMartim saiu.
-[21:35:30] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:50494|CassioMartim] -> UpstreamBridge has disconnected
-[21:35:30] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:50494|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
-[21:36:23] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:50691] <-> InitialHandler has connected
-[21:36:29] [pool-4-thread-7/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 1ms)
-[21:36:29] [Netty Worker IO Thread #5/INFO] [engine]: CassioMartim entrou.
-[21:36:29] [Netty Worker IO Thread #5/INFO]: [CassioMartim|/127.0.0.1:50691] <-> ServerConnector [hub] has connected
-[21:37:46] [Netty Worker IO Thread #5/WARN]: [/127.0.0.1:50691|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
-[21:37:46] [Netty Worker IO Thread #5/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
-[21:37:46] [Netty Worker IO Thread #5/INFO] [engine]: CassioMartim saiu.
-[21:37:46] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:50691|CassioMartim] -> UpstreamBridge has disconnected
-[21:37:46] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:50691|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
-[21:38:09] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:50766] <-> InitialHandler has connected
-[21:38:14] [pool-4-thread-9/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 1ms)
-[21:38:14] [Netty Worker IO Thread #6/INFO] [engine]: CassioMartim entrou.
-[21:38:14] [Netty Worker IO Thread #6/INFO]: [CassioMartim|/127.0.0.1:50766] <-> ServerConnector [hub] has connected
-[21:38:45] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan
-[21:38:52] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan tag
-[21:38:59] [Log4j2-TF-1-AsyncLogger[AsyncContext@5c647e05]-1/INFO]: CassioMartim executou: /clan tag
-[21:39:34] [Netty Worker IO Thread #6/WARN]: [/127.0.0.1:50766|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
-[21:39:34] [Netty Worker IO Thread #6/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
-[21:39:34] [Netty Worker IO Thread #6/INFO] [engine]: CassioMartim saiu.
-[21:39:34] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:50766|CassioMartim] -> UpstreamBridge has disconnected
-[21:39:34] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:50766|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
-[21:39:53] [Netty Worker IO Thread #7/INFO]: [/127.0.0.1:50839] <-> InitialHandler has connected
-[21:39:58] [pool-4-thread-1/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 0ms)
-[21:39:58] [Netty Worker IO Thread #7/INFO] [engine]: CassioMartim entrou.
-[21:39:58] [Netty Worker IO Thread #7/INFO]: [CassioMartim|/127.0.0.1:50839] <-> ServerConnector [hub] has connected
-[21:40:11] [Netty Worker IO Thread #7/WARN]: [/127.0.0.1:50839|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
-[21:40:11] [Netty Worker IO Thread #7/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
-[21:40:11] [Netty Worker IO Thread #7/INFO] [engine]: CassioMartim saiu.
-[21:40:11] [Netty Worker IO Thread #7/INFO]: [/127.0.0.1:50839|CassioMartim] -> UpstreamBridge has disconnected
-[21:40:11] [Netty Worker IO Thread #7/INFO]: [/127.0.0.1:50839|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
-[21:40:30] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:50874] <-> InitialHandler has connected
-[21:40:36] [pool-4-thread-3/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 2ms)
-[21:40:36] [Netty Worker IO Thread #0/INFO] [engine]: CassioMartim entrou.
-[21:40:36] [Netty Worker IO Thread #0/INFO]: [CassioMartim|/127.0.0.1:50874] <-> ServerConnector [hub] has connected
-[21:44:42] [Netty Worker IO Thread #0/WARN]: [/127.0.0.1:50874|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
-[21:44:42] [Netty Worker IO Thread #0/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
-[21:44:42] [Netty Worker IO Thread #0/INFO] [engine]: CassioMartim saiu.
-[21:44:42] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:50874|CassioMartim] -> UpstreamBridge has disconnected
-[21:44:42] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:50874|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
-[21:44:56] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:51056] <-> InitialHandler has connected
-[21:45:02] [pool-4-thread-5/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 1ms)
-[21:45:02] [Netty Worker IO Thread #1/INFO] [engine]: CassioMartim entrou.
-[21:45:02] [Netty Worker IO Thread #1/INFO]: [CassioMartim|/127.0.0.1:51056] <-> ServerConnector [hub] has connected
-[21:45:19] [Netty Worker IO Thread #1/WARN]: [/127.0.0.1:51056|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
-[21:45:19] [Netty Worker IO Thread #1/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
-[21:45:19] [Netty Worker IO Thread #1/INFO] [engine]: CassioMartim saiu.
-[21:45:19] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:51056|CassioMartim] -> UpstreamBridge has disconnected
-[21:45:19] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:51056|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
-[21:45:57] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:51114] <-> InitialHandler has connected
-[21:46:02] [pool-4-thread-7/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 1ms)
-[21:46:02] [Netty Worker IO Thread #2/INFO] [engine]: CassioMartim entrou.
-[21:46:02] [Netty Worker IO Thread #2/INFO]: [CassioMartim|/127.0.0.1:51114] <-> ServerConnector [hub] has connected
-[21:48:43] [Netty Worker IO Thread #2/WARN]: [/127.0.0.1:51114|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
-[21:48:43] [Netty Worker IO Thread #2/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
-[21:48:43] [Netty Worker IO Thread #2/INFO] [engine]: CassioMartim saiu.
-[21:48:43] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:51114|CassioMartim] -> UpstreamBridge has disconnected
-[21:48:43] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:51114|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
-[21:48:59] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:51242] <-> InitialHandler has connected
-[21:49:04] [pool-4-thread-9/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 1ms)
-[21:49:04] [Netty Worker IO Thread #3/INFO] [engine]: CassioMartim entrou.
-[21:49:04] [Netty Worker IO Thread #3/INFO]: [CassioMartim|/127.0.0.1:51242] <-> ServerConnector [hub] has connected
-[21:49:24] [Netty Worker IO Thread #3/WARN]: [/127.0.0.1:51242|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
-[21:49:24] [Netty Worker IO Thread #3/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
-[21:49:24] [Netty Worker IO Thread #3/INFO] [engine]: CassioMartim saiu.
-[21:49:24] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:51242|CassioMartim] -> UpstreamBridge has disconnected
-[21:49:24] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:51242|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
-[21:49:31] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:51291] <-> InitialHandler has connected
-[21:49:37] [pool-4-thread-1/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 1ms)
-[21:49:37] [Netty Worker IO Thread #4/INFO] [engine]: CassioMartim entrou.
-[21:49:37] [Netty Worker IO Thread #4/INFO]: [CassioMartim|/127.0.0.1:51291] <-> ServerConnector [hub] has connected
-[21:54:44] [Netty Worker IO Thread #4/WARN]: [/127.0.0.1:51291|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
-[21:54:44] [Netty Worker IO Thread #4/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
-[21:54:44] [Netty Worker IO Thread #4/INFO] [engine]: CassioMartim saiu.
-[21:54:44] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:51291|CassioMartim] -> UpstreamBridge has disconnected
-[21:54:44] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:51291|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
-[21:55:02] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:51538] <-> InitialHandler has connected
-[21:55:07] [pool-4-thread-3/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 1ms)
-[21:55:07] [Netty Worker IO Thread #5/INFO] [engine]: CassioMartim entrou.
-[21:55:07] [Netty Worker IO Thread #5/INFO]: [CassioMartim|/127.0.0.1:51538] <-> ServerConnector [hub] has connected
-[21:56:52] [Netty Worker IO Thread #5/WARN]: [/127.0.0.1:51538|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
-[21:56:52] [Netty Worker IO Thread #5/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
-[21:56:52] [Netty Worker IO Thread #5/INFO] [engine]: CassioMartim saiu.
-[21:56:52] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:51538|CassioMartim] -> UpstreamBridge has disconnected
-[21:56:52] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:51538|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
-[21:57:09] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:51634] <-> InitialHandler has connected
-[21:57:14] [pool-4-thread-5/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 2ms)
-[21:57:14] [Netty Worker IO Thread #6/INFO] [engine]: CassioMartim entrou.
-[21:57:14] [Netty Worker IO Thread #6/INFO]: [CassioMartim|/127.0.0.1:51634] <-> ServerConnector [hub] has connected
-[21:57:40] [Netty Worker IO Thread #6/WARN]: [/127.0.0.1:51634|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
-[21:57:40] [Netty Worker IO Thread #6/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
-[21:57:40] [Netty Worker IO Thread #6/INFO] [engine]: CassioMartim saiu.
-[21:57:40] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:51634|CassioMartim] -> UpstreamBridge has disconnected
-[21:57:40] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:51634|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
-[22:09:03] [Netty Worker IO Thread #7/INFO]: [/127.0.0.1:51991] <-> InitialHandler has connected
-[22:09:11] [pool-4-thread-7/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 2ms)
-[22:09:11] [Netty Worker IO Thread #7/INFO] [engine]: CassioMartim entrou.
-[22:09:11] [Netty Worker IO Thread #7/INFO]: [CassioMartim|/127.0.0.1:51991] <-> ServerConnector [hub] has connected
-[22:12:18] [Netty Worker IO Thread #7/WARN]: [/127.0.0.1:51991|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
-[22:12:18] [Netty Worker IO Thread #7/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
-[22:12:18] [Netty Worker IO Thread #7/INFO] [engine]: CassioMartim saiu.
-[22:12:18] [Netty Worker IO Thread #7/INFO]: [/127.0.0.1:51991|CassioMartim] -> UpstreamBridge has disconnected
-[22:12:18] [Netty Worker IO Thread #7/INFO]: [/127.0.0.1:51991|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
-[22:12:36] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:52942] <-> InitialHandler has connected
-[22:12:41] [pool-4-thread-9/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 1ms)
-[22:12:41] [Netty Worker IO Thread #0/INFO] [engine]: CassioMartim entrou.
-[22:12:41] [Netty Worker IO Thread #0/INFO]: [CassioMartim|/127.0.0.1:52942] <-> ServerConnector [hub] has connected
-[22:15:34] [Netty Worker IO Thread #0/WARN]: [/127.0.0.1:52942|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
-[22:15:34] [Netty Worker IO Thread #0/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
-[22:15:34] [Netty Worker IO Thread #0/INFO] [engine]: CassioMartim saiu.
-[22:15:34] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:52942|CassioMartim] -> UpstreamBridge has disconnected
-[22:15:34] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:52942|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
-[22:15:50] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:53086] <-> InitialHandler has connected
-[22:15:55] [pool-4-thread-1/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 1ms)
-[22:15:55] [Netty Worker IO Thread #1/INFO] [engine]: CassioMartim entrou.
-[22:15:55] [Netty Worker IO Thread #1/INFO]: [CassioMartim|/127.0.0.1:53086] <-> ServerConnector [hub] has connected
-[22:21:55] [Netty Worker IO Thread #1/INFO]: [CassioMartim] disconnected with: LANDS
-
-Os servidores foram fechados no momento.
-Tente entrar novamente mais tarde!
-
-Para dúvidas, consulte: www.landsmc.com
-[22:21:55] [Netty Worker IO Thread #1/INFO] [engine]: CassioMartim saiu.
-[22:21:55] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:53086|CassioMartim] -> UpstreamBridge has disconnected
-[22:21:55] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:53086|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
-[22:22:26] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:53340] <-> InitialHandler has connected
-[22:22:31] [pool-4-thread-3/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 1ms)
-[22:22:31] [Netty Worker IO Thread #2/INFO] [engine]: CassioMartim entrou.
-[22:22:31] [Netty Worker IO Thread #2/INFO]: [CassioMartim|/127.0.0.1:53340] <-> ServerConnector [hub] has connected
-[22:24:17] [Netty Worker IO Thread #2/WARN]: [/127.0.0.1:53340|CassioMartim] <-> DownstreamBridge <-> [hub] - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
-[22:24:17] [Netty Worker IO Thread #2/INFO]: [CassioMartim] disconnected with: The server you were previously on went down, you have been connected to a fallback server
-[22:24:17] [Netty Worker IO Thread #2/INFO] [engine]: CassioMartim saiu.
-[22:24:17] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:53340|CassioMartim] -> UpstreamBridge has disconnected
-[22:24:17] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:53340|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
-[22:24:35] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:53441] <-> InitialHandler has connected
-[22:24:40] [pool-4-thread-5/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 3ms)
-[22:24:40] [Netty Worker IO Thread #3/INFO] [engine]: CassioMartim entrou.
-[22:24:40] [Netty Worker IO Thread #3/INFO]: [CassioMartim|/127.0.0.1:53441] <-> ServerConnector [hub] has connected
-[22:25:22] [Netty Worker IO Thread #3/WARN]: [/127.0.0.1:53441|CassioMartim] -> UpstreamBridge - IOException: Foi forçado o cancelamento de uma conexão existente pelo host remoto
-[22:25:22] [Netty Worker IO Thread #3/INFO]: [CassioMartim] disconnected with: IOException : Foi forçado o cancelamento de uma conexão existente pelo host remoto @ sun.nio.ch.SocketDispatcher:-2
-[22:25:22] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:53441|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
-[22:25:22] [Netty Worker IO Thread #3/INFO] [engine]: CassioMartim saiu.
-[22:25:22] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:53441|CassioMartim] -> UpstreamBridge has disconnected
+[18:53:46] [main/INFO]: Using standard Java JCE cipher.
+[18:53:46] [main/INFO]: Using standard Java compressor.
+[18:53:46] [main/INFO]: Enabled Zartema version git:Zartema-Bootstrap:1.19-R0.1-SNAPSHOT:eda3e87:unknown
+[18:53:46] [main/WARN]: Couldn't detect bungee version. Custom build?
+[18:53:46] [main/INFO] [engine]: Iniciando Proxy...
+[18:53:46] [main/INFO] [engine]: Iniciando conexão com o MongoDB...
+[18:53:46] [main/INFO] [org.mongodb.driver.client]: MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync", "version": "5.1.0"}, "os": {"type": "Windows", "name": "Windows 10", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Amazon.com Inc./1.8.0_442-b06"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=majority, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@75c9e76b, com.mongodb.Jep395RecordCodecProvider@7446d8d5, com.mongodb.KotlinCodecProvider@5c3b6c6e]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[127.0.0.1:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=50, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=STANDARD, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
+[18:53:46] [main/INFO] [engine]: Conexão com MongoDB efetuada com sucesso. (Tempo médio: 89ms)
+[18:53:46] [main/INFO] [engine]: Iniciando conexão com o Redis...
+[18:53:46] [cluster-ClusterId{value='67b25e6a1f57e736727da954', description='null'}-127.0.0.1:27017/INFO] [org.mongodb.driver.cluster]: Monitor thread successfully connected to server with description ServerDescription{address=127.0.0.1:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=25, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=10223300}
+[18:53:46] [main/INFO] [engine]: Conexão com Redis efetuada com sucesso. (Tempo médio: 49ms)
+[18:53:46] [main/INFO]: Loaded plugin engine version 1.0.0 by Cássio Martim
+[18:53:46] [main/WARN]: Forced host server lobby is not defined
+[18:53:46] [main/INFO] [engine]: [CommandHandler] Registrando comandos...
+[18:53:46] [main/INFO] [engine]: [CommandHandler] Registro de comandos concluído. (Total: 25 em 21ms)
+[18:53:46] [main/INFO] [engine]: [ListenerHandler] Registrando eventos...
+[18:53:46] [main/INFO] [engine]: [ListenerHandler] Registro de eventos concluído. (Total: 11 em 16ms)
+[18:53:46] [main/INFO] [engine]: Proxy inicializado com sucesso.
+[18:53:46] [main/INFO]: Enabled plugin engine version 1.0.0 by Cássio Martim
+[18:53:46] [Netty Boss IO Thread #0/INFO]: Listening on /0.0.0.0:25565
+[18:53:56] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:51927] <-> InitialHandler has connected
+[18:54:01] [pool-4-thread-2/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 2ms)
+[18:54:01] [Netty Worker IO Thread #0/INFO] [engine]: CassioMartim entrou.
+[18:54:01] [Netty Worker IO Thread #0/INFO]: [CassioMartim|/127.0.0.1:51927] <-> ServerConnector [hub] has connected
+[18:54:02] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:51935] <-> InitialHandler has pinged
+[18:54:04] [Log4j2-TF-1-AsyncLogger[AsyncContext@33909752]-1/INFO]: CassioMartim executou: /report CassioMartim teste
+[18:54:07] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:51942] <-> InitialHandler has pinged
+[18:54:12] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:51951] <-> InitialHandler has pinged
+[18:54:17] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:51961] <-> InitialHandler has pinged
+[18:54:22] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:51964] <-> InitialHandler has pinged
+[18:54:27] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:51969] <-> InitialHandler has pinged
+[18:54:32] [Netty Worker IO Thread #7/INFO]: [/127.0.0.1:51975] <-> InitialHandler has pinged
+[18:54:37] [Netty Worker IO Thread #8/INFO]: [/127.0.0.1:51979] <-> InitialHandler has pinged
+[18:54:42] [Netty Worker IO Thread #9/INFO]: [/127.0.0.1:51983] <-> InitialHandler has pinged
+[18:54:53] [Netty Worker IO Thread #0/INFO] [engine]: CassioMartim saiu.
+[18:54:53] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:51927|CassioMartim] -> UpstreamBridge has disconnected
+[18:54:53] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:51927|CassioMartim] <-> DownstreamBridge <-> [hub] has disconnected
+[18:54:53] [Netty Worker IO Thread #11/INFO]: [/127.0.0.1:51990] <-> InitialHandler has pinged
+[18:54:53] [Netty Worker IO Thread #10/INFO]: [/127.0.0.1:51987] <-> InitialHandler has pinged
+[18:54:53] [Netty Worker IO Thread #12/INFO]: [/127.0.0.1:51993] <-> InitialHandler has pinged
+[18:54:54] [Netty Worker IO Thread #16/INFO]: [/127.0.0.1:52000] <-> InitialHandler has connected
+[18:54:55] [pool-4-thread-4/INFO] [engine]: [Profile] O perfil de CassioMartim foi cadastrado. (Tempo médio: 1ms)
+[18:54:55] [Netty Worker IO Thread #16/INFO] [engine]: CassioMartim entrou.
+[18:54:55] [Netty Worker IO Thread #16/INFO]: [CassioMartim|/127.0.0.1:52000] <-> ServerConnector [hub] has connected
+[18:54:59] [Netty Worker IO Thread #17/INFO]: [/127.0.0.1:52008] <-> InitialHandler has pinged
+[18:55:04] [Netty Worker IO Thread #18/INFO]: [/127.0.0.1:52012] <-> InitialHandler has pinged
+[18:55:09] [Netty Worker IO Thread #19/INFO]: [/127.0.0.1:52015] <-> InitialHandler has pinged
+[18:55:14] [Netty Worker IO Thread #20/INFO]: [/127.0.0.1:52021] <-> InitialHandler has pinged
+[18:55:19] [Netty Worker IO Thread #21/INFO]: [/127.0.0.1:52026] <-> InitialHandler has pinged
+[18:55:24] [Netty Worker IO Thread #22/INFO]: [/127.0.0.1:52029] <-> InitialHandler has pinged
+[18:55:29] [Netty Worker IO Thread #23/INFO]: [/127.0.0.1:52032] <-> InitialHandler has pinged
+[18:55:34] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:52039] <-> InitialHandler has pinged
+[18:55:39] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:52042] <-> InitialHandler has pinged
+[18:55:45] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:52046] <-> InitialHandler has pinged
+[18:55:49] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:52049] <-> InitialHandler has pinged
+[18:55:54] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:52052] <-> InitialHandler has pinged
+[18:55:59] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:52054] <-> InitialHandler has pinged
+[18:56:04] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:52058] <-> InitialHandler has pinged
+[18:56:09] [Netty Worker IO Thread #7/INFO]: [/127.0.0.1:52064] <-> InitialHandler has pinged
+[18:56:14] [Netty Worker IO Thread #8/INFO]: [/127.0.0.1:52069] <-> InitialHandler has pinged
+[18:56:19] [Netty Worker IO Thread #9/INFO]: [/127.0.0.1:52075] <-> InitialHandler has pinged
+[18:56:24] [Netty Worker IO Thread #10/INFO]: [/127.0.0.1:52078] <-> InitialHandler has pinged
+[18:56:29] [Netty Worker IO Thread #11/INFO]: [/127.0.0.1:52080] <-> InitialHandler has pinged
+[18:56:34] [Netty Worker IO Thread #12/INFO]: [/127.0.0.1:52083] <-> InitialHandler has pinged
+[18:56:39] [Netty Worker IO Thread #13/INFO]: [/127.0.0.1:52087] <-> InitialHandler has pinged
+[18:56:44] [Netty Worker IO Thread #14/INFO]: [/127.0.0.1:52093] <-> InitialHandler has pinged
+[18:56:49] [Netty Worker IO Thread #15/INFO]: [/127.0.0.1:52100] <-> InitialHandler has pinged
+[18:56:54] [Netty Worker IO Thread #16/INFO]: [/127.0.0.1:52103] <-> InitialHandler has pinged
+[18:56:59] [Netty Worker IO Thread #17/INFO]: [/127.0.0.1:52105] <-> InitialHandler has pinged
+[18:57:04] [Netty Worker IO Thread #18/INFO]: [/127.0.0.1:52108] <-> InitialHandler has pinged
+[18:57:09] [Netty Worker IO Thread #19/INFO]: [/127.0.0.1:52110] <-> InitialHandler has pinged
+[18:57:14] [Netty Worker IO Thread #20/INFO]: [/127.0.0.1:52116] <-> InitialHandler has pinged
+[18:57:19] [Netty Worker IO Thread #21/INFO]: [/127.0.0.1:52122] <-> InitialHandler has pinged
+[18:57:24] [Netty Worker IO Thread #22/INFO]: [/127.0.0.1:52124] <-> InitialHandler has pinged
+[18:57:29] [Netty Worker IO Thread #23/INFO]: [/127.0.0.1:52128] <-> InitialHandler has pinged
+[18:57:34] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:52131] <-> InitialHandler has pinged
+[18:57:39] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:52133] <-> InitialHandler has pinged
+[18:57:44] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:52139] <-> InitialHandler has pinged
+[18:57:49] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:52145] <-> InitialHandler has pinged
+[18:57:54] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:52147] <-> InitialHandler has pinged
+[18:57:59] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:52150] <-> InitialHandler has pinged
+[18:58:04] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:52161] <-> InitialHandler has pinged
+[18:58:09] [Netty Worker IO Thread #7/INFO]: [/127.0.0.1:52163] <-> InitialHandler has pinged
+[18:58:14] [Netty Worker IO Thread #8/INFO]: [/127.0.0.1:52169] <-> InitialHandler has pinged
+[18:58:19] [Netty Worker IO Thread #9/INFO]: [/127.0.0.1:52174] <-> InitialHandler has pinged
+[18:58:24] [Netty Worker IO Thread #10/INFO]: [/127.0.0.1:52177] <-> InitialHandler has pinged
+[18:58:29] [Netty Worker IO Thread #11/INFO]: [/127.0.0.1:52180] <-> InitialHandler has pinged
+[18:58:34] [Netty Worker IO Thread #12/INFO]: [/127.0.0.1:52182] <-> InitialHandler has pinged
+[18:58:39] [Netty Worker IO Thread #13/INFO]: [/127.0.0.1:52185] <-> InitialHandler has pinged
+[18:58:44] [Netty Worker IO Thread #14/INFO]: [/127.0.0.1:52194] <-> InitialHandler has pinged
+[18:58:49] [Netty Worker IO Thread #15/INFO]: [/127.0.0.1:52199] <-> InitialHandler has pinged
+[18:58:54] [Netty Worker IO Thread #16/INFO]: [/127.0.0.1:52202] <-> InitialHandler has pinged
+[18:58:59] [Netty Worker IO Thread #17/INFO]: [/127.0.0.1:52205] <-> InitialHandler has pinged
+[18:59:04] [Netty Worker IO Thread #18/INFO]: [/127.0.0.1:52207] <-> InitialHandler has pinged
+[18:59:09] [Netty Worker IO Thread #19/INFO]: [/127.0.0.1:52210] <-> InitialHandler has pinged
+[18:59:14] [Netty Worker IO Thread #20/INFO]: [/127.0.0.1:52216] <-> InitialHandler has pinged
+[18:59:19] [Netty Worker IO Thread #21/INFO]: [/127.0.0.1:52221] <-> InitialHandler has pinged
+[18:59:24] [Netty Worker IO Thread #22/INFO]: [/127.0.0.1:52226] <-> InitialHandler has pinged
+[18:59:29] [Netty Worker IO Thread #23/INFO]: [/127.0.0.1:52228] <-> InitialHandler has pinged
+[18:59:34] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:52231] <-> InitialHandler has pinged
+[18:59:39] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:52234] <-> InitialHandler has pinged
+[18:59:44] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:52239] <-> InitialHandler has pinged
+[18:59:49] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:52245] <-> InitialHandler has pinged
+[18:59:54] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:52248] <-> InitialHandler has pinged
+[18:59:59] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:52250] <-> InitialHandler has pinged
+[19:00:04] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:52253] <-> InitialHandler has pinged
+[19:00:09] [Netty Worker IO Thread #7/INFO]: [/127.0.0.1:52258] <-> InitialHandler has pinged
+[19:00:14] [Netty Worker IO Thread #8/INFO]: [/127.0.0.1:52263] <-> InitialHandler has pinged
+[19:00:19] [Netty Worker IO Thread #9/INFO]: [/127.0.0.1:52269] <-> InitialHandler has pinged
+[19:00:24] [Netty Worker IO Thread #10/INFO]: [/127.0.0.1:52271] <-> InitialHandler has pinged
+[19:00:34] [Netty Worker IO Thread #12/INFO]: [/127.0.0.1:52277] <-> InitialHandler has pinged
+[19:00:39] [Netty Worker IO Thread #11/WARN]: [/127.0.0.1:52274] <-> InitialHandler - read timed out
+[19:00:44] [Netty Worker IO Thread #14/INFO]: [/127.0.0.1:52285] <-> InitialHandler has pinged
+[19:00:49] [Netty Worker IO Thread #13/WARN]: [/127.0.0.1:52279] <-> InitialHandler - read timed out
+[19:00:59] [Netty Worker IO Thread #15/WARN]: [/127.0.0.1:52292] <-> InitialHandler - read timed out
+[19:01:04] [Netty Worker IO Thread #18/INFO]: [/127.0.0.1:52300] <-> InitialHandler has pinged
+[19:01:04] [Netty Worker IO Thread #16/WARN]: [/127.0.0.1:52294] <-> InitialHandler - read timed out
+[19:01:09] [Netty Worker IO Thread #19/INFO]: [/127.0.0.1:52302] <-> InitialHandler has pinged
+[19:01:09] [Netty Worker IO Thread #17/WARN]: [/127.0.0.1:52297] <-> InitialHandler - read timed out
+[19:01:14] [Netty Worker IO Thread #20/INFO]: [/127.0.0.1:52308] <-> InitialHandler has pinged
+[19:01:19] [Netty Worker IO Thread #21/INFO]: [/127.0.0.1:52314] <-> InitialHandler has pinged
+[19:01:24] [Netty Worker IO Thread #22/INFO]: [/127.0.0.1:52316] <-> InitialHandler has pinged
+[19:01:29] [Netty Worker IO Thread #23/INFO]: [/127.0.0.1:52319] <-> InitialHandler has pinged
+[19:01:34] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:52321] <-> InitialHandler has pinged
+[19:01:39] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:52324] <-> InitialHandler has pinged
+[19:01:44] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:52330] <-> InitialHandler has pinged
+[19:01:49] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:52337] <-> InitialHandler has pinged
+[19:01:54] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:52342] <-> InitialHandler has pinged
+[19:01:59] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:52345] <-> InitialHandler has pinged
+[19:02:04] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:52347] <-> InitialHandler has pinged
+[19:02:09] [Netty Worker IO Thread #7/INFO]: [/127.0.0.1:52350] <-> InitialHandler has pinged
+[19:02:14] [Netty Worker IO Thread #8/INFO]: [/127.0.0.1:52356] <-> InitialHandler has pinged
+[19:02:19] [Netty Worker IO Thread #9/INFO]: [/127.0.0.1:52361] <-> InitialHandler has pinged
+[19:02:24] [Netty Worker IO Thread #10/INFO]: [/127.0.0.1:52365] <-> InitialHandler has pinged
+[19:02:34] [Netty Worker IO Thread #12/INFO]: [/127.0.0.1:52370] <-> InitialHandler has pinged
+[19:02:39] [Netty Worker IO Thread #13/INFO]: [/127.0.0.1:52373] <-> InitialHandler has pinged
+[19:02:39] [Netty Worker IO Thread #11/WARN]: [/127.0.0.1:52368] <-> InitialHandler - read timed out
+[19:02:44] [Netty Worker IO Thread #14/INFO]: [/127.0.0.1:52379] <-> InitialHandler has pinged
+[19:02:49] [Netty Worker IO Thread #15/INFO]: [/127.0.0.1:52384] <-> InitialHandler has pinged
+[19:02:54] [Netty Worker IO Thread #16/INFO]: [/127.0.0.1:52387] <-> InitialHandler has pinged
+[19:02:59] [Netty Worker IO Thread #17/INFO]: [/127.0.0.1:52389] <-> InitialHandler has pinged
+[19:03:04] [Netty Worker IO Thread #18/INFO]: [/127.0.0.1:52392] <-> InitialHandler has pinged
+[19:03:09] [Netty Worker IO Thread #19/INFO]: [/127.0.0.1:52395] <-> InitialHandler has pinged
+[19:03:14] [Netty Worker IO Thread #20/INFO]: [/127.0.0.1:52400] <-> InitialHandler has pinged
+[19:03:19] [Netty Worker IO Thread #21/INFO]: [/127.0.0.1:52406] <-> InitialHandler has pinged
+[19:03:24] [Netty Worker IO Thread #22/INFO]: [/127.0.0.1:52410] <-> InitialHandler has pinged
+[19:03:29] [Netty Worker IO Thread #23/INFO]: [/127.0.0.1:52412] <-> InitialHandler has pinged
+[19:03:34] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:52415] <-> InitialHandler has pinged
+[19:03:39] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:52418] <-> InitialHandler has pinged
+[19:03:44] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:52423] <-> InitialHandler has pinged
+[19:03:49] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:52429] <-> InitialHandler has pinged
+[19:03:59] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:52434] <-> InitialHandler has pinged
+[19:04:04] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:52439] <-> InitialHandler has pinged
+[19:04:04] [Netty Worker IO Thread #4/WARN]: [/127.0.0.1:52431] <-> InitialHandler - read timed out
+[19:04:09] [Netty Worker IO Thread #7/INFO]: [/127.0.0.1:52441] <-> InitialHandler has pinged
+[19:04:14] [Netty Worker IO Thread #8/INFO]: [/127.0.0.1:52447] <-> InitialHandler has pinged
+[19:04:19] [Netty Worker IO Thread #9/INFO]: [/127.0.0.1:52453] <-> InitialHandler has pinged
+[19:04:29] [Netty Worker IO Thread #11/INFO]: [/127.0.0.1:52458] <-> InitialHandler has pinged
+[19:04:34] [Netty Worker IO Thread #12/INFO]: [/127.0.0.1:52461] <-> InitialHandler has pinged
+[19:04:34] [Netty Worker IO Thread #10/WARN]: [/127.0.0.1:52455] <-> InitialHandler - read timed out
+[19:04:39] [Netty Worker IO Thread #13/INFO]: [/127.0.0.1:52463] <-> InitialHandler has pinged
+[19:04:44] [Netty Worker IO Thread #14/INFO]: [/127.0.0.1:52469] <-> InitialHandler has pinged
+[19:04:49] [Netty Worker IO Thread #15/INFO]: [/127.0.0.1:52475] <-> InitialHandler has pinged
+[19:04:54] [Netty Worker IO Thread #16/INFO]: [/127.0.0.1:52477] <-> InitialHandler has pinged
+[19:04:59] [Netty Worker IO Thread #17/INFO]: [/127.0.0.1:52480] <-> InitialHandler has pinged
+[19:05:04] [Netty Worker IO Thread #18/INFO]: [/127.0.0.1:52482] <-> InitialHandler has pinged
+[19:05:09] [Netty Worker IO Thread #19/INFO]: [/127.0.0.1:52485] <-> InitialHandler has pinged
+[19:05:14] [Netty Worker IO Thread #20/INFO]: [/127.0.0.1:52491] <-> InitialHandler has pinged
+[19:05:19] [Netty Worker IO Thread #21/INFO]: [/127.0.0.1:52496] <-> InitialHandler has pinged
+[19:05:24] [Netty Worker IO Thread #22/INFO]: [/127.0.0.1:52499] <-> InitialHandler has pinged
+[19:05:34] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:52504] <-> InitialHandler has pinged
+[19:05:39] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:52507] <-> InitialHandler has pinged
+[19:05:39] [Netty Worker IO Thread #23/WARN]: [/127.0.0.1:52502] <-> InitialHandler - read timed out
+[19:05:44] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:52513] <-> InitialHandler has pinged
+[19:05:49] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:52518] <-> InitialHandler has pinged
+[19:05:54] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:52521] <-> InitialHandler has pinged
+[19:05:59] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:52524] <-> InitialHandler has pinged
+[19:06:04] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:52526] <-> InitialHandler has pinged
+[19:06:09] [Netty Worker IO Thread #7/INFO]: [/127.0.0.1:52529] <-> InitialHandler has pinged
+[19:06:14] [Netty Worker IO Thread #8/INFO]: [/127.0.0.1:52534] <-> InitialHandler has pinged
+[19:06:20] [Netty Worker IO Thread #9/INFO]: [/127.0.0.1:52540] <-> InitialHandler has pinged
+[19:06:24] [Netty Worker IO Thread #10/INFO]: [/127.0.0.1:52543] <-> InitialHandler has pinged
+[19:06:29] [Netty Worker IO Thread #11/INFO]: [/127.0.0.1:52545] <-> InitialHandler has pinged
+[19:06:34] [Netty Worker IO Thread #12/INFO]: [/127.0.0.1:52548] <-> InitialHandler has pinged
+[19:06:39] [Netty Worker IO Thread #13/INFO]: [/127.0.0.1:52551] <-> InitialHandler has pinged
+[19:06:44] [Netty Worker IO Thread #14/INFO]: [/127.0.0.1:52556] <-> InitialHandler has pinged
+[19:06:49] [Netty Worker IO Thread #15/INFO]: [/127.0.0.1:52563] <-> InitialHandler has pinged
+[19:06:59] [Netty Worker IO Thread #17/INFO]: [/127.0.0.1:52568] <-> InitialHandler has pinged
+[19:07:04] [Netty Worker IO Thread #18/INFO]: [/127.0.0.1:52571] <-> InitialHandler has pinged
+[19:07:04] [Netty Worker IO Thread #16/WARN]: [/127.0.0.1:52566] <-> InitialHandler - read timed out
+[19:07:09] [Netty Worker IO Thread #19/INFO]: [/127.0.0.1:52574] <-> InitialHandler has pinged
+[19:07:14] [Netty Worker IO Thread #20/INFO]: [/127.0.0.1:52579] <-> InitialHandler has pinged
+[19:07:19] [Netty Worker IO Thread #21/INFO]: [/127.0.0.1:52585] <-> InitialHandler has pinged
+[19:07:29] [Netty Worker IO Thread #23/INFO]: [/127.0.0.1:52590] <-> InitialHandler has pinged
+[19:07:34] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:52595] <-> InitialHandler has pinged
+[19:07:34] [Netty Worker IO Thread #22/WARN]: [/127.0.0.1:52587] <-> InitialHandler - read timed out
+[19:07:44] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:52603] <-> InitialHandler has pinged
+[19:07:49] [Netty Worker IO Thread #1/WARN]: [/127.0.0.1:52597] <-> InitialHandler - read timed out
+[19:07:54] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:52611] <-> InitialHandler has pinged
+[19:07:59] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:52614] <-> InitialHandler has pinged
+[19:07:59] [Netty Worker IO Thread #3/WARN]: [/127.0.0.1:52609] <-> InitialHandler - read timed out
+[19:08:04] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:52617] <-> InitialHandler has pinged
+[19:08:14] [Netty Worker IO Thread #8/INFO]: [/127.0.0.1:52625] <-> InitialHandler has pinged
+[19:08:19] [Netty Worker IO Thread #9/INFO]: [/127.0.0.1:52631] <-> InitialHandler has pinged
+[19:08:19] [Netty Worker IO Thread #7/WARN]: [/127.0.0.1:52619] <-> InitialHandler - read timed out
+[19:08:29] [Netty Worker IO Thread #11/INFO]: [/127.0.0.1:52639] <-> InitialHandler has pinged
+[19:08:34] [Netty Worker IO Thread #12/INFO]: [/127.0.0.1:52641] <-> InitialHandler has pinged
+[19:08:34] [Netty Worker IO Thread #10/WARN]: [/127.0.0.1:52636] <-> InitialHandler - read timed out
+[19:08:39] [Netty Worker IO Thread #13/INFO]: [/127.0.0.1:52644] <-> InitialHandler has pinged
+[19:08:44] [Netty Worker IO Thread #14/INFO]: [/127.0.0.1:52650] <-> InitialHandler has pinged
+[19:08:49] [Netty Worker IO Thread #15/INFO]: [/127.0.0.1:52655] <-> InitialHandler has pinged
+[19:08:54] [Netty Worker IO Thread #16/INFO]: [/127.0.0.1:52658] <-> InitialHandler has pinged
+[19:09:04] [Netty Worker IO Thread #18/INFO]: [/127.0.0.1:52663] <-> InitialHandler has pinged
+[19:09:09] [Netty Worker IO Thread #19/INFO]: [/127.0.0.1:52666] <-> InitialHandler has pinged
+[19:09:09] [Netty Worker IO Thread #17/WARN]: [/127.0.0.1:52661] <-> InitialHandler - read timed out
+[19:09:14] [Netty Worker IO Thread #20/INFO]: [/127.0.0.1:52672] <-> InitialHandler has pinged
+[19:09:19] [Netty Worker IO Thread #21/INFO]: [/127.0.0.1:52678] <-> InitialHandler has pinged
+[19:09:24] [Netty Worker IO Thread #22/INFO]: [/127.0.0.1:52684] <-> InitialHandler has pinged
+[19:09:29] [Netty Worker IO Thread #23/INFO]: [/127.0.0.1:52688] <-> InitialHandler has pinged
+[19:09:39] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:52693] <-> InitialHandler has pinged
+[19:09:44] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:52698] <-> InitialHandler has pinged
+[19:09:44] [Netty Worker IO Thread #0/WARN]: [/127.0.0.1:52690] <-> InitialHandler - read timed out
+[19:09:49] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:52704] <-> InitialHandler has pinged
+[19:09:55] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:52707] <-> InitialHandler has pinged
+[19:09:59] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:52709] <-> InitialHandler has pinged
+[19:10:04] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:52712] <-> InitialHandler has pinged
+[19:10:09] [Netty Worker IO Thread #7/INFO]: [/127.0.0.1:52715] <-> InitialHandler has pinged
+[19:10:14] [Netty Worker IO Thread #8/INFO]: [/127.0.0.1:52720] <-> InitialHandler has pinged
+[19:10:19] [Netty Worker IO Thread #9/INFO]: [/127.0.0.1:52726] <-> InitialHandler has pinged
+[19:10:29] [Netty Worker IO Thread #11/INFO]: [/127.0.0.1:52731] <-> InitialHandler has pinged
+[19:10:34] [Netty Worker IO Thread #12/INFO]: [/127.0.0.1:52734] <-> InitialHandler has pinged
+[19:10:34] [Netty Worker IO Thread #10/WARN]: [/127.0.0.1:52729] <-> InitialHandler - read timed out
+[19:10:39] [Netty Worker IO Thread #13/INFO]: [/127.0.0.1:52738] <-> InitialHandler has pinged
+[19:10:44] [Netty Worker IO Thread #14/INFO]: [/127.0.0.1:52743] <-> InitialHandler has pinged
+[19:10:50] [Netty Worker IO Thread #15/INFO]: [/127.0.0.1:52752] <-> InitialHandler has pinged
+[19:10:54] [Netty Worker IO Thread #16/INFO]: [/127.0.0.1:52755] <-> InitialHandler has pinged
+[19:10:59] [Netty Worker IO Thread #17/INFO]: [/127.0.0.1:52757] <-> InitialHandler has pinged
+[19:11:04] [Netty Worker IO Thread #18/INFO]: [/127.0.0.1:52760] <-> InitialHandler has pinged
+[19:11:09] [Netty Worker IO Thread #19/INFO]: [/127.0.0.1:52762] <-> InitialHandler has pinged
+[19:11:14] [Netty Worker IO Thread #20/INFO]: [/127.0.0.1:52768] <-> InitialHandler has pinged
+[19:11:19] [Netty Worker IO Thread #21/INFO]: [/127.0.0.1:52774] <-> InitialHandler has pinged
+[19:11:24] [Netty Worker IO Thread #22/INFO]: [/127.0.0.1:52782] <-> InitialHandler has pinged
+[19:11:29] [Netty Worker IO Thread #23/INFO]: [/127.0.0.1:52785] <-> InitialHandler has pinged
+[19:11:44] [Netty Worker IO Thread #0/WARN]: [/127.0.0.1:52788] <-> InitialHandler - read timed out
+[19:11:49] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:52803] <-> InitialHandler has pinged
+[19:11:49] [Netty Worker IO Thread #1/WARN]: [/127.0.0.1:52790] <-> InitialHandler - read timed out
+[19:11:54] [Netty Worker IO Thread #2/WARN]: [/127.0.0.1:52796] <-> InitialHandler - read timed out
+[19:11:59] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:52808] <-> InitialHandler has pinged
+[19:12:04] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:52810] <-> InitialHandler has pinged
+[19:12:04] [Netty Worker IO Thread #4/WARN]: [/127.0.0.1:52805] <-> InitialHandler - read timed out
+[19:12:09] [Netty Worker IO Thread #7/INFO]: [/127.0.0.1:52814] <-> InitialHandler has pinged
+[19:12:14] [Netty Worker IO Thread #8/INFO]: [/127.0.0.1:52820] <-> InitialHandler has pinged
+[19:12:19] [Netty Worker IO Thread #9/INFO]: [/127.0.0.1:52825] <-> InitialHandler has pinged
+[19:12:30] [Netty Worker IO Thread #11/INFO]: [/127.0.0.1:52831] <-> InitialHandler has pinged
+[19:12:34] [Netty Worker IO Thread #12/INFO]: [/127.0.0.1:52833] <-> InitialHandler has pinged
+[19:12:34] [Netty Worker IO Thread #10/WARN]: [/127.0.0.1:52828] <-> InitialHandler - read timed out
+[19:12:39] [Netty Worker IO Thread #13/INFO]: [/127.0.0.1:52836] <-> InitialHandler has pinged
+[19:12:44] [Netty Worker IO Thread #14/INFO]: [/127.0.0.1:52842] <-> InitialHandler has pinged
+[19:12:54] [Netty Worker IO Thread #16/INFO]: [/127.0.0.1:52850] <-> InitialHandler has pinged
+[19:12:59] [Netty Worker IO Thread #17/INFO]: [/127.0.0.1:52853] <-> InitialHandler has pinged
+[19:12:59] [Netty Worker IO Thread #15/WARN]: [/127.0.0.1:52847] <-> InitialHandler - read timed out
+[19:13:09] [Netty Worker IO Thread #19/INFO]: [/127.0.0.1:52863] <-> InitialHandler has pinged
+[19:13:14] [Netty Worker IO Thread #20/INFO]: [/127.0.0.1:52865] <-> InitialHandler has pinged
+[19:13:14] [Netty Worker IO Thread #18/WARN]: [/127.0.0.1:52857] <-> InitialHandler - read timed out
+[19:13:19] [Netty Worker IO Thread #21/INFO]: [/127.0.0.1:52871] <-> InitialHandler has pinged
+[19:13:29] [Netty Worker IO Thread #23/INFO]: [/127.0.0.1:52877] <-> InitialHandler has pinged
+[19:13:34] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:52880] <-> InitialHandler has pinged
+[19:13:34] [Netty Worker IO Thread #22/WARN]: [/127.0.0.1:52875] <-> InitialHandler - read timed out
+[19:13:39] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:52883] <-> InitialHandler has pinged
+[19:13:44] [Netty Worker IO Thread #2/INFO]: [/127.0.0.1:52888] <-> InitialHandler has pinged
+[19:13:49] [Netty Worker IO Thread #3/INFO]: [/127.0.0.1:52894] <-> InitialHandler has pinged
+[19:13:54] [Netty Worker IO Thread #4/INFO]: [/127.0.0.1:52897] <-> InitialHandler has pinged
+[19:13:59] [Netty Worker IO Thread #5/INFO]: [/127.0.0.1:52899] <-> InitialHandler has pinged
+[19:14:04] [Netty Worker IO Thread #6/INFO]: [/127.0.0.1:52902] <-> InitialHandler has pinged
+[19:14:14] [Netty Worker IO Thread #8/INFO]: [/127.0.0.1:52910] <-> InitialHandler has pinged
+[19:14:19] [Netty Worker IO Thread #9/INFO]: [/127.0.0.1:52916] <-> InitialHandler has pinged
+[19:14:19] [Netty Worker IO Thread #7/WARN]: [/127.0.0.1:52905] <-> InitialHandler - read timed out
+[19:14:24] [Netty Worker IO Thread #10/INFO]: [/127.0.0.1:52918] <-> InitialHandler has pinged
+[19:14:29] [Netty Worker IO Thread #11/INFO]: [/127.0.0.1:52921] <-> InitialHandler has pinged
+[19:14:39] [Thread-4/INFO]: Closing listener [id: 0x4177e76f, L:/0:0:0:0:0:0:0:0:25565]

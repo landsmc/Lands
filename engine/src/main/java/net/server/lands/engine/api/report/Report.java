@@ -13,7 +13,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
 @Getter
 public class Report {
 
-    private final UUID id;
+    private final UUID suspect;
+    private final int id;
 
     private ReportReview review;
 
@@ -21,8 +22,9 @@ public class Report {
 
     private final long createdAt = System.currentTimeMillis();
 
-    public Report(UUID id) {
-        this.id = id;
+    public Report(UUID suspect) {
+        this.suspect = suspect;
+        this.id = Engine.getReportData().list().size() + 1;
 
         this.review = ReportReview.builder().build();
 
@@ -36,15 +38,11 @@ public class Report {
     }
 
     public void cancel() {
-        Engine.getReportData().remove(id);
-    }
-
-    public int id() {
-        return Engine.getReportData().list().indexOf(this) + 1;
+        Engine.getReportData().remove(suspect);
     }
 
     public String getName() {
-        Profile profile = Engine.getProfileData().of(id, false);
+        Profile profile = Engine.getProfileData().of(suspect, false);
 
         return profile != null ? profile.getNickname() : "Não encontrado";
     }
