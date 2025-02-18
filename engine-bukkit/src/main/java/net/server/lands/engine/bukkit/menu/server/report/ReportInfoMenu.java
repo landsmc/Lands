@@ -23,7 +23,7 @@ public class ReportInfoMenu extends Menu {
     public void handle() {
         clear();
 
-        Profile profile = Engine.getProfileData().of(report.getId(), false);
+        Profile profile = Engine.getProfileData().of(report.getSuspect(), false);
 
         if (profile == null) {
             report.cancel();
@@ -31,7 +31,7 @@ public class ReportInfoMenu extends Menu {
             addErrorButton("§cErro ao localizar o jogador...");
         } else {
 
-            addItem(13, Item.of(Material.SKULL_ITEM, 3, "§a#" + report.id() + " " + profile.getNickname(),
+            addItem(13, Item.of(Material.SKULL_ITEM, 3, "§a#" + report.getId() + " " + profile.getNickname(),
                             "§fPrimeiro login: §7" + DateUtil.getSimpleDate(profile.getCreatedAt()))
                     .skullByBase64(profile.getSkin().getValue()));
 

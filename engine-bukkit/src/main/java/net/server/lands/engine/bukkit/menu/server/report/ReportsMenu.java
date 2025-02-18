@@ -13,7 +13,7 @@ import org.bukkit.entity.Player;
 
 import java.util.List;
 
-public class ReportsMenu extends Menu {
+public class  ReportsMenu extends Menu {
 
     public ReportsMenu(Player player) {
         super(player, "Lista de denúncias", 5, 21);
@@ -29,13 +29,13 @@ public class ReportsMenu extends Menu {
             addErrorButton("§cNão há denúncias...");
         else {
             buildPageItems(list, 10, (report, slot) -> {
-                Profile profile = Engine.getProfileData().of(report.getId());
+                Profile profile = Engine.getProfileData().of(report.getSuspect());
 
                 if (profile == null) return;
 
                 ReportReason lastReason = !report.getReasons().isEmpty() ? report.getReasons().get(report.getReasons().size() - 1) : null;
 
-                addItem(slot, Item.of(Material.SKULL_ITEM, 3, "§a#" + report.id() + " " + profile.getNickname(),
+                addItem(slot, Item.of(Material.SKULL_ITEM, 3, "§a#" + report.getId() + " " + profile.getNickname(),
                                 "",
                                 "§fSituação atual: §7" + (report.hasReview() ? "Em análise" : "Disponível"),
                                 "§fCriado em: §7" + DateUtil.getSimpleDate(report.getCreatedAt()),

@@ -15,7 +15,7 @@ public class ReportData {
     private final String REDIS_REPORT_KEY = "report:";
 
     public void save(Report report) {
-        redis.save(REDIS_REPORT_KEY + report.getId(), report, 60 * 30);
+        redis.save(REDIS_REPORT_KEY + report.getSuspect(), report, 60 * 30);
     }
 
     public void remove(UUID id) {
@@ -23,7 +23,7 @@ public class ReportData {
     }
 
     public void update(Report report) {
-        redis.update(REDIS_REPORT_KEY + report.getId(), report);
+        redis.update(REDIS_REPORT_KEY + report.getSuspect(), report);
     }
 
     public Report of(UUID id) {
