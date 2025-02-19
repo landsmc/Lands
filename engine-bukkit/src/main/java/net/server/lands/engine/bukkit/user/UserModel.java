@@ -3,7 +3,7 @@ package net.server.lands.engine.bukkit.user;
 import lombok.Getter;
 import lombok.Setter;
 import net.server.lands.engine.Engine;
-import net.server.lands.engine.arcade.route.join.ArcadeJoin;
+import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.user.combat.Combat;
 import net.server.lands.engine.profile.Profile;
@@ -30,14 +30,14 @@ public abstract class UserModel {
     private TagBuilder tag;
     private Combat combat = new Combat();
 
-    private ArcadeJoin join;
+    private PlayerState state;
 
-    public UserModel(UUID id, ArcadeJoin join) {
+    public UserModel(UUID id, PlayerState state) {
         this.profile = Engine.getProfileController().of(id);
 
         this.tag = profile.getTag();
 
-        this.join = join;
+        this.state = state;
 
         list.add(this);
     }
@@ -73,19 +73,19 @@ public abstract class UserModel {
     }
 
     /* Join Methods */
-    public boolean isJoin(ArcadeJoin join) {
-        return this.join.equals(join);
+    public boolean isState(PlayerState state) {
+        return this.state.equals(state);
     }
 
     public boolean isPlayer() {
-        return isJoin(ArcadeJoin.PLAYER);
+        return isState(PlayerState.PLAYING);
     }
 
     public boolean isVanish() {
-        return isJoin(ArcadeJoin.VANISH);
+        return isState(PlayerState.VANISH);
     }
 
     public boolean isSpectator() {
-        return isJoin(ArcadeJoin.SPECTATOR);
+        return isState(PlayerState.SPECTATOR);
     }
 }

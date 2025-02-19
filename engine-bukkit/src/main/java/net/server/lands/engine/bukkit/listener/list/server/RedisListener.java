@@ -2,15 +2,22 @@ package net.server.lands.engine.bukkit.listener.list.server;
 
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.skin.Skin;
+import net.server.lands.engine.api.skin.library.collection.cache.SkinCollectionCacheLoader;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.ProfileUpdateFieldMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanInfoMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanModifyMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.group.ProfileGroupChangeMessage;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.nick.ProfileNickChangeMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.tag.ProfileTagChangeMessage;
+import net.server.lands.engine.bukkit.api.option.ServerOptions;
+import net.server.lands.engine.bukkit.api.protocol.ProtocolHandler;
+import net.server.lands.engine.bukkit.api.tag.TagHandler;
 import net.server.lands.engine.bukkit.event.list.profile.objects.*;
 import net.server.lands.engine.bukkit.event.list.redis.RedisMessageEvent;
 import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.profile.metadata.tag.Tag;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -29,6 +36,8 @@ public class RedisListener implements Listener {
 
         switch (channel.toLowerCase()) {
             case Constant.REDIS_CHANNEL_PROFILE_FIELD_UPDATE: {
+                // Chamado quando o jogador atualiza um campo da sua conta
+
                 ProfileUpdateFieldMessage message = event.getRedisMessage(ProfileUpdateFieldMessage.class);
 
                 if (message == null) {
@@ -55,7 +64,52 @@ public class RedisListener implements Listener {
                 break;
             }
 
+            case Constant.REDIS_CHANNEL_PROFILE_NICK_CHANGE: {
+                // Chamado quando um jogador troca de nome
+
+                ProfileNickChangeMessage message = event.getRedisMessage(ProfileNickChangeMessage.class);
+
+                if (message == null) return;
+
+                Profile profile = Engine.getProfileController().of(message.getSender());
+
+                if (profile == null || profile.player() == null) {
+                    Engine.getLogger().warning("[Nick-Change] Erro ao alterar nome. O jogador " + message.getSender() + " não foi encontrado.");
+                    return;
+                }
+
+                Player bukkitPlayer = profile.player();
+
+                String name = message.getName();
+
+                boolean reset = name.equalsIgnoreCase(bukkitPlayer.getName());
+
+                Skin skin = reset ? profile.getMainSkin() : SkinCollectionCacheLoader.getRandomSkin();
+
+                profile.setSkin(skin);
+
+                // Atualizando dados do jogador
+                if (ServerOptions.CHANGE_SKIN_AND_TAG_IN_FAKE) {
+                    ProtocolHandler.changePlayerSkin(bukkitPlayer, skin, false);
+
+                    profile.setTag(reset ? profile.getMainTag() : Tag.DEFAULT.getBuilder());
+                }
+
+                ProtocolHandler.changePlayerName(bukkitPlayer, name);
+
+                Engine.getService().runTask(() -> TagHandler.updateTag(profile), 10);
+
+                profile.send(reset
+                        ? "§eVocê voltou para o seu nome original."
+                        : "§aAlteração efetuada! O seu nome foi trocado.");
+
+                Engine.getLogger().info("[Nick-Change] " + profile.getName() + " trocou o nome para " + name + ".");
+                break;
+            }
+
             case Constant.REDIS_CHANNEL_PROFILE_TAG_CHANGE: {
+                // Chamado quando um jogador troca de tag
+
                 ProfileTagChangeMessage message = event.getRedisMessage(ProfileTagChangeMessage.class);
 
                 if (message == null) return;
@@ -69,6 +123,8 @@ public class RedisListener implements Listener {
             }
 
             case Constant.REDIS_CHANNEL_PROFILE_GROUP_CHANGE: {
+                // Chamado quando um jogador tem um grupo alterado em sua conta
+
                 ProfileGroupChangeMessage message = event.getRedisMessage(ProfileGroupChangeMessage.class);
 
                 if (message == null) return;
@@ -84,7 +140,7 @@ public class RedisListener implements Listener {
             }
 
             case Constant.REDIS_CHANNEL_PROFILE_COMMAND_PROCESS: {
-                // Chamando quando um jogador tenta executar um comando
+                // Chamado quando um jogador tenta executar um comando
 
                 ProfileCommandProcessMessage message = event.getRedisMessage(ProfileCommandProcessMessage.class);
 

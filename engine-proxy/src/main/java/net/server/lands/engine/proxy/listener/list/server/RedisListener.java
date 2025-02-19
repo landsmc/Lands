@@ -1,6 +1,7 @@
 package net.server.lands.engine.proxy.listener.list.server;
 
 import net.md_5.bungee.api.ProxyServer;
+import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Listener;
 import net.md_5.bungee.event.EventHandler;
@@ -8,9 +9,12 @@ import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.ProfileUpdateFieldMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.route.ProfileRouteSendMessage;
 import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.profile.metadata.route.Route;
 import net.server.lands.engine.proxy.event.list.profile.ProfileUpdateFieldEvent;
 import net.server.lands.engine.proxy.event.list.redis.RedisMessageEvent;
+import net.server.lands.engine.server.Server;
 import net.server.lands.engine.util.list.Validator;
 
 import java.lang.reflect.Field;
@@ -66,6 +70,43 @@ public class RedisListener implements Listener {
                     Engine.getLogger().log(Level.SEVERE, "[Redis] Erro ao realizar atualização de perfíl.", e);
                 }
 
+                break;
+            }
+
+            case Constant.REDIS_CHANNEL_PROFILE_ROUTE_SEND: {
+                ProfileRouteSendMessage message = event.getRedisMessage(ProfileRouteSendMessage.class);
+
+                if (message == null) {
+                    Engine.getLogger().warning("[Route-Search] Busca inválida. O conteúdo é vázio.");
+                    return;
+                }
+
+                Route route = message.getRoute();
+
+                if (route == null) {
+                    Engine.getLogger().warning("[Route-Search] Busca inválida. A rota é nula.");
+                    return;
+                }
+
+                ProxiedPlayer player = ProxyServer.getInstance().getPlayer(message.getSender());
+
+                if (player == null) {
+                    Engine.getLogger().warning("[Route-Search] Busca inválida. O jogador não foi encontrado.");
+                    return;
+                }
+
+                Server server = Engine.getServerData().of(route.getServerType());
+
+                if (server == null || server.getServerInfo() == null) {
+                    Engine.getLogger().warning("[Route-Search] Busca inválida. O servidor não foi encontrado.");
+
+                    player.sendMessage(TextComponent.fromLegacyText(String.format(Constant.SERVER_NOT_FOUND_MESSAGE, route.getServerType().getName())));
+                    return;
+                }
+
+                player.connect(server.getServerInfo());
+
+                Engine.getLogger().info("[Route-Search] Busca realizada. Enviando " + player.getName() + " para " + server.getName() + " (" + server.getPort() + ")");
                 break;
             }
 

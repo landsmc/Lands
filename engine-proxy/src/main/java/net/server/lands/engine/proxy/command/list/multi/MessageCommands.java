@@ -1,4 +1,4 @@
-package net.server.lands.engine.proxy.command.list;
+package net.server.lands.engine.proxy.command.list.multi;
 
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;

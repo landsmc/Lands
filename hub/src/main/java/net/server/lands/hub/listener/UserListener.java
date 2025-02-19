@@ -36,7 +36,7 @@ public class UserListener implements Listener {
         Location spawn = Hub.getLoader().getArchitect().getLocation("spawn");
 
         if (spawn != null && profile.isVip())
-            spawn = spawn.clone().add(0, 3.5, 0);
+            spawn = spawn.clone().add(0, 3.8, 0);
 
         event.setSpawnLocation(spawn != null ? spawn : player.getWorld().getSpawnLocation());
     }

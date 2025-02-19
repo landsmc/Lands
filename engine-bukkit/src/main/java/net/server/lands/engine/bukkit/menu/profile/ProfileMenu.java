@@ -1,10 +1,10 @@
 package net.server.lands.engine.bukkit.menu.profile;
 
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.bukkit.api.menu.item.Item;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
-import net.server.lands.engine.bukkit.menu.server.skin.SkinCollectionMenu;
 import net.server.lands.engine.bukkit.menu.server.skin.SkinMenu;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.util.list.DateUtil;
@@ -48,6 +48,18 @@ public class ProfileMenu extends Menu {
                         "§eClique para ver.")
                 .click(event -> {
                     sound(MenuSound.PAGINATED);
+                }));
+
+        addItem(31, Item.of(Material.DOUBLE_PLANT, "§aMedalhas",
+                "§7Veja as suas medalhas,",
+                "§7e selecione uma para usar.",
+                "",
+                "§eClique para ver.")
+                .click(event -> {
+                    close();
+                    sound(MenuSound.DONE);
+
+                    new ProfileCommandProcessMessage(getPlayer().getUniqueId(), "medal", ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
                 }));
 
         display();

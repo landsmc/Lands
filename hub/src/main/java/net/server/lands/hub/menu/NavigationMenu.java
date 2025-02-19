@@ -116,7 +116,7 @@ public class NavigationMenu extends Menu {
             close();
             sound(MenuSound.DONE);
 
-//            user.getAccount().redirect(serverLobby != null ? serverLobby : server);
+            user.getProfile().redirectTo(serverLobby != null ? serverLobby : server);
         });
 
         addItem(slot, item);

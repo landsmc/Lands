@@ -14,8 +14,10 @@ import java.util.UUID;
 @Builder
 public class ArcadeRoute {
 
-    private final ArcadeType arcade;
-    private final Slot slot;
+    @Builder.Default
+    private final ArcadeType arcade = ArcadeType.NONE;
+    @Builder.Default
+    private final Slot slot = Slot.NONE;
 
     @Builder.Default
     private final PlayerState state = PlayerState.PLAYING;
@@ -26,5 +28,14 @@ public class ArcadeRoute {
     @Builder.Default
     private final String arenaId = "";
 
-    private final int mapId;
+    @Builder.Default
+    private final int mapId = -1;
+
+    public boolean isValid() {
+        return arcade != ArcadeType.NONE && slot != Slot.NONE && !arenaId.isEmpty();
+    }
+
+    public boolean hasMap() {
+        return mapId >= 0;
+    }
 }

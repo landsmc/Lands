@@ -2,6 +2,7 @@ package net.server.lands.hub.user;
 
 import lombok.Getter;
 import lombok.Setter;
+import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.hub.Hub;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
@@ -20,7 +21,7 @@ public class User extends UserModel {
     private boolean visiblePlayers = true;
 
     public User(UUID id) {
-        super(id, ArcadeJoin.PLAYER);
+        super(id, PlayerState.PLAYING);
     }
 
     @Override

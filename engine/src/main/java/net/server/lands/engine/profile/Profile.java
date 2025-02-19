@@ -1,5 +1,7 @@
 package net.server.lands.engine.profile;
 
+import net.server.lands.engine.Constant;
+import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.api.clan.Clan;
 import net.server.lands.engine.api.clan.metadata.tag.ClanTag;
 import net.server.lands.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
@@ -22,6 +24,7 @@ import net.server.lands.engine.api.skin.enums.SkinCategory;
 import net.server.lands.engine.api.skin.texture.SkinTexture;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanModifyMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.group.ProfileGroupChangeMessage;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.route.ProfileRouteSendMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.tag.ProfileTagChangeMessage;
 import net.server.lands.engine.profile.metadata.ProfileMetadata;
 import net.server.lands.engine.profile.metadata.clan.ClanInfo;
@@ -203,7 +206,7 @@ public class Profile {
         return hasGroup(GroupType.CREATOR_PLUS);
     }
 
-    public void checkGroupsExpiration() {
+    protected void checkGroupsExpiration() {
         if (getGroups().removeIf(Group::hasExpired))
             updateMetadata(metadata);
     }
@@ -310,7 +313,7 @@ public class Profile {
         return keys;
     }
 
-    public void checkPermissionsExpiration() {
+    protected void checkPermissionsExpiration() {
         if (getPermissions().removeIf(Permission::hasExpired))
             updateMetadata(metadata);
     }
@@ -444,11 +447,43 @@ public class Profile {
     }
 
     public Server getServer() {
-        return getRoute().getServer();
+        return Engine.getServerData().of(getRoute().getServerPort());
     }
 
-    public boolean inServer(ServerType type) {
-        return getServer() != null && getServer().getType().equals(type);
+    public ServerType getServerType() {
+        return getServer().getType();
+    }
+
+    public boolean inServer(ServerType server) {
+        return getServer() != null && getServer().getType().equals(server);
+    }
+
+    public void redirectTo(Route route) {
+        if (inServer(route.getServerType())) {
+            send("§cVocê já está neste servidor!");
+            return;
+        }
+
+        Engine.getRouteData().save(id, route);
+
+        new ProfileRouteSendMessage(this, route).submit();
+    }
+
+    public void redirectTo(ServerType server) {
+        redirectTo(Route.builder()
+                .serverType(server)
+                .build());
+    }
+
+    public void redirectTo(ArcadeRoute arcade) {
+        redirectTo(Route.builder()
+                .serverType(arcade.getArcade().getServer())
+                .arcade(arcade)
+                .build());
+    }
+
+    public void redirectToLobby() {
+        redirectTo(getServerType().getServerLobby());
     }
 
     // Topic: Fake

@@ -3,7 +3,6 @@ package net.server.lands.engine.profile.metadata;
 import lombok.Getter;
 import lombok.Setter;
 import net.server.lands.engine.Constant;
-import net.server.lands.engine.api.clan.metadata.tag.ClanTag;
 import net.server.lands.engine.profile.metadata.clan.ClanInfo;
 import net.server.lands.engine.profile.metadata.fake.Fake;
 import net.server.lands.engine.profile.metadata.group.data.GroupData;
@@ -25,6 +24,8 @@ import java.util.concurrent.CopyOnWriteArraySet;
 @Setter
 public class ProfileMetadata {
 
+    private Route route = Route.builder().build();
+
     private Toggle toggle = new Toggle();
 
     private GroupData groupData = new GroupData();
@@ -35,7 +36,6 @@ public class ProfileMetadata {
 
     private ClanInfo clanInfo = new ClanInfo();
 
-    private Route route = Route.builder().build();
     private Fake fake = new Fake();
 
     private final Set<Permission> permissions = new CopyOnWriteArraySet<>();

@@ -36,6 +36,10 @@ public abstract class Controller<K, V> {
         return cache.containsKey(key);
     }
 
+    public boolean contains(Predicate<V> predicate) {
+        return cache.values().stream().anyMatch(predicate);
+    }
+
     public List<V> list() {
         return new ArrayList<>(cache.values());
     }

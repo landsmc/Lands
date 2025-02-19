@@ -22,6 +22,13 @@
     "createdAt": "25/12/2024"
   },
   {
+    "name": "Carnaval",
+    "prefix": "&6&lCARNAVAL &6",
+    "color": "GOLD",
+    "aliases": ["carnival"],
+    "createdAt": "03/03/2025"
+  },
+  {
     "name": "2025",
     "prefix": "§3§l2025 §r§3",
     "color": "DARK_AQUA",

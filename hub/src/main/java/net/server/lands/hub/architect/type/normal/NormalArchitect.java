@@ -37,7 +37,7 @@ public class NormalArchitect extends Architect {
         sidebar.addRow("rank", "Rank: " + profile.getGroup().getColoredName());
         sidebar.blankRow();
 
-        sidebar.addRow("lobby_id", "Sala: §7#" + Engine.getServerId());
+        sidebar.addRow("id", "Sala: §7#" + Engine.getServerId());
         sidebar.addRow("players", "Players: §a" + Engine.getServerData().getOnlinePlayers());
 
         sidebar.blankRow();
