@@ -2,6 +2,7 @@ package net.server.lands.hub.architect;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import net.server.lands.engine.Constant;
 import net.server.lands.engine.bukkit.api.menu.item.Item;
 import net.server.lands.engine.bukkit.menu.profile.ProfileMenu;
 import net.server.lands.hub.Hub;
@@ -58,6 +59,13 @@ public abstract class Architect implements Listener {
             "acabou de aterrissar!"
     );
 
+    private static final List<String> WELCOME_SUBTITLE = Arrays.asList(
+            "§eBem-vindo(a)!",
+            "§eSentimos a sua falta!",
+            "§ePronto para a diversão?",
+            "§eDor hoje, glória amanhã."
+    );
+
     public void load() {
         handleEntities();
 
@@ -77,22 +85,27 @@ public abstract class Architect implements Listener {
     public void join(Player player) {
         User user = (User) User.of(player.getUniqueId());
 
-        Profile account = user.getProfile();
+        Profile profile = user.getProfile();
 
         handleSidebar(user);
         handleHotbar(player);
 
-        if (account.isVip()) {
+        if (profile.isVip()) {
             player.setFlying(true);
 
-            TagBuilder tag = account.getTag();
+            TagBuilder tag = profile.getTag();
 
             if (!tag.isCategory(TagCategory.STAFF) && !tag.isCategory(TagCategory.NONE)) {
                 String message = JOIN_MESSAGES.get(Engine.getRandom().nextInt(JOIN_MESSAGES.size()));
 
-                Engine.getProfileController().list().forEach(target -> target.send(tag.getPrefix() + account.getNickname() + "§6 " + message));
+                Engine.getProfileController().list().forEach(target -> target.send(tag.getPrefix() + profile.getNickname() + "§6 " + message));
             }
         }
+
+        // Enviar título
+        String welcomeSubTitle = WELCOME_SUBTITLE.get(Engine.getRandom().nextInt(WELCOME_SUBTITLE.size()));
+
+        profile.title(Constant.SERVER_TITLE, welcomeSubTitle);
 
         Location location = getLocation("npc_stats");
 
@@ -100,7 +113,7 @@ public abstract class Architect implements Listener {
         if (location != null) {
             CompletableFuture.runAsync(() -> {
                 NpcClient stats = BukkitEngine.getManager().getNpc().spawnClient(player, location,
-                        account.getSkin().getValue(), account.getSkin().getSignature());
+                        profile.getSkin().getValue(), profile.getSkin().getSignature());
 
                 stats.setContact(true);
                 stats.setAction((target, action) -> {
@@ -182,8 +195,7 @@ public abstract class Architect implements Listener {
                 "§fJogadores: " + (user.isVisiblePlayers() ? "§aVisíveis" : "§cInvisíveis")));
 
         inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§aSelecionar lobby")
-                .interact(event -> {
-                }));
+                .interact(event -> new NavigationMenu(event.getPlayer(), NavigationMenu.NavigationType.ROOM).handle()));
     }
 
     public void handleStatsNpc(Location location) {

@@ -27,4 +27,8 @@ public class Route {
     public boolean hasDefinedRoute() {
         return !definedRoute.isEmpty();
     }
+
+    public boolean hasJsonRoute() {
+        return hasDefinedRoute() && definedRoute.startsWith("{") && definedRoute.endsWith("}");
+    }
 }

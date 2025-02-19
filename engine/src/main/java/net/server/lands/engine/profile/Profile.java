@@ -43,8 +43,10 @@ import net.server.lands.engine.profile.metadata.tag.prefix.TagPrefix;
 import net.server.lands.engine.profile.metadata.toggle.Toggle;
 import net.server.lands.engine.server.Server;
 import net.server.lands.engine.server.enums.ServerType;
+import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.TimeUtil;
 import org.bukkit.entity.Player;
+import org.github.paperspigot.Title;
 
 import java.util.*;
 import java.util.function.Predicate;
@@ -152,6 +154,14 @@ public class Profile {
 
     public void send(BaseComponent... message) {
         Engine.getService().send(id, message);
+    }
+
+    public void title(String title, String subTitle) {
+        player().sendTitle(new Title(Util.color(title), Util.color(subTitle), 0, 20, 60));
+    }
+
+    public void title(String title) {
+        title(title, "");
     }
 
     /* Managing metadata */

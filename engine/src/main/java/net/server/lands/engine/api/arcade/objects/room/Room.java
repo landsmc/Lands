@@ -1,0 +1,190 @@
+package net.server.lands.engine.api.arcade.objects.room;
+
+import lombok.Getter;
+import lombok.Setter;
+import net.md_5.bungee.api.ChatColor;
+import net.md_5.bungee.api.chat.BaseComponent;
+import net.server.lands.engine.api.arcade.ArcadeHandler;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
+import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
+import net.server.lands.engine.api.arcade.objects.room.map.Map;
+import net.server.lands.engine.api.arcade.objects.room.map.location.SignedLocation;
+import net.server.lands.engine.api.arcade.objects.room.map.location.SyntheticLocation;
+import net.server.lands.engine.api.arcade.objects.room.map.rollback.RollbackBlock;
+import net.server.lands.engine.api.arcade.objects.room.map.rollback.pattern.Pattern;
+import net.server.lands.engine.api.arcade.objects.room.team.Team;
+import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
+import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPresetType;
+import net.server.lands.engine.util.list.StringUtil;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.Sound;
+import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
+
+import java.util.*;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CopyOnWriteArraySet;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
+
+@Getter
+@Setter
+public abstract class Room {
+
+    private final int id;
+    private final String code;
+
+    private final ArcadeHandler arcade;
+
+    private final Map map;
+    private final Slot slot;
+
+    private RoomState state;
+
+    private final List<Team> teams = new ArrayList<>();
+
+    private final List<Player> players = new CopyOnWriteArrayList<>();
+    private final Set<RollbackBlock> rollbackBlocks = new CopyOnWriteArraySet<>();
+
+    private int time, minPlayers, maxPlayers;
+
+    public Room(int id, ArcadeHandler arcade, Map map, Slot slot) {
+        this.id = id;
+        this.code = StringUtil.generateExclusiveCode(4);
+
+        this.arcade = arcade;
+        this.map = map;
+
+        this.slot = slot;
+
+        this.maxPlayers = slot.getMaxPlayers();
+    }
+
+    public String id() {
+        return code + id;
+    }
+
+    public World getWorld() {
+        String[] mapSplit = map.getName().split(" ");
+        String mapName = mapSplit.length > 1 ? mapSplit[0] + "-" + mapSplit[1] : map.getName();
+
+        return Bukkit.getWorld(arcade.getName().toLowerCase() + "-" + mapName.toLowerCase() + "-" + id);
+    }
+
+    // Message
+    public void send(String... message) {
+        players.forEach(player -> player.sendMessage(message));
+    }
+
+    public void send(BaseComponent... message) {
+        players.forEach(player -> player.sendMessage(message));
+    }
+
+    public void sound(Sound sound) {
+        players.forEach(player -> player.playSound(sound));
+    }
+
+    /* Location */
+    public boolean hasLocation(String key) {
+        return map.hasLocation(key.toLowerCase());
+    }
+
+    public List<SignedLocation> getLocations() {
+        return map.getLocations();
+    }
+
+    public List<SignedLocation> getLocationsByName(String key) {
+        return map.getLocations().stream()
+                .filter(location -> location.getName().startsWith(key))
+                .collect(Collectors.toList());
+    }
+
+    public List<SignedLocation> getSignedLocations(Predicate<SignedLocation> predicate) {
+        return getLocations().stream().filter(predicate).collect(Collectors.toList());
+    }
+
+    public List<Location> getLocations(Predicate<SignedLocation> predicate) {
+        return getLocations().stream()
+                .filter(predicate)
+                .map(location -> location.getSynthetic().of(getWorld()))
+                .collect(Collectors.toList());
+    }
+
+    public List<Location> getLocations(String... keys) {
+        List<Location> list = new ArrayList<>();
+
+        for (String key : keys) {
+            if (!hasLocation(key)) continue;
+
+            Location location = map.getLocation(getWorld(), key.toLowerCase());
+
+            list.add(location);
+        }
+
+        return list;
+    }
+
+    public Location getLocation(String key) {
+        if (!map.hasLocation(key)) return null;
+
+        SignedLocation signed = map.getLocation(key.toLowerCase());
+
+        return signed.getSynthetic().of(getWorld());
+    }
+
+    public SyntheticLocation getSynthetic(String name) {
+        if (!map.hasLocation(name)) return null;
+
+        SignedLocation signed = map.getLocation(name.toLowerCase());
+
+        return signed.getSynthetic();
+    }
+
+    // Team
+    public Team buildTeam(TeamPresetType preset) {
+        Location location = getLocation(preset.name().toLowerCase() + "_spawn");
+
+        if (location == null)
+            location = getLocation(preset.getName().toLowerCase() + "_spawn");
+
+        return new TeamPreset(preset, this, location, slot.getMaxPlayers() / 2);
+    }
+
+    public List<Team> buildTeamList() {
+        return Arrays.stream(TeamPresetType.values())
+                .map(this::buildTeam)
+                .collect(Collectors.toList());
+    }
+
+    public List<Team> buildTeamList(ChatColor... colors) {
+        List<Team> teamList = buildTeamList();
+
+        if (colors == null || colors.length == 0)
+            return teamList;
+
+        Set<ChatColor> colorSet = new HashSet<>(Arrays.asList(colors));
+
+        return teamList.stream()
+                .filter(team -> colorSet.contains(team.getColor()))
+                .collect(Collectors.toList());
+    }
+
+    /* Rollback */
+    public void addRollBack(Block block, Pattern pattern, RollbackBlock.RollbackType type) {
+        rollbackBlocks.add(new RollbackBlock(block, pattern, type));
+    }
+
+    public void addRollBack(Block block, RollbackBlock.RollbackType type) {
+        this.addRollBack(block, Pattern.of(block.getType(), block.getData()), type);
+    }
+
+    public RollbackBlock getRollback(Block block) {
+        return rollbackBlocks.stream().filter(b -> block.equals(b.getBlock())).findFirst().orElse(null);
+    }
+
+    public boolean isReversible(Block block) {
+        return getRollback(block) != null;
+    }
+}

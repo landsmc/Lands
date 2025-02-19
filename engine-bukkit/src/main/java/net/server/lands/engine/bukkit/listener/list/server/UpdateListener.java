@@ -2,6 +2,7 @@ package net.server.lands.engine.bukkit.listener.list.server;
 
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.clan.Clan;
+import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
 import net.server.lands.engine.bukkit.event.list.clan.ClanTagChangeEvent;
 import net.server.lands.engine.bukkit.event.list.profile.objects.ProfileClanModifyEvent;
@@ -20,10 +21,14 @@ import org.bukkit.event.Listener;
 
 public class UpdateListener implements Listener {
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onAsyncUpdate(AsyncUpdateEvent event) {
         if (event.isType(UpdateType.SECOND)) {
             Engine.getServerData().updatePlayerList(Bukkit.getOnlinePlayers().size());
+
+            // Se o servidor for de jogos, atualização de payloads
+            if (Engine.isArcadeServer())
+                BukkitEngine.getManager().getArcade().update();
         }
     }
 

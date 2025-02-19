@@ -18,6 +18,7 @@ import net.server.lands.engine.backend.database.type.redis.RedisDatabase;
 import net.server.lands.engine.controller.list.MemberController;
 import net.server.lands.engine.controller.list.ProfileController;
 import net.server.lands.engine.server.Server;
+import net.server.lands.engine.server.enums.ServerStyle;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.service.Service;
 
@@ -29,11 +30,11 @@ import java.util.logging.Logger;
 /**
  * Copyright (c) 2025, Cássio Martim
  * Todos os direitos reservados.
- *
+ * <p>
  * Este código-fonte é de uso restrito e está protegido pelas leis de direitos autorais.
  * A redistribuição, modificação ou uso não autorizado deste arquivo, no todo ou em parte,
  * é estritamente proibido sem a permissão expressa do autor.
- *
+ * <p>
  * Para mais informações, entre em contato: cassioadrianosilva@gmail.com
  */
 public class Engine {
@@ -167,6 +168,10 @@ public class Engine {
 
     public static Server getLocalServer() {
         return serverData.local();
+    }
+
+    public static boolean isArcadeServer() {
+        return serverType.isStyle(ServerStyle.ARCADE_GAMES);
     }
 
     public static boolean isSpecial(UUID id) {

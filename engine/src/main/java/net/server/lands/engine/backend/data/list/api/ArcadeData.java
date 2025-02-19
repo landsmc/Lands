@@ -1,81 +1,92 @@
 package net.server.lands.engine.backend.data.list.api;
 
 import lombok.RequiredArgsConstructor;
-import net.server.lands.engine.Engine;
-import net.server.lands.engine.arcade.ArcadeHolder;
-import net.server.lands.engine.arcade.category.ArcadeCategory;
-import net.server.lands.engine.arcade.payload.ArcadePayload;
-import net.server.lands.engine.arcade.room.payload.RoomPayload;
+import net.server.lands.engine.api.arcade.ArcadeHandler;
+import net.server.lands.engine.api.arcade.objects.payload.ArcadePayload;
+import net.server.lands.engine.api.arcade.objects.payload.room.RoomPayload;
+import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
+import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.backend.database.type.redis.RedisDatabase;
-import net.server.lands.engine.server.enums.ServerStyle;
 import net.server.lands.engine.server.enums.ServerType;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 public class ArcadeData {
 
     private final RedisDatabase redis;
 
-    private final String ARCADE_KEY = "arcade:";
+    private final String ARCADE_PAYLOAD_KEY = "arcade_payload:";
 
-    public void save(ArcadeHolder arcade) {
-        List<RoomPayload> properties = new ArrayList<>();
-
-        arcade.getRooms().forEach(room -> properties.add(new RoomPayload(room)));
-
-        redis.save(ARCADE_KEY + arcade.getCategory().getServer().name().toLowerCase() + "-" + Engine.getServerId() + ":" + arcade.getCategory().name().toLowerCase(),
-                new ArcadePayload(Engine.getServerId(), arcade.getCategory(), arcade.getMaps(), properties));
+    public void save(ArcadeHandler arcade) {
+        redis.save(ARCADE_PAYLOAD_KEY + arcade.getType().id(), new ArcadePayload(arcade));
     }
 
-    public synchronized List<ArcadePayload> getPayloads() {
-        return new ArrayList<>(redis.loadAll(ARCADE_KEY, ArcadePayload.class));
+    public void remove(ArcadeType arcade) {
+        redis.delete(ARCADE_PAYLOAD_KEY + arcade.id());
     }
 
-    public ArcadePayload read(ArcadeCategory category) {
-        return read(category, Engine.getServerId());
+    public void clear(ServerType server) {
+        list(payload -> payload.getType().getServer().equals(server))
+                .forEach(payload -> remove(payload.getType()));
     }
 
-    public ArcadePayload read(ArcadeCategory category, int serverId) {
-        return redis.load(ARCADE_KEY + category.getServer().name().toLowerCase() + "-" + serverId + ":" + category.name().toLowerCase(), ArcadePayload.class);
+    public ArcadePayload fromType(ArcadeType arcade) {
+        return redis.load(ARCADE_PAYLOAD_KEY + arcade.id(), ArcadePayload.class);
     }
 
-    public int getOnlinePlayers(ServerType server) {
-        if (!server.isStyle(ServerStyle.ARCADE_GAMES)) return 0;
-
-        List<ArcadeCategory> categories = ArcadeCategory.of(server);
-
-        int sum = 0;
-
-        for (ArcadeCategory category : categories)
-            sum += getOnlinePlayers(category);
-
-        return sum;
+    public void update(ArcadePayload payload) {
+        redis.update(ARCADE_PAYLOAD_KEY + payload.getType().id(), payload);
     }
 
-    public int getOnlinePlayers(ArcadeCategory category) {
-        int onlinePlayers = 0;
+    public int getCurrentPlayers(ArcadeType... arcades) {
+        int currentPlayers = 0;
 
-        for (ArcadePayload payload : getPayloads()) {
-            if (payload.getCategory().equals(category))
-                onlinePlayers += payload.getOnlinePlayers();
+        for (ArcadeType arcade : arcades) {
+            ArcadePayload payload = fromType(arcade);
+
+            if (payload != null)
+                currentPlayers += payload.getCurrentPlayers();
         }
 
-        return onlinePlayers;
+        return currentPlayers;
     }
 
-    public void delete(ArcadeCategory category) {
-        redis.delete(ARCADE_KEY + category.getServer().name().toLowerCase() + "-" + Engine.getServerId() + ":" + category.name().toLowerCase());
+    /**
+     * Pegar a quantidade atual de jogadores em determinados jogos com um tipo de slot específico.
+     * <p>
+     * Ex: Quantidade de jogadores atuais do DUELS_BOXING com o Slot SOLO
+     *
+     * @param slot    Slot das arenas
+     * @param arcades Jogos para busca
+     * @return Quantidade atual de jogadores em determinados jogos com slot específico.
+     */
+    public int getCurrentPlayers(Slot slot, ArcadeType... arcades) {
+        int currentPlayers = 0;
+
+        for (ArcadeType arcade : arcades) {
+            ArcadePayload payload = fromType(arcade);
+
+            if (payload == null || payload.getPayloads().isEmpty())
+                continue;
+
+            List<RoomPayload> arenasWithSlot = payload.getPayloads(arena ->
+                    arena != null && arena.getSlot().equals(slot)
+            );
+
+            currentPlayers += arenasWithSlot.stream().mapToInt(RoomPayload::getCurrentPlayers).sum();
+        }
+
+        return currentPlayers;
     }
 
-    public void delete(ServerType server) {
-        getPayloads().stream()
-                .filter(payload -> payload.getCategory().getServer().equals(server))
-                .forEach(payload -> redis.delete(ARCADE_KEY + server.name().toLowerCase() + "-" + Engine.getServerId() + ":" + payload.getCategory().name().toLowerCase()));
+    public List<ArcadePayload> list() {
+        return redis.loadAll(ARCADE_PAYLOAD_KEY, ArcadePayload.class);
     }
 
-    public void update(ArcadePayload property) {
-        redis.update(ARCADE_KEY + property.getCategory().getServer().name().toLowerCase() + "-" + Engine.getServerId() + ":" + property.getCategory().name().toLowerCase(), property);
+    public List<ArcadePayload> list(Predicate<ArcadePayload> predicate) {
+        return list().stream().filter(predicate).collect(Collectors.toList());
     }
 }

@@ -8,6 +8,8 @@ import net.server.lands.engine.bukkit.service.manager.list.*;
 @Getter
 public class Manager {
 
+    private final ArcadeManager arcade = new ArcadeManager();
+
     private final MenuManager menu = new MenuManager();
     private final SidebarManager sidebar = new SidebarManager();
 

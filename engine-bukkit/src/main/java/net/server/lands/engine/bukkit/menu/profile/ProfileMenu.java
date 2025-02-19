@@ -41,6 +41,15 @@ public class ProfileMenu extends Menu {
                     new SkinMenu(getPlayer(), this).handle();
                 }));
 
+        addItem(30, Item.of(Material.PAPER, "§aSuas estatísticas",
+                        "§7Veja o seu desempenho",
+                        "§7nos modos de jogo.",
+                        "",
+                        "§eClique para ver.")
+                .click(event -> {
+                    sound(MenuSound.PAGINATED);
+                }));
+
         display();
     }
 }

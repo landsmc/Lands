@@ -2,9 +2,8 @@ package net.server.lands.engine.server.enums;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import net.server.lands.engine.arcade.category.ArcadeCategory;
+import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -83,7 +82,7 @@ public enum ServerType {
                 .orElse(null);
     }
 
-    public ArcadeCategory getArcade() {
-        return ArcadeCategory.of(name());
+    public ArcadeType getArcade() {
+        return ArcadeType.fromName(name());
     }
 }

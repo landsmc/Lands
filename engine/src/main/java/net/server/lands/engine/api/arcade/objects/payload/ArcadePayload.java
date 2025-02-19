@@ -1,0 +1,66 @@
+package net.server.lands.engine.api.arcade.objects.payload;
+
+import lombok.Getter;
+import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.arcade.ArcadeHandler;
+import net.server.lands.engine.api.arcade.objects.payload.room.RoomPayload;
+import net.server.lands.engine.api.arcade.objects.room.Room;
+import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
+
+@Getter
+public class ArcadePayload {
+
+    private final ArcadeType type;
+
+    private final List<RoomPayload> payloads = Collections.synchronizedList(new ArrayList<>());
+
+    private final long createdAt = System.currentTimeMillis();
+
+    public ArcadePayload(ArcadeHandler arcade) {
+        this.type = arcade.getType();
+
+        arcade.getArenas().forEach(arena -> payloads.add(new RoomPayload(arena)));
+    }
+
+    public void update(ArcadeHandler arcade) {
+        Set<String> existingArenas = arcade.getArenas().stream()
+                .map(Room::id)
+                .collect(Collectors.toSet());
+
+        payloads.removeIf(payload -> !existingArenas.contains(payload.getId()));
+
+        arcade.getArenas().forEach(arena -> {
+            RoomPayload roomPayload = getPayload(arena.id());
+
+            if (roomPayload != null) {
+                roomPayload.update(arena);
+            } else {
+                payloads.add(new RoomPayload(arena));
+            }
+        });
+
+        Engine.getArcadeData().update(this);
+    }
+
+    public List<RoomPayload> getPayloads(Predicate<RoomPayload> filter) {
+        return payloads.stream().filter(filter).collect(Collectors.toList());
+    }
+
+    public RoomPayload getPayload(String id) {
+        return payloads.stream()
+                .filter(payload -> payload.getId().equalsIgnoreCase(id))
+                .findFirst()
+                .orElse(null);
+    }
+
+    public int getCurrentPlayers() {
+        return payloads.stream().mapToInt(RoomPayload::getCurrentPlayers).sum();
+    }
+}
