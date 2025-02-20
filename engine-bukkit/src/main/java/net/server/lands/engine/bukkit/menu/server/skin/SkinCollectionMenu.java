@@ -9,7 +9,7 @@ import net.server.lands.engine.api.skin.library.SkinLibrary;
 import net.server.lands.engine.api.skin.library.collection.SkinCollection;
 import net.server.lands.engine.api.skin.library.collection.cache.SkinCollectionCacheLoader;
 import net.server.lands.engine.bukkit.api.menu.Menu;
-import net.server.lands.engine.bukkit.api.menu.item.Item;
+import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.server.lands.engine.bukkit.api.protocol.ProtocolHandler;
 import net.server.lands.engine.profile.Profile;

@@ -3,7 +3,7 @@ package net.server.lands.engine.bukkit.api.menu;
 import lombok.Getter;
 import lombok.Setter;
 import net.server.lands.engine.bukkit.BukkitEngine;
-import net.server.lands.engine.bukkit.api.menu.item.Item;
+import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.menu.page.ItemPageBuilder;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.minecraft.server.v1_8_R3.ChatMessage;

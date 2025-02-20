@@ -1,7 +1,7 @@
 package net.server.lands.engine.bukkit.menu.arcade;
 
 import net.server.lands.engine.bukkit.api.menu.Menu;
-import net.server.lands.engine.bukkit.api.menu.item.Item;
+import net.server.lands.engine.api.item.Item;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 

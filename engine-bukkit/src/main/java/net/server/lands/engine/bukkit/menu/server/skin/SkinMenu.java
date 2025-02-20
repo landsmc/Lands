@@ -3,7 +3,7 @@ package net.server.lands.engine.bukkit.menu.server.skin;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.skin.Skin;
 import net.server.lands.engine.bukkit.api.menu.Menu;
-import net.server.lands.engine.bukkit.api.menu.item.Item;
+import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.util.list.DateUtil;

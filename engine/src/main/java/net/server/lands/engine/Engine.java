@@ -17,12 +17,14 @@ import net.server.lands.engine.backend.data.list.server.RouteData;
 import net.server.lands.engine.backend.data.list.server.ServerData;
 import net.server.lands.engine.backend.database.type.mongo.MongoDatabase;
 import net.server.lands.engine.backend.database.type.redis.RedisDatabase;
+import net.server.lands.engine.controller.list.CollectibleController;
 import net.server.lands.engine.controller.list.MemberController;
 import net.server.lands.engine.controller.list.ProfileController;
 import net.server.lands.engine.server.Server;
 import net.server.lands.engine.server.enums.ServerStyle;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.service.Service;
+import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Random;
 import java.util.TimeZone;
@@ -40,6 +42,10 @@ import java.util.logging.Logger;
  * Para mais informações, entre em contato: cassioadrianosilva@gmail.com
  */
 public class Engine {
+
+    @Getter
+    @Setter
+    private static JavaPlugin javaPlugin;
 
     @Getter
     @Setter
@@ -106,6 +112,9 @@ public class Engine {
 
     @Getter
     private final static MemberController memberController = new MemberController();
+
+    @Getter
+    private final static CollectibleController collectibleController = new CollectibleController();
 
     @Getter
     private final static MojangApi mojang = new MojangApi();

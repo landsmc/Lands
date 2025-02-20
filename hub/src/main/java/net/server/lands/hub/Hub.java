@@ -37,13 +37,17 @@ public class Hub extends BukkitEngine {
             getLogger().severe("Não foi possível carregar as configurações...");
 
             Bukkit.shutdown();
-        } else
+        } else {
             loader.getArchitect().load();
 
-        new BukkitCommandHandler(this).handle(Constant.SOURCE_DIR + ".hub.command");
-        new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".hub");
+            Engine.getCollectibleController().handle(this, Constant.SOURCE_DIR + ".engine.api.collectible.type");
 
-        getLogger().info("Hub inicializado com sucesso.");
+            new BukkitCommandHandler(this).handle(Constant.SOURCE_DIR + ".hub.command");
+            new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".hub");
+
+            getLogger().info("Hub inicializado com sucesso.");
+        }
+
     }
 
     @Override

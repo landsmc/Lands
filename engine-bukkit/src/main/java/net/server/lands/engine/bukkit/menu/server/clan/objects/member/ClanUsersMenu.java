@@ -5,7 +5,7 @@ import net.server.lands.engine.api.clan.Clan;
 import net.server.lands.engine.api.clan.metadata.user.ClanUser;
 import net.server.lands.engine.api.clan.metadata.user.role.ClanRole;
 import net.server.lands.engine.bukkit.api.menu.Menu;
-import net.server.lands.engine.bukkit.api.menu.item.Item;
+import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.server.lands.engine.bukkit.menu.server.clan.objects.member.manager.ClanUserManagerMenu;
 import net.server.lands.engine.profile.Profile;

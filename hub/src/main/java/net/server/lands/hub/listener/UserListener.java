@@ -1,5 +1,7 @@
 package net.server.lands.hub.listener;
 
+import net.server.lands.engine.backend.data.list.member.list.HubData;
+import net.server.lands.engine.profile.member.type.hub.HubMember;
 import net.server.lands.hub.Hub;
 import net.server.lands.hub.user.User;
 import net.server.lands.engine.Constant;
@@ -17,6 +19,8 @@ import org.spigotmc.event.player.PlayerSpawnLocationEvent;
 
 public class UserListener implements Listener {
 
+    private final HubData data = Engine.getHubData();
+
     @EventHandler
     public void onAsyncPlayerPreLogin(AsyncPlayerPreLoginEvent event) {
         if (!event.getLoginResult().equals(AsyncPlayerPreLoginEvent.Result.ALLOWED)) {
@@ -24,7 +28,21 @@ public class UserListener implements Listener {
             return;
         }
 
-        new User(event.getUniqueId());
+        // Iniciar Hub Member
+        HubMember member = data.of(event.getUniqueId(), true);
+
+        if (member == null) {
+            member = data.save(new HubMember(event.getUniqueId()));
+
+            if (member == null) {
+                event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, Constant.PROFILE_LOAD_FAILED_MESSAGE + " (Ex0002)");
+                return;
+            }
+        }
+
+        Engine.getMemberController().save(member);
+
+        new User(member);
     }
 
     @EventHandler

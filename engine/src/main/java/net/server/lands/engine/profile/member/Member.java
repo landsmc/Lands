@@ -26,4 +26,8 @@ public abstract class Member {
 
         return profile != null ? profile.getName() : "...";
     }
+
+    public Profile getProfile() {
+        return Engine.getProfileData().of(id, false);
+    }
 }

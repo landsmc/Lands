@@ -3,10 +3,11 @@ package net.server.lands.hub.architect;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import net.server.lands.engine.Constant;
-import net.server.lands.engine.bukkit.api.menu.item.Item;
+import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.menu.profile.ProfileMenu;
 import net.server.lands.hub.Hub;
-import net.server.lands.hub.menu.NavigationMenu;
+import net.server.lands.hub.menu.collectible.CollectibleMenu;
+import net.server.lands.hub.menu.navigation.NavigationMenu;
 import net.server.lands.hub.user.User;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.arcade.category.ArcadeCategory;
@@ -20,7 +21,6 @@ import net.server.lands.engine.event.IgnoreEvent;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import net.server.lands.engine.profile.metadata.tag.builder.enums.TagCategory;
-import net.server.lands.engine.profile.metadata.toggle.Toggle;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.StringUtil;
@@ -175,12 +175,10 @@ public abstract class Architect implements Listener {
         User user = (User) User.of(player.getUniqueId());
 
         Profile profile = user.getProfile();
-        Toggle toggle = profile.getToggle();
 
         PlayerInventory inv = player.getInventory();
 
-        inv.clear();
-        inv.setArmorContents(null);
+        player.clearInventory();
 
         inv.setItem(0, Item.of(Material.COMPASS, "§aSelecionar modo")
                 .interact(event -> new NavigationMenu(event.getPlayer(), NavigationMenu.NavigationType.SERVER).handle()));
@@ -189,7 +187,8 @@ public abstract class Architect implements Listener {
                 .skullByBase64(profile.getSkin().getValue())
                 .interact(event -> new ProfileMenu(event.getPlayer()).handle()));
 
-        inv.setItem(4, Item.of(Material.CHEST, "§aColecionáveis"));
+        inv.setItem(4, Item.of(Material.CHEST, "§aColecionáveis")
+                .interact(event -> new CollectibleMenu(event.getPlayer()).handle()));
 
         inv.setItem(7, Item.of(Material.INK_SACK, user.isVisiblePlayers() ? 10 : 8,
                 "§fJogadores: " + (user.isVisiblePlayers() ? "§aVisíveis" : "§cInvisíveis")));

@@ -55,6 +55,8 @@ public class BukkitEngine extends JavaPlugin {
 
         instance = this;
 
+        Engine.setJavaPlugin(this);
+
         Engine.load(getLogger(), new BukkitService(this), new BukkitServer());
     }
 
