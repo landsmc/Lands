@@ -185,7 +185,7 @@ public abstract class Architect implements Listener {
         inv.setItem(0, Item.of(Material.COMPASS, "§aSelecionar modo")
                 .interact(event -> new NavigationMenu(event.getPlayer(), NavigationMenu.NavigationType.SERVER).handle()));
 
-        inv.setItem(1, Item.of(Material.SKULL_ITEM, 3, "§aMinha conta")
+        inv.setItem(1, Item.of(Material.SKULL_ITEM, 3, "§aMeus dados")
                 .skullByBase64(profile.getSkin().getValue())
                 .interact(event -> new ProfileMenu(event.getPlayer()).handle()));
 
@@ -228,8 +228,8 @@ public abstract class Architect implements Listener {
         npc.setAction((player, action) -> {
             User user = (User) User.of(player.getUniqueId());
 
-//            if (user != null)
-//                user.getProfile().redirect(server);
+            if (user != null)
+                user.getProfile().redirectTo(server);
         });
 
         npc.setContact(true);

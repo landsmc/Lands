@@ -11,6 +11,7 @@ import net.server.lands.engine.api.geography.GeographyApi;
 import net.server.lands.engine.api.mojang.MojangApi;
 import net.server.lands.engine.backend.data.list.api.ArcadeData;
 import net.server.lands.engine.backend.data.list.api.ReportData;
+import net.server.lands.engine.backend.data.list.member.list.HubData;
 import net.server.lands.engine.backend.data.list.profile.ProfileData;
 import net.server.lands.engine.backend.data.list.server.RouteData;
 import net.server.lands.engine.backend.data.list.server.ServerData;
@@ -97,6 +98,10 @@ public class Engine {
     private static RouteData routeData;
 
     @Getter
+    @Setter
+    private static HubData hubData;
+
+    @Getter
     private final static ProfileController profileController = new ProfileController();
 
     @Getter
@@ -145,6 +150,9 @@ public class Engine {
 
         // Users
         setProfileData(new ProfileData(mongo, redis, profileController));
+
+        // Members
+        setHubData(new HubData(mongo, redis));
     }
 
     public static void unload() {

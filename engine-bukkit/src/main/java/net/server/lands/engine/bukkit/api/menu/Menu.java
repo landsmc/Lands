@@ -9,6 +9,7 @@ import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.minecraft.server.v1_8_R3.ChatMessage;
 import net.minecraft.server.v1_8_R3.EntityPlayer;
 import net.minecraft.server.v1_8_R3.PacketPlayOutOpenWindow;
+import net.server.lands.engine.util.Util;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -278,9 +279,16 @@ public abstract class Menu {
         addItem(slot, Item.of(Material.WEB, name), true);
     }
 
+    public void addBackButtons() {
+        if (isReturnable())
+            addBackButton();
+        else
+            addCloseButton();
+    }
+
     public Item toggleButton(boolean preference, String name) {
         return new Item(Material.INK_SACK, 1, (preference ? 10 : 8))
-                .name(getColorByToggle(preference) + name)
+                .name(getColorByToggle(preference) + Util.removeColor(name))
                 .lore("§7Estado: §f" + (preference ? "Ativo" : "Inativo"),
                         "",
                         "§eClique para alternar!");

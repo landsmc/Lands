@@ -5,6 +5,7 @@ import net.server.lands.engine.backend.database.type.redis.message.list.profile.
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.bukkit.api.menu.item.Item;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
+import net.server.lands.engine.bukkit.menu.profile.toggle.ToggleMenu;
 import net.server.lands.engine.bukkit.menu.server.skin.SkinMenu;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.util.list.DateUtil;
@@ -16,7 +17,7 @@ public class ProfileMenu extends Menu {
     private final Profile profile;
 
     public ProfileMenu(Player player) {
-        super(player, "Minha conta", 6);
+        super(player, "Meus dados", 6);
 
         this.profile = Engine.getProfileController().of(player.getUniqueId());
     }
@@ -25,13 +26,13 @@ public class ProfileMenu extends Menu {
     public void handle() {
         clear();
 
-        addItem(13, Item.of(Material.SKULL_ITEM, 3, "§aSuas informações",
+        addItem(13, Item.of(Material.SKULL_ITEM, 3, "§aInformações",
                         "§7Rank: " + profile.getGroup().getColoredName(),
                         "§7Primeiro login: §f" + DateUtil.getSimpleDate(profile.getCreatedAt()),
                         "§7Último login: §f" + DateUtil.getSimpleDate(profile.getLastJoin()))
                 .skullByBase64(profile.getSkin().getValue()));
 
-        addItem(29, Item.of(Material.ITEM_FRAME, "§aMinha skin",
+        addItem(29, Item.of(Material.ITEM_FRAME, "§aSkin",
                         "§7Veja informações da sua skin,",
                         "§7e acesse a biblioteca de skins.",
                         "",
@@ -41,7 +42,7 @@ public class ProfileMenu extends Menu {
                     new SkinMenu(getPlayer(), this).handle();
                 }));
 
-        addItem(30, Item.of(Material.PAPER, "§aSuas estatísticas",
+        addItem(30, Item.of(Material.PAPER, "§aEstatísticas",
                         "§7Veja o seu desempenho",
                         "§7nos modos de jogo.",
                         "",
@@ -51,15 +52,25 @@ public class ProfileMenu extends Menu {
                 }));
 
         addItem(31, Item.of(Material.DOUBLE_PLANT, "§aMedalhas",
-                "§7Veja as suas medalhas,",
-                "§7e selecione uma para usar.",
-                "",
-                "§eClique para ver.")
+                        "§7Veja as suas medalhas,",
+                        "§7e selecione uma para usar.",
+                        "",
+                        "§eClique para ver.")
                 .click(event -> {
                     close();
                     sound(MenuSound.DONE);
 
                     new ProfileCommandProcessMessage(getPlayer().getUniqueId(), "medal", ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
+                }));
+
+        addItem(32, Item.of(Material.DIODE, "§aPreferências",
+                        "§7Customize a sua experiência",
+                        "§7em nossos servidores.",
+                        "",
+                        "§eClique para editar.")
+                .click(event -> {
+                    sound(MenuSound.PAGINATED);
+                    new ToggleMenu(profile, this).handle();
                 }));
 
         display();

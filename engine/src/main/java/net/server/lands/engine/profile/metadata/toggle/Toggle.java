@@ -11,7 +11,10 @@ public class Toggle {
     /* Normal Toggles */
     private TagPrefix tagPrefix = TagPrefix.DEFAULT;
 
-    private boolean directEnabled = true, clanTagEnabled = true;
+    private boolean directEnabled = true, clanTagEnabled = true, clanInviteEnabled = true;
+
+    /* VIP Toggles */
+    private boolean joinMessageEnabled = true;
 
     /* Staff Toggles */
     private boolean commandLogsEnabled = true, staffChatEnabled = false, staffChatMessagesEnabled = true;

@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import lombok.Getter;
 import net.md_5.bungee.api.ChatColor;
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.profile.metadata.tag.Tag;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import net.server.lands.engine.util.list.JsonLoader;
@@ -75,6 +76,10 @@ public class TagCacheLoader {
 
     public static TagBuilder from(String name) {
         return from(builder -> builder.getName().equalsIgnoreCase(name) || builder.getAliases().stream().anyMatch(name::equalsIgnoreCase));
+    }
+
+    public static TagBuilder from(GroupType group) {
+        return builders.stream().filter(builder -> builder.getGroup().equals(group)).findFirst().orElse(Tag.DEFAULT.getBuilder());
     }
 
     public static TagBuilder from(Predicate<TagBuilder> tag) {

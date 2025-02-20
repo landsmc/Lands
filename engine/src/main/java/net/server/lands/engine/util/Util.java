@@ -91,6 +91,10 @@ public class Util {
         return matcher.find();
     }
 
+    public static String removeColor(String message) {
+        return ChatColor.stripColor(message);
+    }
+
     public static String extractColor(String message) {
         String pattern = "([&§][0-9A-Fa-f])";
 

@@ -187,6 +187,11 @@ public class ClanCommand implements CommandInheritor {
             return;
         }
 
+        if (!target.getToggle().isClanInviteEnabled()) {
+            profile.send("§cO jogador " + target.getNickname() + " não está recebendo convites de clã.");
+            return;
+        }
+
         if (data.hasInvite(target.getId(), profile.getId())) {
             profile.send("§cVocê já enviou um convite de clã para " + target.getNickname() + ".");
             return;
