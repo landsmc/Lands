@@ -24,7 +24,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
 
-public class SlimeWorldController {
+public class SlimeWorldApi {
 
     private static final Map<String, SlimeWorld> templateCache = new ConcurrentHashMap<>();
 

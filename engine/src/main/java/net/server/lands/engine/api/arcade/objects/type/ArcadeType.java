@@ -2,6 +2,7 @@ package net.server.lands.engine.api.arcade.objects.type;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.type.builder.ArcadeTypeBuilder;
 import net.server.lands.engine.server.enums.ServerType;
@@ -43,5 +44,9 @@ public enum ArcadeType {
 
     public List<Slot> getSlots() {
         return builder.getSlots();
+    }
+
+    public int getPlayingNow() {
+        return Engine.getArcadeData().getCurrentPlayers(this);
     }
 }

@@ -1,6 +1,6 @@
 package net.server.lands.engine.api.collectible.type.artifact.list;
 
-import net.server.lands.engine.Lands;
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.collectible.rarity.CollectibleRarity;
 import net.server.lands.engine.api.collectible.type.artifact.ArtifactCollectible;
 import net.server.lands.engine.api.item.Item;
@@ -48,7 +48,7 @@ public class DraculaArtifact extends ArtifactCollectible {
             batMap.put(bat, ghost);
         }
 
-        Bukkit.getScheduler().scheduleSyncDelayedTask(Lands.getJavaPlugin(), () -> {
+        Bukkit.getScheduler().scheduleSyncDelayedTask(Engine.getJavaPlugin(), () -> {
             batMap.keySet().forEach(Entity::remove);
             batMap.values().forEach(ArmorStand::remove);
             batMap.clear();

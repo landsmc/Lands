@@ -57,8 +57,6 @@ public class CollectibleMenu extends Menu {
             buildComponent(31, CollectibleCategory.PARTICLE, Item.of(Material.ENCHANTMENT_TABLE));
             buildComponent(33, CollectibleCategory.TITLE, Item.of(Material.NAME_TAG));
 
-            addCloseButton();
-
             addItem(getTotalSlots() - 6, Item.of(Material.BARRIER, "§cDesativar",
                             "§7Desabilite todos os",
                             "§7colecionáveis ativos.",

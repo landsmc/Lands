@@ -6,6 +6,6 @@ public class ProxyServer extends ServerData {
 
     @Override
     public int getPort() {
-        return 25565;
+        return 25898;
     }
 }

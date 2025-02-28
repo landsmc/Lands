@@ -1,6 +1,6 @@
 package net.server.lands.engine.api.collectible.type.artifact.list;
 
-import net.server.lands.engine.Lands;
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.collectible.rarity.CollectibleRarity;
 import net.server.lands.engine.api.collectible.type.artifact.ArtifactCollectible;
 import net.server.lands.engine.api.collectible.util.particle.EnumSound;
@@ -70,7 +70,7 @@ public class MobGunArtifact extends ArtifactCollectible {
                 }
                 --time;
             }
-        }.runTaskTimer(Lands.getJavaPlugin(), 0, 13);
+        }.runTaskTimer(Engine.getJavaPlugin(), 0, 13);
 
         setCooldown(host, TimeUnit.MINUTES.toMillis(1));
     }

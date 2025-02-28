@@ -30,7 +30,11 @@ public class RedisDatabase implements DatabaseService {
                 .port(6379)
                 .build()
                 // Server
-                : DatabaseCredentials.builder().build());
+                : DatabaseCredentials.builder()
+                .host("166.0.189.26")
+                .port(6381)
+                .password("iyYgAd6TN}trgGO3")
+                .build());
     }
 
     @Override

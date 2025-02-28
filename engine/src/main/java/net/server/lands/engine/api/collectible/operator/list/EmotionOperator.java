@@ -4,7 +4,7 @@ import net.server.lands.engine.api.collectible.Collectible;
 import net.server.lands.engine.api.collectible.CollectibleCategory;
 import net.server.lands.engine.api.collectible.operator.CollectibleOperator;
 import net.server.lands.engine.api.collectible.type.emotion.EmotionCollectible;
-import net.server.lands.engine.bukkit.api.menu.item.Item;
+import net.server.lands.engine.api.item.Item;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 

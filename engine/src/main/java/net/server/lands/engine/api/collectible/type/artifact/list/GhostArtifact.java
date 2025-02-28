@@ -1,6 +1,6 @@
 package net.server.lands.engine.api.collectible.type.artifact.list;
 
-import net.server.lands.engine.Lands;
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.collectible.rarity.CollectibleRarity;
 import net.server.lands.engine.api.collectible.type.artifact.ArtifactCollectible;
 import net.server.lands.engine.api.item.Item;
@@ -49,7 +49,7 @@ public class GhostArtifact extends ArtifactCollectible {
             this.ghostMap.put(bat, ghost);
         }
 
-        Bukkit.getScheduler().scheduleSyncDelayedTask(Lands.getJavaPlugin(), () -> {
+        Bukkit.getScheduler().scheduleSyncDelayedTask(Engine.getJavaPlugin(), () -> {
             ghostMap.keySet().forEach(Entity::remove);
             ghostMap.values().forEach(ArmorStand::remove);
             ghostMap.clear();

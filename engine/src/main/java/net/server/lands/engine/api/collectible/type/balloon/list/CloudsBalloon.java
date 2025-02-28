@@ -1,15 +1,15 @@
 package net.server.lands.engine.api.collectible.type.balloon.list;
 
-import net.server.lands.engine.account.context.objects.rank.type.RankType;
 import net.server.lands.engine.api.collectible.rarity.CollectibleRarity;
 import net.server.lands.engine.api.collectible.type.balloon.BalloonCollectible;
+import net.server.lands.engine.profile.metadata.group.type.GroupType;
 
 import java.util.Collections;
 
 public class CloudsBalloon extends BalloonCollectible {
 
     public CloudsBalloon() {
-        super("Nuvens", CollectibleRarity.EPIC, Collections.singletonList(RankType.MODPLUS), 1726494017429L);
+        super("Nuvens", CollectibleRarity.EPIC, Collections.singletonList(GroupType.MOD_PLUS), 1726494017429L);
 
         addFrames("eyJ0aW1lc3RhbXAiOjE1MTMzMDQ3NzA0MTUsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzYzNDNlZGU4NTI0MDBmNWE3ZWNmMWRhNGE5NTZhZmZkNWE3YTE0MzE3NzAzY2MyZDM1MWFmYzkzMmRhNjYifX19",
                 "eyJ0aW1lc3RhbXAiOjE1MTMzMDQ4Mzg3MjcsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2Q3ZGUyNjRjNDk0NDg2NzNmYzY5MWVmZTNlYTk0N2ZhYjYxMzExOGUxY2FkZDc1NWM2NDVlNGJiYmE1M2EifX19",

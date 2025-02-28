@@ -1,10 +1,10 @@
 package net.server.lands.engine.api.collectible.type.artifact.list;
 
-import net.server.lands.engine.Lands;
+import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.arcade.objects.room.map.area.Cuboid;
 import net.server.lands.engine.api.collectible.rarity.CollectibleRarity;
 import net.server.lands.engine.api.collectible.type.artifact.ArtifactCollectible;
 import net.server.lands.engine.api.item.Item;
-import net.server.lands.engine.arcade.room.map.area.Cuboid;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -73,10 +73,10 @@ public class TrampolineArtifact extends ArtifactCollectible {
 
             host.teleport(location.clone().add(0, 5.0, 0));
 
-            Lands.getPlatform().runSync(() -> {
+            Engine.getService().runTask(() -> {
                 blocks.forEach((block, data) -> {
                     block.setType(Material.AIR);
-                    block.removeMetadata(BLOCK_METADATA, Lands.getJavaPlugin());
+                    block.removeMetadata(BLOCK_METADATA, Engine.getJavaPlugin());
 
                     block.setData(Byte.parseByte(data.split(":")[1]));
                 });
@@ -123,7 +123,7 @@ public class TrampolineArtifact extends ArtifactCollectible {
         Block block = location.getBlock();
 
         block.setType(material);
-        block.setMetadata(BLOCK_METADATA, new FixedMetadataValue(Lands.getJavaPlugin(), true));
+        block.setMetadata(BLOCK_METADATA, new FixedMetadataValue(Engine.getJavaPlugin(), true));
 
         block.setData(data);
 

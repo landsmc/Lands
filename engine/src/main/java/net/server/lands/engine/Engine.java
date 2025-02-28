@@ -140,10 +140,13 @@ public class Engine {
         setServerData(serverData);
 
         /* Iniciando conexão com os bancos de dados */
-        MongoDatabase mongo = new MongoDatabase(true);
+        MongoDatabase mongo = new MongoDatabase(
+                "mongodb://lands:iyYgAd6TN}trgGO3@166.0.189.26:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.3.8",
+                Constant.MONGO_DATABASE_NAME.toLowerCase());
+
         mongo.handle();
 
-        RedisDatabase redis = new RedisDatabase(true);
+        RedisDatabase redis = new RedisDatabase(false);
         redis.handle();
 
         setMongo(mongo);

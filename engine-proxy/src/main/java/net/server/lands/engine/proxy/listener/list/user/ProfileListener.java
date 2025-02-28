@@ -32,7 +32,7 @@ import static net.server.lands.engine.util.Util.formatInstant;
 
 public class ProfileListener implements Listener {
 
-    private final ProxyEngine pylon;
+    private final ProxyEngine engine;
 
     private final ProfileData data;
     private final ProfileController controller;
@@ -40,7 +40,7 @@ public class ProfileListener implements Listener {
     private static final ExecutorService executor = Executors.newFixedThreadPool(10);
 
     public ProfileListener() {
-        this.pylon = ProxyEngine.getInstance();
+        this.engine = ProxyEngine.getInstance();
 
         this.data = Engine.getProfileData();
         this.controller = Engine.getProfileController();
@@ -61,13 +61,13 @@ public class ProfileListener implements Listener {
         String name = connection.getName(),
                 address = connection.getAddress().getAddress().getHostAddress();
 
-        event.registerIntent(pylon);
+        event.registerIntent(engine);
 
         CompletableFuture.runAsync(() -> {
 
             // Verificando se o nome do jogador é válido
             if (!Validator.isNickname(name)) {
-                pylon.getLogger().info("Ex0001");
+                engine.getLogger().info("Ex0001");
 
                 event.setCancelReason(TextComponent.fromLegacyText(Constant.SERVER_TITLE + "\n\n"
                         + "§cO seu nome atual é inválido."
@@ -80,7 +80,7 @@ public class ProfileListener implements Listener {
 
             // Verificando se o jogador já atingiu o limite de contas
             if (data.isLimitAlternatives(name, address)) {
-                pylon.getLogger().info("Ex0002");
+                engine.getLogger().info("Ex0002");
 
                 event.setCancelReason(TextComponent.fromLegacyText(Constant.SERVER_TITLE + "\n\n"
                         + "§cO seu IP alcançou o limite de contas."
@@ -120,7 +120,7 @@ public class ProfileListener implements Listener {
                 Engine.getLogger().log(Level.SEVERE, "Erro ao verificar estado da conta de " + name + ".", e);
             }
 
-        }, executor).thenRun(() -> event.completeIntent(pylon));
+        }, executor).thenRun(() -> event.completeIntent(engine));
 
     }
 
@@ -133,7 +133,21 @@ public class ProfileListener implements Listener {
         String name = connection.getName(),
                 address = connection.getAddress().getAddress().getHostAddress();
 
-        event.registerIntent(pylon);
+        event.registerIntent(engine);
+
+        if (!Engine.isSpecial(id)) {
+            data.removeCache(id);
+
+            event.setCancelReason(TextComponent.fromLegacyText(Constant.SERVER_TITLE + "\n\n" +
+                    "§cServidores indisponíveis no momento.\n" +
+                    "§cTente novamente mais tarde!\n\n" +
+                    "§cDúvidas? Consulte: §e" + Constant.SERVER_DISCORD));
+
+            event.setCancelled(true);
+
+            event.completeIntent(engine);
+            return;
+        }
 
         CompletableFuture.runAsync(() -> {
             Instant start = Instant.now();
@@ -168,7 +182,7 @@ public class ProfileListener implements Listener {
 
                 Engine.getLogger().log(Level.SEVERE, "Erro ao registrar a conta de " + name + " (" + id + ")", e);
             }
-        }, executor).thenRun(() -> event.completeIntent(pylon));
+        }, executor).thenRun(() -> event.completeIntent(engine));
     }
 
     @EventHandler
@@ -198,7 +212,7 @@ public class ProfileListener implements Listener {
 
         if (profile != null) {
             profile.setRoute(Route.builder().build());
-            
+
             profile.setOnline(false);
 
             profile.updateLastJoin();

@@ -6,7 +6,7 @@ import net.server.lands.engine.api.arcade.ArcadeHandler;
 import net.server.lands.engine.api.arcade.objects.payload.ArcadePayload;
 import net.server.lands.engine.api.arcade.objects.room.Room;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
-import net.server.lands.engine.api.arcade.slime.SlimeWorldController;
+import net.server.lands.engine.api.arcade.slime.SlimeWorldApi;
 import net.server.lands.engine.util.list.loader.ClassLoader;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.ConfigurationSection;
@@ -28,7 +28,7 @@ public class ArcadeManager {
         this.classList = ClassLoader.getClassesForPackage(plugin, source);
 
         // Removendo os arquivos .slime
-        SlimeWorldController.removeWorldsFromFileLoader();
+        SlimeWorldApi.removeWorldsFromFileLoader();
 
         // Removendo os payloads do servidor
         Engine.getArcadeData().clear(Engine.getServerType());
@@ -59,7 +59,7 @@ public class ArcadeManager {
     }
 
     public void unload() {
-        SlimeWorldController.removeWorldsFromFileLoader();
+        SlimeWorldApi.removeWorldsFromFileLoader();
 
         arcades.forEach(ArcadeHandler::disable);
 

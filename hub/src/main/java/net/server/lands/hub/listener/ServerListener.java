@@ -1,8 +1,13 @@
 package net.server.lands.hub.listener;
 
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.group.ProfileGroupChangeMessage;
 import net.server.lands.engine.api.item.Item;
+import net.server.lands.engine.bukkit.BukkitEngine;
+import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.event.list.profile.objects.ProfileGroupChangeEvent;
+import net.server.lands.engine.bukkit.event.list.update.type.UpdateType;
+import net.server.lands.engine.bukkit.event.list.update.type.list.AsyncUpdateEvent;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.Group;
 import net.server.lands.hub.Hub;
@@ -22,6 +27,18 @@ import org.bukkit.inventory.ItemStack;
 public class ServerListener implements Listener {
 
     private final Architect architect = Hub.getLoader().getArchitect();
+
+    @EventHandler
+    public void onSidebarUpdate(AsyncUpdateEvent event) {
+        if (event.isType(UpdateType.SECOND)) {
+
+            for (Sidebar sidebar : BukkitEngine.getManager().getSidebar().list()) {
+                if (sidebar == null || sidebar.getOwner() == null) continue;
+
+                sidebar.updateRow("players", "Players: §a" + Engine.getServerData().getOnlinePlayers());
+            }
+        }
+    }
 
     @EventHandler
     public void onProfileGroupChange(ProfileGroupChangeEvent event) {

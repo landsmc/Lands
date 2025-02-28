@@ -5,3 +5,6 @@ include("engine-proxy")
 include("engine-bukkit")
 
 include("hub")
+
+// Arcades
+include("arcade-practice")

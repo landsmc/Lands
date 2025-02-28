@@ -1,7 +1,6 @@
 package net.server.lands.engine.api.collectible.nms.v1_8_R3.module.companion.list;
 
-import net.server.lands.engine.Lands;
-import net.server.lands.engine.account.Account;
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.collectible.nms.v1_8_R3.NMS;
 import net.server.lands.engine.api.collectible.nms.v1_8_R3.module.companion.CompanionSlime;
 import net.server.lands.engine.api.collectible.operator.list.CompanionOperator;
@@ -9,6 +8,7 @@ import net.server.lands.engine.api.collectible.type.companion.CompanionCollectib
 import net.server.lands.engine.api.collectible.type.companion.objects.CompanionModel;
 import net.server.lands.engine.api.collectible.util.math.RelativeLocation;
 import net.server.lands.engine.api.item.Item;
+import net.server.lands.engine.profile.Profile;
 import org.bukkit.Material;
 
 public class MiniMeEntity extends CompanionSlime {
@@ -21,15 +21,15 @@ public class MiniMeEntity extends CompanionSlime {
         this.maxFrames = collectible.getFrames().isEmpty() ? 0 : collectible.getFrames().get(0).size();
         this.maxIdleFrames = collectible.getIdleFrames().isEmpty() ? 0 : collectible.getIdleFrames().get(0).size();
 
-        Account account = Lands.getAccountController().of(companion.getHost().getUniqueId());
+        Profile profile = Engine.getProfileController().of(companion.getHost().getUniqueId());
 
         CompanionModel body = this.buildPart("body", new RelativeLocation(0.0, 0.0, 0.0), true);
 
         body.getStand().setVisible(true);
         body.getStand().setBasePlate(false);
 
-        if (account != null)
-            body.getStand().setHelmet(Item.of(Material.SKULL_ITEM, 3).skullByBase64(account.getSkin().getValue()));
+        if (profile != null)
+            body.getStand().setHelmet(Item.of(Material.SKULL_ITEM, 3).skullByBase64(profile.getSkin().getValue()));
 
         body.getStand().setChestplate(new Item(Material.LEATHER_CHESTPLATE));
         body.getStand().setLeggings(new Item(Material.LEATHER_LEGGINGS));

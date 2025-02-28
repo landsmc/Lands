@@ -3,6 +3,8 @@ package net.server.lands.hub.architect;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import net.server.lands.engine.Constant;
+import net.server.lands.engine.api.arcade.objects.room.map.location.SignedLocation;
+import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.menu.profile.ProfileMenu;
 import net.server.lands.hub.Hub;
@@ -10,8 +12,6 @@ import net.server.lands.hub.menu.collectible.CollectibleMenu;
 import net.server.lands.hub.menu.navigation.NavigationMenu;
 import net.server.lands.hub.user.User;
 import net.server.lands.engine.Engine;
-import net.server.lands.engine.arcade.category.ArcadeCategory;
-import net.server.lands.engine.arcade.room.map.location.SignedLocation;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.hologram.type.server.HologramServer;
 import net.server.lands.engine.bukkit.api.npc.action.NpcAction;
@@ -243,7 +243,7 @@ public abstract class Architect implements Listener {
         ));
     }
 
-    public void handleArcadeNpc(ArcadeCategory arcade, Location location, NpcAction action, String value, String signature) {
+    public void handleArcadeNpc(ArcadeType arcade, Location location, NpcAction action, String value, String signature) {
         NpcServer npc = BukkitEngine.getManager().getNpc().spawnServer(location, value, signature);
 
         npc.setContact(true);
@@ -251,15 +251,15 @@ public abstract class Architect implements Listener {
 
         npc.display();
 
-        HologramServer hologram = BukkitEngine.getManager().getHologram().spawnServer(arcade.getId(), location);
+        HologramServer hologram = BukkitEngine.getManager().getHologram().spawnServer(arcade.id(), location);
 
         hologram.setText(Arrays.asList(
-                "§6§l" + (arcade.equals(ArcadeCategory.NONE) ? "§k?????" : arcade.getName().toUpperCase()),
+                "§6§l" + (arcade.equals(ArcadeType.NONE) ? "§k?????" : arcade.getName().toUpperCase()),
                 "§e" + Util.formatNumber(arcade.getPlayingNow()) + " jogando."
         ));
     }
 
-    public void handleArcadeNpc(ArcadeCategory arcade, Location location, String value, String signature) {
+    public void handleArcadeNpc(ArcadeType arcade, Location location, String value, String signature) {
         handleArcadeNpc(arcade, location, (player, action) -> {
         }, value, signature);
     }
