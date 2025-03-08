@@ -36,7 +36,7 @@ public class ProxyCommandHandler implements CommandHandler {
 
         int success = 0;
 
-        Engine.getLogger().info("[CommandHandler] Registrando comandos...");
+        Engine.getLogger().info("[Command] Registrando comandos...");
 
         for (Class<?> commandClass : ClassLoader.getClassesForPackage(engine, commandDir)) {
             if (CommandInheritor.class.isAssignableFrom(commandClass)) {
@@ -51,15 +51,15 @@ public class ProxyCommandHandler implements CommandHandler {
                     }
 
                 } catch (Exception e) {
-                    Engine.getLogger().log(Level.WARNING, "[CommandHandler] Erro ao registrar o comando " + commandClass.getSimpleName(), e);
+                    Engine.getLogger().log(Level.WARNING, "[Command] Erro ao registrar o comando " + commandClass.getSimpleName(), e);
                 }
             }
         }
 
         if (success > 0)
-            Engine.getLogger().info("[CommandHandler] Registro de comandos concluído. (Total: " + success + " em " + Util.formatInstant(start) + ")");
+            Engine.getLogger().info("[Command] Registro de comandos concluído. (Total: " + success + " em " + Util.formatInstant(start) + ")");
         else
-            Engine.getLogger().warning("[CommandHandler] Não foi possível registrar os comandos.");
+            Engine.getLogger().warning("[Command] Não foi possível registrar os comandos.");
     }
 
     @Override
@@ -69,7 +69,7 @@ public class ProxyCommandHandler implements CommandHandler {
             // Registrando @Command
             if (method.isAnnotationPresent(Command.class)) {
                 if (method.getParameterCount() != 1 || !CommandContext.class.isAssignableFrom(method.getParameterTypes()[0])) {
-                    Engine.getLogger().log(Level.SEVERE, "[CommandHandler] Erro ao registrar o comando " + method.getName() + ". Argumentos inesperados!");
+                    Engine.getLogger().log(Level.SEVERE, "[Command] Erro ao registrar o comando " + method.getName() + ". Argumentos inesperados!");
                     continue;
                 }
 
@@ -86,12 +86,12 @@ public class ProxyCommandHandler implements CommandHandler {
             // Registrando @Completer
             else if (method.isAnnotationPresent(Completer.class)) {
                 if (method.getParameterCount() != 1 || !CommandContext.class.isAssignableFrom(method.getParameterTypes()[0])) {
-                    Engine.getLogger().log(Level.SEVERE, "[CommandHandler] Erro ao registrar o completer " + method.getName() + ". Argumentos inesperados!");
+                    Engine.getLogger().log(Level.SEVERE, "[Command] Erro ao registrar o completer " + method.getName() + ". Argumentos inesperados!");
                     continue;
                 }
 
                 if (method.getReturnType() != List.class) {
-                    Engine.getLogger().log(Level.SEVERE, "[CommandHandler] Erro ao registrar o completer " + method.getName() + ". Tipo de retorno não é List!");
+                    Engine.getLogger().log(Level.SEVERE, "[Command] Erro ao registrar o completer " + method.getName() + ". Tipo de retorno não é List!");
                     continue;
                 }
 

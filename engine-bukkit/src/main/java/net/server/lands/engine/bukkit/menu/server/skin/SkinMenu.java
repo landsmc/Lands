@@ -21,7 +21,7 @@ public class SkinMenu extends Menu {
     }
 
     @Override
-    public void handle() {
+    public void build() {
         clear();
 
         if (profile == null)
@@ -29,14 +29,14 @@ public class SkinMenu extends Menu {
         else {
             Skin skin = profile.getSkin();
 
-            addItem(13, Item.of(Material.SKULL_ITEM, 3, "§aSuas informações",
+            add(13, Item.of(Material.SKULL_ITEM, 3, "§aSuas informações",
                             "§7Fonte: §f" + skin.getName(),
                             "§7Tipo de skin: §f" + skin.getCategory().getName(),
                             "",
                             "§7Última atualização: §f" + DateUtil.getSimpleDate(profile.getLastUpdateSkin()))
                     .skullByBase64(skin.getValue()));
 
-            addItem(29, Item.of(Material.BARRIER, "§cRestaurar",
+            add(29, Item.of(Material.BARRIER, "§cRestaurar",
                             "§7Cansado das skins variadas?",
                             "",
                             "§eClique para voltar a skin padrão.")
@@ -47,14 +47,14 @@ public class SkinMenu extends Menu {
                         getPlayer().performCommand("skin #");
                     }));
 
-            addItem(31, Item.of(Material.PAINTING, "§aBiblioteca de skins",
+            add(31, Item.of(Material.PAINTING, "§aBiblioteca de skins",
                             "§7Acesse a biblioteca de skins e",
                             "§7tenha acesso a diversos estilos.",
                             "",
                             "§eClique para ver.")
                     .click(event -> {
                         sound(MenuSound.PAGINATED);
-                        new SkinCollectionMenu(getPlayer(), this).handle();
+                        new SkinCollectionMenu(getPlayer(), this).build();
                     }));
 
             if (isReturnable())
@@ -63,6 +63,6 @@ public class SkinMenu extends Menu {
                 addCloseButton();
         }
 
-        display();
+        show();
     }
 }

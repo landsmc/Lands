@@ -21,6 +21,7 @@ public enum CollectibleCategory {
     PARTICLE("Partículas", asList("§7Selecione uma partícula", "§7para se destacar.")),
     BANNER("Bandeiras", asList("§7Selecione uma bandeira para", "§7mostrar suas diversidades.")),
     TITLE("Títulos", asList("§7Selecione um título", "§7para esbanjar exclusividade.")),
+    JOIN("Mensagem de entrada", asList("§7Selecione uma mensagem de entrada", "§7para notificar os outros jogadores.")),
     PET("Pets", new ArrayList<>()),
     CLOTHING("Trajes", new ArrayList<>()),
     MUTATION("Mutações", new ArrayList<>());

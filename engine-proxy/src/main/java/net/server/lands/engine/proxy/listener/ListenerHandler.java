@@ -22,7 +22,7 @@ public class ListenerHandler {
 
         int success = 0;
 
-        Engine.getLogger().info("[ListenerHandler] Registrando eventos...");
+        Engine.getLogger().info("[Listener] Registrando eventos...");
 
         for (Class<?> eventClass : ClassLoader.getClassesForPackage(pylon, listenerDir)) {
             if (Listener.class.isAssignableFrom(eventClass)) {
@@ -37,14 +37,14 @@ public class ListenerHandler {
                     }
 
                 } catch (Exception e) {
-                    Engine.getLogger().log(Level.WARNING, "[ListenerHandler] Não foi possível registar o evento " + eventClass.getSimpleName(), e);
+                    Engine.getLogger().log(Level.WARNING, "[Listener] Não foi possível registar o evento " + eventClass.getSimpleName(), e);
                 }
             }
         }
 
         if (success > 0)
-            Engine.getLogger().info("[ListenerHandler] Registro de eventos concluído. (Total: " + success + " em " + Util.formatInstant(start) + ")");
+            Engine.getLogger().info("[Listener] Registro de eventos concluído. (Total: " + success + " em " + Util.formatInstant(start) + ")");
         else
-            Engine.getLogger().warning("[ListenerHandler] Nenhum evento foi carregado.");
+            Engine.getLogger().warning("[Listener] Nenhum evento foi carregado.");
     }
 }

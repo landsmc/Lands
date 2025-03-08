@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.Room;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.room.map.Map;
 import net.server.lands.engine.api.arcade.objects.room.map.area.Cuboid;
@@ -38,7 +39,7 @@ public abstract class ArcadeHandler implements Listener {
     private final Integer minRooms, maxRooms;
 
     private final Set<Room> arenas = Collections.synchronizedSet(new HashSet<>());
-    private final List<Map> maps = new ArrayList<>();
+    private final List<Map> maps = Collections.synchronizedList(new ArrayList<>());
 
     public abstract boolean handle();
 
@@ -53,7 +54,7 @@ public abstract class ArcadeHandler implements Listener {
         return null;
     }
 
-    public Room createArena(Map map, Slot slot) {
+    public Room createArena(Map map, Slot slot, RoomType type) {
         return null;
     }
 
@@ -110,16 +111,14 @@ public abstract class ArcadeHandler implements Listener {
                 for (JsonElement location : locations) {
                     SignedLocation signed = getSignedLocation(location);
 
-                    if (signed != null)
-                        map.getLocations().add(signed);
+                    map.getLocations().add(signed);
                 }
 
                 SignedLocation pos_1 = map.getLocation("map_limit_pos1"),
                         pos_2 = map.getLocation("map_limit_pos2");
 
-                if (pos_1 == null || pos_2 == null) continue;
-
-                map.setArea(new Cuboid(pos_1.getSynthetic(), pos_2.getSynthetic()));
+                if (pos_1 != null && pos_2 != null)
+                    map.setArea(new Cuboid(pos_1.getSynthetic(), pos_2.getSynthetic()));
 
                 if (json.has("normal")) {
                     boolean normal = json.get("normal").getAsBoolean();
@@ -129,7 +128,7 @@ public abstract class ArcadeHandler implements Listener {
 
                 getMaps().add(map);
 
-                Engine.getLogger().info("[" + map.getId() + "/" + maps.length + "] Mapa " + map.getName() + " iniciado.");
+                Engine.getLogger().info("[" + getName() + "/" + map.getId() + "/" + maps.length + "] Mapa " + map.getName() + " iniciado.");
             } catch (Exception e) {
                 Engine.getLogger().log(Level.WARNING, "Não foi possível carregar o mapa...", e);
                 return false;

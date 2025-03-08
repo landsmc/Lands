@@ -12,12 +12,12 @@ public class SoupMenu extends Menu {
     }
 
     @Override
-    public void handle() {
+    public void build() {
         clear();
 
         for (int slot = 0; slot < (getRows() * 9); slot++)
-            addItem(slot, Item.of(Material.MUSHROOM_SOUP));
+            add(slot, Item.of(Material.MUSHROOM_SOUP));
 
-        display();
+        show();
     }
 }

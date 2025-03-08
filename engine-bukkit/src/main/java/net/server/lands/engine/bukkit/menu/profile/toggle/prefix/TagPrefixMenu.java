@@ -28,7 +28,7 @@ public class TagPrefixMenu extends Menu {
     }
 
     @Override
-    public void handle() {
+    public void build() {
         clear();
 
         int slot = 10;
@@ -59,7 +59,7 @@ public class TagPrefixMenu extends Menu {
                     profile.isUsingTagPrefix(prefix) ? "§cSelecionada." : "§eClique para selecionar."
             ));
 
-            addItem(slot, icon.lore(lore)
+            add(slot, icon.lore(lore)
                     .click(event -> {
                         if (using) {
                             sound(MenuSound.ERROR);
@@ -77,6 +77,6 @@ public class TagPrefixMenu extends Menu {
 
         addBackButtons();
 
-        display();
+        show();
     }
 }

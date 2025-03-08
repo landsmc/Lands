@@ -12,6 +12,7 @@ import net.server.lands.engine.api.mojang.MojangApi;
 import net.server.lands.engine.backend.data.list.api.ArcadeData;
 import net.server.lands.engine.backend.data.list.api.ReportData;
 import net.server.lands.engine.backend.data.list.member.list.HubData;
+import net.server.lands.engine.backend.data.list.member.list.PracticeData;
 import net.server.lands.engine.backend.data.list.profile.ProfileData;
 import net.server.lands.engine.backend.data.list.server.RouteData;
 import net.server.lands.engine.backend.data.list.server.ServerData;
@@ -108,6 +109,10 @@ public class Engine {
     private static HubData hubData;
 
     @Getter
+    @Setter
+    private static PracticeData practiceData;
+
+    @Getter
     private final static ProfileController profileController = new ProfileController();
 
     @Getter
@@ -165,6 +170,7 @@ public class Engine {
 
         // Members
         setHubData(new HubData(mongo, redis));
+        setPracticeData(new PracticeData(mongo, redis));
     }
 
     public static void unload() {

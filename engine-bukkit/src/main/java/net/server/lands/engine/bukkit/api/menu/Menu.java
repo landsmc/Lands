@@ -86,9 +86,9 @@ public abstract class Menu {
     /**
      * Inicializar o processo de criação do inventário.
      */
-    public abstract void handle();
+    public abstract void build();
 
-    public void display() {
+    public void show() {
         if (player == null) return;
 
         contents.forEach((slot, item) -> holder.setItem(slot, item));
@@ -151,22 +151,44 @@ public abstract class Menu {
         entity.updateInventory(entity.activeContainer);
     }
 
-    public void addItem(int slot, Item item) {
-        addItem(slot, item, false);
+    public void add(int slot, Item item) {
+        add(slot, item, false);
     }
 
-    public void addItem(int slot, Item item, boolean protection) {
+    public void add(int slot, Item item, boolean protection) {
         contents.put(slot, item);
 
         if (protection)
             protectedContents.add(item);
     }
 
-    public void removeItem(int slot) {
+    /**
+     * Adicionar um item no inventário em uma determinada linha em uma coluna específica.
+     *
+     * @param row    Linha do inventário [1, 2, 3, 4, 5, 6]
+     * @param column Coluna (Slot) se baseia na linha.
+     * @param item   Item
+     */
+    public void add(int row, int column, Item item) {
+
+        // Lidando com possíveis problemas
+        if (row > 6)
+            throw new IllegalArgumentException("Erro ao adicionar item no inventário. A linha '" + row + "' é maior que o limite de 6.");
+
+        if (column > 9)
+            throw new IllegalArgumentException("Erro ao adicionar item no inventário. A coluna '" + column + "' é maior que o limite de 9.");
+
+        // Ex: add(1, 1, item); -> Slot: 0, add(1, 2, item); -> Slot: 1
+        int slot = (row - 1) * 9 + (column - 1);
+
+        contents.put(slot, item);
+    }
+
+    public void remove(int slot) {
         holder.setItem(slot, Item.of(Material.AIR));
     }
 
-    public <T> void buildPageItems(List<T> list, int initialSlot, ItemPageBuilder<T> itemPageBuilder) {
+    public <T> void page(List<T> list, int initialSlot, ItemPageBuilder<T> itemPageBuilder) {
         setTotalPages((list.size() + maxItems - 1) / maxItems);
         addBorderPage();
 
@@ -195,7 +217,7 @@ public abstract class Menu {
     public void addBorderPage() {
         // Adicionar botão de página anterior.
         if (pageNumber > 1) {
-            addItem(getTotalSlots() - 6, Item.of(Material.ARROW, "§aPágina anterior",
+            add(getTotalSlots() - 6, Item.of(Material.ARROW, "§aPágina anterior",
                             "§ePágina " + (pageNumber - 1))
                     .click(event -> {
                         setPageNumber(pageNumber - 1);
@@ -204,13 +226,13 @@ public abstract class Menu {
                             setTitle(initialTitle + " (" + pageNumber + "/" + totalPages + ")");
 
                         sound(MenuSound.PAGINATED);
-                        handle();
+                        build();
                     }));
         }
 
         // Adicionar botão de próxima página.
         if (pageNumber < totalPages) {
-            addItem(getTotalSlots() - 4, Item.of(Material.ARROW, "§aPróxima página",
+            add(getTotalSlots() - 4, Item.of(Material.ARROW, "§aPróxima página",
                             "§ePágina " + (pageNumber + 1))
                     .click(event -> {
                         setPageNumber(pageNumber + 1);
@@ -219,7 +241,7 @@ public abstract class Menu {
                             setTitle(initialTitle + " (" + pageNumber + "/" + totalPages + ")");
 
                         sound(MenuSound.PAGINATED);
-                        handle();
+                        build();
                     }));
         }
     }
@@ -229,7 +251,7 @@ public abstract class Menu {
     }
 
     public void addCloseButton(int slot) {
-        addItem(slot, Item.of(Material.ARROW, "§cFechar")
+        add(slot, Item.of(Material.ARROW, "§cFechar")
                 .click(event -> {
                     close();
                     sound(MenuSound.ERROR);
@@ -254,13 +276,13 @@ public abstract class Menu {
     }
 
     public void addBackButton(int slot) {
-        addItem(slot, Item.of(Material.ARROW, "§aVoltar", last != null ? "§7Para " + last.getInitialTitle() : "")
+        add(slot, Item.of(Material.ARROW, "§aVoltar", last != null ? "§7Para " + last.getInitialTitle() : "")
                 .click(event -> {
                     if (last == null) {
                         sound(MenuSound.ERROR);
                         return;
                     }
-                    last.handle();
+                    last.build();
 
                     sound(MenuSound.PAGINATED);
                 }), true);
@@ -276,7 +298,7 @@ public abstract class Menu {
     }
 
     public void addErrorButton(int slot, String name) {
-        addItem(slot, Item.of(Material.WEB, name), true);
+        add(slot, Item.of(Material.WEB, name), true);
     }
 
     public void addBackButtons() {

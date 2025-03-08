@@ -6,6 +6,7 @@ import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.room.map.Map;
 import net.server.lands.engine.api.arcade.objects.room.map.location.SignedLocation;
@@ -42,6 +43,7 @@ public abstract class Room {
     private final Slot slot;
 
     private RoomState state;
+    private RoomType type;
 
     private final List<Team> teams = new ArrayList<>();
 
@@ -58,8 +60,15 @@ public abstract class Room {
         this.map = map;
 
         this.slot = slot;
+        this.type = RoomType.TRAIN;
 
         this.maxPlayers = slot.getMaxPlayers();
+    }
+
+    public Room(int id, ArcadeHandler arcade, Map map, Slot slot, RoomType type) {
+        this(id, arcade, map, slot);
+
+        this.type = type;
     }
 
     public String id() {
@@ -71,6 +80,24 @@ public abstract class Room {
         String mapName = mapSplit.length > 1 ? mapSplit[0] + "-" + mapSplit[1] : map.getName();
 
         return Bukkit.getWorld(arcade.getName().toLowerCase() + "-" + mapName.toLowerCase() + "-" + id);
+    }
+
+    // Exclusive methods
+
+    /**
+     * Chamado quando um jogador entra na sala
+     *
+     * @param player Jogador
+     */
+    public void onEnter(Player player) {
+    }
+
+    /**
+     * Chamado quando um jogador sai da sala
+     *
+     * @param player Jogador
+     */
+    public void onQuit(Player player) {
     }
 
     // Message
@@ -186,5 +213,10 @@ public abstract class Room {
 
     public boolean isReversible(Block block) {
         return getRollback(block) != null;
+    }
+
+    /* Type */
+    public boolean isType(RoomType type) {
+        return this.type == type;
     }
 }

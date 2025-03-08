@@ -12,6 +12,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.util.NumberConversions;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -138,6 +139,17 @@ public class HologramManager {
         holograms.put(id, client);
 
         return client;
+    }
+
+    public void spawnServer(Location location, String... texts) {
+        int id = Integer.parseInt(StringUtil.generateNumberCode(5));
+
+        HologramServer server = new HologramServer("tag-" + id, location);
+
+        server.setId(id);
+        server.setText(Arrays.asList(texts));
+
+        holograms.put(id, server);
     }
 
     public HologramServer spawnServer(String tag, Location location) {

@@ -3,6 +3,7 @@ package net.server.lands.hub.architect.type.normal;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.server.lands.engine.api.medal.Medal;
+import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
 import net.server.lands.engine.util.Util;
 import net.server.lands.hub.architect.Architect;
@@ -49,9 +50,14 @@ public class NormalArchitect extends Architect {
 
     @Override
     public void handleEntities() {
-        List<Location> locations = getLocationsByKey("npc_bw", "npc_aquatic", "npc_practice", "npc_pvp");
+        List<Location> locations = getLocationsByKey("npc_bw", "npc_aquatic", "npc_practice", "npc_pvp",
+                "discord_head");
 
         if (locations.isEmpty()) return;
+
+        // Discord Hologram
+        BukkitEngine.getManager().getHologram().spawnServer(locations.get(4),
+                "§9" + Constant.SERVER_DISCORD);
 
         handleServerNpc(ServerType.HUB_BEDWARS, locations.get(0),
                 "ewogICJ0aW1lc3RhbXAiIDogMTYxNDE5NDQ0ODIzNiwKICAicHJvZmlsZUlkIiA6ICJiNWRkZTVmODJlYjM0OTkzYmMwN2Q0MGFiNWY2ODYyMyIsCiAgInByb2ZpbGVOYW1lIiA6ICJsdXhlbWFuIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzE2ZjdiZTcxNTFhZjFlY2ZjY2I5ZmU0YjNiYjI3NDIyM2FkMjhjNDU3ZTM0OWY2YWJkZmE4MDkxNDAwNjA2ZmUiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",

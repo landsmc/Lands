@@ -10,7 +10,8 @@ import java.util.stream.Stream;
 public class Constant {
 
     /* Server Information */
-    public static final String ARROW_SYMBOL = "»";
+    public static final String ARROW_SYMBOL = "➝";
+    public static final String ARROW_ALT_SYMBOL = "»";
     public static final String STAR_SYMBOL = "✦";
 
     public static final ChatColor SERVER_COLOR = ChatColor.GOLD;
@@ -19,7 +20,7 @@ public class Constant {
 
     public static final String SERVER_NAME = System.getProperty("server_name", "Lands");
     public static final String SERVER_TITLE = SERVER_COLOR + "§l" + SERVER_NAME.toUpperCase();
-    public static final String SERVER_PREFIX = SERVER_TITLE + " §7" + ARROW_SYMBOL + " §r";
+    public static final String SERVER_PREFIX = SERVER_TITLE + " §7" + ARROW_ALT_SYMBOL + " §r";
 
     /* Server URLs */
     public static final String SERVER_DOMAIN = System.getProperty("server_domain", SERVER_NAME.toLowerCase() + "mc.com");
@@ -89,6 +90,10 @@ public class Constant {
     /* Permission Variables */
     public static final String SKIN_ACCESS_PERMISSION = "engine.skin.access";
     public static final String CLAN_ACCESS_PERMISSION = "engine.clan.access";
+
+    /* Manoel Skin Values */
+    public static final String MANOEL_SKIN_VALUE = "ewogICJ0aW1lc3RhbXAiIDogMTYwNDU0NTIwNjcxNiwKICAicHJvZmlsZUlkIiA6ICIxOTI1MjFiNGVmZGI0MjVjODkzMWYwMmE4NDk2ZTExYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJTZXJpYWxpemFibGUiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmFjOTBmOGJlMjM1YmZhM2Q1ODA0NzQ2NWUxZDIzZjBhZmY3MzZlZjFiOTQwMjg4NzI2NDM1MzJjMzU2MmQ3MyIKICAgIH0KICB9Cn0=";
+    public static final String MANOEL_SKIN_SIGNATURE = "kLDVSRYRgiXgR5yB/BeDCKD1KgdTy+9vil3Naxy2yEG0KdGeP0rutjviCP8EOoOfvFlqMLuQvnIUQaKGP8hC8xSrPeKWfR57HVXZMSY51ZcThPSeGkasT9yAkkzAWIAzdBcqQmR9DsohgKfkka6ZIWTPyH/SCsVMakzbPd6IgQzFq4mN4AkDbrEsqwS2uupE1KF6vtyhJlL0m5AQw4KG0ey7BhKlUzckWK2nzVC5fFOKYNRu9O/YNgBGpQD2uixqEZj/n4jga4iv8aPVDrq5hx5JVDv3aSUPvsJ9ET/KSTAwnqz4lI3cmx6AV589xjKDFSJXRVdV6QDcchpaF+hla8VT9i9ZbUrnww3/wRWD0oh60gb8j5yEB4tgcKK9VCOpDrrWEGHyhwiheurp5nmAxySrBvJ0pG4wQR15Ol6a6AoaN+5aqw7UW3SD2u7zoJcpOxKMGkBWBA7ifsSPKNuog0n4PznN9X3DkNnZH6bCzGnZx31mzONY7ruPVoP3oxlEI31RZRT80pkdPkwuYa9xGFHFiC5+M5ISPkpI5HOaWlwEGLqG3Uwgt49QcgbdWY4JcMFcB2Ds50j7HO7l9iz77EY00cuGL+kRnQoMx4ad1KxffGupcMJSRp9Rd4a6J3IyZGSLAEPk9B46qSg6D9BICJUmQdpvHZN4dC3SMx3YIH4=";
 
     /* Messages */
     public static final String PROFILE_LOAD_FAILED_MESSAGE = Constant.SERVER_TITLE + "\n\n"

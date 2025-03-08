@@ -34,15 +34,15 @@ public class CollectibleSelectorMenu extends Menu {
     }
 
     @Override
-    public void handle() {
+    public void build() {
         clear();
 
         if (list.isEmpty())
-            addItem(22, Item.of(Material.WEB, "§cNão há " + category.getName().toLowerCase() + "..."));
+            add(22, Item.of(Material.WEB, "§cNão há " + category.getName().toLowerCase() + "..."));
         else {
             list.sort(Comparator.comparingInt(collectible -> collectible.getRarity().ordinal()));
 
-            buildPageItems(list, 10, (collectible, slot) -> {
+            page(list, 10, (collectible, slot) -> {
                 boolean using = member.isUsingCollectible(collectible), available = collectible.hasAccess(member.getProfile().getGroup().getType());
 
                 List<String> lore = new ArrayList<>(Arrays.asList(
@@ -76,7 +76,7 @@ public class CollectibleSelectorMenu extends Menu {
                     else
                         item.skullByBase64(collectible.getHeadValue());
 
-                addItem(slot, item.click(event -> {
+                add(slot, item.click(event -> {
 
                     if (!available) {
                         sound(MenuSound.ERROR);
@@ -112,7 +112,7 @@ public class CollectibleSelectorMenu extends Menu {
             CollectibleOperator operator = CollectibleOperator.of(getPlayer(), category);
 
             if (operator != null) {
-                addItem(getTotalSlots() - (getTotalPages() > 1 ? 5 : 6), Item.of(Material.BARRIER, "§cRemover")
+                add(getTotalSlots() - (getTotalPages() > 1 ? 5 : 6), Item.of(Material.BARRIER, "§cRemover")
                         .click(event -> {
                             close();
                             sound(MenuSound.PAGINATED);
@@ -127,6 +127,6 @@ public class CollectibleSelectorMenu extends Menu {
         if (isReturnable())
             addBackButton();
 
-        display();
+        show();
     }
 }

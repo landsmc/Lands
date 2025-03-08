@@ -9,7 +9,8 @@ import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.menu.profile.ProfileMenu;
 import net.server.lands.hub.Hub;
 import net.server.lands.hub.menu.collectible.CollectibleMenu;
-import net.server.lands.hub.menu.navigation.NavigationMenu;
+import net.server.lands.hub.menu.navigation.mode.ModeSelectorMenu;
+import net.server.lands.hub.menu.navigation.room.RoomSelectorMenu;
 import net.server.lands.hub.user.User;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.bukkit.BukkitEngine;
@@ -181,20 +182,20 @@ public abstract class Architect implements Listener {
         player.clearInventory();
 
         inv.setItem(0, Item.of(Material.COMPASS, "§aSelecionar modo")
-                .interact(event -> new NavigationMenu(event.getPlayer(), NavigationMenu.NavigationType.SERVER).handle()));
+                .interact(event -> new ModeSelectorMenu(event.getPlayer()).build()));
 
         inv.setItem(1, Item.of(Material.SKULL_ITEM, 3, "§aMeus dados")
                 .skullByBase64(profile.getSkin().getValue())
-                .interact(event -> new ProfileMenu(event.getPlayer()).handle()));
+                .interact(event -> new ProfileMenu(event.getPlayer()).build()));
 
         inv.setItem(4, Item.of(Material.CHEST, "§aColecionáveis")
-                .interact(event -> new CollectibleMenu(event.getPlayer()).handle()));
+                .interact(event -> new CollectibleMenu(event.getPlayer()).build()));
 
         inv.setItem(7, Item.of(Material.INK_SACK, user.isVisiblePlayers() ? 10 : 8,
                 "§fJogadores: " + (user.isVisiblePlayers() ? "§aVisíveis" : "§cInvisíveis")));
 
         inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§aSelecionar lobby")
-                .interact(event -> new NavigationMenu(event.getPlayer(), NavigationMenu.NavigationType.ROOM).handle()));
+                .interact(event -> new RoomSelectorMenu(event.getPlayer()).build()));
     }
 
     public void handleStatsNpc(Location location) {

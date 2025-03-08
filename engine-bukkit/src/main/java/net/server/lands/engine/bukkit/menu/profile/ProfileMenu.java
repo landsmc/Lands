@@ -23,26 +23,27 @@ public class ProfileMenu extends Menu {
     }
 
     @Override
-    public void handle() {
+    public void build() {
         clear();
 
-        addItem(13, Item.of(Material.SKULL_ITEM, 3, "§aInformações",
+        add(2, 5, Item.of(Material.SKULL_ITEM, 3, "§aInformações",
                         "§7Rank: " + profile.getGroup().getColoredName(),
+                        "",
                         "§7Primeiro login: §f" + DateUtil.getSimpleDate(profile.getCreatedAt()),
                         "§7Último login: §f" + DateUtil.getSimpleDate(profile.getLastJoin()))
                 .skullByBase64(profile.getSkin().getValue()));
 
-        addItem(29, Item.of(Material.ITEM_FRAME, "§aSkin",
+        add(4, 3, Item.of(Material.ITEM_FRAME, "§aSkin",
                         "§7Veja informações da sua skin,",
                         "§7e acesse a biblioteca de skins.",
                         "",
                         "§eClique para ver.")
                 .click(event -> {
                     sound(MenuSound.PAGINATED);
-                    new SkinMenu(getPlayer(), this).handle();
+                    new SkinMenu(getPlayer(), this).build();
                 }));
 
-        addItem(30, Item.of(Material.PAPER, "§aEstatísticas",
+        add(4, 4, Item.of(Material.PAPER, "§aEstatísticas",
                         "§7Veja o seu desempenho",
                         "§7nos modos de jogo.",
                         "",
@@ -51,7 +52,7 @@ public class ProfileMenu extends Menu {
                     sound(MenuSound.PAGINATED);
                 }));
 
-        addItem(31, Item.of(Material.DOUBLE_PLANT, "§aMedalhas",
+        add(4, 5, Item.of(Material.DOUBLE_PLANT, "§aMedalhas",
                         "§7Veja as suas medalhas,",
                         "§7e selecione uma para usar.",
                         "",
@@ -63,16 +64,16 @@ public class ProfileMenu extends Menu {
                     new ProfileCommandProcessMessage(getPlayer().getUniqueId(), "medal", ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
                 }));
 
-        addItem(32, Item.of(Material.DIODE, "§aPreferências",
+        add(4, 6, Item.of(Material.DIODE, "§aPreferências",
                         "§7Customize a sua experiência",
                         "§7em nossos servidores.",
                         "",
                         "§eClique para editar.")
                 .click(event -> {
                     sound(MenuSound.PAGINATED);
-                    new ToggleMenu(profile, this).handle();
+                    new ToggleMenu(profile, this).build();
                 }));
 
-        display();
+        show();
     }
 }

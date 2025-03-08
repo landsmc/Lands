@@ -12,18 +12,18 @@ public class RecraftMenu extends Menu {
     }
 
     @Override
-    public void handle() {
+    public void build() {
         clear();
 
         for (int slot = 0; slot < 9; slot++)
-            addItem(slot, new Item(Material.RED_MUSHROOM, 64));
+            add(slot, new Item(Material.RED_MUSHROOM, 64));
 
         for (int slot = 9; slot < 18; slot++)
-            addItem(slot, new Item(Material.BROWN_MUSHROOM, 64));
+            add(slot, new Item(Material.BROWN_MUSHROOM, 64));
 
         for (int slot = 18; slot < 27; slot++)
-            addItem(slot, new Item(Material.BOWL, 64));
+            add(slot, new Item(Material.BOWL, 64));
 
-        display();
+        show();
     }
 }

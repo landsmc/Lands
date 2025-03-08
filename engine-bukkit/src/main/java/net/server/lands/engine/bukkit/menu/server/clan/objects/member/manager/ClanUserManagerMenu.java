@@ -30,7 +30,7 @@ public class ClanUserManagerMenu extends Menu {
     }
 
     @Override
-    public void handle() {
+    public void build() {
         clear();
 
         Profile profile = user.getProfile();
@@ -38,16 +38,16 @@ public class ClanUserManagerMenu extends Menu {
         if (profile == null)
             addErrorButton("§cNão foi possível carregar o perfíl...");
         else {
-            addItem(13, Item.of(Material.SKULL_ITEM, 3, "§aInformações",
+            add(13, Item.of(Material.SKULL_ITEM, 3, "§aInformações",
                             "§7Usuário: §f" + user.getName(),
                             "§7Cargo: " + user.getRole().getColoredName(),
                             "",
                             "§7Entrou em: §f" + DateUtil.getSimpleDate(user.getJoinedAt()))
                     .skullByBase64(profile.getSkin().getValue()));
 
-            addItem(29, buildModifyOffice());
+            add(29, buildModifyOffice());
 
-            addItem(31, Item.of(Material.BARRIER, "§cExpulsar",
+            add(31, Item.of(Material.BARRIER, "§cExpulsar",
                             "§eClique para expulsar.")
                     .click(event -> {
 
@@ -68,7 +68,7 @@ public class ClanUserManagerMenu extends Menu {
                                 ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
 
                         if (isReturnable())
-                            getLast().handle();
+                            getLast().build();
                         else
                             close();
                     }));
@@ -79,7 +79,7 @@ public class ClanUserManagerMenu extends Menu {
         else
             addCloseButton();
 
-        display();
+        show();
     }
 
     protected Item buildModifyOffice() {
@@ -106,7 +106,7 @@ public class ClanUserManagerMenu extends Menu {
                         clan.setRole(manager, profile, user.getRole().next());
 
                         sound(MenuSound.DONE);
-                        handle();
+                        build();
                     } else if (event.isRightClick()) {
                         if (clan.isAuthor(user.getId()) || user.getRole().equals(ClanRole.DEFAULT) || clickerUser.getRole().ordinal() <= user.getRole().ordinal()) {
                             sound(MenuSound.ERROR);
@@ -116,7 +116,7 @@ public class ClanUserManagerMenu extends Menu {
                         clan.setRole(manager, profile, user.getRole().previous());
 
                         sound(MenuSound.DONE);
-                        handle();
+                        build();
                     }
                 });
     }

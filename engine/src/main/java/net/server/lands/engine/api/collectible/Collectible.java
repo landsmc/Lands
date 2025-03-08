@@ -34,7 +34,7 @@ public class Collectible {
         this.category = category;
         this.rarity = rarity;
 
-        this.ranks = Collections.singletonList(GroupType.ADMIN);
+        this.ranks = ranks;
         this.releasedAt = releasedAt;
     }
 
@@ -52,7 +52,7 @@ public class Collectible {
     }
 
     public boolean hasAccess(GroupType group) {
-        return isFree() || ranks.stream().anyMatch(type -> group.ordinal() >= type.ordinal());
+        return group.ordinal() >= GroupType.ADMIN.ordinal() || isFree() || ranks.stream().anyMatch(type -> group.ordinal() >= type.ordinal());
     }
 
     public String getIdentifier() {

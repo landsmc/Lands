@@ -52,7 +52,7 @@ public class ServerListener implements Listener {
             user.getSidebar().updateRow("rank", "Rank: " + group.getColoredName());
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onAsyncChat(AsyncPlayerChatEvent event) {
         Player player = event.getPlayer();
 

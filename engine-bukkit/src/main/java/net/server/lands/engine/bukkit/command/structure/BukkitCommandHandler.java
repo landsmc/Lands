@@ -60,7 +60,7 @@ public class BukkitCommandHandler implements CommandHandler {
 
         int success = 0;
 
-        engine.getLogger().info("[CommandHandler] Registrando comandos...");
+        engine.getLogger().info("[Command] Registrando comandos...");
 
         for (Class<?> commandClass : ClassLoader.getClassesForPackage(engine, commandDir)) {
             if (CommandInheritor.class.isAssignableFrom(commandClass)) {
@@ -74,15 +74,15 @@ public class BukkitCommandHandler implements CommandHandler {
                             success++;
                     }
                 } catch (Exception e) {
-                    engine.getLogger().log(Level.WARNING, "[CommandHandler] Erro ao tentar registrar o comando " + commandClass.getSimpleName(), e);
+                    engine.getLogger().log(Level.WARNING, "[Command] Erro ao tentar registrar o comando " + commandClass.getSimpleName(), e);
                 }
             }
         }
 
         if (success > 0)
-            engine.getLogger().info("[CommandHandler] Registro de comandos concluído. (Total de comandos registrados: " + success + " em " + Util.formatInstant(now) + ")");
+            engine.getLogger().info("[Command] Registro de comandos concluído. (Total de comandos registrados: " + success + " em " + Util.formatInstant(now) + ")");
         else
-            engine.getLogger().info("[CommandHandler] Não há comandos para registrar.");
+            engine.getLogger().info("[Command] Não há comandos para registrar.");
     }
 
     @Override

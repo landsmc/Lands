@@ -52,7 +52,7 @@ public class SkinCollectionMenu extends Menu {
     }
 
     @Override
-    public void handle() {
+    public void build() {
         clear();
 
         List<SkinLibrary> list = filter.getFilter().handle(SkinCollectionCacheLoader.getAllSkins());
@@ -60,10 +60,10 @@ public class SkinCollectionMenu extends Menu {
         if (list.isEmpty())
             addErrorButton("§cNão há skins disponíveis...");
         else {
-            buildPageItems(list, 10, (skin, slot) -> {
+            page(list, 10, (skin, slot) -> {
                 boolean isUsing = profile.isUsingSkin(skin.getTexture());
 
-                addItem(slot, Item.of(Material.SKULL_ITEM, 3, (isUsing ? "§c" : "§a") + skin.getName(),
+                add(slot, Item.of(Material.SKULL_ITEM, 3, (isUsing ? "§c" : "§a") + skin.getName(),
                                 "§7Coleção: " + skin.getCollection().getColoredName(),
                                 "§7Postado em: §f" + DateUtil.getSimpleDate(skin.getCreatedAt()),
                                 "",
@@ -89,13 +89,13 @@ public class SkinCollectionMenu extends Menu {
                         }));
             });
 
-            addItem(getTotalSlots() - 4, buildFilter());
+            add(getTotalSlots() - 4, buildFilter());
         }
 
         if (isReturnable())
             addBackButton();
 
-        display();
+        show();
     }
 
     protected SkinCollectionFilter nextFilter() {
@@ -139,7 +139,7 @@ public class SkinCollectionMenu extends Menu {
                     sound(MenuSound.PAGINATED);
                     setFilter(nextFilter());
 
-                    handle();
+                    build();
                 });
     }
 

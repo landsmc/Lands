@@ -16,7 +16,7 @@ public class ModeratorCommands implements CommandInheritor {
 
     @Command(name = "reports", aliases = {"reportlist"}, group = GroupType.CREATOR_PLUS)
     public void reports(BukkitCommandContext context) {
-        new ReportsMenu(context.getPlayer()).handle();
+        new ReportsMenu(context.getPlayer()).build();
     }
 
     @Command(name = "gamemode", aliases = {"gm"}, group = GroupType.TRIAL)

@@ -20,7 +20,7 @@ public class  ReportsMenu extends Menu {
     }
 
     @Override
-    public void handle() {
+    public void build() {
         clear();
 
         List<Report> list = Engine.getReportData().list();
@@ -28,14 +28,14 @@ public class  ReportsMenu extends Menu {
         if (list == null || list.isEmpty())
             addErrorButton("§cNão há denúncias...");
         else {
-            buildPageItems(list, 10, (report, slot) -> {
+            page(list, 10, (report, slot) -> {
                 Profile profile = Engine.getProfileData().of(report.getSuspect());
 
                 if (profile == null) return;
 
                 ReportReason lastReason = !report.getReasons().isEmpty() ? report.getReasons().get(report.getReasons().size() - 1) : null;
 
-                addItem(slot, Item.of(Material.SKULL_ITEM, 3, "§a#" + report.getId() + " " + profile.getNickname(),
+                add(slot, Item.of(Material.SKULL_ITEM, 3, "§a#" + report.getId() + " " + profile.getNickname(),
                                 "",
                                 "§fSituação atual: §7" + (report.hasReview() ? "Em análise" : "Disponível"),
                                 "§fCriado em: §7" + DateUtil.getSimpleDate(report.getCreatedAt()),
@@ -47,13 +47,13 @@ public class  ReportsMenu extends Menu {
                         .skullByBase64(profile.getSkin().getValue())
                         .click(event -> {
                             sound(MenuSound.PAGINATED);
-                            new ReportInfoMenu(getPlayer(), report, this).handle();
+                            new ReportInfoMenu(getPlayer(), report, this).build();
                         }));
             });
         }
 
         addCloseButton();
 
-        display();
+        show();
     }
 }

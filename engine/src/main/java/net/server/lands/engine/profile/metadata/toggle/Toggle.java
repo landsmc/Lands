@@ -14,7 +14,7 @@ public class Toggle {
     private boolean directEnabled = true, clanTagEnabled = true, clanInviteEnabled = true;
 
     /* VIP Toggles */
-    private boolean joinMessageEnabled = true;
+    private boolean joinMessageEnabled = true, chatMessagesEnabled = true;
 
     /* Staff Toggles */
     private boolean commandLogsEnabled = true, staffChatEnabled = false, staffChatMessagesEnabled = true;

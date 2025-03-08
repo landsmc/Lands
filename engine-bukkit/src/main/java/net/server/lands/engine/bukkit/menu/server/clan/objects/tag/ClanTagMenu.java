@@ -30,7 +30,7 @@ public class ClanTagMenu extends Menu {
     }
 
     @Override
-    public void handle() {
+    public void build() {
         clear();
 
         List<ClanTagBuilder> tagList = ClanTagCacheLoader.list(tag -> !tag.isCategory(ClanTagCategory.PLAYER))
@@ -44,7 +44,7 @@ public class ClanTagMenu extends Menu {
 
             ClanTag info = clan.getClanTag();
 
-            buildPageItems(tagList, 10, (tag, slot) -> {
+            page(tagList, 10, (tag, slot) -> {
                 boolean has = info.hasTag(tag),
                         selected = clan.isUsingClanTag(tag.id());
 
@@ -58,7 +58,7 @@ public class ClanTagMenu extends Menu {
                         selected ? "§cSelecionada." : has ? "§eClique para selecionar." : "§cNão possui."
                 ));
 
-                addItem(slot, Item.of(Material.PAPER, tag.getColoredName(), lore)
+                add(slot, Item.of(Material.PAPER, tag.getColoredName(), lore)
                         .click(event -> {
 
                             if (selected || !has) {
@@ -74,11 +74,11 @@ public class ClanTagMenu extends Menu {
 
                             getPlayer().sendMessage("§aA tag " + tag.getColoredName() + "§a foi selecionada para o seu clã.");
 
-                            handle();
+                            build();
                         }));
             });
 
-            addItem(31, buildStyle());
+            add(31, buildStyle());
         }
 
         if (isReturnable())
@@ -86,7 +86,7 @@ public class ClanTagMenu extends Menu {
         else
             addCloseButton();
 
-        display();
+        show();
     }
 
     protected Item buildStyle() {
@@ -108,7 +108,7 @@ public class ClanTagMenu extends Menu {
                     new ClanTagChangeEvent(clan, clan.getClanTagBuilder(), clan.getClanTagBuilder()).call();
 
                     sound(MenuSound.DONE);
-                    handle();
+                    build();
                 });
     }
 }

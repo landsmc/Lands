@@ -28,7 +28,7 @@ public class SkinCommand implements CommandInheritor {
         String[] args = context.getArgs();
 
         if (args.length == 0) {
-            new SkinMenu(context.getPlayer(), null).handle();
+            new SkinMenu(context.getPlayer(), null).build();
             return;
         }
 

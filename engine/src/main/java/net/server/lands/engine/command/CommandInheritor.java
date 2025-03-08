@@ -19,6 +19,10 @@ public interface CommandInheritor {
                 .forEach(profile -> profile.send("§7[" + message + "]"));
     }
 
+    default void broadcast(String... messages) {
+        Engine.getProfileController().send(messages);
+    }
+
     default List<String> getNameCompleterList(CommandContext context, List<String> nameList) {
         String[] args = context.getArgs();
 

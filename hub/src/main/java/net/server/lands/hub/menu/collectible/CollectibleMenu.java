@@ -33,7 +33,7 @@ public class CollectibleMenu extends Menu {
     }
 
     @Override
-    public void handle() {
+    public void build() {
         clear();
 
         if (member == null)
@@ -57,7 +57,7 @@ public class CollectibleMenu extends Menu {
             buildComponent(31, CollectibleCategory.PARTICLE, Item.of(Material.ENCHANTMENT_TABLE));
             buildComponent(33, CollectibleCategory.TITLE, Item.of(Material.NAME_TAG));
 
-            addItem(getTotalSlots() - 6, Item.of(Material.BARRIER, "§cDesativar",
+            add(getTotalSlots() - 6, Item.of(Material.BARRIER, "§cDesativar",
                             "§7Desabilite todos os",
                             "§7colecionáveis ativos.",
                             "",
@@ -82,7 +82,7 @@ public class CollectibleMenu extends Menu {
 
         addCloseButton();
 
-        display();
+        show();
     }
 
     protected void buildComponent(int slot, CollectibleCategory category, Item icon) {
@@ -100,12 +100,12 @@ public class CollectibleMenu extends Menu {
         lore.add("");
         lore.add("§eClique para ver!");
 
-        addItem(slot, icon.name("§a" + category.getName())
+        add(slot, icon.name("§a" + category.getName())
                 .lore(lore)
                 .click(event -> {
                     sound(MenuSound.PAGINATED);
 
-                    new CollectibleSelectorMenu(getPlayer(), category, this).handle();
+                    new CollectibleSelectorMenu(getPlayer(), category, this).build();
                 }));
     }
 }

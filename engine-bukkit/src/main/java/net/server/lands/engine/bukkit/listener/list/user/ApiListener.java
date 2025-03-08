@@ -26,17 +26,17 @@ public class ApiListener implements Listener {
 
         switch (info) {
             case TAG: {
-                new ClanTagMenu(player, clan, null).handle();
+                new ClanTagMenu(player, clan, null).build();
                 break;
             }
 
             case MEMBERS: {
-                new ClanUsersMenu(player, clan, null).handle();
+                new ClanUsersMenu(player, clan, null).build();
                 break;
             }
 
             default: {
-                new ClanMenu(player, clan).handle();
+                new ClanMenu(player, clan).build();
                 break;
             }
         }

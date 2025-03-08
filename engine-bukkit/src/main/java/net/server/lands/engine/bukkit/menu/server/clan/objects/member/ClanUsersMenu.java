@@ -28,7 +28,7 @@ public class ClanUsersMenu extends Menu {
     }
 
     @Override
-    public void handle() {
+    public void build() {
         clear();
 
         List<ClanUser> userList = new ArrayList<>(clan.getUserList());
@@ -38,7 +38,7 @@ public class ClanUsersMenu extends Menu {
         else {
             boolean isMember = clan.isUser(getPlayer().getUniqueId());
 
-            buildPageItems(userList, 10, (user, slot) -> {
+            page(userList, 10, (user, slot) -> {
                 Profile profile = Engine.getProfileData().of(user.getId(), false);
 
                 if (profile == null) return;
@@ -51,7 +51,7 @@ public class ClanUsersMenu extends Menu {
                 if (isMember)
                     lore.add("§eClique para gerenciar.");
 
-                addItem(slot, Item.of(Material.SKULL_ITEM, 3, (profile.isOnline() ? "§a" : "§c") + profile.getName(), lore)
+                add(slot, Item.of(Material.SKULL_ITEM, 3, (profile.isOnline() ? "§a" : "§c") + profile.getName(), lore)
                         .skullByBase64(profile.getSkin().getValue())
                         .click(event -> {
 
@@ -61,7 +61,7 @@ public class ClanUsersMenu extends Menu {
                             }
 
                             sound(MenuSound.PAGINATED);
-                            new ClanUserManagerMenu(getPlayer(), clan, user, this).handle();
+                            new ClanUserManagerMenu(getPlayer(), clan, user, this).build();
                         }));
             });
         }
@@ -71,6 +71,6 @@ public class ClanUsersMenu extends Menu {
         else
             addCloseButton();
 
-        display();
+        show();
     }
 }

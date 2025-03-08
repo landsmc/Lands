@@ -34,7 +34,7 @@ public class ToggleMenu extends Menu {
     }
 
     @Override
-    public void handle() {
+    public void build() {
         clear();
 
         List<ToggleType.ToggleItemBuilder> itemList = type.getItemList().render(profile, this);
@@ -42,24 +42,24 @@ public class ToggleMenu extends Menu {
         if (itemList.isEmpty())
             addErrorButton("§cNão há preferências...");
         else {
-            addItem(4, Item.of(Material.HOPPER, "§bFiltrando por:", buildFilterLore())
-                    .click(event -> {
-                        ToggleType next = type.next(profile);
-
-                        if (next.equals(type)) return;
-
-                        this.type = next;
-
-                        sound(MenuSound.PAGINATED);
-                        handle();
-                    }));
-
             itemList.forEach(builder -> builder.apply(this));
         }
 
+        add(4, Item.of(Material.HOPPER, "§bFiltrando por:", buildFilterLore())
+                .click(event -> {
+                    ToggleType next = type.next(profile);
+
+                    if (next.equals(type)) return;
+
+                    this.type = next;
+
+                    sound(MenuSound.PAGINATED);
+                    build();
+                }));
+
         addBackButtons();
 
-        display();
+        show();
     }
 
     private List<String> buildFilterLore() {
@@ -118,7 +118,7 @@ public class ToggleMenu extends Menu {
                                     "§eClique para alternar.")
                             .click(event -> {
                                 menu.sound(MenuSound.PAGINATED);
-                                new TagPrefixMenu(profile, menu).handle();
+                                new TagPrefixMenu(profile, menu).build();
                             }), null)
             );
         }),
@@ -140,7 +140,7 @@ public class ToggleMenu extends Menu {
             profile.updateToggle(profile.getToggle());
 
             menu.sound(MenuSound.DONE);
-            menu.handle();
+            menu.build();
         }
 
         public ToggleType next(Profile profile) {
@@ -161,10 +161,10 @@ public class ToggleMenu extends Menu {
             public void apply(Menu menu) {
                 int buttonSlot = slot + 9;
 
-                menu.addItem(slot, item);
+                menu.add(slot, item);
 
                 if (toggleButton != null)
-                    menu.addItem(buttonSlot, toggleButton);
+                    menu.add(buttonSlot, toggleButton);
             }
         }
     }

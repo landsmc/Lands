@@ -15,23 +15,23 @@ import java.util.logging.Level;
 @RequiredArgsConstructor
 public class ListenerHandler {
 
-    private final BukkitEngine pylon;
+    private final BukkitEngine engine;
 
     public void handle(String listenerDir) {
         Instant now = Instant.now();
 
         int success = 0;
 
-        pylon.getLogger().info("[ListenerHandler] Registrando eventos...");
+        engine.getLogger().info("[Listener] Registrando eventos...");
 
-        for (Class<?> listenerClass : ClassLoader.getClassesForPackage(pylon, listenerDir)) {
+        for (Class<?> listenerClass : ClassLoader.getClassesForPackage(engine, listenerDir)) {
             if (listenerClass.isAnnotationPresent(IgnoreEvent.class)) continue;
 
             if (Listener.class.isAssignableFrom(listenerClass)) {
                 try {
                     Listener listener = (Listener) listenerClass.newInstance();
 
-                    pylon.getServer().getPluginManager().registerEvents(listener, pylon);
+                    engine.getServer().getPluginManager().registerEvents(listener, engine);
 
                     for (Method method : listenerClass.getMethods()) {
                         if (method.isAnnotationPresent(EventHandler.class))
@@ -39,14 +39,14 @@ public class ListenerHandler {
                     }
 
                 } catch (Exception e) {
-                    pylon.getLogger().log(Level.WARNING, "Erro ao tentar registrar o evento " + listenerClass.getSimpleName(), e);
+                    engine.getLogger().log(Level.WARNING, "Erro ao tentar registrar o evento " + listenerClass.getSimpleName(), e);
                 }
             }
         }
 
         if (success > 0)
-            pylon.getLogger().info("[ListenerHandler] Registro de eventos concluído. (Total de eventos registrados: " + success + " em " + Util.formatInstant(now) + ")");
+            engine.getLogger().info("[Listener] Registro de eventos concluído. (Total de eventos registrados: " + success + " em " + Util.formatInstant(now) + ")");
         else
-            pylon.getLogger().info("[ListenerHandler] Não há eventos para registrar.");
+            engine.getLogger().info("[Listener] Não há eventos para registrar.");
     }
 }

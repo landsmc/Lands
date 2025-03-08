@@ -28,12 +28,12 @@ public class ClanMenu extends Menu {
     }
 
     @Override
-    public void handle() {
+    public void build() {
         clear();
 
         boolean isAuthor = clan.isAuthor(profile.getId()), isMember = clan.isUser(profile.getId());
 
-        addItem(13, Item.of(Material.ITEM_FRAME, "§aInformações",
+        add(13, Item.of(Material.ITEM_FRAME, "§aInformações",
                 "§7Nome: §f" + clan.getName(),
                 "§7Tag: " + clan.getTagDisplay(),
                 "§7Poder: §d" + Constant.STAR_SYMBOL + Util.formatNumber(clan.getPower()),
@@ -43,7 +43,7 @@ public class ClanMenu extends Menu {
                 "",
                 "§7Criado em: §7" + DateUtil.getSimpleDate(clan.getCreatedAt())));
 
-        addItem(29, Item.of(Material.SKULL_ITEM, 3, "§aMembros",
+        add(29, Item.of(Material.SKULL_ITEM, 3, "§aMembros",
                         "§7Veja a lista de membros",
                         "§7do clã.",
                         "",
@@ -51,23 +51,23 @@ public class ClanMenu extends Menu {
                 .skullByBase64("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmM2YWQ3MzE0OTg3OTY2MDlmZjA1ZDhjNmQ0OWE2ZGQ2ZTQyZjZkNTNjY2FkMDQxMWI3MmU2Y2IxODNmZmFkYiJ9fX0=")
                 .click(event -> {
                     sound(MenuSound.PAGINATED);
-                    new ClanUsersMenu(getPlayer(), clan, this).handle();
+                    new ClanUsersMenu(getPlayer(), clan, this).build();
                 }));
 
         if (isMember) {
 
             if (isAuthor)
-                addItem(31, Item.of(Material.NAME_TAG, "§aTag do clã",
+                add(31, Item.of(Material.NAME_TAG, "§aTag do clã",
                                 "§7Gerencie e visualize a tag",
                                 "§7do seu clã.",
                                 "",
                                 "§eClique para ver.")
                         .click(event -> {
                             sound(MenuSound.PAGINATED);
-                            new ClanTagMenu(getPlayer(), clan, this).handle();
+                            new ClanTagMenu(getPlayer(), clan, this).build();
                         }));
 
-            addItem(isAuthor ? 33 : 31, Item.of(Material.BARRIER, isAuthor ? "§cApagar clã" : "§cSair do clã",
+            add(isAuthor ? 33 : 31, Item.of(Material.BARRIER, isAuthor ? "§cApagar clã" : "§cSair do clã",
                             "",
                             "§eClique para " + (isAuthor ? "apagar" : "sair") + ".")
                     .click(event -> {
@@ -83,6 +83,6 @@ public class ClanMenu extends Menu {
 
         addCloseButton();
 
-        display();
+        show();
     }
 }
