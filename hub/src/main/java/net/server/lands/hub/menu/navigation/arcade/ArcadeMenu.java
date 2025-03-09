@@ -52,7 +52,7 @@ public class ArcadeMenu extends Menu {
                             "§eClique para editar.")
                     .click(event -> {
                         sound(MenuSound.PAGINATED);
-                        new ArcadeEditMenu(getPlayer(), arcade, user.getMember(arcade.getServer()), this).build();
+                        new ArcadeEditMenu(getPlayer(), arcade, this).build();
                     }));
 
         show();

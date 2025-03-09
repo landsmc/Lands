@@ -1,5 +1,6 @@
 package net.server.lands.engine.bukkit.menu.arcade.edit;
 
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.menu.Menu;
@@ -21,11 +22,11 @@ public class ArcadeEditMenu extends Menu {
     private final ArcadeType arcade;
     private final Member member;
 
-    public ArcadeEditMenu(Player player, ArcadeType arcade, Member member, Menu last) {
+    public ArcadeEditMenu(Player player, ArcadeType arcade, Menu last) {
         super(player, "Editar inventário: " + arcade.getFullName(), last, 6);
 
         this.arcade = arcade;
-        this.member = member;
+        this.member = Engine.getMemberController().of(player.getUniqueId(), arcade.getServer());
 
         // Executando configuração
         setAllowClick(true);
@@ -121,7 +122,7 @@ public class ArcadeEditMenu extends Menu {
                                 "§7que você fez no inventário.",
                                 "",
                                 "§eClique para cancelar.")
-                        .skullByBase64("")
+                        .skullByBase64("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzNhMDNjMDZmZmUyMzU2Y2UwMGFlZjViNzA4ODc4ZDJmZTQzNjVhOTdiYzRkYWUxZTE1NDJjMjdiMmViMzBkZCJ9fX0=")
                         .click(event -> {
                             sound(MenuSound.ERROR);
 
