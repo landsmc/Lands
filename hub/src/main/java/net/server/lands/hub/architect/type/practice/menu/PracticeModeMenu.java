@@ -41,10 +41,11 @@ public class PracticeModeMenu extends Menu {
                         "§e" + Util.formatNumber(arcade.getPlayingNow()) + " jogando."
                 ));
 
-                add(slot, Item.of(Material.matchMaterial(arcade.getIconId()), "§a" + arcade.getName(), lore)
+                add(slot, Item.of(arcade.getIcon(), "§a" + arcade.getName(), lore)
+                        .amount(arcade.getSlot().ordinal())
                         .click(event -> {
                             sound(MenuSound.PAGINATED);
-                            new ArcadeMenu(getPlayer(), arcade, this).build();
+                            new ArcadeMenu(getPlayer(), arcade, this, false).build();
                         }));
             });
         }

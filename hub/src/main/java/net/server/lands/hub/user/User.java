@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.profile.member.type.hub.HubMember;
+import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.hub.Hub;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
@@ -38,6 +39,10 @@ public class User extends UserModel {
     }
 
     public <T extends Member> T getMember(Class<T> generic) {
-        return Engine.getMemberController().of(getProfile().getId(), generic);
+        return Engine.getMemberController().of(member.getId(), generic);
+    }
+
+    public Member getMember(ServerType server) {
+        return Engine.getMemberController().of(member.getId(), server);
     }
 }

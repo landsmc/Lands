@@ -2,8 +2,12 @@ package net.server.lands.engine.profile.member;
 
 import lombok.Getter;
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.profile.member.objects.MemberInfo;
+import net.server.lands.engine.profile.member.objects.arcade.ArcadeMenuData;
 
+import java.util.Map;
 import java.util.UUID;
 
 @Getter
@@ -11,14 +15,12 @@ public abstract class Member {
 
     private final UUID id;
 
-    private int coins;
-
-    private final long createdAt;
+    private MemberInfo info;
 
     public Member(UUID id) {
         this.id = id;
 
-        this.createdAt = System.currentTimeMillis();
+        this.info = new MemberInfo();
     }
 
     public abstract void save(String... fields);
@@ -33,9 +35,47 @@ public abstract class Member {
         return Engine.getProfileData().of(id, false);
     }
 
-    /* Coins */
+    /* Member Info */
+    public void updateInfo(MemberInfo info) {
+        this.info = info;
+        save("info");
+    }
+
+    // Arcade Menu
+    public Map<String, ArcadeMenuData> getArcadeMenus() {
+        return info.getArcadeMenus();
+    }
+
+    public void updateMenu(ArcadeMenuData data) {
+        ArcadeType arcade = data.getArcade();
+
+        getArcadeMenus().put(arcade.id(), data);
+        save("info");
+    }
+
+    public ArcadeMenuData getArcadeMenu(ArcadeType arcade) {
+        ArcadeMenuData data = getArcadeMenus().get(arcade.id());
+
+        if (data == null) {
+            data = new ArcadeMenuData(arcade);
+
+            this.updateMenu(data);
+        }
+
+        return data;
+    }
+
+    public String getArcadeMenuBase64(ArcadeType arcade) {
+        return getArcadeMenu(arcade).getBase64();
+    }
+
+    // Coins
+    public int getCoins() {
+        return info.getCoins();
+    }
+
     public void setCoins(int coins) {
-        this.coins = coins;
+        info.setCoins(coins);
         save("coins");
     }
 

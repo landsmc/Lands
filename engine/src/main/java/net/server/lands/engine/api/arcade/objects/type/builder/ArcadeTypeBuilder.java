@@ -20,6 +20,9 @@ public class ArcadeTypeBuilder {
     private final String iconId = "WEB";
 
     @Builder.Default
+    private final String base64 = "";
+
+    @Builder.Default
     private final Slot slot = Slot.NONE;
 
     @Builder.Default

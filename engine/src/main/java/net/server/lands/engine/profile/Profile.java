@@ -2,6 +2,7 @@ package net.server.lands.engine.profile;
 
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
+import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.clan.Clan;
 import net.server.lands.engine.api.clan.metadata.tag.ClanTag;
 import net.server.lands.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
@@ -479,6 +480,13 @@ public class Profile {
         redirectTo(Route.builder()
                 .serverType(arcade.getArcade().getServer())
                 .arcade(arcade)
+                .build());
+    }
+
+    public void redirectTo(ArcadeType arcade) {
+        redirectTo(ArcadeRoute.builder()
+                .arcade(arcade)
+                .slot(arcade.getSlot())
                 .build());
     }
 

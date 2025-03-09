@@ -120,6 +120,34 @@ public class Serialization {
         }
     }
 
+    @SneakyThrows
+    public static String itemStackToBase64(ItemStack item) {
+        if (item == null) return "";
+
+        try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+             BukkitObjectOutputStream dataOutput = new BukkitObjectOutputStream(outputStream)) {
+
+            dataOutput.writeObject(item.serializeAsBytes());
+            return Base64Coder.encodeLines(outputStream.toByteArray());
+        } catch (IOException e) {
+            throw new IllegalStateException("Não foi possível salvar o item.", e);
+        }
+    }
+
+    @SneakyThrows
+    public static ItemStack itemStackFromBase64(String base64) {
+        if (base64 == null || base64.isEmpty()) return null;
+
+        try (ByteArrayInputStream inputStream = new ByteArrayInputStream(Base64Coder.decodeLines(base64));
+             BukkitObjectInputStream dataInput = new BukkitObjectInputStream(inputStream)) {
+
+            byte[] stack = (byte[]) dataInput.readObject();
+            return ItemStack.deserializeBytes(stack);
+        } catch (IOException | ClassNotFoundException e) {
+            throw new IllegalStateException("Não foi possível carregar o item.", e);
+        }
+    }
+
     public static List<ItemStack> itemStackFromData(String data) {
         List<ItemStack> items = new ArrayList<>();
 
@@ -224,6 +252,25 @@ public class Serialization {
 
             inv.setItem(slot, content);
             slot++;
+        }
+    }
+
+    public static boolean isValidInventory(String base64) {
+        if (base64 == null || !base64.contains(" @ ")) return false;
+
+        String[] parts = base64.split(" @ ");
+
+        if (parts.length != 2) return false;
+
+        try {
+            // Tenta decodificar cada parte
+            List<ItemStack> internalContents = itemStackArrayFromBase64(parts[0]);
+            List<ItemStack> hotBarContents = itemStackArrayFromBase64(parts[1]);
+
+            // Verifica se há pelo menos um item em algum dos arrays
+            return !internalContents.isEmpty() || !hotBarContents.isEmpty();
+        } catch (Exception e) {
+            return false; // Se ocorrer qualquer erro, a string é inválida
         }
     }
 }

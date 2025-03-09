@@ -68,6 +68,10 @@ public class Item extends ItemStack {
         return new Item(type, 1, id).name(name).lore(lore);
     }
 
+    public static Item of(Material type, int id, int amount) {
+        return new Item(type, amount, id);
+    }
+
     public static Item of(Material type, int id, String name) {
         return new Item(type, 1, id).name(name);
     }
