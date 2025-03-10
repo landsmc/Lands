@@ -19,6 +19,8 @@ public interface Service {
 
     void send(UUID id, BaseComponent... message);
 
+    void execute(String command);
+
     void runTask(Runnable runnable);
 
     void runTask(Runnable runnable, long delay);

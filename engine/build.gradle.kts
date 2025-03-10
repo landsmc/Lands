@@ -8,6 +8,10 @@ dependencies {
 
     implementation("com.github.ben-manes.caffeine:caffeine:2.9.2")
 
+    // Pix APIs
+    implementation("com.google.zxing:core:3.5.1")
+    implementation("com.google.zxing:javase:3.5.1")
+
     compileOnly(
         files(
             "../apis/spigot.jar",

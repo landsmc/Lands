@@ -67,11 +67,13 @@ public class Constant {
     public static final String REDIS_CHANNEL_PROFILE_CLAN_MODIFY = "redis-profile-clan-modify";
     public static final String REDIS_CHANNEL_PROFILE_CLAN_INFO = "redis-profile-clan-info";
     public static final String REDIS_CHANNEL_PROFILE_COMMAND_PROCESS = "redis-profile-command-process";
+    public static final String REDIS_CHANNEL_SERVER_COMMAND = "redis-server-command";
 
     public static final String[] REDIS_CHANNELS_LIST = new String[]{
             REDIS_CHANNEL_EXPIRATION, REDIS_CHANNEL_PROFILE_COMMAND_PROCESS, REDIS_CHANNEL_PROFILE_ROUTE_SEND,
             REDIS_CHANNEL_PROFILE_FIELD_UPDATE, REDIS_CHANNEL_PROFILE_GROUP_CHANGE, REDIS_CHANNEL_PROFILE_TAG_CHANGE,
-            REDIS_CHANNEL_PROFILE_CLAN_MODIFY, REDIS_CHANNEL_PROFILE_CLAN_INFO, REDIS_CHANNEL_PROFILE_NICK_CHANGE};
+            REDIS_CHANNEL_PROFILE_CLAN_MODIFY, REDIS_CHANNEL_PROFILE_CLAN_INFO, REDIS_CHANNEL_PROFILE_NICK_CHANGE,
+            REDIS_CHANNEL_SERVER_COMMAND};
 
     /* Useful variables */
     public static final int ALT_LIMIT_SIZE = 3;

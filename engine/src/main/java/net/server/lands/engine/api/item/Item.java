@@ -1,5 +1,6 @@
 package net.server.lands.engine.api.item;
 
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.item.objects.ItemClick;
 import net.server.lands.engine.api.item.objects.ItemInteract;
 import net.server.lands.engine.api.item.objects.ItemUpdater;
@@ -7,6 +8,7 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
 import lombok.Getter;
 import net.md_5.bungee.api.ChatColor;
+import net.server.lands.engine.api.item.placeholder.ItemPlaceholder;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.StringUtil;
 import org.bukkit.Color;
@@ -15,9 +17,12 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.*;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
 import java.lang.reflect.Field;
 import java.util.*;
+import java.util.logging.Level;
 
 @Getter
 public class Item extends ItemStack {
@@ -82,6 +87,132 @@ public class Item extends ItemStack {
 
     public static Item of(Material type, String name, List<String> lore) {
         return new Item(type).name(name).lore(lore);
+    }
+
+    public static Item deserialize(String data, ItemPlaceholder... placeholders) {
+        if (data == null || data.isEmpty()) return null;
+
+        try {
+            data = ChatColor.translateAlternateColorCodes('&', data.replace("\\n", "\n"));
+
+            // Implementando placeholders
+            for (ItemPlaceholder placeholder : placeholders)
+                data = data.replace(placeholder.getKey(), placeholder.getValue() != null ? placeholder.getValue().toString() : placeholder.getKey());
+
+            String[] split = data.split(" : ");
+
+            String[] materialSplit = split[0].split(":");
+            String materialName = materialSplit[0];
+
+            Item item = Item.of(Material.matchMaterial(materialName));
+            if (materialSplit.length > 1)
+                item.durability((short) Integer.parseInt(materialSplit[1]));
+
+            if (split.length > 1)
+                item.amount(Integer.parseInt(split[1]));
+
+            // Obtendo MetaData do item uma única vez
+            ItemMeta meta = item.getItemMeta();
+            SkullMeta skullMeta = meta instanceof SkullMeta ? (SkullMeta) meta : null;
+            EnchantmentStorageMeta enchantmentMeta = meta instanceof EnchantmentStorageMeta ? (EnchantmentStorageMeta) meta : null;
+            BookMeta bookMeta = meta instanceof BookMeta ? (BookMeta) meta : null;
+            PotionMeta potionMeta = meta instanceof PotionMeta ? (PotionMeta) meta : null;
+
+            List<String> lore = new ArrayList<>();
+
+            for (int index = 2; index < split.length; index++) {
+                String option = split[index];
+                int separatorIndex = option.indexOf("=");
+                if (separatorIndex == -1) continue;
+
+                String key = option.substring(0, separatorIndex);
+                String value = option.substring(separatorIndex + 1);
+
+                switch (key) {
+                    case "display":
+                        item.name(ChatColor.translateAlternateColorCodes('&', value));
+                        break;
+
+                    case "lore":
+                        for (String line : value.split("\n")) {
+                            if (!line.contains("&j")) lore.add(ChatColor.translateAlternateColorCodes('&', line));
+                        }
+                        break;
+
+                    case "enchantments":
+                        for (String ench : value.split("\n")) {
+                            String[] parts = ench.split(":");
+                            Enchantment enchantment = Enchantment.getByName(parts[0]);
+                            int level = Integer.parseInt(parts[1]);
+
+                            if (enchantment != null) {
+                                if (enchantmentMeta != null) {
+                                    enchantmentMeta.addStoredEnchant(enchantment, level, true);
+                                } else {
+                                    item.enchantment(enchantment, level);
+                                }
+                            }
+                        }
+                        break;
+
+                    case "owner":
+                        if (skullMeta != null) skullMeta.setOwner(value);
+                        break;
+
+                    case "skinvalue":
+                        if (skullMeta != null) item.skullByBase64(value);
+                        break;
+
+                    case "page":
+                        if (bookMeta != null) bookMeta.setPages(value.split("\\{page}"));
+                        break;
+
+                    case "author":
+                        if (bookMeta != null) bookMeta.setAuthor(value);
+                        break;
+
+                    case "title":
+                        if (bookMeta != null) bookMeta.setTitle(value);
+                        break;
+
+                    case "effect":
+                        if (potionMeta != null) {
+                            String[] effectParts = value.split("\n");
+                            PotionEffectType effectType = PotionEffectType.getByName(effectParts[0]);
+                            int duration = Integer.parseInt(effectParts[2]);
+                            int amplifier = Integer.parseInt(effectParts[1]);
+
+                            if (effectType != null) {
+                                potionMeta.addCustomEffect(new PotionEffect(effectType, duration, amplifier), false);
+                            }
+                        }
+                        break;
+
+                    case "flags":
+                        if (value.equalsIgnoreCase("all")) {
+                            item.flags(ItemFlag.values());
+                        } else {
+                            for (String flag : value.split("\n")) {
+                                try {
+                                    item.flags(ItemFlag.valueOf(flag.toUpperCase()));
+                                } catch (IllegalArgumentException ignored) {
+                                }
+                            }
+                        }
+                        break;
+                }
+            }
+
+            if (!lore.isEmpty()) item.lore(lore);
+            return item;
+
+        } catch (NumberFormatException e) {
+            Engine.getLogger().log(Level.SEVERE, "Erro ao converter número ao descompactar item \"" + data + "\"", e);
+        } catch (Exception e) {
+            Engine.getLogger().log(Level.SEVERE, "Erro inesperado ao descompactar item \"" + data + "\"", e);
+        }
+
+        return null;
     }
 
     public Item clone() {

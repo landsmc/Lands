@@ -1,12 +1,12 @@
 package net.server.lands.hub.menu.navigation.mode;
 
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.item.Item;
+import net.server.lands.engine.api.pix.category.PixCategory;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
+import net.server.lands.engine.bukkit.menu.store.StoreMenu;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
 import net.server.lands.hub.user.User;
@@ -53,21 +53,11 @@ public class ModeSelectorMenu extends Menu {
                         "§7exclusivas? Visite nosso site em:",
                         "§b" + Constant.SERVER_STORE,
                         "",
-                        "§eClique para visitar.")
+                        "§eClique para ver a loja.")
                 .skullByBase64(Constant.MANOEL_SKIN_VALUE)
                 .click(event -> {
-                    close();
-                    sound(MenuSound.SUCCESS);
-
-                    TextComponent message = new TextComponent("§eVisite nosso site em §b" + Constant.SERVER_STORE + "§e, ou clique ");
-
-                    TextComponent click = new TextComponent("§6§lAQUI");
-                    click.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, Constant.SERVER_STORE));
-
-                    message.addExtra(click);
-                    message.addExtra("§e.");
-
-                    getPlayer().sendMessage(message);
+                    sound(MenuSound.PAGINATED);
+                    new StoreMenu(getPlayer(), PixCategory.normal()).build();
                 }));
 
         buildComponent(12, ServerType.BEDWARS,

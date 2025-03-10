@@ -1,0 +1,63 @@
+{
+  "token-market-paid": "APP_USR-2973084705229964-030921-e266a6171a53d19a7361f0c1d4168823-297032887",
+
+  "credentials": {
+    "key": "+5551985166153",
+    "name": "Cássio Martim",
+    "debug": true,
+    "map_send": true
+  },
+
+  "automatic": {
+    "enabled": false,
+    "interval": 10,
+    "api-url": "https://loja.landsmc.com/notification.php"
+  },
+
+  "map": {
+    "name": "&aQR Code de Pagamento",
+    "lore": [
+      "&7Produto: &f{product}",
+      "&7Jogador: &f{player}",
+      "&7Data: &f{date}"
+    ],
+    "time-to-pay": 10,
+    "interval": 60
+  },
+
+  "categories": [
+    {
+      "name": "Ranks",
+      "id": "RANK",
+      "icon": "EMERALD : 1"
+    },
+    {
+      "name": "Tags",
+      "id": "TAG",
+      "icon": "NAME_TAG : 1"
+    }
+  ],
+
+  "products": [
+    {
+      "name": "PRO",
+      "price": 15.5,
+      "category": "RANK",
+      "icon": "GOLD_BLOCK : 1 : display=&6VIP PRO",
+      "commands": [
+        "account {name} rank set pro"
+      ]
+    }
+  ],
+
+  "coupons": [
+    {
+      "name": "verao15",
+      "discount": 15,
+      "validity": "10/04/2025",
+      "products": [
+        "PRO"
+      ]
+    }
+  ]
+}

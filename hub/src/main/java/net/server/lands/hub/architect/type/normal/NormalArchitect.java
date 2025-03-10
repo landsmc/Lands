@@ -84,7 +84,7 @@ public class NormalArchitect extends Architect {
 
         Medal medal = profile.getMedal();
 
-        Engine.getProfileController().list().forEach(target -> {
+        Engine.getProfileController().listUnblocked(profile).forEach(target -> {
             TextComponent text = new TextComponent();
 
             TextComponent medalComponent = new TextComponent(!medal.isNone() ? medal.getColoredSymbol() + " " : "");

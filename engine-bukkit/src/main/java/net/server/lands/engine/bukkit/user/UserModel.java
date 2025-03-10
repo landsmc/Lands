@@ -7,6 +7,7 @@ import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.user.combat.Combat;
 import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.profile.member.Member;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import org.bukkit.entity.Player;
 
@@ -58,6 +59,10 @@ public abstract class UserModel {
 
     public static List<UserModel> list(Predicate<UserModel> filter) {
         return list.stream().filter(filter).collect(Collectors.toList());
+    }
+
+    public <T extends Member> T getMember(Class<T> generic) {
+        return Engine.getMemberController().of(profile.getId(), generic);
     }
 
     public boolean inCombat() {

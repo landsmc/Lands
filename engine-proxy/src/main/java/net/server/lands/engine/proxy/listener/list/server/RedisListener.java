@@ -10,6 +10,7 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.ProfileUpdateFieldMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.route.ProfileRouteSendMessage;
+import net.server.lands.engine.backend.database.type.redis.message.list.server.ServerCommandMessage;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.route.Route;
 import net.server.lands.engine.proxy.event.list.profile.ProfileUpdateFieldEvent;
@@ -70,6 +71,18 @@ public class RedisListener implements Listener {
                     Engine.getLogger().log(Level.SEVERE, "[Redis] Erro ao realizar atualização de perfíl.", e);
                 }
 
+                break;
+            }
+
+            case Constant.REDIS_CHANNEL_SERVER_COMMAND: {
+                ServerCommandMessage message = event.getRedisMessage(ServerCommandMessage.class);
+
+                if (message == null) return;
+                if (!message.getServer().equals(ProfileCommandProcessMessage.CommandServerType.PROXY)) return;
+
+                String command = message.getCommand().replace("/", "");
+
+                ProxyServer.getInstance().getPluginManager().dispatchCommand(ProxyServer.getInstance().getConsole(), command);
                 break;
             }
 

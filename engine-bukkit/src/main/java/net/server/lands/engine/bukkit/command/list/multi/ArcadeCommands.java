@@ -4,6 +4,7 @@ import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.bukkit.command.structure.BukkitCommandContext;
 import net.server.lands.engine.bukkit.menu.arcade.edit.ArcadeEditMenu;
+import net.server.lands.engine.bukkit.menu.arcade.edit.ArcadeEditSelectorMenu;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
 import org.bukkit.entity.Player;
@@ -17,7 +18,7 @@ public class ArcadeCommands implements CommandInheritor {
         String[] args = context.getArgs();
 
         if (args.length == 0) {
-            player.sendMessage("§cUso: /" + context.getLabel() + " (modo).");
+            new ArcadeEditSelectorMenu(player).build();
             return;
         }
 

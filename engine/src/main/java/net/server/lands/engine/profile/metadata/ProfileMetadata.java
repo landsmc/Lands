@@ -3,6 +3,7 @@ package net.server.lands.engine.profile.metadata;
 import lombok.Getter;
 import lombok.Setter;
 import net.server.lands.engine.Constant;
+import net.server.lands.engine.profile.metadata.block.Block;
 import net.server.lands.engine.profile.metadata.clan.ClanInfo;
 import net.server.lands.engine.profile.metadata.fake.Fake;
 import net.server.lands.engine.profile.metadata.group.data.GroupData;
@@ -13,10 +14,7 @@ import net.server.lands.engine.profile.metadata.skin.SkinData;
 import net.server.lands.engine.profile.metadata.tag.data.TagData;
 import net.server.lands.engine.profile.metadata.toggle.Toggle;
 
-import java.util.LinkedHashSet;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArraySet;
 
@@ -37,6 +35,8 @@ public class ProfileMetadata {
     private ClanInfo clanInfo = new ClanInfo();
 
     private Fake fake = new Fake();
+
+    private final Set<Block> blocks = new HashSet<>();
 
     private final Set<Permission> permissions = new CopyOnWriteArraySet<>();
 

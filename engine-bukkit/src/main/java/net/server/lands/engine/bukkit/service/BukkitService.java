@@ -2,8 +2,12 @@ package net.server.lands.engine.bukkit.service;
 
 import lombok.RequiredArgsConstructor;
 import net.md_5.bungee.api.chat.BaseComponent;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
+import net.server.lands.engine.backend.database.type.redis.message.list.server.ServerCommandMessage;
 import net.server.lands.engine.bukkit.BukkitEngine;
+import net.server.lands.engine.bukkit.command.structure.BukkitCommandHandler;
 import net.server.lands.engine.service.Service;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
@@ -54,6 +58,14 @@ public class BukkitService implements Service {
 
         if (player != null)
             player.sendMessage(message);
+    }
+
+    @Override
+    public void execute(String command) {
+        if (BukkitCommandHandler.getCommandCache().containsKey(command.toLowerCase()))
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
+        else
+            new ServerCommandMessage(command, ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
     }
 
     @Override

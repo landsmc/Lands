@@ -1,16 +1,13 @@
 package net.server.lands.engine;
 
 import com.google.gson.GsonBuilder;
-import net.server.lands.engine.backend.data.list.api.ClanData;
-import net.server.lands.engine.backend.data.list.api.PunishmentData;
+import net.server.lands.engine.backend.data.list.api.*;
 import com.google.gson.Gson;
 import com.google.gson.JsonParser;
 import lombok.Getter;
 import lombok.Setter;
 import net.server.lands.engine.api.geography.GeographyApi;
 import net.server.lands.engine.api.mojang.MojangApi;
-import net.server.lands.engine.backend.data.list.api.ArcadeData;
-import net.server.lands.engine.backend.data.list.api.ReportData;
 import net.server.lands.engine.backend.data.list.member.list.HubData;
 import net.server.lands.engine.backend.data.list.member.list.PracticeData;
 import net.server.lands.engine.backend.data.list.profile.ProfileData;
@@ -79,6 +76,14 @@ public class Engine {
     @Getter
     @Setter
     private static int serverPort = 25565;
+
+    @Getter
+    @Setter
+    private static int bukkitVersion = 0;
+
+    @Getter
+    @Setter
+    private static PixData pixData;
 
     @Getter
     @Setter
@@ -158,6 +163,8 @@ public class Engine {
         setRedis(redis);
 
         // APIs
+        setPixData(new PixData(mongo));
+
         setReportData(new ReportData(redis));
         setArcadeData(new ArcadeData(redis));
         setPunishmentData(new PunishmentData(mongo));

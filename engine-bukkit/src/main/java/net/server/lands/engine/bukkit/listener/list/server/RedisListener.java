@@ -11,6 +11,7 @@ import net.server.lands.engine.backend.database.type.redis.message.list.profile.
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.group.ProfileGroupChangeMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.nick.ProfileNickChangeMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.tag.ProfileTagChangeMessage;
+import net.server.lands.engine.backend.database.type.redis.message.list.server.ServerCommandMessage;
 import net.server.lands.engine.bukkit.api.option.ServerOptions;
 import net.server.lands.engine.bukkit.api.protocol.ProtocolHandler;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
@@ -61,6 +62,20 @@ public class RedisListener implements Listener {
                     Engine.getLogger().log(Level.SEVERE, "[Redis] Erro ao realizar atualização de perfíl.", e);
                 }
 
+                break;
+            }
+
+            case Constant.REDIS_CHANNEL_SERVER_COMMAND: {
+                // Chamado quando o servidor tenta executar um comando
+
+                ServerCommandMessage message = event.getRedisMessage(ServerCommandMessage.class);
+
+                if (message == null) return;
+                if (!message.getServer().equals(ProfileCommandProcessMessage.CommandServerType.BUKKIT)) return;
+
+                String command = message.getCommand().replace("/", "");
+
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
                 break;
             }
 
@@ -132,8 +147,6 @@ public class RedisListener implements Listener {
                 Profile profile = Engine.getProfileController().of(message.getId());
 
                 if (profile == null) return;
-
-                Engine.getLogger().info("Mensagem recebida no bukkit, chamando evento");
 
                 new ProfileGroupChangeEvent(profile, message.getChange(), message.getGroup(), message.isRefresh()).call();
                 break;

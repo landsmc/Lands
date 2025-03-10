@@ -1,6 +1,5 @@
 package net.server.lands.engine.profile;
 
-import net.server.lands.engine.Constant;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.clan.Clan;
@@ -28,6 +27,7 @@ import net.server.lands.engine.backend.database.type.redis.message.list.profile.
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.route.ProfileRouteSendMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.tag.ProfileTagChangeMessage;
 import net.server.lands.engine.profile.metadata.ProfileMetadata;
+import net.server.lands.engine.profile.metadata.block.Block;
 import net.server.lands.engine.profile.metadata.clan.ClanInfo;
 import net.server.lands.engine.profile.metadata.clan.display.ClanDisplay;
 import net.server.lands.engine.profile.metadata.fake.Fake;
@@ -547,6 +547,29 @@ public class Profile {
         }
 
         return false;
+    }
+
+    // Topic: Blocks
+    public Set<Block> getBlocks() {
+        return metadata.getBlocks();
+    }
+
+    public Block getBlock(UUID id) {
+        return getBlocks().stream().filter(block -> block.getId() == id).findFirst().orElse(null);
+    }
+
+    public void addBlock(UUID id) {
+        getBlocks().add(new Block(id));
+        updateMetadata(metadata);
+    }
+
+    public void removeBlock(UUID id) {
+        getBlocks().removeIf(block -> block.getId() == id);
+        updateMetadata(metadata);
+    }
+
+    public boolean hasBlock(UUID id) {
+        return getBlocks().stream().anyMatch(block -> block.getId() == id);
     }
 
     // Topic: Skin

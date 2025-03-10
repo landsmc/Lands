@@ -1,10 +1,14 @@
 package net.server.lands.engine.proxy.service;
 
 import lombok.RequiredArgsConstructor;
+import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
+import net.server.lands.engine.backend.database.type.redis.message.list.server.ServerCommandMessage;
 import net.server.lands.engine.proxy.ProxyEngine;
+import net.server.lands.engine.proxy.command.structure.ProxyCommandHandler;
 import net.server.lands.engine.service.Service;
 
 import java.util.List;
@@ -38,6 +42,14 @@ public class ProxyService implements Service {
     @Override
     public List<UUID> getOnlinePlayers() {
         return pylon.getProxy().getPlayers().stream().map(ProxiedPlayer::getUniqueId).collect(Collectors.toList());
+    }
+
+    @Override
+    public void execute(String command) {
+        if (ProxyCommandHandler.getCommandCache().containsKey(command.toLowerCase()))
+            ProxyServer.getInstance().getPluginManager().dispatchCommand(ProxyServer.getInstance().getConsole(), command);
+        else
+            new ServerCommandMessage(command, ProfileCommandProcessMessage.CommandServerType.BUKKIT).submit();
     }
 
     @Override

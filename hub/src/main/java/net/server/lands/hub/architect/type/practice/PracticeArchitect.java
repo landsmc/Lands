@@ -72,7 +72,7 @@ public class PracticeArchitect extends Architect {
         inv.setItem(0, Item.of(Material.COMPASS, "§aSelecionar modo")
                 .interact(event -> new PracticeModeMenu(event.getPlayer()).build()));
 
-        inv.setItem(3, Item.of(Material.BLAZE_ROD, "§aDesafiar para duelo"));
+        inv.setItem(3, Item.of(Material.BLAZE_ROD, "§aDesafiar jogador"));
         inv.setItem(5, Item.of(Material.ANVIL, "§aEditar inventário"));
     }
 

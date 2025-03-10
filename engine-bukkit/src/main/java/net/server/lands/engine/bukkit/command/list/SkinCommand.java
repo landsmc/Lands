@@ -28,7 +28,7 @@ public class SkinCommand implements CommandInheritor {
         String[] args = context.getArgs();
 
         if (args.length == 0) {
-            new SkinMenu(context.getPlayer(), null).build();
+            new SkinMenu(player, null).build();
             return;
         }
 
@@ -71,7 +71,7 @@ public class SkinCommand implements CommandInheritor {
         }
 
         if (profile.isUsingSkin(search)) {
-            profile.send("§cVocê já está utilizando essa skin.");
+            profile.send("§cVocê já está usando essa skin.");
             return;
         }
 
