@@ -22,7 +22,7 @@ public class MercadoPagoApi {
 
     public static String createPixPayment(Player player, OrderProduct product, float price) {
         String jsonBody = "{\r\n"
-                + "  \"description\": \"" + product.getName() + "\",\r\n"
+                + "  \"description\": \"" + product.getId() + "\",\r\n"
                 + "  \"payer\": {\r\n"
                 + "    \"entity_type\": \"individual\",\r\n"
                 + "    \"type\": \"customer\",\r\n"

@@ -34,7 +34,7 @@ public class PixData {
     }
 
     public PixOrder createOrder(UUID author, OrderProduct product) {
-        PixOrder order = new PixOrder(author, product.getName(), product.getPrice());
+        PixOrder order = new PixOrder(author, product.getId(), product.getPrice());
 
         orderCollection.insertOne(Document.parse(Engine.getGson().toJson(order)));
 

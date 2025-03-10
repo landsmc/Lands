@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import net.server.lands.engine.api.pix.category.PixCategory;
 import net.server.lands.engine.api.pix.coupon.Coupon;
 import net.server.lands.engine.api.pix.order.product.OrderProduct;
+import net.server.lands.engine.api.pix.plan.PixPlan;
 import net.server.lands.engine.util.list.JsonLoader;
 
 import java.util.ArrayList;
@@ -17,72 +18,69 @@ public class PixCache {
 
     private static JsonObject json;
 
+    private final static Map<String, PixPlan> plansMap = new HashMap<>();
     private final static Map<String, PixCategory> categoryMap = new HashMap<>();
-    private final static Map<String, OrderProduct> productMap = new HashMap<>();
 
     private final static Map<String, Coupon> couponMap = new HashMap<>();
 
     static {
         json = JsonLoader.getObjectFromResource("/pix.json");
-
         if (json == null) {
-            JsonObject data = new JsonObject();
-
-            data.addProperty("token-market-paid", "...");
-
-            JsonObject credentials = new JsonObject();
-
-            credentials.addProperty("key", "+5551985166153");
-            credentials.addProperty("name", "Cássio Martim");
-            credentials.addProperty("debug", false);
-            credentials.addProperty("map_send", true);
-
-            JsonObject automatic = new JsonObject();
-
-            automatic.addProperty("enabled", true);
-            automatic.addProperty("interval", 10);
-            automatic.addProperty("api-url", "https://loja.landsmc.com/notification.php");
-
-            JsonObject map = new JsonObject();
-
-            map.addProperty("name", "&aQR Code de Pagamento");
-            map.add("lore", new JsonArray());
-            map.addProperty("time-to-pay", 10);
-            map.addProperty("interval", 60);
-
-            // Adicionando datas
-            data.add("credentials", credentials);
-            data.add("automatic", automatic);
-            data.add("map", map);
-
-            data.add("products", new JsonArray());
-            data.add("coupons", new JsonArray());
-            data.add("categories", new JsonArray());
-
-            json = data;
+            json = createDefaultJson();
         }
+        loadCaches();
+    }
 
+    private static JsonObject createDefaultJson() {
+        JsonObject data = new JsonObject();
+        data.addProperty("token-market-paid", "...");
+
+        JsonObject credentials = new JsonObject();
+        credentials.addProperty("key", "+5551985166153");
+        credentials.addProperty("name", "Cássio Martim");
+        credentials.addProperty("debug", false);
+        credentials.addProperty("map_send", true);
+
+        JsonObject automatic = new JsonObject();
+        automatic.addProperty("enabled", true);
+        automatic.addProperty("interval", 10);
+        automatic.addProperty("api-url", "https://loja.landsmc.com/notification.php");
+
+        JsonObject map = new JsonObject();
+        map.addProperty("name", "&aQR Code de Pagamento");
+        map.add("lore", new JsonArray());
+        map.addProperty("time-to-pay", 10);
+        map.addProperty("interval", 60);
+
+        data.add("credentials", credentials);
+        data.add("automatic", automatic);
+        data.add("map", map);
+        data.add("plans", new JsonArray());
+        data.add("coupons", new JsonArray());
+        data.add("categories", new JsonArray());
+
+        return data;
+    }
+
+    private static void loadCaches() {
         getCategoriesArray().forEach(element -> {
             PixCategory category = new PixCategory(element.getAsJsonObject());
-
             categoryMap.put(category.getId().toLowerCase(), category);
-        });
-
-        getProductsArray().forEach(element -> {
-            OrderProduct product = new OrderProduct(element.getAsJsonObject());
-
-            productMap.put(product.getName().toLowerCase(), product);
         });
 
         getCouponsArray().forEach(element -> {
             Coupon coupon = new Coupon(element.getAsJsonObject());
-
             couponMap.put(coupon.getName().toLowerCase(), coupon);
+        });
+
+        getPlansArray().forEach(element -> {
+            PixPlan plan = new PixPlan(element.getAsJsonObject());
+            plansMap.put(plan.getName().toLowerCase(), plan);
         });
     }
 
     public static String getMarketPaidToken() {
-        return json.get("token-market-paid").getAsString();
+        return json.has("token-market-paid") ? json.get("token-market-paid").getAsString() : "";
     }
 
     private static JsonObject getCredentials() {
@@ -105,6 +103,35 @@ public class PixCache {
         return getCredentials().get("map_send").getAsBoolean();
     }
 
+    private static JsonArray getPlansArray() {
+        return json.getAsJsonArray("plans");
+    }
+
+    public static PixPlan getPlan(String name) {
+        return plansMap.get(name.toLowerCase());
+    }
+
+    public static List<PixPlan> getPlans() {
+        return new ArrayList<>(plansMap.values());
+    }
+
+    public static List<PixPlan> getPlans(PixCategory category) {
+        String categoryId = category.getId().toLowerCase();
+        return plansMap.values().stream()
+                .filter(plan -> plan.getCategory().getId().equalsIgnoreCase(categoryId))
+                .collect(Collectors.toList());
+    }
+
+    public static OrderProduct getProduct(String id) {
+        String lowerId = id.toLowerCase();
+        return getPlans().stream()
+                .flatMap(plan -> plan.getProducts().stream())
+                .filter(product -> product.getId().equalsIgnoreCase(lowerId))
+                .findFirst()
+                .orElse(null);
+    }
+
+
     private static JsonArray getCategoriesArray() {
         return json.getAsJsonArray("categories");
     }
@@ -119,20 +146,6 @@ public class PixCache {
 
     private static JsonArray getProductsArray() {
         return json.getAsJsonArray("products");
-    }
-
-    public static List<OrderProduct> getProducts() {
-        return new ArrayList<>(productMap.values());
-    }
-
-    public static List<OrderProduct> getProducts(PixCategory category) {
-        return getProducts().stream()
-                .filter(product -> !product.getCategory().isEmpty() && product.getCategory().equalsIgnoreCase(category.getName()))
-                .collect(Collectors.toList());
-    }
-
-    public static OrderProduct getProduct(String name) {
-        return productMap.get(name.toLowerCase());
     }
 
     private static JsonObject getAutomatic() {

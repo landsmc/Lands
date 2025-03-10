@@ -487,7 +487,7 @@ public class ProfileCommand implements CommandInheritor {
             case "clantag": {
                 if (args.length == 2) {
                     sender.send("§cUso do /" + label + " clantag:",
-                            "§c* /" + label + " (jogador) clantag add (nome)",
+                            "§c* /" + label + " (jogador) clantag add (nome) [tempo]",
                             "§c* /" + label + " (jogador) clantag remove (nome)",
                             "§c* /" + label + " (jogador) clantag list");
                     return;
@@ -496,7 +496,7 @@ public class ProfileCommand implements CommandInheritor {
                 switch (args[2].toLowerCase()) {
                     case "add": {
                         if (args.length == 3) {
-                            sender.send("§cUso: /" + label + " (jogador) clantag add (nome).");
+                            sender.send("§cUso: /" + label + " (jogador) clantag add (nome) [tempo].");
                             return;
                         }
 
@@ -512,7 +512,11 @@ public class ProfileCommand implements CommandInheritor {
                             return;
                         }
 
-                        profile.addClanTag(tag);
+                        long expiresAt = -1;
+                        if (args.length >= 5)
+                            expiresAt = TimeUtil.getTime(args[4]);
+
+                        profile.setPermission(new Permission(tag.getPermission(), sender.getId(), expiresAt));
 
                         sender.send("§aVocê atribuiu a clã tag " + tag.getColoredName() + "§a na conta de " + profile.getName() + ".");
 
@@ -538,7 +542,7 @@ public class ProfileCommand implements CommandInheritor {
                             return;
                         }
 
-                        profile.removeClanTag(tag);
+                        profile.removePermission(tag.getPermission());
 
                         sender.send("§eVocê removeu a clã tag " + tag.getColoredName() + "§e da conta de " + profile.getName() + ".");
 

@@ -8,33 +8,51 @@
 # IRC: #paperspigot @ irc.spi.gt ( http://irc.spi.gt/iris/?channels=PaperSpigot )
 
 config-version: 9
-effect-modifiers:
-  strength: 1.3
-  weakness: -0.5
+data-value-allowed-items: []
+settings:
+  baby-zombie-movement-speed: 0.5
+  limit-player-interactions: true
+warnWhenSettingExcessiveVelocity: true
 stackable-buckets:
   lava: false
   water: false
   milk: false
-data-value-allowed-items: []
-settings:
-  limit-player-interactions: true
-  baby-zombie-movement-speed: 0.5
-warnWhenSettingExcessiveVelocity: true
+effect-modifiers:
+  strength: 1.3
+  weakness: -0.5
 world-settings:
   default:
     verbose: true
+    use-async-lighting: false
     disable-explosion-knockback: false
     water-over-lava-flow-speed: 5
     tnt-entity-height-nerf: 0
     fix-cannons: false
+    disable-thunder: false
+    tick-next-tick-list-cap: 10000
+    tick-next-tick-list-cap-ignores-redstone: false
+    remove-invalid-mob-spawner-tile-entities: true
+    optimize-explosions: false
+    tnt-explosion-volume: 4.0
+    max-growth-height:
+      cactus: 3
+      reeds: 3
+    mob-spawner-tick-rate: 1
+    player-blocking-damage-multiplier: 0.5
+    falling-block-height-nerf: 0
+    nether-ceiling-void-damage: false
     use-hopper-check: false
-    all-chunks-are-slime-chunks: false
-    allow-undead-horse-leashing: false
-    disable-mood-sounds: false
+    container-update-tick-rate: 1
+    game-mechanics:
+      disable-end-credits: false
+      boats-drop-boats: false
+      disable-player-crits: false
+      disable-chest-cat-detection: false
     falling-blocks-collide-with-signs: false
+    keep-spawn-loaded: true
     portal-search-radius: 128
     disable-ice-and-snow: false
-    keep-spawn-loaded: true
+    disable-mood-sounds: false
     generator-settings:
       canyon: true
       caves: true
@@ -47,51 +65,33 @@ world-settings:
       village: true
       flat-bedrock: false
     allow-block-location-tab-completion: true
-    container-update-tick-rate: 1
-    game-mechanics:
-      disable-end-credits: false
-      boats-drop-boats: false
-      disable-player-crits: false
-      disable-chest-cat-detection: false
-    use-async-lighting: false
-    tick-next-tick-list-cap: 10000
-    tick-next-tick-list-cap-ignores-redstone: false
-    disable-thunder: false
     cache-chunk-maps: false
+    all-chunks-are-slime-chunks: false
+    allow-undead-horse-leashing: false
+    disable-teleportation-suffocation-check: false
+    fast-drain:
+      lava: false
+      water: false
     squid-spawn-height:
       minimum: 45.0
       maximum: 63.0
     player-exhaustion:
       block-break: 0.02500000037252903
       swimming: 0.014999999664723873
-    remove-unloaded:
-      enderpearls: true
-      tnt-entities: true
-      falling-blocks: true
+    lava-flow-speed:
+      normal: 30
+      nether: 10
     load-chunks:
       enderpearls: false
       tnt-entities: false
       falling-blocks: false
-    fast-drain:
-      lava: false
-      water: false
     despawn-ranges:
       soft: 32
       hard: 128
+    remove-unloaded:
+      enderpearls: true
+      tnt-entities: true
+      falling-blocks: true
     fishing-time-range:
       MinimumTicks: 100
       MaximumTicks: 900
-    lava-flow-speed:
-      normal: 30
-      nether: 10
-    disable-teleportation-suffocation-check: false
-    remove-invalid-mob-spawner-tile-entities: true
-    player-blocking-damage-multiplier: 0.5
-    max-growth-height:
-      cactus: 3
-      reeds: 3
-    falling-block-height-nerf: 0
-    optimize-explosions: false
-    nether-ceiling-void-damage: false
-    mob-spawner-tick-rate: 1
-    tnt-explosion-volume: 4.0

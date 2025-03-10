@@ -10,50 +10,50 @@ import org.bukkit.inventory.meta.BookMeta;
 
 import java.util.List;
 
-public class BookItemBuilder extends ItemStack {
+public class BookItem extends ItemStack {
 
     private final BookMeta meta = (BookMeta) getItemMeta();
 
-    public BookItemBuilder() {
+    public BookItem() {
         super(Material.WRITTEN_BOOK);
     }
 
-    public BookItemBuilder title(String title) {
+    public BookItem title(String title) {
         meta.setTitle(title);
         setItemMeta(meta);
 
         return this;
     }
 
-    public BookItemBuilder author(String author) {
+    public BookItem author(String author) {
         meta.setAuthor(author);
         setItemMeta(meta);
 
         return this;
     }
 
-    public BookItemBuilder page(int index, String page) {
+    public BookItem page(int index, String page) {
         meta.setPage(index, page);
         setItemMeta(meta);
 
         return this;
     }
 
-    public BookItemBuilder page(int index, TextComponent page) {
+    public BookItem page(int index, TextComponent page) {
         meta.setPage(index, page.toString());
         setItemMeta(meta);
 
         return this;
     }
 
-    public BookItemBuilder pages(String... pages) {
+    public BookItem pages(String... pages) {
         meta.addPage(pages);
         setItemMeta(meta);
 
         return this;
     }
 
-    public BookItemBuilder pageComponents(TextComponent... components) {
+    public BookItem pageComponents(TextComponent... components) {
         try {
             List<IChatBaseComponent> pages = (List<IChatBaseComponent>) CraftMetaBook.class.getDeclaredField("pages").get(meta);
             IChatBaseComponent page = IChatBaseComponent.ChatSerializer.a(ComponentSerializer.toString(components));

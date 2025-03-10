@@ -11,12 +11,12 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class PixOrder {
 
-    private final String id = StringUtil.generateExclusiveCode(12);
+    private final String id = StringUtil.generateExclusiveCode(6);
 
     private final UUID authorId;
 
     private final String product;
-    private final float price;
+    private final double price;
 
     private String transactionId;
 

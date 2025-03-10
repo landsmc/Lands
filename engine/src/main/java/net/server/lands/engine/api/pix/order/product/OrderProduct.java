@@ -12,19 +12,23 @@ import java.util.List;
 @Getter
 public class OrderProduct {
 
-    private final String name;
+    private final String name, id, description;
+
     private final Item icon;
 
-    private final String category;
     private final List<String> commands;
 
-    private final float price;
+    private final double price;
 
     public OrderProduct(JsonObject json) {
         this.name = json.has("name") ? json.get("name").getAsString() : "";
-        this.icon = json.has("icon") ? Item.deserialize(json.get("icon").getAsString()) : Item.of(Material.AIR);
+        this.id = json.has("id") ? json.get("id").getAsString() : "";
 
-        this.category = json.has("category") ? json.get("category").getAsString() : "";
+        this.description = json.has("description") ? json.get("description").getAsString() : "";
+
+        this.icon = json.has("icon") ? Item.deserialize(json.get("icon").getAsString()) : Item.of(Material.WEB);
+
+        this.price = json.has("price") ? json.get("price").getAsFloat() : 0;
 
         List<String> commands = new ArrayList<>();
 
@@ -36,8 +40,6 @@ public class OrderProduct {
             this.commands = commands;
         } else
             this.commands = new ArrayList<>();
-
-        this.price = json.has("price") ? json.get("price").getAsFloat() : 0;
     }
 
     public boolean isValid() {

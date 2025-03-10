@@ -6,6 +6,7 @@ import net.server.lands.engine.api.clan.Clan;
 import net.server.lands.engine.api.clan.metadata.tag.ClanTag;
 import net.server.lands.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
 import net.server.lands.engine.api.clan.metadata.tag.cache.ClanTagCacheLoader;
+import net.server.lands.engine.api.clan.metadata.tag.enums.ClanTagCategory;
 import net.server.lands.engine.api.clan.metadata.tag.enums.ClanTagStyle;
 import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.api.medal.cache.MedalCacheLoader;
@@ -703,18 +704,8 @@ public class Profile {
         updateMetadata(metadata);
     }
 
-    public void addClanTag(ClanTagBuilder tag) {
-        getClanTag().addTag(tag);
-        updateMetadata(metadata);
-    }
-
-    public void removeClanTag(ClanTagBuilder tag) {
-        getClanTag().removeTag(tag.id());
-        updateMetadata(metadata);
-    }
-
     public boolean hasClanTag(ClanTagBuilder tag) {
-        return getClanTag().hasTag(tag);
+        return tag.has(this);
     }
 
     public ClanTagBuilder getClanTagBuilder() {
@@ -726,16 +717,7 @@ public class Profile {
     }
 
     public List<ClanTagBuilder> getClanTags() {
-        List<ClanTagBuilder> list = new ArrayList<>();
-
-        for (String clanTag : getClanTag().getClanTags()) {
-            ClanTagBuilder builder = ClanTagCacheLoader.fromName(clanTag);
-
-            if (builder != null)
-                list.add(builder);
-        }
-
-        return list;
+        return ClanTagCacheLoader.list(tag -> tag.isCategory(ClanTagCategory.PLAYER) && tag.has(this));
     }
 
     // Topic: Address

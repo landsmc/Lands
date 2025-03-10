@@ -298,7 +298,7 @@ public abstract class Menu {
     }
 
     public void addErrorButton(int slot, String name) {
-        add(slot, Item.of(Material.WEB, name), true);
+        add(slot, Item.of(Material.BARRIER, name), true);
     }
 
     public void addBackButtons() {
