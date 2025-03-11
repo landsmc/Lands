@@ -1,4 +1,4 @@
-package net.server.lands.engine.api.pix.category;
+package net.server.lands.engine.api.pix.objects.category;
 
 import com.google.gson.JsonObject;
 import lombok.Getter;

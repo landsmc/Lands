@@ -3,6 +3,7 @@ package net.server.lands.engine.util;
 import com.google.common.base.Strings;
 import net.md_5.bungee.api.ChatColor;
 
+import java.math.RoundingMode;
 import java.text.*;
 import java.time.Duration;
 import java.time.Instant;
@@ -15,6 +16,16 @@ public class Util {
 
     public static String formatInstant(Instant instant) {
         return Duration.between(instant, Instant.now()).toMillis() + "ms";
+    }
+
+    public static String formatDoubleWithoutRounding(double value) {
+        DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.getDefault());
+        symbols.setDecimalSeparator(',');
+
+        DecimalFormat decimalFormat = new DecimalFormat("#0.00", symbols);
+        decimalFormat.setRoundingMode(RoundingMode.DOWN); // Evita arredondamento para cima
+
+        return decimalFormat.format(value);
     }
 
     public static String formatNumber(double value) {

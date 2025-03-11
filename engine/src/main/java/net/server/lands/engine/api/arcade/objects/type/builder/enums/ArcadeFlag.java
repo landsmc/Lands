@@ -7,7 +7,8 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum ArcadeFlag {
 
-    MENU_CUSTOM("Inventário customizado");
+    MENU_CUSTOM("Inventário customizado"),
+    NON_NORMAL_STATS("Estatísticas não normais");
 
     private final String name;
 }

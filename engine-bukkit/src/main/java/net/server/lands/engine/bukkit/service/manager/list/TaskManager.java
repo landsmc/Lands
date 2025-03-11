@@ -32,7 +32,7 @@ public class TaskManager {
                             .getConstructor(Plugin.class)
                             .newInstance(plugin);
 
-                    task.init();
+                    task.handle();
                     tasks.add(task);
 
                     loaded++;

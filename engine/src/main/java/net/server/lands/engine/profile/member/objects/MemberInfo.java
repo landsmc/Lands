@@ -2,11 +2,11 @@ package net.server.lands.engine.profile.member.objects;
 
 import lombok.Getter;
 import lombok.Setter;
+import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.profile.member.objects.arcade.ArcadeMenuData;
+import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
 
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 @Getter
 @Setter
@@ -14,7 +14,9 @@ public class MemberInfo {
 
     private final Map<String, ArcadeMenuData> arcadeMenus = Collections.synchronizedMap(new HashMap<>());
 
-    private int coins = 0;
+    private final Map<ArcadeType, ArcadeStats> arcadeStats = Collections.synchronizedMap(new HashMap<>());
+
+    private int coins = 0, levelXp = 0, level = 0;
 
     private final long createdAt = System.currentTimeMillis();
 }

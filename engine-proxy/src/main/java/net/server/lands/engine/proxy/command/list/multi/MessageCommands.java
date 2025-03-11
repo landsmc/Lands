@@ -58,6 +58,11 @@ public class MessageCommands implements CommandInheritor {
             return;
         }
 
+        if (sender.hasBlock(receiver.getId()) || receiver.hasBlock(sender.getId())) {
+            sender.send("§cVocê não pode enviar mensagens para jogadores bloqueados.");
+            return;
+        }
+
         String message = context.getMessage(1, args);
 
         sender.setLastMessage(receiver.getId());
@@ -99,6 +104,11 @@ public class MessageCommands implements CommandInheritor {
         if (!receiver.getToggle().isDirectEnabled()) {
             sender.setLastMessage(Constant.CONSOLE_ID);
             sender.send("§cO jogador " + receiver.getNickname() + " não está recebendo mensagens diretas.");
+            return;
+        }
+
+        if (sender.hasBlock(receiver.getId()) || receiver.hasBlock(sender.getId())) {
+            sender.send("§cVocê não pode enviar mensagens para jogadores bloqueados.");
             return;
         }
 

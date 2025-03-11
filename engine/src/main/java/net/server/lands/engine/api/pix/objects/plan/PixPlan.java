@@ -1,13 +1,15 @@
-package net.server.lands.engine.api.pix.plan;
+package net.server.lands.engine.api.pix.objects.plan;
 
 import com.google.gson.JsonObject;
 import lombok.Getter;
 import net.md_5.bungee.api.ChatColor;
+import net.server.lands.engine.Constant;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.api.item.book.BookItem;
 import net.server.lands.engine.api.pix.cache.PixCache;
-import net.server.lands.engine.api.pix.category.PixCategory;
-import net.server.lands.engine.api.pix.order.product.OrderProduct;
+import net.server.lands.engine.api.pix.objects.category.PixCategory;
+import net.server.lands.engine.api.pix.objects.order.product.OrderProduct;
+import net.server.lands.engine.util.Util;
 import org.bukkit.Material;
 
 import java.util.ArrayList;
@@ -42,35 +44,37 @@ public class PixPlan {
         if (data.has("products"))
             data.getAsJsonArray("products").forEach(element -> products.add(new OrderProduct(element.getAsJsonObject())));
 
-        // Configurando livro
+        this.book = handleBook();
+    }
+
+    protected BookItem handleBook() {
         BookItem book = new BookItem();
 
-        book.title(name);
-        book.author(name);
-
-        // Adicionando benefícios ao livro
         List<String> pages = new ArrayList<>();
 
-        StringBuilder currentPage = new StringBuilder();
-        int count = 0;
-
+        // Adicionando benefícios
+        StringBuilder contents = new StringBuilder("   " + getBoldColorName() + "   \n\n");
+        int index = 0;
         for (String benefit : benefits) {
-            if (count == 5) {
-                pages.add(currentPage.toString());
-                currentPage = new StringBuilder();
-                count = 0;
+            if (index == 5) {
+                pages.add(contents.toString());
+
+                contents = new StringBuilder();
+                index = 0;
             }
 
-            currentPage.append("- ").append(benefit).append("\n");
-            count++;
+            contents.append("§a").append(Constant.CHECK_SYMBOL)
+                    .append(" §0").append(Util.color(benefit))
+                    .append("\n");
+            index++;
         }
 
-        if (currentPage.length() > 0) {
-            pages.add(currentPage.toString());
-        }
+        if (contents.length() > 0)
+            pages.add(contents.toString());
 
         book.pages(pages.toArray(new String[0]));
-        this.book = book;
+
+        return book;
     }
 
     public String getColoredName() {

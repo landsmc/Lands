@@ -4,8 +4,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.pix.cache.PixCache;
-import net.server.lands.engine.api.pix.order.PixOrder;
-import net.server.lands.engine.api.pix.order.product.OrderProduct;
+import net.server.lands.engine.api.pix.objects.order.PixOrder;
+import net.server.lands.engine.api.pix.objects.order.product.OrderProduct;
 import org.bukkit.entity.Player;
 
 import java.io.BufferedReader;
@@ -75,7 +75,7 @@ public class MPValidator {
                     Engine.getService().runTask(() -> {
                         MapApi.removeUnpaidMap(player);
 
-                        product.getCommands().forEach(command -> Engine.getService().execute(command.replace("{name}", player.getName())));
+                        product.getCommands().forEach(command -> Engine.getService().execute(command.replace("{player}", player.getName())));
                     });
                 }
 

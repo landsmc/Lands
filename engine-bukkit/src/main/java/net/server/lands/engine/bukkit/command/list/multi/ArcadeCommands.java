@@ -18,7 +18,7 @@ public class ArcadeCommands implements CommandInheritor {
         String[] args = context.getArgs();
 
         if (args.length == 0) {
-            new ArcadeEditSelectorMenu(player).build();
+            new ArcadeEditSelectorMenu(player, null).build();
             return;
         }
 

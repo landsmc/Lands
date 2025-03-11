@@ -1,8 +1,9 @@
-package net.server.lands.engine.api.pix.order.product;
+package net.server.lands.engine.api.pix.objects.order.product;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import lombok.Getter;
+import lombok.Setter;
 import net.server.lands.engine.api.item.Item;
 import org.bukkit.Material;
 
@@ -10,15 +11,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Getter
+@Setter
 public class OrderProduct {
 
     private final String name, id, description;
-
     private final Item icon;
 
     private final List<String> commands;
 
-    private final double price;
+    private double price;
 
     public OrderProduct(JsonObject json) {
         this.name = json.has("name") ? json.get("name").getAsString() : "";

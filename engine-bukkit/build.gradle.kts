@@ -5,6 +5,12 @@ plugins {
 dependencies {
     implementation(project(":engine"))
 
+    implementation("net.wesjd:anvilgui:1.10.4-SNAPSHOT")
+
+    // Pix APIs
+    compileOnly("com.google.zxing:core:3.5.1")
+    compileOnly("com.google.zxing:javase:3.5.1")
+
     compileOnly("redis.clients:jedis:5.1.2")
 
     compileOnly(

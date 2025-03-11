@@ -4,18 +4,16 @@ import java.util.Locale;
 
 public class PixGenerator {
 
-    private static final String PAYLOAD_1 = "00020126",
-            PAYLOAD_2 = "0014BR.GOV.BCB.PIX01",
-            PAYLOAD_3 = "52040000530398654",
-            PAYLOAD_4 = "5802BR59",
-            PAYLOAD_5 = "6008BRASILIA62",
-            PAYLOAD_6 = "6304";
+    private static final String PAYLOAD_1 = "00020126";
+    private static final String PAYLOAD_2 = "0014BR.GOV.BCB.PIX01";
+    private static final String PAYLOAD_3 = "52040000530398654";
+    private static final String PAYLOAD_4 = "5802BR59";
+    private static final String PAYLOAD_5 = "6008BRASILIA62";
+    private static final String PAYLOAD_6 = "6304";
 
-    public static String generatePayload(String key, String name, String description, float price) {
+    public static String generatePayload(String key, String name, String description, double price) {
         String priceFmt = String.format(Locale.ROOT, "%.2f", price);
-
         String desc = "05" + String.format("%02d", description.length()) + description;
-
         String merchant = PAYLOAD_2 + key.length() + key;
 
         String payload = PAYLOAD_1 + String.format("%02d", merchant.length()) + merchant

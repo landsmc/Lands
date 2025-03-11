@@ -54,9 +54,7 @@ public class ServerListener implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onAsyncChat(AsyncPlayerChatEvent event) {
-        Player player = event.getPlayer();
-
-        architect.chat(player, event.getMessage());
+        architect.chat(event);
     }
 
     @EventHandler

@@ -4,12 +4,13 @@ import lombok.Setter;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.api.pix.cache.PixCache;
-import net.server.lands.engine.api.pix.category.PixCategory;
-import net.server.lands.engine.api.pix.order.product.OrderProduct;
-import net.server.lands.engine.api.pix.plan.PixPlan;
+import net.server.lands.engine.api.pix.objects.category.PixCategory;
+import net.server.lands.engine.api.pix.objects.order.product.OrderProduct;
+import net.server.lands.engine.api.pix.objects.plan.PixPlan;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.server.lands.engine.bukkit.api.protocol.ProtocolHandler;
+import net.server.lands.engine.bukkit.menu.store.coupon.CouponMenu;
 import net.server.lands.engine.util.Util;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -115,13 +116,7 @@ public class StoreMenu extends Menu {
                                 "§8Planos",
                                 ""));
 
-                        List<String> benefits = plan.getBenefits();
-
-                        if (benefits.size() > 4) {
-                            benefits.subList(0, 4).forEach(benefit -> lore.add("§a" + Constant.CHECK_SYMBOL + " §7" + Util.color(benefit)));
-                            lore.add("§b+" + (benefits.size() - 4) + "...");
-                        } else
-                            benefits.forEach(benefit -> lore.add("§a" + Constant.CHECK_SYMBOL + " §7" + Util.color(benefit)));
+                        lore.addAll(handleBenefitsLore(plan));
 
                         lore.addAll(Arrays.asList(
                                 "",
@@ -157,29 +152,22 @@ public class StoreMenu extends Menu {
                                 "§8" + product.getDescription(),
                                 ""));
 
-                        List<String> benefits = plan.getBenefits();
-
-                        if (benefits.size() > 4) {
-                            benefits.subList(0, 4).forEach(benefit -> lore.add("§a" + Constant.CHECK_SYMBOL + " §7" + Util.color(benefit)));
-                            lore.add("§b+" + (benefits.size() - 4) + "...");
-                        } else
-                            benefits.forEach(benefit -> lore.add("§a" + Constant.CHECK_SYMBOL + " §7" + Util.color(benefit)));
+                        lore.addAll(handleBenefitsLore(plan));
 
                         lore.addAll(Arrays.asList(
                                 "",
-                                "§7Preço: §aR$ " + Util.formatNumberWithComma(product.getPrice()),
+                                "§7Preço: §aR$ " + Util.formatDoubleWithoutRounding(product.getPrice()),
                                 "",
-                                "§eClique para saber mais."
+                                "§eClique para comprar."
                         ));
 
                         add(4, column, product.getIcon().clone()
                                 .name(plan.getColor() + Util.color(product.getName()))
-                                .amount(column == 3 ? 1 : column == 4 ? 3 : 64)
                                 .lore(lore)
                                 .click(event -> {
                                     sound(MenuSound.PAGINATED);
 
-                                    ProtocolHandler.openBook(getPlayer(), plan.getBook());
+                                    new CouponMenu(getPlayer(), plan, product, this).build();
                                 }));
 
                         column += 2;
@@ -194,6 +182,19 @@ public class StoreMenu extends Menu {
                 break;
             }
         }
+    }
+
+    protected List<String> handleBenefitsLore(PixPlan plan) {
+        List<String> lore = new ArrayList<>();
+
+        List<String> benefits = plan.getBenefits();
+
+        if (benefits.size() > 4) {
+            benefits.subList(0, 4).forEach(benefit -> lore.add("§a" + Constant.CHECK_SYMBOL + " §7" + Util.color(benefit)));
+        } else
+            benefits.forEach(benefit -> lore.add("§a" + Constant.CHECK_SYMBOL + " §7" + Util.color(benefit)));
+
+        return lore;
     }
 
     protected boolean isCategory(PixCategory category) {

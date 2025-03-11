@@ -15,6 +15,7 @@ import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.server.enums.ServerType;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.util.Vector;
 
 import java.util.List;
@@ -51,12 +52,15 @@ public class NormalArchitect extends Architect {
     @Override
     public void handleEntities() {
         List<Location> locations = getLocationsByKey("npc_bw", "npc_aquatic", "npc_practice", "npc_pvp",
-                "discord_head");
+                "npc_manoel", "discord_head");
 
         if (locations.isEmpty()) return;
 
+        // Manoel
+        handleManoelNpc(locations.get(4));
+
         // Discord Hologram
-        BukkitEngine.getManager().getHologram().spawnServer(locations.get(4),
+        BukkitEngine.getManager().getHologram().spawnServer(locations.get(5),
                 "§9" + Constant.SERVER_DISCORD);
 
         handleServerNpc(ServerType.HUB_BEDWARS, locations.get(0),
@@ -77,7 +81,12 @@ public class NormalArchitect extends Architect {
     }
 
     @Override
-    public void chat(Player player, String message) {
+    public void chat(AsyncPlayerChatEvent event) {
+        super.chat(event);
+
+        Player player = event.getPlayer();
+        String message = event.getMessage();
+
         User user = (User) User.of(player.getUniqueId());
 
         Profile profile = user.getProfile();

@@ -4,9 +4,8 @@ import java.awt.image.BufferedImage;
 import java.nio.charset.StandardCharsets;
 
 import lombok.SneakyThrows;
-import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.pix.market.MapApi;
-import net.server.lands.engine.api.pix.order.product.OrderProduct;
+import net.server.lands.engine.api.pix.objects.order.product.OrderProduct;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -32,11 +31,7 @@ public class ImageCreator {
     }
 
     public static void handleMap(Player player, BufferedImage image, OrderProduct product) {
-        float version = Engine.getBukkitVersion();
-
-        String mapMaterial = version >= 1013 ? "FILLED_MAP" : "MAP";
-
-        ItemStack itemStack = new ItemStack(Material.getMaterial(mapMaterial));
+        ItemStack itemStack = new ItemStack(Material.MAP, 1);
 
         MapMeta mapMeta = (MapMeta) itemStack.getItemMeta();
 
@@ -44,7 +39,7 @@ public class ImageCreator {
 
         mapView.setScale(MapView.Scale.CLOSEST);
 
-        mapView.getRenderers().clear();
+        mapView.getRenderers().forEach(mapView::removeRenderer);
 
         mapView.addRenderer(new MapRenderer() {
             @Override

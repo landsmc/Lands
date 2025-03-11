@@ -1,4 +1,4 @@
-package net.server.lands.engine.bukkit.service.task.list;
+package net.server.lands.engine.bukkit.service.task.list.update;
 
 import net.server.lands.engine.bukkit.event.list.update.type.UpdateType;
 import net.server.lands.engine.bukkit.event.list.update.type.list.AsyncUpdateEvent;
@@ -14,7 +14,7 @@ public class AsyncUpdateTask extends Task {
     }
 
     @Override
-    public void init() {
+    public void handle() {
         getPlugin().getServer().getScheduler().runTaskTimerAsynchronously(getPlugin(), this, 0L, 1L);
     }
 

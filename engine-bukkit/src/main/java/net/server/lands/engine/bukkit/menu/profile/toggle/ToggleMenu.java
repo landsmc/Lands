@@ -40,7 +40,7 @@ public class ToggleMenu extends Menu {
         List<ToggleType.ToggleItemBuilder> itemList = type.getItemList().render(profile, this);
 
         if (itemList.isEmpty())
-            addErrorButton("§cNão há preferências...");
+            addErrorButton(22, "§cNão há preferências.");
         else {
             itemList.forEach(builder -> builder.apply(this));
         }

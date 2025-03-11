@@ -162,6 +162,12 @@ public abstract class Menu {
             protectedContents.add(item);
     }
 
+    public void set(int slot, Item item) {
+        holder.setItem(slot, item);
+
+        contents.put(slot, item);
+    }
+
     /**
      * Adicionar um item no inventário em uma determinada linha em uma coluna específica.
      *
@@ -276,12 +282,14 @@ public abstract class Menu {
     }
 
     public void addBackButton(int slot) {
-        add(slot, Item.of(Material.ARROW, "§aVoltar", last != null ? "§7Para " + last.getInitialTitle() : "")
+        add(slot, Item.of(Material.ARROW, "§aVoltar",
+                        last != null ? "§7Para " + last.getInitialTitle() : "")
                 .click(event -> {
                     if (last == null) {
                         sound(MenuSound.ERROR);
                         return;
                     }
+
                     last.build();
 
                     sound(MenuSound.PAGINATED);

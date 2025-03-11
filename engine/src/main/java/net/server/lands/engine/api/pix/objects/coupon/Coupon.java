@@ -1,4 +1,4 @@
-package net.server.lands.engine.api.pix.coupon;
+package net.server.lands.engine.api.pix.objects.coupon;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -31,5 +31,9 @@ public class Coupon {
 
             productsArray.forEach(element -> products.add(element.getAsString()));
         }
+    }
+
+    public double getDiscount(double price) {
+        return price * (discount / 100);
     }
 }

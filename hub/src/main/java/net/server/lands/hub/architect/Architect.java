@@ -9,6 +9,7 @@ import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.menu.profile.ProfileMenu;
 import net.server.lands.hub.Hub;
 import net.server.lands.hub.menu.collectible.CollectibleMenu;
+import net.server.lands.hub.menu.navigation.arcade.ArcadeMenu;
 import net.server.lands.hub.menu.navigation.mode.ModeSelectorMenu;
 import net.server.lands.hub.menu.navigation.room.RoomSelectorMenu;
 import net.server.lands.hub.user.User;
@@ -32,6 +33,7 @@ import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.util.Vector;
 
@@ -134,8 +136,8 @@ public abstract class Architect implements Listener {
 
     public abstract void handleSidebar(User user);
 
-    public void chat(Player player, String message) {
-
+    public void chat(AsyncPlayerChatEvent event) {
+        event.setCancelled(true);
     }
 
     public void handleEntities() {
@@ -222,6 +224,22 @@ public abstract class Architect implements Listener {
         return npc;
     }
 
+    public void handleManoelNpc(Location location) {
+        NpcServer npc = BukkitEngine.getManager().getNpc().spawnServer(location, Constant.MANOEL_SKIN_VALUE, Constant.MANOEL_SKIN_SIGNATURE);
+
+        npc.setAction((player, action) -> player.performCommand("store"));
+
+        npc.display();
+
+        HologramServer hologram = BukkitEngine.getManager().getHologram().spawnServer("manoel_" + server.name().toLowerCase(), location);
+
+        hologram.setText(Arrays.asList(
+                "§d§lNOVIDADES!",
+                "§6§lSEU MANOEL",
+                "§eClique para ver."
+        ));
+    }
+
     public void handleServerNpc(ServerType server, Location location, String value, String signature) {
         NpcServer npc = BukkitEngine.getManager().getNpc().spawnServer(location, value, signature);
 
@@ -261,7 +279,6 @@ public abstract class Architect implements Listener {
     }
 
     public void handleArcadeNpc(ArcadeType arcade, Location location, String value, String signature) {
-        handleArcadeNpc(arcade, location, (player, action) -> {
-        }, value, signature);
+        handleArcadeNpc(arcade, location, (player, action) -> new ArcadeMenu(player, arcade, null, true).build(), value, signature);
     }
 }

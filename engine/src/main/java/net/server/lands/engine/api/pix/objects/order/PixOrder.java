@@ -1,4 +1,4 @@
-package net.server.lands.engine.api.pix.order;
+package net.server.lands.engine.api.pix.objects.order;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

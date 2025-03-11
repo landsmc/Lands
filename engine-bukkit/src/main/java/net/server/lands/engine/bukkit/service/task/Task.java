@@ -10,5 +10,5 @@ public abstract class Task implements Runnable {
 
     private final Plugin plugin;
 
-    public abstract void init();
+    public abstract void handle();
 }

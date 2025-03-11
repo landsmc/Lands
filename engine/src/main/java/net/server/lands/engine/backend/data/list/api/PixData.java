@@ -6,8 +6,8 @@ import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.IndexModel;
 import com.mongodb.client.model.Indexes;
 import net.server.lands.engine.Engine;
-import net.server.lands.engine.api.pix.order.PixOrder;
-import net.server.lands.engine.api.pix.order.product.OrderProduct;
+import net.server.lands.engine.api.pix.objects.order.PixOrder;
+import net.server.lands.engine.api.pix.objects.order.product.OrderProduct;
 import net.server.lands.engine.backend.database.type.mongo.MongoDatabase;
 import net.server.lands.engine.util.list.JsonUtil;
 import net.server.lands.engine.util.list.Validator;
@@ -39,6 +39,12 @@ public class PixData {
         orderCollection.insertOne(Document.parse(Engine.getGson().toJson(order)));
 
         return order;
+    }
+
+    public PixOrder getLastOrder(UUID authorId) {
+        List<PixOrder> orders = getAllOrders(authorId);
+
+        return !orders.isEmpty() ? orders.get(orders.size() - 1) : null;
     }
 
     public PixOrder getOrder(String id) {

@@ -4,8 +4,7 @@ import com.google.gson.JsonObject;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.pix.cache.PixCache;
-import net.server.lands.engine.api.pix.order.PixOrder;
-import net.server.lands.engine.api.pix.order.product.OrderProduct;
+import net.server.lands.engine.api.pix.objects.order.product.OrderProduct;
 import org.bukkit.entity.Player;
 
 import java.io.BufferedReader;
@@ -20,7 +19,7 @@ public class MercadoPagoApi {
 
     private static final String API_URL = "https://api.mercadopago.com/v1/payments";
 
-    public static String createPixPayment(Player player, OrderProduct product, float price) {
+    public static String createPixPayment(Player player, OrderProduct product, double price) {
         String jsonBody = "{\r\n"
                 + "  \"description\": \"" + product.getId() + "\",\r\n"
                 + "  \"payer\": {\r\n"
@@ -66,8 +65,6 @@ public class MercadoPagoApi {
                 Engine.getLogger().info("[Pix/Market] Erro ao validar pix: \n" + statusCode + " - " + response);
                 return null;
             }
-
-            PixOrder order = Engine.getPixData().createOrder(player.getUniqueId(), product);
 
             JsonObject json = Engine.getParser().parse(response.toString()).getAsJsonObject();
 

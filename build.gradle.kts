@@ -10,6 +10,10 @@ subprojects {
 
     repositories {
         mavenCentral()
+
+        maven("https://repo.codemc.io/repository/maven-snapshots/") {
+            name = "codemc-snapshots"
+        }
     }
 
     dependencies {

@@ -6,6 +6,7 @@ import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
+import net.server.lands.engine.server.enums.ServerType;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 
@@ -15,15 +16,20 @@ import java.util.List;
 
 public class ArcadeEditSelectorMenu extends Menu {
 
-    public ArcadeEditSelectorMenu(Player player) {
+    private final ServerType server;
+
+    public ArcadeEditSelectorMenu(Player player, ServerType server) {
         super(player, "Selecionar inventário", 5, 21);
+
+        this.server = server;
     }
 
     @Override
     public void build() {
         clear();
 
-        List<ArcadeType> arcadeList = ArcadeType.list(arcade -> arcade.hasFlag(ArcadeFlag.MENU_CUSTOM));
+        List<ArcadeType> arcadeList = ArcadeType.list(arcade -> arcade.hasFlag(ArcadeFlag.MENU_CUSTOM)
+                && (server == null || arcade.getServer() == server));
 
         if (arcadeList.isEmpty())
             addErrorButton("§cNão há inventários...");
