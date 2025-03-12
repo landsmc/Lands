@@ -29,7 +29,7 @@ public class PaymentGeneratorMenu extends Menu {
 
     private final List<Integer> animationSlots = Arrays.asList(3, 4, 5, 14, 23, 22, 21, 12);
 
-    public PaymentGeneratorMenu(Player player,OrderProduct product, double price) {
+    public PaymentGeneratorMenu(Player player, OrderProduct product, double price) {
         super(player, "Gerando pagamento...", 3);
 
         this.product = product;

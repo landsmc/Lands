@@ -106,7 +106,8 @@ public class NormalArchitect extends Architect {
             text.addExtra(medalComponent);
             text.addExtra(tagComponent);
 
-            text.addExtra(profile.isAllowColoredChat() ? "§f" + Util.color(message) : "§7" + message);
+            TextComponent messageComponent = new TextComponent(profile.isAllowColoredChat() ? "§f" + Util.color(message) : "§7" + message);
+            text.addExtra(messageComponent);
 
             target.send(text);
         });

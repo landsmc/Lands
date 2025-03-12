@@ -172,6 +172,10 @@ public class Sidebar {
         addWebsiteRow("&e");
     }
 
+    public String randomColor() {
+        return randomColor(rowCount);
+    }
+
     protected String randomColor(int row) {
         return ChatColor.values()[row].toString() + ChatColor.RESET;
     }

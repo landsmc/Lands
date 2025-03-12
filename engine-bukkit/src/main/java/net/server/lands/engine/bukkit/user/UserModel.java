@@ -9,12 +9,10 @@ import net.server.lands.engine.bukkit.user.combat.Combat;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.Member;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
+import net.server.lands.engine.server.enums.ServerType;
 import org.bukkit.entity.Player;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
@@ -63,6 +61,10 @@ public abstract class UserModel {
 
     public <T extends Member> T getMember(Class<T> generic) {
         return Engine.getMemberController().of(profile.getId(), generic);
+    }
+
+    public Member getMember(ServerType server) {
+        return Engine.getMemberController().of(profile.getId(), server);
     }
 
     public boolean inCombat() {

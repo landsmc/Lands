@@ -1,6 +1,5 @@
 package net.server.lands.engine.bukkit.menu.arcade.edit;
 
-import net.server.lands.engine.Constant;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.api.item.Item;
@@ -40,10 +39,11 @@ public class ArcadeEditSelectorMenu extends Menu {
 
                 lore.addAll(Arrays.asList(
                         "",
-                        "§e" + Constant.ARROW_SYMBOL + " Clique para editar."
+                        "§eClique para editar."
                 ));
 
-                add(slot, Item.of(arcade.getIcon(), "§a" + arcade.getName(), lore)
+                add(slot, Item.of(arcade.getIcon(), "§a" + arcade.getFullName(), lore)
+                        .amount(arcade.getSlot().ordinal())
                         .flags(ItemFlag.values())
                         .click(event -> {
                             sound(MenuSound.PAGINATED);

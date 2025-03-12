@@ -8,13 +8,13 @@ import net.server.lands.engine.api.level.LevelApi;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.objects.MemberInfo;
 import net.server.lands.engine.profile.member.objects.arcade.ArcadeMenuData;
+import net.server.lands.engine.profile.member.objects.arcade.level.ArcadeLevel;
 import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.NormalStats;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
 
-import java.util.Arrays;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Getter
 public abstract class Member {
@@ -75,9 +75,54 @@ public abstract class Member {
         return getArcadeMenu(arcade).getBase64();
     }
 
+    // Levels
+    public Map<ArcadeType, ArcadeLevel> getArcadeLevels() {
+        return info.getLevels();
+    }
+
+    public ArcadeLevel getLevel(ArcadeType arcade) {
+        ArcadeLevel level = getArcadeLevels().get(arcade);
+
+        if (level == null) {
+            level = new ArcadeLevel();
+
+            getArcadeLevels().put(arcade, level);
+            updateInfo(info);
+        }
+
+        return level;
+    }
+
+    public int getLevelAsInt(ArcadeType arcade) {
+        return getLevel(arcade).getLevel();
+    }
+
+    public String getLevelId(ArcadeType arcade) {
+        ArcadeLevel level = getLevel(arcade);
+
+        return level.id(getProfile().isUsingFake() ? 0 : level.getLevel());
+    }
+
+    public String getLevelId() {
+        if (isLevelToShow(ArcadeType.NONE)) return "";
+
+        ArcadeLevel level = getLevel(getLevelToShow());
+
+        return level.id(getProfile().isUsingFake() ? 0 : level.getLevel()) + " §7(" + getLevelToShow().getName() + ")";
+    }
+
+    public void updateLevel(ArcadeType arcade, ArcadeLevel level) {
+        getArcadeLevels().put(arcade, level);
+        updateInfo(info);
+    }
+
     // Stats
     public Map<ArcadeType, ArcadeStats> getArcadeStats() {
         return info.getArcadeStats();
+    }
+
+    public List<ArcadeStats> getArcadeStatsList() {
+        return new ArrayList<>(getArcadeStats().values());
     }
 
     public void addStats(ArcadeStats... statsList) {
@@ -114,22 +159,36 @@ public abstract class Member {
         return mergedStats;  // Retorna o novo objeto com os valores somados
     }
 
-    public int getLevel(ArcadeType arcade) {
-        NormalStats stats = (NormalStats) getStats(arcade);
+    public List<NormalStats> getMorePlayedStats() {
 
-        return stats != null ? stats.getLevel() : 0;
+        PriorityQueue<NormalStats> queue = new PriorityQueue<>(
+                Comparator.comparingInt(s -> -s.getInt(ArcadeNormalStat.MATCHES))
+        );
+
+        for (ArcadeStats object : getArcadeStatsList()) {
+            if (object instanceof NormalStats)
+                queue.offer((NormalStats) object);
+        }
+
+        List<NormalStats> morePlayed = new ArrayList<>();
+
+        for (int i = 0; i < 2 && !queue.isEmpty(); i++)
+            morePlayed.add(queue.poll());
+
+        return morePlayed;
     }
 
-    public int getXp(ArcadeType arcade) {
-        NormalStats stats = (NormalStats) getStats(arcade);
-
-        return stats != null ? stats.getXp() : 0;
+    public ArcadeType getLevelToShow() {
+        return info.getLevelToShow();
     }
 
-    public String getLevelId(ArcadeType arcade) {
-        NormalStats stats = (NormalStats) getStats(arcade);
+    public boolean isLevelToShow(ArcadeType levelToShow) {
+        return getLevelToShow() == levelToShow;
+    }
 
-        return stats != null ? stats.getLevelId(getProfile().isUsingFake() ? 0 : stats.getLevel()) : LevelApi.getDefaultLevelColor(0);
+    public void setLevelToShow(ArcadeType levelToShow) {
+        info.setLevelToShow(levelToShow);
+        updateInfo(info);
     }
 
     public void updateStats(ArcadeStats stats) {

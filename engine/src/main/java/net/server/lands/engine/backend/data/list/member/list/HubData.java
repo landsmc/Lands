@@ -8,6 +8,6 @@ import net.server.lands.engine.profile.member.type.hub.HubMember;
 public class HubData extends MemberData<HubMember> {
 
     public HubData(MongoDatabase mongo, RedisDatabase redis) {
-        super(mongo, redis, "hub_member");
+        super(mongo, redis, "hub");
     }
 }

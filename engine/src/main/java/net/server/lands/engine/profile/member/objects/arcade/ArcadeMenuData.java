@@ -14,7 +14,7 @@ public class ArcadeMenuData {
     private long lastUpdate;
 
     public ArcadeMenuData(ArcadeType arcade) {
-        this(arcade, "", -1);
+        this(arcade, arcade.getBase64(), -1);
     }
 
     public void setBase64(String base64) {

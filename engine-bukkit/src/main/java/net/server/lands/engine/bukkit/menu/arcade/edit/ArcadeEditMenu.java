@@ -174,7 +174,7 @@ public class ArcadeEditMenu extends Menu {
 
         // Adicionar fileira de vidro
         for (int i = 0; i < 9; i++)
-            add((getRows() - 3) * 9 + i, Item.of(Material.STAINED_GLASS_PANE, 2, " "), true);
+            add((getRows() - 3) * 9 + i, Item.of(Material.STAINED_GLASS_PANE, 7, " "), true);
 
         addBackButtons();
 

@@ -8,7 +8,6 @@ import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
 import net.server.lands.hub.menu.navigation.arcade.ArcadeMenu;
-import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;

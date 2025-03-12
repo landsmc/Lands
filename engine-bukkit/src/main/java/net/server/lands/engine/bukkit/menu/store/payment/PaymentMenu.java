@@ -47,7 +47,7 @@ public class PaymentMenu extends Menu {
                 .skullByBase64("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjI4ZjFjMGM1MDkyZTEyZDMzNzcwZGY0NWM1ODQ1YTk2MTA4ODYwMzliMzRhYmU5M2ExNmM1ZTk0MmRmYzhlNCJ9fX0=")
                 .click(event -> {
                     sound(MenuSound.SUCCESS);
-                    new PaymentGeneratorMenu(getPlayer(), plan, product, total).build();
+                    new PaymentGeneratorMenu(getPlayer(), product, total).build();
                 }));
 
         add(getTotalSlots() - 5, product.getIcon().clone()

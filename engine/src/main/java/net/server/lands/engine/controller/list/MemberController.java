@@ -1,5 +1,6 @@
 package net.server.lands.engine.controller.list;
 
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.controller.Controller;
 import net.server.lands.engine.profile.member.Member;
 import net.server.lands.engine.server.enums.ServerType;
@@ -34,6 +35,14 @@ public class MemberController extends Controller<String, Member> {
 
             if (key.toLowerCase().startsWith(server.name().toLowerCase()))
                 member = of(key + ":" + id);
+        }
+
+        // Buscar no banco de dados
+        if (member == null) {
+
+            if (server == ServerType.PRACTICE)
+                member = Engine.getPracticeData().of(id);
+
         }
 
         return member;

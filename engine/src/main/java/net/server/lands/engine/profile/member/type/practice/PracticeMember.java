@@ -5,6 +5,8 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.profile.member.Member;
+import net.server.lands.engine.profile.member.objects.arcade.ArcadeMenuData;
+import net.server.lands.engine.profile.member.objects.arcade.level.ArcadeLevel;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.NormalStats;
 import net.server.lands.engine.profile.member.type.practice.objects.PracticeMetadata;
 import net.server.lands.engine.server.enums.ServerType;
@@ -21,8 +23,17 @@ public class PracticeMember extends Member {
 
         this.metadata = new PracticeMetadata();
 
-        ArcadeType.list(arcade -> arcade.getServer() == ServerType.PRACTICE && !arcade.hasFlag(ArcadeFlag.NON_NORMAL_STATS))
-                .forEach(arcade -> getArcadeStats().put(arcade, new NormalStats(arcade)));
+        ArcadeType.list(arcade -> arcade.getServer() == ServerType.PRACTICE)
+                .forEach(arcade -> {
+
+                    if (arcade.hasFlag(ArcadeFlag.MENU_CUSTOM))
+                        getArcadeMenus().put(arcade.id(), new ArcadeMenuData(arcade));
+
+                    if (!arcade.hasFlag(ArcadeFlag.NON_NORMAL_STATS))
+                        getArcadeStats().put(arcade, new NormalStats(arcade));
+
+                    getArcadeLevels().put(arcade, new ArcadeLevel());
+                });
     }
 
     @Override

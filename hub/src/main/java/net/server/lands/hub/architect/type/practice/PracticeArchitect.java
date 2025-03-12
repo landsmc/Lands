@@ -8,7 +8,7 @@ import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
-import net.server.lands.engine.bukkit.menu.arcade.edit.ArcadeEditSelectorMenu;
+import net.server.lands.engine.bukkit.menu.arcade.type.practice.PracticeMenu;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.NormalStats;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
@@ -23,6 +23,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.util.Vector;
+
+import java.util.List;
 
 public class PracticeArchitect extends Architect {
 
@@ -58,18 +60,22 @@ public class PracticeArchitect extends Architect {
         sidebar.addRow("lore_two", "§7Clique na bussola!");
         sidebar.blankRow();
 
-        NormalStats simulator = member.mergeStats(ArcadeType.PRACTICE_SIMULATOR_1V1, ArcadeType.PRACTICE_SIMULATOR_2V2);
+        List<NormalStats> morePlayed = member.getMorePlayedStats();
 
-        sidebar.addRow("sim_title", "§eSimulator:");
-        sidebar.addRow("sim_wins", " §fWins: §7" + Util.formatNumber(simulator.getInt(ArcadeNormalStat.WINS)));
-        sidebar.addRow("sim_winstreak", " §fWinstreak: §7" + Util.formatNumber(simulator.getInt(ArcadeNormalStat.WIN_STREAK)));
+        for (NormalStats stats : morePlayed) {
+            ArcadeType arcade = stats.getArcade();
 
-        sidebar.blankRow();
+            String level = member.getLevelId(arcade);
+
+            String id = arcade.name().toLowerCase() + "_";
+
+            sidebar.addRow(id + "_title", "§e" + arcade.getName() + ": " + level);
+            sidebar.addRow(id + "_wins", sidebar.randomColor() + " §fWins: §7" + Util.formatNumber(stats.getInt(ArcadeNormalStat.WINS)));
+            sidebar.addRow(id + "_winstreak", sidebar.randomColor() + " §fWinstreak: §7" + Util.formatNumber(stats.getInt(ArcadeNormalStat.WIN_STREAK)));
+            sidebar.blankRow();
+        }
 
         sidebar.addRow("coins", "Coins: §6" + Util.formatNumber(member.getCoins()));
-        sidebar.blankRow();
-
-        sidebar.addRow("id", "Sala: §7#" + Engine.getServerId());
         sidebar.addRow("players", "Players: §a" + Engine.getServerData().getOnlinePlayers());
 
         sidebar.blankRow();
@@ -88,9 +94,10 @@ public class PracticeArchitect extends Architect {
         inv.setItem(0, Item.of(Material.COMPASS, "§aSelecionar modo")
                 .interact(event -> new PracticeModeMenu(event.getPlayer()).build()));
 
-        inv.setItem(3, Item.of(Material.BLAZE_ROD, "§aDesafiar jogador"));
-        inv.setItem(5, Item.of(Material.ANVIL, "§aEditar inventário")
-                .interact(event -> new ArcadeEditSelectorMenu(event.getPlayer(), getServer()).build()));
+        inv.setItem(2, Item.of(Material.EMERALD, "§aMenu do " + ServerType.PRACTICE.getName())
+                .interact(event -> new PracticeMenu(event.getPlayer()).build()));
+
+        inv.setItem(5, Item.of(Material.BLAZE_ROD, "§aDesafiar jogador"));
     }
 
     @Override
