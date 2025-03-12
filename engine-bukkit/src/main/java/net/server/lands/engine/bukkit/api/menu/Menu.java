@@ -319,13 +319,17 @@ public abstract class Menu {
     public Item toggleButton(boolean preference, String name) {
         return new Item(Material.INK_SACK, 1, (preference ? 10 : 8))
                 .name(getColorByToggle(preference) + Util.removeColor(name))
-                .lore("§7Estado: §f" + (preference ? "Ativo" : "Inativo"),
+                .lore("§7Estado: " + getStateName(preference),
                         "",
-                        "§eClique para alternar!");
+                        "§eClique para trocar.");
     }
 
     public ChatColor getColorByToggle(boolean toggle) {
         return toggle ? ChatColor.GREEN : ChatColor.RED;
+    }
+
+    public String getStateName(boolean toggle) {
+        return toggle ? "§aAtivado" : "§cDesativado";
     }
 
     public void sound(MenuSound sound) {

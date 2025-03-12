@@ -15,7 +15,7 @@ public class MemberInfo {
 
     private final Map<String, ArcadeMenuData> arcadeMenus = Collections.synchronizedMap(new HashMap<>());
 
-    private final Map<ArcadeType, ArcadeLevel> levels = Collections.synchronizedMap(new HashMap<>());
+    private final Map<String, ArcadeLevel> levels = Collections.synchronizedMap(new HashMap<>());
     private final Map<ArcadeType, ArcadeStats> arcadeStats = Collections.synchronizedMap(new HashMap<>());
 
     private int coins = 0, levelXp = 0, level = 0;

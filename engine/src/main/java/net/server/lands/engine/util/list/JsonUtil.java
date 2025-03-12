@@ -22,8 +22,16 @@ public class JsonUtil {
         return data.has(key) ? data.get(key).getAsString() : "";
     }
 
+    public static boolean isString(JsonElement element) {
+        return element != null && element.isJsonPrimitive() && element.getAsJsonPrimitive().isString() && element.getAsString() != null;
+    }
+
     public static int getAsInt(JsonObject data, String key) {
         return data.has(key) ? data.get(key).getAsInt() : 0;
+    }
+
+    public static boolean isInt(JsonElement element) {
+        return element != null && element.isJsonPrimitive() && element.getAsJsonPrimitive().isNumber() && element.getAsInt() == element.getAsDouble();
     }
 
     public static boolean getAsBoolean(JsonObject data, String key) {

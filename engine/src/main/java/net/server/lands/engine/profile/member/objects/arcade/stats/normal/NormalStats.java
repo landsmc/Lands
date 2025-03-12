@@ -24,20 +24,4 @@ public class NormalStats extends ArcadeStats {
 
         setData(data);
     }
-
-    public int getInt(ArcadeNormalStat stat) {
-        return getInt(stat.id());
-    }
-
-    public void setInt(ArcadeNormalStat stat, int value) {
-        getData().addProperty(stat.id(), value);
-    }
-
-    public void addInt(ArcadeNormalStat stat, int value) {
-        getData().addProperty(stat.id(), getInt(stat) + value);
-    }
-
-    public void removeInt(ArcadeNormalStat stat, int value) {
-        getData().addProperty(stat.id(), getInt(stat) - value);
-    }
 }

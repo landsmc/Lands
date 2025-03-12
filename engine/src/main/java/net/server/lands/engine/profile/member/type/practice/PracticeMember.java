@@ -9,6 +9,7 @@ import net.server.lands.engine.profile.member.objects.arcade.ArcadeMenuData;
 import net.server.lands.engine.profile.member.objects.arcade.level.ArcadeLevel;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.NormalStats;
 import net.server.lands.engine.profile.member.type.practice.objects.PracticeMetadata;
+import net.server.lands.engine.profile.member.type.practice.objects.toggle.PracticeToggle;
 import net.server.lands.engine.server.enums.ServerType;
 
 import java.util.UUID;
@@ -32,7 +33,7 @@ public class PracticeMember extends Member {
                     if (!arcade.hasFlag(ArcadeFlag.NON_NORMAL_STATS))
                         getArcadeStats().put(arcade, new NormalStats(arcade));
 
-                    getArcadeLevels().put(arcade, new ArcadeLevel());
+                    getArcadeLevels().put(arcade.getNameNonSlot(), new ArcadeLevel());
                 });
     }
 
@@ -47,5 +48,15 @@ public class PracticeMember extends Member {
     public void updateMetadata(PracticeMetadata metadata) {
         this.metadata = metadata;
         save("metadata");
+    }
+
+    // Toggle
+    public void setToggle(PracticeToggle toggle) {
+        metadata.setToggle(toggle);
+        updateMetadata(metadata);
+    }
+
+    public PracticeToggle getToggle() {
+        return metadata.getToggle();
     }
 }

@@ -161,4 +161,8 @@ public class Util {
 
         return progressBarString;
     }
+
+    public static String getTopColorByIndex(int index) {
+        return index == 1 ? "§a" : index == 2 ? "§e" : "§c";
+    }
 }

@@ -1,19 +1,21 @@
 package net.server.lands.engine.bukkit.menu.arcade.type.practice;
 
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.server.lands.engine.bukkit.menu.arcade.edit.ArcadeEditSelectorMenu;
+import net.server.lands.engine.bukkit.menu.arcade.type.practice.level.PracticeLevelMenu;
+import net.server.lands.engine.bukkit.menu.arcade.type.practice.toggle.PracticeToggleMenu;
+import net.server.lands.engine.profile.member.objects.arcade.level.ArcadeLevel;
 import net.server.lands.engine.profile.member.type.practice.PracticeMember;
 import net.server.lands.engine.server.enums.ServerType;
+import net.server.lands.engine.util.Util;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 public class PracticeMenu extends Menu {
 
@@ -50,6 +52,7 @@ public class PracticeMenu extends Menu {
                             "§eClique para configurar.")
                     .click(event -> {
                         sound(MenuSound.PAGINATED);
+                        new PracticeToggleMenu(getPlayer(), member, this).build();
                     }));
 
             add(2, 7, handleLevelItem());
@@ -66,6 +69,18 @@ public class PracticeMenu extends Menu {
 
         List<String> lore = new ArrayList<>(Collections.singletonList(""));
 
+        List<Map.Entry<String, ArcadeLevel>> highLevels = member.getHighLevels(3);
+
+        int index = 1;
+        for (Map.Entry<String, ArcadeLevel> entry : highLevels) {
+            ArcadeType arcade = ArcadeType.fromName(entry.getKey());
+
+            if (arcade == null) continue;
+
+            lore.add(Util.getTopColorByIndex(index) + index + "º " + arcade.getName() + ": " + member.getLevelId(arcade));
+            index++;
+        }
+
         lore.addAll(Arrays.asList("",
                 "§eClique para saber mais."));
 
@@ -73,6 +88,7 @@ public class PracticeMenu extends Menu {
                 .lore(lore)
                 .click(event -> {
                     sound(MenuSound.PAGINATED);
+                    new PracticeLevelMenu(getPlayer(), member, this).build();
                 });
     }
 }

@@ -1,9 +1,11 @@
 package net.server.lands.engine.profile.member;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import lombok.Getter;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
+import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.api.level.LevelApi;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.objects.MemberInfo;
@@ -12,6 +14,8 @@ import net.server.lands.engine.profile.member.objects.arcade.level.ArcadeLevel;
 import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.NormalStats;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
+import net.server.lands.engine.server.enums.ServerType;
+import net.server.lands.engine.util.list.JsonUtil;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -76,21 +80,39 @@ public abstract class Member {
     }
 
     // Levels
-    public Map<ArcadeType, ArcadeLevel> getArcadeLevels() {
+    public Map<String, ArcadeLevel> getArcadeLevels() {
         return info.getLevels();
     }
 
+    public List<Map.Entry<String, ArcadeLevel>> getHighLevels() {
+        return getArcadeLevels().entrySet().stream()
+                .sorted((a, b) -> Integer.compare(b.getValue().getLevel(), a.getValue().getLevel()))
+                .collect(Collectors.toList());
+    }
+
+    public List<Map.Entry<String, ArcadeLevel>> getHighLevels(int limit) {
+        return getArcadeLevels().entrySet().stream()
+                .sorted((a, b) -> Integer.compare(b.getValue().getLevel(), a.getValue().getLevel()))
+                .limit(limit)
+                .collect(Collectors.toList());
+    }
+
     public ArcadeLevel getLevel(ArcadeType arcade) {
-        ArcadeLevel level = getArcadeLevels().get(arcade);
+        ArcadeLevel level = getArcadeLevels().get(arcade.getNameNonSlot());
 
         if (level == null) {
             level = new ArcadeLevel();
 
-            getArcadeLevels().put(arcade, level);
+            getArcadeLevels().put(arcade.getNameNonSlot(), level);
             updateInfo(info);
         }
 
         return level;
+    }
+
+    public int getMinXpLevel(ArcadeType arcade) {
+        int level = getLevelAsInt(arcade);
+        return 50 + (30 * level) + (2 * level * level);
     }
 
     public int getLevelAsInt(ArcadeType arcade) {
@@ -112,17 +134,35 @@ public abstract class Member {
     }
 
     public void updateLevel(ArcadeType arcade, ArcadeLevel level) {
-        getArcadeLevels().put(arcade, level);
+        getArcadeLevels().put(arcade.getNameNonSlot(), level);
         updateInfo(info);
     }
 
     // Stats
     public Map<ArcadeType, ArcadeStats> getArcadeStats() {
-        return info.getArcadeStats();
+        Map<ArcadeType, ArcadeStats> map = info.getArcadeStats();
+
+        List<ArcadeType> arcadeList = ArcadeType.fromServer(ServerType.PRACTICE);
+
+        boolean updated = false;
+        for (ArcadeType arcade : ArcadeType.fromServer(ServerType.PRACTICE)) {
+            if (!map.containsKey(arcade)) {
+                map.put(arcade, !arcade.hasFlag(ArcadeFlag.NON_NORMAL_STATS) ? new NormalStats(arcade) : new ArcadeStats(arcade));
+                updated = true;
+            }
+        }
+
+        if (updated) updateInfo(info);
+
+        return map;
     }
 
     public List<ArcadeStats> getArcadeStatsList() {
         return new ArrayList<>(getArcadeStats().values());
+    }
+
+    public boolean hasStats(ArcadeType arcade) {
+        return getArcadeStats().containsKey(arcade);
     }
 
     public void addStats(ArcadeStats... statsList) {
@@ -134,46 +174,56 @@ public abstract class Member {
         return getArcadeStats().get(arcade);
     }
 
-    public NormalStats mergeStats(ArcadeType arcade, ArcadeType... arcadesToMerge) {
-        NormalStats mergedStats = new NormalStats(arcade);
+    public ArcadeStats getStatsWithMerge(ArcadeType arcade) {
+        ArcadeStats stats = new ArcadeStats(arcade, getStats(arcade).getData());
 
-        for (ArcadeType merge : arcadesToMerge) {
-            NormalStats stats = (NormalStats) getStats(merge);
+        // Buscando arcades similares
+        List<ArcadeType> similarList = ArcadeType.list(search -> arcade != search && arcade.getNameNonSlot().equalsIgnoreCase(search.getNameNonSlot()));
 
-            if (stats == null) continue;
+        for (ArcadeType similar : similarList) {
+            ArcadeStats similarStats = getStats(similar);
 
-            JsonObject data = stats.getData();
+            JsonObject data = similarStats.getData();
 
             data.entrySet().forEach(entry -> {
-                String id = entry.getKey();
+                String key = entry.getKey();
 
-                ArcadeNormalStat stat = ArcadeNormalStat.fromId(id);
+                JsonElement value = entry.getValue();
 
-                int valueToAdd = entry.getValue().getAsInt();
-                int currentValue = mergedStats.getInt(stat);
+                if (JsonUtil.isInt(value)) {
+                    int current = stats.getInt(key);
+                    int amount = value.getAsInt();
 
-                mergedStats.setInt(stat, currentValue + valueToAdd);
+                    stats.setInt(key, current + amount);
+                }
             });
         }
 
-        return mergedStats;  // Retorna o novo objeto com os valores somados
+        return stats;
     }
 
-    public List<NormalStats> getMorePlayedStats() {
+    public List<ArcadeStats> getMorePlayedStats() {
 
-        PriorityQueue<NormalStats> queue = new PriorityQueue<>(
+        PriorityQueue<ArcadeStats> queue = new PriorityQueue<>(
                 Comparator.comparingInt(s -> -s.getInt(ArcadeNormalStat.MATCHES))
         );
 
-        for (ArcadeStats object : getArcadeStatsList()) {
-            if (object instanceof NormalStats)
-                queue.offer((NormalStats) object);
+        getArcadeStatsList().forEach(queue::offer);
+
+        List<ArcadeStats> morePlayed = new ArrayList<>();
+
+        Set<String> added = new HashSet<>();
+
+        while (!queue.isEmpty() && morePlayed.size() < 2) {
+            ArcadeStats stats = queue.poll();
+
+            String name = stats.getArcade().getNameNonSlot();
+
+            if (!added.contains(name)) {
+                morePlayed.add(stats);
+                added.add(name);
+            }
         }
-
-        List<NormalStats> morePlayed = new ArrayList<>();
-
-        for (int i = 0; i < 2 && !queue.isEmpty(); i++)
-            morePlayed.add(queue.poll());
 
         return morePlayed;
     }
@@ -183,7 +233,7 @@ public abstract class Member {
     }
 
     public boolean isLevelToShow(ArcadeType levelToShow) {
-        return getLevelToShow() == levelToShow;
+        return getLevelToShow().isSimilar(levelToShow);
     }
 
     public void setLevelToShow(ArcadeType levelToShow) {

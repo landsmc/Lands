@@ -9,15 +9,20 @@ import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
 import net.server.lands.engine.bukkit.menu.arcade.type.practice.PracticeMenu;
+import net.server.lands.engine.bukkit.menu.profile.ProfileMenu;
 import net.server.lands.engine.profile.Profile;
-import net.server.lands.engine.profile.member.objects.arcade.stats.normal.NormalStats;
+import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
 import net.server.lands.engine.profile.member.type.practice.PracticeMember;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
 import net.server.lands.hub.architect.Architect;
 import net.server.lands.hub.architect.type.practice.menu.PracticeModeMenu;
+import net.server.lands.hub.menu.collectible.CollectibleMenu;
+import net.server.lands.hub.menu.navigation.mode.ModeSelectorMenu;
+import net.server.lands.hub.menu.navigation.room.RoomSelectorMenu;
 import net.server.lands.hub.user.User;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
@@ -60,22 +65,23 @@ public class PracticeArchitect extends Architect {
         sidebar.addRow("lore_two", "§7Clique na bussola!");
         sidebar.blankRow();
 
-        List<NormalStats> morePlayed = member.getMorePlayedStats();
+        List<ArcadeStats> morePlayed = member.getMorePlayedStats();
 
-        for (NormalStats stats : morePlayed) {
+        for (ArcadeStats stats : morePlayed) {
+            stats = member.getStatsWithMerge(stats.getArcade());
+
             ArcadeType arcade = stats.getArcade();
 
             String level = member.getLevelId(arcade);
 
-            String id = arcade.name().toLowerCase() + "_";
+            String id = arcade.getName().toLowerCase() + "_";
 
             sidebar.addRow(id + "_title", "§e" + arcade.getName() + ": " + level);
-            sidebar.addRow(id + "_wins", sidebar.randomColor() + " §fWins: §7" + Util.formatNumber(stats.getInt(ArcadeNormalStat.WINS)));
-            sidebar.addRow(id + "_winstreak", sidebar.randomColor() + " §fWinstreak: §7" + Util.formatNumber(stats.getInt(ArcadeNormalStat.WIN_STREAK)));
-            sidebar.blankRow();
+            sidebar.addRow(id + "_wins", sidebar.randomColor() + " §fWins: §a" + Util.formatNumber(stats.getInt(ArcadeNormalStat.WINS)));
+            sidebar.addRow(id + "_winstreak", sidebar.randomColor() + " §fWinstreak: §a" + Util.formatNumber(stats.getInt(ArcadeNormalStat.WIN_STREAK)));
         }
 
-        sidebar.addRow("coins", "Coins: §6" + Util.formatNumber(member.getCoins()));
+        sidebar.blankRow();
         sidebar.addRow("players", "Players: §a" + Engine.getServerData().getOnlinePlayers());
 
         sidebar.blankRow();
@@ -87,17 +93,36 @@ public class PracticeArchitect extends Architect {
 
     @Override
     public void handleHotbar(Player player) {
-        super.handleHotbar(player);
+        User user = (User) User.of(player.getUniqueId());
+
+        Profile profile = user.getProfile();
 
         PlayerInventory inv = player.getInventory();
+
+        player.clearInventory();
 
         inv.setItem(0, Item.of(Material.COMPASS, "§aSelecionar modo")
                 .interact(event -> new PracticeModeMenu(event.getPlayer()).build()));
 
+        inv.setItem(1, Item.of(Material.SKULL_ITEM, 3, "§aMeus dados")
+                .skullByBase64(profile.getSkin().getValue())
+                .interact(event -> new ProfileMenu(event.getPlayer()).build()));
+
         inv.setItem(2, Item.of(Material.EMERALD, "§aMenu do " + ServerType.PRACTICE.getName())
                 .interact(event -> new PracticeMenu(event.getPlayer()).build()));
 
+        inv.setItem(4, Item.of(Material.CHEST, "§aColecionáveis")
+                .interact(event -> new CollectibleMenu(event.getPlayer()).build()));
+
         inv.setItem(5, Item.of(Material.BLAZE_ROD, "§aDesafiar jogador"));
+
+        inv.setItem(7, Item.of(Material.INK_SACK, user.isVisiblePlayers() ? 10 : 8,
+                "§fJogadores: " + (user.isVisiblePlayers() ? "§aVisíveis" : "§cInvisíveis")));
+
+        inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§aSelecionar lobby")
+                .interact(event -> new RoomSelectorMenu(event.getPlayer()).build()));
+
+        player.updateInventory();
     }
 
     @Override
@@ -134,7 +159,11 @@ public class PracticeArchitect extends Architect {
 
     @Override
     public void handleEntities() {
+        List<Location> list = getLocationsByKey("npc_stats");
 
+        if (list.isEmpty()) return;
+
+        handleStatsNpc(list.get(0));
     }
 
     @Override
