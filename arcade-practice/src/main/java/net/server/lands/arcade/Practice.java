@@ -25,12 +25,16 @@ public class Practice extends BukkitEngine {
         new BukkitCommandHandler(this).handle(Constant.SOURCE_DIR + ".arcade.command");
         new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".arcade");
 
+        getManager().getArcade().handle(this, Constant.SOURCE_DIR + ".arcade.game.list");
+
         getLogger().info("Practice iniciado com sucesso.");
     }
 
     @Override
     public void onDisable() {
         super.onDisable();
+
+        getManager().getArcade().unload();
 
         getLogger().info("Practice desligado com sucesso.");
     }

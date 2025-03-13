@@ -24,6 +24,114 @@ public enum ArcadeType {
     NONE(ArcadeTypeBuilder.builder().build()),
 
     /* Practice Modes */
+    PRACTICE_UHC_1V1(ArcadeTypeBuilder.builder()
+            .name("UHC")
+            .iconId("FISHING_ROD")
+            .server(ServerType.PRACTICE)
+            .slot(Slot.SOLO)
+            .flags(singletonList(ArcadeFlag.MENU_CUSTOM))
+            .base64(ArcadeAssets.PRACTICE_UHC_1V1_DATA)
+            .lore(asList(
+                    "§7Mate o seu oponente",
+                    "§7e torne-se o vencedor!"
+            ))
+            .build()),
+    PRACTICE_SUMO_1V1(ArcadeTypeBuilder.builder()
+            .name("Sumô")
+            .iconId("APPLE")
+            .server(ServerType.PRACTICE)
+            .slot(Slot.SOLO)
+            .lore(asList(
+                    "§7Seja o último de pé",
+                    "§7e vença a partida!"
+            ))
+            .build()),
+    PRACTICE_BOXING_1V1(ArcadeTypeBuilder.builder()
+            .name("Boxing")
+            .iconId("DIAMOND_SWORD")
+            .server(ServerType.PRACTICE)
+            .slot(Slot.SOLO)
+            .lore(asList(
+                    "§7Atinja a marca de 100 hits",
+                    "§7e vença a partida!"
+            ))
+            .build()),
+    PRACTICE_THE_BRIDGE_1V1(ArcadeTypeBuilder.builder()
+            .name("The Bridge")
+            .iconId("STAINED_CLAY")
+            .server(ServerType.PRACTICE)
+            .slot(Slot.SOLO)
+            .flags(singletonList(ArcadeFlag.MENU_CUSTOM))
+            .base64(ArcadeAssets.PRACTICE_THE_BRIDGE_DATA)
+            .lore(asList(
+                    "§7Marque 3 pontos na ilha inimiga",
+                    "§7e torne-se o vencedor!"
+            ))
+            .build()),
+    PRACTICE_GLADIATOR_1V1(ArcadeTypeBuilder.builder()
+            .name("Gladiator")
+            .iconId("IRON_FENCE")
+            .server(ServerType.PRACTICE)
+            .slot(Slot.SOLO)
+            .flags(singletonList(ArcadeFlag.MENU_CUSTOM))
+            .base64(ArcadeAssets.PRACTICE_GLADIATOR_DATA)
+            .lore(asList(
+                    "§7Mate o seu oponente",
+                    "§7e torne-se o vencedor!"
+            ))
+            .build()),
+    PRACTICE_POT_PVP_1V1(ArcadeTypeBuilder.builder()
+            .name("Pot PvP")
+            .iconId("POTION")
+            .server(ServerType.PRACTICE)
+            .slot(Slot.SOLO)
+            .flags(singletonList(ArcadeFlag.MENU_CUSTOM))
+            .base64(ArcadeAssets.PRACTICE_POT_PVP_DATA)
+            .lore(asList(
+                    "§7Mate o seu oponente",
+                    "§7e torne-se o vencedor!"
+            ))
+            .build()),
+    PRACTICE_BED_SUMO_1V1(ArcadeTypeBuilder.builder()
+            .name("Bed Sumô")
+            .iconId("BED")
+            .server(ServerType.PRACTICE)
+            .slot(Slot.SOLO)
+            .lore(asList(
+                    "§7Destrua a cama inimiga",
+                    "§73x e torne-se o vencedor!"
+            ))
+            .build()),
+    PRACTICE_PEARL_FIGHT_1V1(ArcadeTypeBuilder.builder()
+            .name("Pearl Fight")
+            .iconId("ENDER_PEARL")
+            .server(ServerType.PRACTICE)
+            .slot(Slot.SOLO)
+            .lore(asList(
+                    "§7Você tem 3 vidas,",
+                    "§7se perder todas, já era!"
+            ))
+            .build()),
+    PRACTICE_SOUP_1V1(ArcadeTypeBuilder.builder()
+            .name("Sopa")
+            .iconId("MUSHROOM_SOUP")
+            .server(ServerType.PRACTICE)
+            .slot(Slot.SOLO)
+            .lore(asList(
+                    "§7Mate o seu oponente",
+                    "§7e torne-se o vencedor!"
+            ))
+            .build()),
+    PRACTICE_SOUP_2V2(ArcadeTypeBuilder.builder()
+            .name("Sopa")
+            .iconId("MUSHROOM_SOUP")
+            .server(ServerType.PRACTICE)
+            .slot(Slot.DUO)
+            .lore(asList(
+                    "§7Mate os oponentes",
+                    "§7e vença com seu time!"
+            ))
+            .build()),
     PRACTICE_SIMULATOR_1V1(ArcadeTypeBuilder.builder()
             .name("Simulator")
             .server(ServerType.PRACTICE)
@@ -48,19 +156,91 @@ public enum ArcadeType {
                     "§7podem usar kits."
             ))
             .build()),
-    PRACTICE_UHC_1V1(ArcadeTypeBuilder.builder()
-            .name("UHC")
-            .iconId("FISHING_ROD")
+    PRACTICE_FIREBALL_1V1(ArcadeTypeBuilder.builder()
+            .name("Fireball Fight")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
             .flags(singletonList(ArcadeFlag.MENU_CUSTOM))
-            .base64("")
+            .base64(ArcadeAssets.PRACTICE_FIREBALL_DATA)
             .lore(asList(
-                    "§7O UHC é uma batalha..."
+                    "§7Destrua a cama inimiga,",
+                    "§7e derrote seu oponente."
             ))
             .build()),
-
-    ;
+    PRACTICE_FIREBALL_2V2(ArcadeTypeBuilder.builder()
+            .name("Fireball Fight")
+            .server(ServerType.PRACTICE)
+            .slot(Slot.DUO)
+            .flags(singletonList(ArcadeFlag.MENU_CUSTOM))
+            .base64(ArcadeAssets.PRACTICE_FIREBALL_DATA)
+            .lore(asList(
+                    "§7Destrua a cama inimiga,",
+                    "§7e derrote seus oponentes."
+            ))
+            .build()),
+    PRACTICE_BED_FIGHT_1V1(ArcadeTypeBuilder.builder()
+            .name("Bed Fight")
+            .server(ServerType.PRACTICE)
+            .slot(Slot.SOLO)
+            .lore(asList(
+                    "§7Destrua a cama inimiga,",
+                    "§7e derrote seu oponente."
+            ))
+            .build()),
+    PRACTICE_BED_FIGHT_2V2(ArcadeTypeBuilder.builder()
+            .name("Bed Fight")
+            .server(ServerType.PRACTICE)
+            .slot(Slot.DUO)
+            .lore(asList(
+                    "§7Destrua a cama inimiga,",
+                    "§7e derrote seus oponentes."
+            ))
+            .build()),
+    PRACTICE_CHAMBER_1V1(ArcadeTypeBuilder.builder()
+            .name("Chamber")
+            .server(ServerType.PRACTICE)
+            .slot(Slot.SOLO)
+            .lore(asList(
+                    "§7A cada morte,",
+                    "§7você marcará."
+            ))
+            .build()),
+    PRACTICE_CHAMBER_2V2(ArcadeTypeBuilder.builder()
+            .name("Chamber")
+            .server(ServerType.PRACTICE)
+            .slot(Slot.DUO)
+            .lore(asList(
+                    "§7A cada morte,",
+                    "§7você marcará."
+            ))
+            .build()),
+    PRACTICE_SKY_WARS_1V1(ArcadeTypeBuilder.builder()
+            .name("Sky Wars")
+            .server(ServerType.PRACTICE)
+            .slot(Slot.SOLO)
+            .lore(asList(
+                    "§7A cada morte,",
+                    "§7você marcará."
+            ))
+            .build()),
+    PRACTICE_SKY_WARS_2V2(ArcadeTypeBuilder.builder()
+            .name("Sky Wars")
+            .server(ServerType.PRACTICE)
+            .slot(Slot.DUO)
+            .lore(asList(
+                    "§7A cada morte,",
+                    "§7você marcará."
+            ))
+            .build()),
+    PRACTICE_SKY_WARS_3V3(ArcadeTypeBuilder.builder()
+            .name("Sky Wars")
+            .server(ServerType.PRACTICE)
+            .slot(Slot.TRIO)
+            .lore(asList(
+                    "§7A cada morte,",
+                    "§7você marcará."
+            ))
+            .build());
 
     private final ArcadeTypeBuilder builder;
 

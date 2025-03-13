@@ -45,7 +45,8 @@ public class ProfileMetadata {
     private final Map<String, Long> cooldown = new ConcurrentHashMap<>();
 
     private UUID lastMessage = Constant.CONSOLE_ID;
-    private String address = "127.0.0.1";
+
+    private String address = "127.0.0.1", partyId = "";
 
     private long lastJoin = System.currentTimeMillis();
     private final long createdAt = System.currentTimeMillis();

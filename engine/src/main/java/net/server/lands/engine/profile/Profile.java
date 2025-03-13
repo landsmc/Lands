@@ -12,6 +12,7 @@ import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.api.medal.cache.MedalCacheLoader;
 import net.server.lands.engine.api.packet.PacketBuilder;
 import net.server.lands.engine.api.packet.cache.PacketCacheLoader;
+import net.server.lands.engine.api.party.Party;
 import net.server.lands.engine.api.punishment.Punishment;
 import net.server.lands.engine.api.punishment.enums.PunishmentCategory;
 import lombok.Getter;
@@ -631,6 +632,26 @@ public class Profile {
 
     public void updateLastJoin() {
         metadata.setLastJoin(System.currentTimeMillis());
+        updateMetadata(metadata);
+    }
+
+    // Topic: Party
+    public Party getParty() {
+        if (getPartyId().isEmpty()) return null;
+
+        return Engine.getPartyData().of(getPartyId());
+    }
+
+    public String getPartyId() {
+        return metadata.getPartyId();
+    }
+
+    public boolean hasParty() {
+        return getParty() != null;
+    }
+
+    public void setParty(String partyId) {
+        metadata.setPartyId(partyId);
         updateMetadata(metadata);
     }
 

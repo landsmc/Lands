@@ -17,12 +17,14 @@ import net.server.lands.engine.api.arcade.objects.room.team.Team;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPresetType;
 import net.server.lands.engine.util.list.StringUtil;
+import net.server.lands.engine.util.list.TimeUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
+import org.github.paperspigot.Title;
 
 import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -101,6 +103,10 @@ public abstract class Room {
     }
 
     // Message
+    public String getModeName() {
+        return arcade.getType().getFullName();
+    }
+
     public void send(String... message) {
         players.forEach(player -> player.sendMessage(message));
     }
@@ -111,6 +117,22 @@ public abstract class Room {
 
     public void sound(Sound sound) {
         players.forEach(player -> player.playSound(sound));
+    }
+
+    public void sound(Sound sound, float volume, float pitch) {
+        players.forEach(player -> player.playSound(sound, volume, pitch));
+    }
+
+    public void title(String title, String subTitle) {
+        players.forEach(player -> player.sendTitle(new Title(title, subTitle, 0, 20, 60)));
+    }
+
+    public void title(String title) {
+        title(title, "");
+    }
+
+    public String getTimeFormat() {
+        return TimeUtil.time(time);
     }
 
     /* Location */
@@ -218,5 +240,9 @@ public abstract class Room {
     /* Type */
     public boolean isType(RoomType type) {
         return this.type == type;
+    }
+
+    public boolean isState(RoomState state) {
+        return this.state == state;
     }
 }

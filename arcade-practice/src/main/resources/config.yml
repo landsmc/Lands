@@ -1,0 +1,6 @@
+# Configuração de modos
+modes:
+  Boxing:
+    directory: boxing
+    min: 1
+    max: 1

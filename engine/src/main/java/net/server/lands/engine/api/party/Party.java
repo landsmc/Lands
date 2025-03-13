@@ -1,0 +1,150 @@
+package net.server.lands.engine.api.party;
+
+import lombok.Getter;
+import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.party.objects.type.PartyType;
+import net.server.lands.engine.api.party.objects.user.PartyUser;
+import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.util.list.StringUtil;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.UUID;
+
+@Getter
+public class Party {
+
+    private final String id;
+
+    private UUID chief;
+    private PartyType type;
+
+    private final List<PartyUser> users;
+
+    private int slots;
+
+    public Party(Profile chief) {
+        this(chief, PartyType.PUBLIC, 12);
+    }
+
+    public Party(Profile chief, PartyType type, int slots) {
+        this.id = StringUtil.generateExclusiveCode(8);
+        this.chief = chief.getId();
+
+        this.type = type;
+        this.slots = slots;
+
+        this.users = new ArrayList<>(Collections.singletonList(new PartyUser(chief.getId())));
+
+        send(chief.getColoredName() + "§e entrou.");
+
+        Engine.getPartyData().save(this);
+    }
+
+    protected void update() {
+        Engine.getPartyData().update(this);
+    }
+
+    // Disband
+    public void disband() {
+        for (PartyUser user : users) {
+            Profile profile = user.getProfile();
+
+            if (profile == null) continue;
+
+            profile.setParty("");
+        }
+
+        send("§eA party foi desfeita.");
+
+        Engine.getPartyData().remove(id);
+    }
+
+    // Chief
+    public boolean isChief(UUID chief) {
+        return this.chief == chief;
+    }
+
+    public void setChief(Profile chief) {
+        this.chief = chief.getId();
+
+        send(chief.getColoredName() + "§e virou o líder da party.");
+        update();
+    }
+
+    // Type
+    public void setType(PartyType type) {
+        this.type = type;
+
+        send("§eA party se tornou " + type.getName().toLowerCase() + ".");
+        update();
+    }
+
+    public boolean isType(PartyType type) {
+        return this.type == type;
+    }
+
+    // Slots
+    public void setSlots(int slots) {
+        this.slots = slots;
+        update();
+    }
+
+    public boolean isFull() {
+        return users.size() >= slots;
+    }
+
+    // Message Sender
+    public void send(String message) {
+        users.forEach(user -> {
+            Profile profile = user.getProfile();
+
+            if (profile != null && profile.isOnline())
+                profile.send("§d[PARTY] " + message);
+        });
+    }
+
+    // Users
+    public void addUser(UUID id) {
+        PartyUser user = new PartyUser(id);
+
+        Profile profile = user.getProfile();
+
+        if (profile != null) {
+            profile.setParty(this.id);
+
+            send(profile.getColoredName() + "§e entrou.");
+
+            this.users.add(user);
+            update();
+        } else {
+            Engine.getLogger().warning("[Party] Erro ao adicionar usuário na party. (Código: " + id + ")");
+        }
+    }
+
+    public PartyUser getUser(UUID id) {
+        return this.users.stream().filter(user -> user.getId() == id).findFirst().orElse(null);
+    }
+
+    public void removeUser(UUID id) {
+        PartyUser user = getUser(id);
+
+        if (user != null) {
+            Profile profile = user.getProfile();
+
+            if (profile != null) {
+                profile.setParty("");
+
+                send(profile.getColoredName() + "§e saiu.");
+            }
+
+            this.users.remove(user);
+            update();
+        }
+    }
+
+    public boolean isUser(UUID id) {
+        return this.users.stream().anyMatch(user -> user.getId() == id);
+    }
+}

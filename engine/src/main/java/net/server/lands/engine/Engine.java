@@ -111,6 +111,10 @@ public class Engine {
 
     @Getter
     @Setter
+    private static PartyData partyData;
+
+    @Getter
+    @Setter
     private static HubData hubData;
 
     @Getter
@@ -170,6 +174,7 @@ public class Engine {
         setPunishmentData(new PunishmentData(mongo));
         setClanData(new ClanData(mongo, redis));
 
+        setPartyData(new PartyData(redis));
         setRouteData(new RouteData(redis));
 
         // Users

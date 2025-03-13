@@ -19,6 +19,15 @@ public class CacheCreator<K, V> {
                 .expireAfterAccess(duration)
                 .maximumSize(maximumSize)
                 .build(loader));
+
+    }
+
+    public V get(K key) {
+        return cache.get(key);
+    }
+
+    public void save(K key, V value) {
+        cache.put(key, value);
     }
 
 }

@@ -3,15 +3,24 @@ package net.server.lands.arcade.game;
 import com.grinderwolf.swm.plugin.SWMPlugin;
 import net.server.lands.arcade.Practice;
 import net.server.lands.arcade.game.arena.Arena;
+import net.server.lands.arcade.user.User;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.room.map.Map;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.arcade.slime.SlimeWorldApi;
+import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
+import net.server.lands.engine.bukkit.api.tag.TagHandler;
+import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
+import net.server.lands.engine.profile.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
+import net.server.lands.engine.profile.member.type.practice.PracticeMember;
 import net.server.lands.engine.util.Util;
+import net.server.lands.engine.util.list.DateUtil;
+import org.bukkit.entity.Player;
 
 import java.io.File;
 import java.time.Instant;
@@ -136,11 +145,67 @@ public abstract class Arcade extends ArcadeHandler {
         });
     }
 
-    /**
-     * Lidar com entidades da arena, se necessário. Ex: Hologramas ou NPCs
-     *
-     * @param arena Arena designada
-     */
+    // Métodos utilitários
+    public void handleSidebar(User user) {
+        Sidebar sidebar = user.getSidebar();
+
+        Arena arena = user.getArena();
+
+        PracticeMember member = user.getMember();
+
+        sidebar.clear();
+        sidebar.addRow("date", "§7" + DateUtil.getCurrentDate() + " §8" + arena.id()
+                + (arena.isType(RoomType.CUSTOM) ? " (C)" : ""));
+        sidebar.blankRow();
+
+        sidebar.addRow("mode", "Modo: §a" + arena.getModeName());
+        sidebar.addRow("map", "Mapa: §a" + arena.getMap().getName());
+        sidebar.blankRow();
+
+        if (arena.isState(RoomState.PLAYING)) {
+            handleTeamStyle(arena, sidebar);
+
+            if (user.isPlayer()) {
+                ArcadeStats stats = member.getStats(getType());
+
+                sidebar.addRow("level", "Seu nível: " + member.getLevelId(getType()));
+                sidebar.addRow("winstreak", "Winstreak: §a" + Util.formatNumber(stats.getInt(ArcadeNormalStat.WIN_STREAK)));
+            } else {
+                sidebar.blankRow();
+                sidebar.addRow("state", user.isVanish() ? "§cMODO VANISH" : "§eMODO ESPECTADOR");
+            }
+
+        } else {
+            if (user.isPlayer())
+                arena.handleTimer(sidebar);
+            else
+                sidebar.addRow("state", user.isVanish() ? "§cMODO VANISH" : "§eMODO ESPECTADOR");
+
+            sidebar.blankRow();
+            sidebar.addRow("players", "Players: §a" + arena.getMatchUsers().size() + "/" + arena.getMaxPlayers());
+        }
+
+        sidebar.blankRow();
+        sidebar.addWebsiteRow();
+
+        sidebar.display();
+        TagHandler.updateTag(user.getProfile());
+    }
+
+    public void handleHotbar(Player player) {
+    }
+
     public void handleEntities(Arena arena) {
+    }
+
+    public void handleTeamStyle(Arena arena, Sidebar sidebar) {
+        List<TeamPreset> teamList = arena.getTeamsList();
+
+        sidebar.blankRow();
+    }
+
+    public void updateTeamStyle(Arena arena, Sidebar sidebar) {
+        List<TeamPreset> teamList = arena.getTeamsList();
+
     }
 }
