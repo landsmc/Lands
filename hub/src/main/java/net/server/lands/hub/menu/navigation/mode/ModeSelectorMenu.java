@@ -90,8 +90,8 @@ public class ModeSelectorMenu extends Menu {
 
         itemLore.addAll(Arrays.asList(
                 "",
-                "§a" + Constant.ARROW_SYMBOL + " Clique para entrar!",
-                "§e" + Util.formatNumber(online) + " jogadores."
+                "§a" + Constant.ARROW_SYMBOL + " Clique para jogar!",
+                "§e" + Util.formatNumber(online) + " jogando."
         ));
 
         // Finalizando configuração de Item
@@ -99,14 +99,10 @@ public class ModeSelectorMenu extends Menu {
                 .updater(view -> {
                     if (!view.getTitle().equalsIgnoreCase(getTitle())) return;
 
-                    // Atualizando última e penúltima linha
-                    boolean blink = (System.currentTimeMillis() / 1000) % 2 == 0;
-
                     int onlinePlayers = Engine.getServerData().getOnlinePlayers(server) + (serverLobby != null
                             ? Engine.getServerData().getOnlinePlayers(serverLobby) : 0);
 
-                    itemLore.set(itemLore.size() - 2, "§a" + (blink ? Constant.ARROW_SYMBOL : "") + " Clique para entrar!");
-                    itemLore.set(itemLore.size() - 1, "§e" + Util.formatNumber(onlinePlayers) + " jogadores.");
+                    itemLore.set(itemLore.size() - 1, "§e" + Util.formatNumber(onlinePlayers) + " jogando.");
 
                     item.lore(itemLore);
 

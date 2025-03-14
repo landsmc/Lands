@@ -1,14 +1,18 @@
 package net.server.lands.arcade.game.arena;
 
+import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.user.User;
+import net.server.lands.engine.Constant;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
 import net.server.lands.engine.api.arcade.objects.room.Room;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.room.map.Map;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
+import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.user.UserModel;
+import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.util.list.DateUtil;
 import org.bukkit.entity.Player;
 
@@ -22,13 +26,41 @@ public class Arena extends Room {
     }
 
     @Override
-    public void onEnter(Player player) {
+    public Arcade getArcade() {
+        return (Arcade) super.getArcade();
+    }
 
+    @Override
+    public void onEnter(Player player) {
+        User user = (User) User.of(player.getUniqueId());
+
+        if (user == null) {
+            player.kickPlayer(Constant.PROFILE_LOAD_FAILED_MESSAGE);
+            return;
+        }
+
+        Arcade arcade = getArcade();
+
+        Profile profile = user.getProfile();
+
+        getPlayers().add(player);
+
+        if (!user.getArena().equals(this))
+            user.setArena(this);
+
+        arcade.handleEnter(player);
+
+        profile.setArcadeRoute(this, user.getState());
+
+        profile.title("");
     }
 
     @Override
     public void onQuit(Player player) {
+        BukkitEngine.getManager().getHologram().removeClients(player);
+        BukkitEngine.getManager().getNpc().removeClients(player);
 
+        getPlayers().remove(player);
     }
 
     public List<TeamPreset> getTeamsList() {

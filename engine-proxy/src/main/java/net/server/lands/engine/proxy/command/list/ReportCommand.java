@@ -52,11 +52,10 @@ public class ReportCommand implements CommandInheritor {
             return;
         }
 
-//
-//        if (profile.getId().equals(target.getUniqueId())) {
-//            profile.send(SAME_SENDER);
-//            return;
-//        }
+        if (profile.getId().equals(target.getUniqueId())) {
+            profile.send(SAME_SENDER);
+            return;
+        }
 
         String reasonText = context.getMessage(1, args);
 

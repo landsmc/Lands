@@ -113,6 +113,11 @@ public class BukkitCommand extends org.bukkit.command.Command {
         if (isPlayer) {
             Profile profile = Engine.getProfileController().of(sender.getName());
 
+            if (profile == null) {
+                sender.sendMessage("§cOcorreu um erro ao carregar os seus dados. Contate um administrador!");
+                return false;
+            }
+
             // Verificar staff
             if (command.onlyStaffer() && !profile.isStaffer()) {
                 profile.send(Constant.WITHOUT_COMMAND_PERMISSION_MESSAGE);

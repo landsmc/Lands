@@ -38,4 +38,8 @@ public class ArcadeRoute {
     public boolean hasMap() {
         return mapId >= 0;
     }
+
+    public boolean isState(PlayerState state) {
+        return this.state == state;
+    }
 }

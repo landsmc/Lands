@@ -45,7 +45,12 @@ public class ProxyCommand extends net.md_5.bungee.api.plugin.Command {
 
                 // Executando verificações do comando
                 if (isPlayer) {
-                    Profile profile = Engine.getProfileController().of(sender.getName());
+                    Profile profile = Engine.getProfileController().of(((ProxiedPlayer) sender).getUniqueId());
+
+                    if (profile == null) {
+                        sender.sendMessage(TextComponent.fromLegacyText("§cOcorreu um erro ao carregar os seus dados. Contate um administrador!"));
+                        return;
+                    }
 
                     // Comando somente para staffers
                     if (command.onlyStaffer() && !profile.isStaffer()) {
@@ -94,6 +99,13 @@ public class ProxyCommand extends net.md_5.bungee.api.plugin.Command {
 
     @Override
     public void execute(CommandSender sender, String[] args) {
-        handle(sender, args, getName());
+        try {
+            handle(sender, args, getName());
+        } catch (Throwable exception) {
+            sender.sendMessage(TextComponent.fromLegacyText("§cOcorreu um erro ao tentar executar este comando!"));
+
+            Engine.getLogger().log(Level.WARNING, String.format("Exceção não tratada ao executar o comando '%s' no proxy", getName()),
+                    exception);
+        }
     }
 }

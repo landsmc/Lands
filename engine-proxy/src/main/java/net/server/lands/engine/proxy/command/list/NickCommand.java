@@ -12,26 +12,13 @@ import net.server.lands.engine.command.annotation.Command;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
+import net.server.lands.engine.util.list.MinecraftNameUtil;
 import net.server.lands.engine.util.list.Validator;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 public class NickCommand implements CommandInheritor {
-
-    private final List<String> RANDOM_NAMES = Arrays.asList(
-            "JoaoZika_47", "Brav0Tezão", "XablauPikao21", "ZezinDaQuebra", "CachorroLokoZ",
-            "FogueteDoido12", "MlkDoSertao87", "ZicaDoBagui21", "TropaSombraZZ", "CoringaBRv",
-            "JorginTopZera", "RatoLocoBR", "MlkDoBonde77", "SombraTigre21", "VagabundoDoMorro",
-            "Lendario_15", "MacacoAtomic", "AzulaoBR_v2", "VyytorZK", "FuraOlho99",
-            "CapitaoM4to", "FuscaoPreto_77", "FantasmaRoxo", "BrisaSincera", "PegasusBR99",
-            "TigreNegroZX", "TonhaoDoRole", "VerdaoDoMorumbi", "PanteraBrava44", "GaludoDaRoça",
-            "FuracaoBR_01", "LeoDoValeXX", "Skullzinho123", "JucaTatu_vip", "PirataRoxo",
-            "BRNinja_42", "ZePorrada_", "TigreManco88", "UrubuNervoso", "RaposaVeloz_",
-            "JacareDoPantano", "CaveiraDoMorrao", "BrasilBala_", "PatraoMalucoX", "AranhaFumante",
-            "DragaoZord_v2", "TropinhaMonstro", "CabraMacho_", "Pantheraz_", "GoianoBruto_7"
-    );
 
     @Command(name = "nick", aliases = {"fake"}, group = GroupType.PRO, runAsync = true)
     public void nick(ProxyCommandContext context) {
@@ -46,13 +33,17 @@ public class NickCommand implements CommandInheritor {
                     "§c* " + label + " (nome)",
                     "§c* " + label + " random",
                     "§c* " + label + " reset");
+
+            if (profile.isStaffer())
+                profile.send("§c* " + label + " list");
+
             return;
         }
 
         String name = args[0];
 
         /* Ver a lista de nomes */
-        if (name.equalsIgnoreCase("list")) {
+        if (profile.isStaffer() && name.equalsIgnoreCase("list")) {
             List<Profile> fakeList = Engine.getProfileController().list(Profile::isUsingFake);
 
             if (fakeList.isEmpty()) {
@@ -60,7 +51,7 @@ public class NickCommand implements CommandInheritor {
                 return;
             }
 
-            TextComponent builder = new TextComponent("§aLista de fakes:");
+            TextComponent builder = new TextComponent("§aLista de fakes: ");
 
             int index = 1;
             boolean end = false;
@@ -96,7 +87,7 @@ public class NickCommand implements CommandInheritor {
 
         /* Nome Aleatório */
         if (name.equalsIgnoreCase("random")) {
-            do name = RANDOM_NAMES.get(Engine.getRandom().nextInt(RANDOM_NAMES.size()));
+            do name = MinecraftNameUtil.generateRandomName(16);
 
             while (isNotValidName(name));
         }
@@ -107,7 +98,7 @@ public class NickCommand implements CommandInheritor {
         }
 
         if (isNotValidName(name)) {
-            profile.send("§cOps! O nome solicitado não é válido.");
+            profile.send("§cO nick informado é inválido.");
             return;
         }
 

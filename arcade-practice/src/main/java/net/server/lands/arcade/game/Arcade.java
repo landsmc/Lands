@@ -4,8 +4,10 @@ import com.grinderwolf.swm.plugin.SWMPlugin;
 import net.server.lands.arcade.Practice;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.user.User;
+import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
+import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
@@ -13,14 +15,18 @@ import net.server.lands.engine.api.arcade.objects.room.map.Map;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.arcade.slime.SlimeWorldApi;
+import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
+import net.server.lands.engine.bukkit.menu.arcade.type.practice.PracticeMenu;
 import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
 import net.server.lands.engine.profile.member.type.practice.PracticeMember;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.DateUtil;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.PlayerInventory;
 
 import java.io.File;
 import java.time.Instant;
@@ -146,6 +152,18 @@ public abstract class Arcade extends ArcadeHandler {
     }
 
     // Métodos utilitários
+    public void handleEnter(Player player) {
+        User user = (User) User.of(player.getUniqueId());
+
+        if (user == null) {
+            player.kickPlayer(Constant.PROFILE_LOAD_FAILED_MESSAGE);
+            return;
+        }
+
+        handleSidebar(user);
+        handleHotbar(player);
+    }
+
     public void handleSidebar(User user) {
         Sidebar sidebar = user.getSidebar();
 
@@ -192,10 +210,39 @@ public abstract class Arcade extends ArcadeHandler {
         TagHandler.updateTag(user.getProfile());
     }
 
+    public void handleEntities(Arena arena) {
+    }
+
     public void handleHotbar(Player player) {
     }
 
-    public void handleEntities(Arena arena) {
+    public void handleDefaultHotbar(Player player) {
+        User user = (User) User.of(player.getUniqueId());
+
+        Arena arena = user.getArena();
+
+        PlayerInventory inv = player.getInventory();
+
+        player.clearInventory();
+
+        if (user.isPlayer() && arena.isPreGame())
+            handleWaitingHotbar(inv);
+
+        if (user.isState(PlayerState.DEAD) || arena.isState(RoomState.ENDING))
+            handleDeathHotbar(inv);
+
+        if (!user.isState(PlayerState.RESPAWNING))
+            inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar").interact(event -> event.getPlayer().performCommand("lobby")));
+    }
+
+    public void handleWaitingHotbar(PlayerInventory inv) {
+        inv.setItem(4, Item.of(Material.EMERALD, "§aMenu do " + getType().getServer().getName())
+                .interact(event -> new PracticeMenu(event.getPlayer()).build()));
+    }
+
+    public void handleDeathHotbar(PlayerInventory inv) {
+        inv.setItem(0, Item.of(Material.SLIME_BALL, "§aJogar novamente")
+                .interact(event -> event.getPlayer().performCommand("playagain")));
     }
 
     public void handleTeamStyle(Arena arena, Sidebar sidebar) {

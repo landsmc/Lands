@@ -1,22 +1,23 @@
 package net.server.lands.hub.menu.navigation.room;
 
+import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.menu.Menu;
-import net.server.lands.hub.user.User;
+import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 public class RoomSelectorMenu extends Menu {
 
-    private final User user;
-
     public RoomSelectorMenu(Player player) {
         super(player, "Selecionar sala", 3);
-
-        this.user = (User) User.of(player.getUniqueId());
     }
 
     @Override
     public void build() {
         clear();
+
+        add(2, 1, Item.of(Material.STAINED_GLASS_PANE, 14, "§aLobby #1", "§cVocê está aqui.")
+                .click(event -> sound(MenuSound.ERROR)));
 
         show();
     }

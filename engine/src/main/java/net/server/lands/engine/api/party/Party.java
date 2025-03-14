@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Getter
 public class Party {
@@ -63,7 +64,7 @@ public class Party {
 
     // Chief
     public boolean isChief(UUID chief) {
-        return this.chief == chief;
+        return this.chief.equals(chief);
     }
 
     public void setChief(Profile chief) {
@@ -82,7 +83,7 @@ public class Party {
     }
 
     public boolean isType(PartyType type) {
-        return this.type == type;
+        return this.type.equals(type);
     }
 
     // Slots
@@ -107,6 +108,8 @@ public class Party {
 
     // Users
     public void addUser(UUID id) {
+        if (isUser(id)) return;
+
         PartyUser user = new PartyUser(id);
 
         Profile profile = user.getProfile();
@@ -128,6 +131,8 @@ public class Party {
     }
 
     public void removeUser(UUID id) {
+        if (!isUser(id)) return;
+
         PartyUser user = getUser(id);
 
         if (user != null) {
@@ -144,7 +149,16 @@ public class Party {
         }
     }
 
+    public List<PartyUser> getUsersExceptChief() {
+        if (users.size() <= 1)
+            return Collections.emptyList();
+
+        return this.users.stream()
+                .filter(user -> !isChief(user.getId()))
+                .collect(Collectors.toList());
+    }
+
     public boolean isUser(UUID id) {
-        return this.users.stream().anyMatch(user -> user.getId() == id);
+        return this.users.stream().anyMatch(user -> user.getId().equals(id));
     }
 }

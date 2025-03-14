@@ -2,10 +2,12 @@ package net.server.lands.engine.profile.metadata.route;
 
 import lombok.Builder;
 import lombok.Getter;
+import lombok.Setter;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.server.enums.ServerType;
 
 @Getter
+@Setter
 @Builder
 public class Route {
 
@@ -16,7 +18,7 @@ public class Route {
     private final int serverPort = 25565;
 
     @Builder.Default
-    private final ArcadeRoute arcade = ArcadeRoute.builder().build();
+    private ArcadeRoute arcade = ArcadeRoute.builder().build();
 
     @Builder.Default
     private final long updatedAt = System.currentTimeMillis();

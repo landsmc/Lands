@@ -4,7 +4,10 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -48,7 +51,23 @@ public enum ServerType {
     }
 
     public static List<ServerType> list() {
-        return Stream.of(values()).collect(Collectors.toList());
+        return list(true);
+    }
+
+    public static List<ServerType> list(boolean withSimilar) {
+        List<ServerType> list = Stream.of(values()).collect(Collectors.toList());
+
+        if (!withSimilar) {
+            Map<String, ServerType> uniqueServers = new HashMap<>();
+
+            for (ServerType server : list) {
+                uniqueServers.putIfAbsent(server.getName().toLowerCase(), server);
+            }
+
+            return new ArrayList<>(uniqueServers.values());
+        }
+
+        return list;
     }
 
     public static List<ServerType> list(Predicate<ServerType> filter) {
@@ -67,16 +86,27 @@ public enum ServerType {
         return name().startsWith("HUB_");
     }
 
+    public boolean isSimilar(ServerType server) {
+        return getName().equalsIgnoreCase(server.getName());
+    }
+
     public ServerType getServerLobby() {
+        if (isLobby()) return HUB;
+
         return list(type -> type.isLobby() && type.name.endsWith(name)).stream().findFirst().orElse(null);
     }
 
-    public ServerType getRealServerOfLobby() {
-        if (!isLobby()) return null;
+    public ServerType getRealServer() {
+        if (isLobby()) {
+            return list(server -> !server.isLobby() && server.getName().equalsIgnoreCase(getName()))
+                    .stream()
+                    .findFirst()
+                    .orElse(null);
+        }
 
         String realName = name().split("_")[1];
 
-        return list(type -> !type.isLobby() && (type.name().equalsIgnoreCase(realName) || type.getName().equalsIgnoreCase(name)))
+        return list(type -> !type.isLobby() && (type.name().equalsIgnoreCase(realName) || type.getName().equalsIgnoreCase(getName())))
                 .stream()
                 .findFirst()
                 .orElse(null);

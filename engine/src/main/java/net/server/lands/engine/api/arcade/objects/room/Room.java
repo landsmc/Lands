@@ -73,6 +73,16 @@ public abstract class Room {
         this.type = type;
     }
 
+    @Override
+    public boolean equals(Object arenaObj) {
+        if (this == arenaObj) return true;
+        if (arenaObj == null || getClass() != arenaObj.getClass()) return false;
+
+        Room room = (Room) arenaObj;
+
+        return arcade.getType().equals(room.getArcade().getType()) && id().equalsIgnoreCase(room.id()) && map.getId() == room.getMap().getId();
+    }
+
     public String id() {
         return code + id;
     }
@@ -129,6 +139,10 @@ public abstract class Room {
 
     public void title(String title) {
         title(title, "");
+    }
+
+    public boolean isFull() {
+        return players.size() >= maxPlayers;
     }
 
     public String getTimeFormat() {
@@ -244,5 +258,9 @@ public abstract class Room {
 
     public boolean isState(RoomState state) {
         return this.state == state;
+    }
+
+    public boolean isPreGame() {
+        return isState(RoomState.WAITING) || isState(RoomState.STARTING);
     }
 }

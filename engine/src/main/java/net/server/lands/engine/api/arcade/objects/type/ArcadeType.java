@@ -267,8 +267,10 @@ public enum ArcadeType {
     }
 
     public static ArcadeType fromName(String name) {
-        return arcadeCache.computeIfAbsent(name.toLowerCase(),
-                key -> arcadeCache.values().stream().filter(arcade -> arcade.getNameNonSlot().equalsIgnoreCase(name) || arcade.getName().equalsIgnoreCase(name)).findFirst().orElse(null));
+        return list(arcade -> arcade.getName() != null && (arcade.getNameNonSlot().equalsIgnoreCase(name) || arcade.getName().equalsIgnoreCase(name) || arcade.name().equalsIgnoreCase(name)))
+                .stream()
+                .findFirst()
+                .orElse(null);
     }
 
     public static List<ArcadeType> fromServer(ServerType server) {

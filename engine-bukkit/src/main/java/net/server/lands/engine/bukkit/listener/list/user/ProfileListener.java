@@ -136,6 +136,9 @@ public class ProfileListener implements Listener {
         if (!profile.hasTag(profile.getTag()))
             profile.setTag(profile.getMainTag());
 
+        if (profile.isUsingFake())
+            ProtocolHandler.changePlayerName(player, profile.getNickname(), false);
+
         if (profile.getSkin().isValid())
             ProtocolHandler.changePlayerSkin(player, profile.getSkin());
 

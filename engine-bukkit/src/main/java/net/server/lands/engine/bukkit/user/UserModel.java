@@ -35,7 +35,6 @@ public abstract class UserModel {
         this.profile = Engine.getProfileController().of(id);
 
         this.tag = profile.getTag();
-
         this.state = state;
 
         list.add(this);

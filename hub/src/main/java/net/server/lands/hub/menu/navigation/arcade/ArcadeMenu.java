@@ -41,11 +41,14 @@ public class ArcadeMenu extends Menu {
 
                 column += 2;
             }
-        } else
-            add(2, 2, buildArcade(arcade.getSlot()));
+        } else {
+            add(2, 3, buildArcade(arcade.getSlot()));
+
+            add(2, 5, Item.of(Material.BOOK, "§aGuia", arcade.getLore()));
+        }
 
         if (arcade.hasFlag(ArcadeFlag.MENU_CUSTOM))
-            add(3, 9, Item.of(Material.ANVIL, "§aEditar inventário",
+            add(3, showSlots ? 9 : 7, Item.of(Material.ANVIL, "§aEditar inventário",
                             "§7Customize os itens que",
                             "§7aparecerão no seu inventário.",
                             "",

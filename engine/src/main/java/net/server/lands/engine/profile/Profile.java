@@ -1,5 +1,7 @@
 package net.server.lands.engine.profile;
 
+import net.server.lands.engine.api.arcade.objects.room.Room;
+import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.clan.Clan;
@@ -13,6 +15,7 @@ import net.server.lands.engine.api.medal.cache.MedalCacheLoader;
 import net.server.lands.engine.api.packet.PacketBuilder;
 import net.server.lands.engine.api.packet.cache.PacketCacheLoader;
 import net.server.lands.engine.api.party.Party;
+import net.server.lands.engine.api.party.objects.user.PartyUser;
 import net.server.lands.engine.api.punishment.Punishment;
 import net.server.lands.engine.api.punishment.enums.PunishmentCategory;
 import lombok.Getter;
@@ -449,6 +452,26 @@ public class Profile {
         updateMetadata(metadata);
     }
 
+    public void setArcadeRoute(Room arena, PlayerState state) {
+        Route route = getRoute();
+
+        route.setArcade(getArcadeRouteFromArena(arena, state));
+
+        setRoute(route);
+    }
+
+    protected ArcadeRoute getArcadeRouteFromArena(Room arena, PlayerState state) {
+        ArcadeType arcade = arena.getArcade().getType();
+
+        return ArcadeRoute.builder()
+                .arcade(arcade)
+                .slot(arcade.getSlot())
+                .state(state)
+                .mapId(arena.getMap().getId())
+                .arenaId(arena.id())
+                .build();
+    }
+
     public Server getServer() {
         return Engine.getServerData().of(getRoute().getServerPort());
     }
@@ -457,8 +480,16 @@ public class Profile {
         return getServer().getType();
     }
 
+    public ServerType getServerLobby() {
+        return getServerType().getServerLobby() == null ? ServerType.HUB : getServerType().getServerLobby();
+    }
+
     public boolean inServer(ServerType server) {
         return getServer() != null && getServer().getType().equals(server);
+    }
+
+    public boolean inArcade(ArcadeType arcade) {
+        return getRoute().inArcade() && getRoute().getArcade().getArcade().equals(arcade);
     }
 
     public void redirectTo(Route route) {
@@ -485,10 +516,38 @@ public class Profile {
                 .build());
     }
 
+    public void redirectTo(Room arena, PlayerState state) {
+        redirectTo(getArcadeRouteFromArena(arena, state));
+    }
+
     public void redirectTo(ArcadeType arcade) {
+        // Lista de companheiros
+        List<UUID> companions = new ArrayList<>();
+
+        if (hasParty()) {
+            Party party = getParty();
+
+            // É o dono da party
+            if (party.isChief(id)) {
+                int maxPlayers = arcade.getSlot().getMaxPlayers() - 1; // Ex: SOLO (Max Players: 2 - 1 = 1)
+
+                List<PartyUser> users = party.getUsersExceptChief();
+
+                // Tem usuários na party
+                if (!users.isEmpty()) {
+                    users = users.subList(0, Math.min(users.size(), maxPlayers));
+
+                    companions.addAll(users.stream()
+                            .map(PartyUser::getId)
+                            .collect(Collectors.toList()));
+                }
+            }
+        }
+
         redirectTo(ArcadeRoute.builder()
                 .arcade(arcade)
                 .slot(arcade.getSlot())
+                .companions(companions)
                 .build());
     }
 
