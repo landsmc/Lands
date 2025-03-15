@@ -158,6 +158,7 @@ public enum ArcadeType {
             .build()),
     PRACTICE_FIREBALL_1V1(ArcadeTypeBuilder.builder()
             .name("Fireball Fight")
+            .iconId("FIREBALL")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
             .flags(singletonList(ArcadeFlag.MENU_CUSTOM))
@@ -169,6 +170,7 @@ public enum ArcadeType {
             .build()),
     PRACTICE_FIREBALL_2V2(ArcadeTypeBuilder.builder()
             .name("Fireball Fight")
+            .iconId("FIREBALL")
             .server(ServerType.PRACTICE)
             .slot(Slot.DUO)
             .flags(singletonList(ArcadeFlag.MENU_CUSTOM))
@@ -180,6 +182,7 @@ public enum ArcadeType {
             .build()),
     PRACTICE_BED_FIGHT_1V1(ArcadeTypeBuilder.builder()
             .name("Bed Fight")
+            .iconId("BED")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
             .lore(asList(
@@ -189,6 +192,7 @@ public enum ArcadeType {
             .build()),
     PRACTICE_BED_FIGHT_2V2(ArcadeTypeBuilder.builder()
             .name("Bed Fight")
+            .iconId("BED")
             .server(ServerType.PRACTICE)
             .slot(Slot.DUO)
             .lore(asList(
@@ -198,6 +202,7 @@ public enum ArcadeType {
             .build()),
     PRACTICE_CHAMBER_1V1(ArcadeTypeBuilder.builder()
             .name("Chamber")
+            .iconId("ARROW")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
             .lore(asList(
@@ -207,6 +212,7 @@ public enum ArcadeType {
             .build()),
     PRACTICE_CHAMBER_2V2(ArcadeTypeBuilder.builder()
             .name("Chamber")
+            .iconId("ARROW")
             .server(ServerType.PRACTICE)
             .slot(Slot.DUO)
             .lore(asList(
@@ -216,6 +222,7 @@ public enum ArcadeType {
             .build()),
     PRACTICE_SKY_WARS_1V1(ArcadeTypeBuilder.builder()
             .name("Sky Wars")
+            .iconId("BOW")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
             .lore(asList(
@@ -225,6 +232,7 @@ public enum ArcadeType {
             .build()),
     PRACTICE_SKY_WARS_2V2(ArcadeTypeBuilder.builder()
             .name("Sky Wars")
+            .iconId("BOW")
             .server(ServerType.PRACTICE)
             .slot(Slot.DUO)
             .lore(asList(
@@ -234,6 +242,7 @@ public enum ArcadeType {
             .build()),
     PRACTICE_SKY_WARS_3V3(ArcadeTypeBuilder.builder()
             .name("Sky Wars")
+            .iconId("BOW")
             .server(ServerType.PRACTICE)
             .slot(Slot.TRIO)
             .lore(asList(
@@ -301,17 +310,26 @@ public enum ArcadeType {
         return getServer().getName().toLowerCase() + "-" + getName().toLowerCase() + "-" + getSlot().name().toLowerCase();
     }
 
-    public String getNameNonSlot() {
-        return name().replaceAll("_[0-9]+V[0-9]+$", "");
-    }
-
     /* Métodos do Builder */
+
     public String getName() {
         return builder.getName();
     }
 
+    public String getNameNonSlot() {
+        return name().replaceAll("_[0-9]+V[0-9]+$", "");
+    }
+
     public String getFullName() {
         return getName() + " " + getSlot().getTag();
+    }
+
+    public String getOnlyName() {
+        String name = this.name();
+
+        String[] parts = name.split("_");
+
+        return parts.length > 1 ? parts[1] : parts[0];
     }
 
     public ServerType getServer() {

@@ -2,7 +2,6 @@ package net.server.lands.engine.proxy.command.list;
 
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
-import net.server.lands.engine.api.punishment.Punishment;
 import net.server.lands.engine.api.punishment.enums.PunishmentCategory;
 import net.server.lands.engine.api.punishment.enums.PunishmentReason;
 import net.server.lands.engine.api.report.Report;
@@ -26,9 +25,7 @@ public class ReportCommand implements CommandInheritor {
         Profile profile = context.getProfile();
 
         // Verificando se não está proibido de denunciar
-        Punishment punishment = profile.getPunishment(PunishmentCategory.MUTE);
-
-        if (punishment != null && punishment.isReason(PunishmentReason.REPORT)) {
+        if (profile.hasPunishment(PunishmentCategory.MUTE, PunishmentReason.REPORT)) {
             profile.send("§cVocê está restringido de denunciar outros jogadores. Saiba mais em: §e" + Constant.SERVER_DISCORD);
             return;
         }

@@ -13,6 +13,7 @@ import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.room.map.Map;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
+import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.arcade.slime.SlimeWorldApi;
 import net.server.lands.engine.api.item.Item;
@@ -31,7 +32,9 @@ import org.bukkit.inventory.PlayerInventory;
 import java.io.File;
 import java.time.Instant;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public abstract class Arcade extends ArcadeHandler {
 
@@ -84,12 +87,58 @@ public abstract class Arcade extends ArcadeHandler {
     }
 
     @Override
+    public Arena matchMaking(UUID sender, ArcadeRoute route) {
+        Stream<Arena> arenas = getArenas()
+                .stream()
+                .filter(arena -> arena instanceof Arena && arena.isAvailable() && arena.getSlot().equals(route.getSlot()))
+                .map(arena -> (Arena) arena);
+
+        // Buscando partida pré-requisitada
+        if (route.hasPreRequired()) {
+            return arenas
+                    .filter(arena -> arena.isArcade(getType()) && arena.id().equalsIgnoreCase(route.getArenaId()) && arena.getMap().getId() == route.getMapId())
+                    .findFirst()
+                    .orElse(null);
+        }
+
+        // Buscando partidas pelo mapa
+        if (route.hasMap()) {
+            arenas = arenas.filter(arena -> arena.getMap().getId() == route.getMapId());
+        }
+
+        return arenas.filter(arena -> {
+            Engine.getLogger().info("[Match Making] Filtrando arena " + arena.getId() + " para " + sender);
+
+            return arena.isAvailable();
+        }).findFirst().orElse(createArena(route));
+    }
+
+    @Override
     public Arena createArena(Map map, Slot slot, RoomType type) {
         int id = (getIdCounter().getAndIncrement() + 1);
 
         Engine.getLogger().info("[" + getName() + "/" + id + "] Gerando arena...");
 
         Arena arena = new Arena(id, this, map, slot);
+
+        buildData(id, arena);
+
+        return arena;
+    }
+
+    public Arena createArena(ArcadeRoute route) {
+        Map map = route.hasMap() ? getMap(route.getMapId()) : getRandomMap();
+
+        if (map == null) {
+            Engine.getLogger().severe("[Match Making] Erro ao gerar uma partida por requisição. Nenhum mapa foi encontrado!");
+            return null;
+        }
+
+        int id = (getIdCounter().getAndIncrement() + 1);
+
+        Arena arena = new Arena(id, this, map, getType().getSlot());
+
+        Engine.getLogger().info("[Match Making - " + getName() + "/" + id + "] Gerando arena por requisição...");
 
         buildData(id, arena);
 

@@ -6,7 +6,9 @@ import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
+import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.user.UserModel;
 import net.server.lands.engine.profile.member.type.practice.PracticeMember;
@@ -21,10 +23,18 @@ public class User extends UserModel {
     private Arena arena;
     private TeamPreset team;
 
-    public User(PracticeMember member, PlayerState state) {
+    private ArcadeRoute route;
+
+    // Statistic
+    private int kills = 0, assists = 0;
+
+    public User(PracticeMember member, Arena arena, PlayerState state, ArcadeRoute route) {
         super(member.getId(), state);
 
         this.member = member;
+        this.arena = arena;
+
+        this.route = route;
     }
 
     @Override
@@ -39,6 +49,33 @@ public class User extends UserModel {
     }
 
     public Arcade getArcade() {
-        return (Arcade) arena.getArcade();
+        return arena.getArcade();
+    }
+
+    public boolean isProtected() {
+        if (!isPlayer()) return true;
+
+        return !arena.isState(RoomState.PLAYING);
+    }
+
+    @Override
+    public void setState(PlayerState state) {
+        super.setState(state);
+
+        Player player = getProfile().player();
+
+        switch (state) {
+            case PLAYING: {
+                break;
+            }
+
+            case DEAD: {
+                break;
+            }
+
+            case RESPAWNING: {
+                break;
+            }
+        }
     }
 }

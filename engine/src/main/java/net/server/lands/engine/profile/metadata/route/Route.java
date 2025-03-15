@@ -23,7 +23,7 @@ public class Route {
     @Builder.Default
     private final long updatedAt = System.currentTimeMillis();
 
-    public boolean inArcade() {
+    public boolean hasArcade() {
         return arcade != null && arcade.isValid();
     }
 }

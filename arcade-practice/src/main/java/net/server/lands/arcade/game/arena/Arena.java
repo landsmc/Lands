@@ -11,6 +11,7 @@ import net.server.lands.engine.api.arcade.objects.room.map.Map;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
+import net.server.lands.engine.bukkit.event.list.arcade.ArcadeArenaEnterEvent;
 import net.server.lands.engine.bukkit.user.UserModel;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.util.list.DateUtil;
@@ -53,6 +54,8 @@ public class Arena extends Room {
         profile.setArcadeRoute(this, user.getState());
 
         profile.title("");
+
+        new ArcadeArenaEnterEvent(this, player, user.getRoute()).call();
     }
 
     @Override

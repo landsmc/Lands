@@ -1,39 +1,18 @@
-package net.server.lands.engine.proxy.command.list.multi;
+package net.server.lands.engine.proxy.command.list;
 
-import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
 import net.server.lands.engine.command.annotation.Completer;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
-import net.server.lands.engine.server.Server;
 import net.server.lands.engine.server.enums.ServerStyle;
 import net.server.lands.engine.server.enums.ServerType;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class NetworkCommands implements CommandInheritor {
-
-    @Command(name = "lobby", aliases = {"l", "hub"})
-    public void lobby(ProxyCommandContext context) {
-        Profile profile = context.getProfile();
-
-        if (profile.inServer(ServerType.HUB)) {
-            profile.send("§cVocê já está conectado no Lobby Principal!");
-            return;
-        }
-
-        Server hub = Engine.getServerData().of(profile.getServerLobby());
-
-        if (hub == null || hub.getServerInfo() == null || hub.isDead()) {
-            profile.send("§cNão foi possível encontrar um lobby para você se conectar.");
-            return;
-        }
-
-        profile.redirectTo(hub.getType());
-    }
+public class PlayCommand implements CommandInheritor {
 
     @Command(name = "play", aliases = {"jogar"})
     public void play(ProxyCommandContext context) {
@@ -91,20 +70,18 @@ public class NetworkCommands implements CommandInheritor {
 
     @Completer(name = "play", subCommands = {"jogar"})
     public List<String> playCompleter(ProxyCommandContext context) {
-        List<String> list = new ArrayList<>();
-
         List<String> names = getModesNamesToPlay();
+
+        List<String> list = new ArrayList<>();
 
         String[] args = context.getArgs();
 
         if (args.length > 0 && !args[0].isEmpty()) {
-            String search = args[0].toLowerCase();
+            String name = args[0].toLowerCase();
 
-            for (String name : names) {
-                if (name.toLowerCase().startsWith(search))
-                    list.add(name);
-            }
-
+            names.stream()
+                    .filter(search -> name.toLowerCase().startsWith(search))
+                    .forEach(list::add);
         } else
             list.addAll(names);
 
@@ -119,24 +96,18 @@ public class NetworkCommands implements CommandInheritor {
 
             names.add(server.getName().toLowerCase());
 
-            if (server.isStyle(ServerStyle.ARCADE_GAMES)) {
-                ServerType real = server.getRealServer();
+            ServerType real = server.getRealServer();
 
+            if (server.isStyle(ServerStyle.ARCADE_GAMES) || (real != null && real.isStyle(ServerStyle.ARCADE_GAMES))) {
                 List<ArcadeType> arcades = ArcadeType.fromServer(real != null ? real : server);
 
-                System.out.println("Arcades de " + (real != null ? real.name() : server.name()));
-                System.out.println(arcades);
-
                 for (ArcadeType arcade : arcades)
-                    names.add(arcade.getName().toLowerCase());
-
+                    names.add(arcade.name().toLowerCase());
             }
         }
 
         if (!names.isEmpty() && names.size() > 20)
             names = names.subList(0, 20);
-
-        System.out.println("Nomes: " + names);
 
         return names;
     }

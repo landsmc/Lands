@@ -16,6 +16,7 @@ import net.server.lands.engine.api.arcade.objects.room.map.rollback.pattern.Patt
 import net.server.lands.engine.api.arcade.objects.room.team.Team;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPresetType;
+import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.util.list.StringUtil;
 import net.server.lands.engine.util.list.TimeUtil;
 import org.bukkit.Bukkit;
@@ -52,6 +53,7 @@ public abstract class Room {
     private final List<Player> players = new CopyOnWriteArrayList<>();
     private final Set<RollbackBlock> rollbackBlocks = new CopyOnWriteArraySet<>();
 
+    private Team winner;
     private int time, minPlayers, maxPlayers;
 
     public Room(int id, ArcadeHandler arcade, Map map, Slot slot) {
@@ -251,7 +253,15 @@ public abstract class Room {
         return getRollback(block) != null;
     }
 
-    /* Type */
+    // Booleans methods
+    public boolean isAvailable() {
+        return !isFull() && isPreGame();
+    }
+
+    public boolean isArcade(ArcadeType arcade) {
+        return this.arcade.getType().equals(arcade);
+    }
+
     public boolean isType(RoomType type) {
         return this.type == type;
     }
@@ -262,5 +272,30 @@ public abstract class Room {
 
     public boolean isPreGame() {
         return isState(RoomState.WAITING) || isState(RoomState.STARTING);
+    }
+
+    public boolean hasWinner() {
+        return winner != null;
+    }
+
+    public int getTotalPlayers() {
+        return players.size();
+    }
+
+    public boolean isFullTeams() {
+        return teams.stream().allMatch(Team::isFull);
+    }
+
+    public boolean isValidTeamDistribution() {
+        if (teams.isEmpty()) return true;
+
+        int full = (int) teams.stream().filter(Team::isFull).count(),
+                notFull = (int) teams.stream().filter(team -> !team.isFull() && !team.getMembers().isEmpty()).count();
+
+        return full != 1 || notFull < 1;
+    }
+
+    public boolean canBeCount() {
+        return false;
     }
 }

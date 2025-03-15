@@ -1,5 +1,6 @@
 package net.server.lands.engine.api.mojang;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import lombok.Getter;
 import net.server.lands.engine.Constant;
@@ -74,16 +75,23 @@ public class MojangApi {
                     .userAgent(Constant.REQUEST_USER_AGENT)
                     .acceptJson();
 
-            JsonObject data = Engine.getParser().parse(request.reader()).getAsJsonObject();
+            JsonElement element = Engine.getParser().parse(request.reader());
 
-            if (data == null) {
+            if (element == null || element.isJsonNull() || !element.isJsonObject()) {
                 Engine.getLogger().log(Level.SEVERE, "[Mojang] Requisição para " + name + " | Status: " + request.code());
                 return MojangStatus.UNKNOWN;
             }
 
+            JsonObject data = element.getAsJsonObject();
+
+            if (!data.has("id") || data.get("id").isJsonNull()) {
+                Engine.getLogger().log(Level.WARNING, "[Mojang] Nome de usuário inválido ou não encontrado: " + name);
+                return MojangStatus.FAILED;
+            }
+
             String id = data.get("id").getAsString();
 
-            if (id == null || id.isEmpty()) return MojangStatus.FAILED;
+            if (id.isEmpty()) return MojangStatus.FAILED;
 
             return MojangStatus.OK;
         } catch (Exception e) {

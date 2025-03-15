@@ -70,6 +70,13 @@ public abstract class ArcadeHandler implements Listener {
         return arenas.stream().filter(room -> room.getWorld().equals(world) && room.getArcade().getType().equals(type)).findFirst().orElse(null);
     }
 
+    public Room getArena(ArcadeRoute route) {
+        return arenas.stream()
+                .filter(arena -> arena.id().equalsIgnoreCase(route.getArenaId()) && arena.getSlot() == route.getSlot() && arena.getMap().getId() == route.getMapId())
+                .findFirst()
+                .orElse(null);
+    }
+
     // Map
     public boolean loadMaps(File mapsFile) {
         File mapDirectory = new File(mapsFile, getName().toLowerCase());

@@ -50,6 +50,14 @@ public class PracticeArchitect extends Architect {
     }
 
     @Override
+    public void quit(Player player) {
+        super.quit(player);
+
+        Engine.getPracticeData().startExpiration(player.getUniqueId());
+        Engine.getMemberController().remove(player.getUniqueId(), PracticeMember.class);
+    }
+
+    @Override
     public void handleSidebar(User user) {
         Profile profile = user.getProfile();
 

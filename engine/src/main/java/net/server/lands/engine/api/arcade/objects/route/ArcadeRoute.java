@@ -42,4 +42,8 @@ public class ArcadeRoute {
     public boolean isState(PlayerState state) {
         return this.state == state;
     }
+
+    public boolean hasPreRequired() {
+        return isValid() && hasMap();
+    }
 }

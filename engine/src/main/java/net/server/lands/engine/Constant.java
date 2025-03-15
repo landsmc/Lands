@@ -110,4 +110,8 @@ public class Constant {
     public static final String WITHOUT_COMMAND_PERMISSION_MESSAGE = "§cVocê não possui permissão para executar este comando.";
     public static final String ONLY_PLAYERS_EXECUTE_MESSAGE = "§cApenas jogadores podem executar este comando.";
     public static final String SERVER_NOT_FOUND_MESSAGE = "§cNenhum servidor de %s encontrado.";
+
+    public static final String ROUTE_INVALID_MESSAGE = "§cNenhuma rota foi encontrada.";
+    public static final String ARCADE_INVALID_MESSAGE = "§cO jogo solicitado não foi encontrado.";
+    public static final String ROOM_INVALID_MESSAGE = "§cNão há arenas disponíveis.";
 }

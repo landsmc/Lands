@@ -7,6 +7,7 @@ import net.server.lands.engine.api.arcade.objects.room.map.location.SignedLocati
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.menu.profile.ProfileMenu;
+import net.server.lands.engine.profile.member.type.hub.HubMember;
 import net.server.lands.hub.Hub;
 import net.server.lands.hub.menu.collectible.CollectibleMenu;
 import net.server.lands.hub.menu.navigation.arcade.ArcadeMenu;
@@ -132,6 +133,9 @@ public abstract class Architect implements Listener {
     }
 
     public void quit(Player player) {
+        Engine.getHubData().startExpiration(player.getUniqueId());
+
+        Engine.getMemberController().remove(player.getUniqueId(), HubMember.class);
     }
 
     public abstract void handleSidebar(User user);

@@ -24,6 +24,7 @@ import net.md_5.bungee.api.connection.PendingConnection;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.geography.builder.GeographyBuilder;
+import net.server.lands.engine.api.punishment.enums.PunishmentReason;
 import net.server.lands.engine.api.skin.Skin;
 import net.server.lands.engine.api.skin.enums.SkinCategory;
 import net.server.lands.engine.api.skin.texture.SkinTexture;
@@ -364,6 +365,12 @@ public class Profile {
         return getPunishment(category) != null;
     }
 
+    public boolean hasPunishment(PunishmentCategory category, PunishmentReason reason) {
+        Punishment punishment = getPunishment(category);
+
+        return punishment != null && punishment.isReason(reason);
+    }
+
     // Topic: Tag
     public TagData getTagData() {
         return metadata.getTagData();
@@ -489,7 +496,7 @@ public class Profile {
     }
 
     public boolean inArcade(ArcadeType arcade) {
-        return getRoute().inArcade() && getRoute().getArcade().getArcade().equals(arcade);
+        return getRoute().hasArcade() && getRoute().getArcade().getArcade().equals(arcade);
     }
 
     public void redirectTo(Route route) {
