@@ -5,6 +5,9 @@ import lombok.Getter;
 import lombok.Setter;
 import net.md_5.bungee.api.ChatColor;
 import net.server.lands.engine.api.arcade.objects.room.Room;
+import net.server.lands.engine.profile.metadata.tag.Tag;
+import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
+import net.server.lands.engine.profile.metadata.tag.cache.TagCacheLoader;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -65,5 +68,9 @@ public abstract class Team {
 
     public String getCodeId() {
         return name.toLowerCase() + ":" + id.toLowerCase();
+    }
+
+    public TagBuilder getTag() {
+        return TagCacheLoader.from(color.name());
     }
 }

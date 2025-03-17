@@ -32,7 +32,7 @@ public class ArcadeRoute {
     private final int mapId = -1;
 
     public boolean isValid() {
-        return arcade != ArcadeType.NONE && slot != Slot.NONE && !arenaId.isEmpty();
+        return arcade != ArcadeType.NONE && slot != Slot.NONE;
     }
 
     public boolean hasMap() {

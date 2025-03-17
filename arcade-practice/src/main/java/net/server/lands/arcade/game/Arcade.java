@@ -1,12 +1,17 @@
 package net.server.lands.arcade.game;
 
 import com.grinderwolf.swm.plugin.SWMPlugin;
+import lombok.Getter;
+import lombok.Setter;
 import net.server.lands.arcade.Practice;
 import net.server.lands.arcade.game.arena.Arena;
+import net.server.lands.arcade.game.objects.ArcadeStyle;
+import net.server.lands.arcade.game.objects.DeathStyle;
 import net.server.lands.arcade.user.User;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
+import net.server.lands.engine.api.arcade.objects.room.Room;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
@@ -17,33 +22,46 @@ import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.arcade.slime.SlimeWorldApi;
 import net.server.lands.engine.api.item.Item;
+import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
 import net.server.lands.engine.bukkit.menu.arcade.type.practice.PracticeMenu;
+import net.server.lands.engine.event.IgnoreEvent;
 import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
 import net.server.lands.engine.profile.member.type.practice.PracticeMember;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.DateUtil;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.PlayerInventory;
 
 import java.io.File;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+@Getter
+@Setter
+@IgnoreEvent
 public abstract class Arcade extends ArcadeHandler {
 
     private final File mapDirectory;
+
+    private ArcadeStyle style;
+
+    private final List<Material> blocksAllowedToBreak;
 
     public Arcade(ArcadeType type, String mapSource, Integer minRooms, Integer maxRooms) {
         super(type, mapSource, minRooms, maxRooms);
 
         this.mapDirectory = new File(Practice.getInstance().getDataFolder().getAbsolutePath(), "/maps");
+
+        this.blocksAllowedToBreak = new ArrayList<>();
     }
 
     @Override
@@ -90,7 +108,7 @@ public abstract class Arcade extends ArcadeHandler {
     public Arena matchMaking(UUID sender, ArcadeRoute route) {
         Stream<Arena> arenas = getArenas()
                 .stream()
-                .filter(arena -> arena instanceof Arena && arena.isAvailable() && arena.getSlot().equals(route.getSlot()))
+                .filter(arena -> arena instanceof Arena && arena.getSlot().equals(route.getSlot()))
                 .map(arena -> (Arena) arena);
 
         // Buscando partida pré-requisitada
@@ -100,6 +118,8 @@ public abstract class Arcade extends ArcadeHandler {
                     .findFirst()
                     .orElse(null);
         }
+
+        arenas = arenas.filter(Room::isAvailable);
 
         // Buscando partidas pelo mapa
         if (route.hasMap()) {
@@ -201,6 +221,16 @@ public abstract class Arcade extends ArcadeHandler {
     }
 
     // Métodos utilitários
+    public boolean isStyle(ArcadeStyle style) {
+        return this.style == style;
+    }
+
+    public boolean isAllowedToReceive(Player player) {
+        User user = (User) User.of(player.getUniqueId());
+
+        return user != null && user.isPlayer() && user.getArcade().getType() == getType();
+    }
+
     public void handleEnter(Player player) {
         User user = (User) User.of(player.getUniqueId());
 
@@ -210,7 +240,7 @@ public abstract class Arcade extends ArcadeHandler {
         }
 
         handleSidebar(user);
-        handleHotbar(player);
+        handleHotbar(player, user.getArena());
     }
 
     public void handleSidebar(User user) {
@@ -249,7 +279,7 @@ public abstract class Arcade extends ArcadeHandler {
                 sidebar.addRow("state", user.isVanish() ? "§cMODO VANISH" : "§eMODO ESPECTADOR");
 
             sidebar.blankRow();
-            sidebar.addRow("players", "Players: §a" + arena.getMatchUsers().size() + "/" + arena.getMaxPlayers());
+            sidebar.addRow("players", "Players: §a" + arena.getUsers().size() + "/" + arena.getMaxPlayers());
         }
 
         sidebar.blankRow();
@@ -262,7 +292,7 @@ public abstract class Arcade extends ArcadeHandler {
     public void handleEntities(Arena arena) {
     }
 
-    public void handleHotbar(Player player) {
+    public void handleHotbar(Player player, Arena arena) {
     }
 
     public void handleDefaultHotbar(Player player) {
@@ -295,13 +325,111 @@ public abstract class Arcade extends ArcadeHandler {
     }
 
     public void handleTeamStyle(Arena arena, Sidebar sidebar) {
-        List<TeamPreset> teamList = arena.getTeamsList();
-
-        sidebar.blankRow();
     }
 
     public void updateTeamStyle(Arena arena, Sidebar sidebar) {
-        List<TeamPreset> teamList = arena.getTeamsList();
+    }
 
+    public void updateTeamStyleAll(Arena arena) {
+        arena.getUsers().forEach(user -> updateTeamStyle(arena, user.getSidebar()));
+    }
+
+    public void handleStatistics(TeamPreset winner, List<TeamPreset> losers) {
+        // Recolher os membros do time 'vencedor'
+        for (UUID id : winner.getMembers()) {
+            if (!User.has(id)) continue;
+
+            User user = (User) User.of(id);
+
+            PracticeMember member = user.getMember();
+
+            int xp = Engine.getRandom().ints(4, 8).findFirst().orElse(4);
+
+            ArcadeStats stats = member.getStats(getType());
+
+            stats.addInt(ArcadeNormalStat.WINS, 1);
+            member.updateStats(stats);
+
+            member.addLevelXp(getType(), xp);
+
+            user.setXpGain(user.getXpGain() + xp);
+            user.getProfile().send("§b+" + Util.formatNumber(xp) + " XP");
+        }
+
+        // Recolher os membros perdedores
+        for (TeamPreset loser : losers) {
+            if (loser.isDead()) continue;
+
+            for (UUID id : loser.getMembers()) {
+                if (!User.has(id)) continue;
+
+                User user = (User) User.of(id);
+
+                PracticeMember member = user.getMember();
+
+                int xp = Engine.getRandom().ints(3, 6).findFirst().orElse(3);
+
+                ArcadeStats stats = member.getStats(getType());
+
+                stats.addInt(ArcadeNormalStat.DEFEATS, 1);
+                member.updateStats(stats);
+
+                member.removeLevelXp(getType(), xp);
+            }
+        }
+    }
+
+    public void handleDied(User user, User damager, DeathStyle death) {
+        Player player = user.getPlayer();
+
+        Arena arena = user.getArena();
+
+        TeamPreset team = user.getTeam();
+
+        user.setCombat(null);
+
+        if (damager != null) {
+            damager.setCombat(null);
+
+            damager.setKills(damager.getKills() + 1);
+        }
+
+        sendDiedMessage(arena, damager, user, death);
+
+        if (isStyle(ArcadeStyle.POINT)) {
+            handlePoint(arena, damager, death);
+        } else {
+
+            // Jogo padrão
+
+            // Definindo vencedor
+            arena.getTeamsList().stream().filter(winner -> !winner.equals(team)).findFirst().ifPresent(arena::setWinner);
+
+            arena.setState(RoomState.ENDING);
+            user.setState(PlayerState.DEAD);
+        }
+
+        BukkitEngine.getManager().getCooldown().resetCooldown(player);
+
+        if (player.getHealth() < player.getMaxHealth())
+            player.setHealth(player.getMaxHealth());
+    }
+
+    public void handlePoint(Arena arena, User user, DeathStyle death) {
+    }
+
+    public void sendDiedMessage(Arena arena, User damager, User user, DeathStyle death) {
+        if (death.equals(DeathStyle.NONE)) return;
+
+        boolean hasDamager = damager != null;
+
+        if (hasDamager)
+            damager.getPlayer().playSound(Sound.SUCCESSFUL_HIT);
+
+        String message = hasDamager
+                ? death.getRandomDiedByMessage() + " " + damager.getColoredName() :
+                death.getRandomUniqueMessage();
+
+        arena.send(user.getColoredName() + " §e" + message + "§e.");
     }
 }

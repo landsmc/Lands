@@ -5,6 +5,7 @@ import net.server.lands.engine.backend.database.type.redis.message.list.profile.
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
+import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageEvent;
 import net.server.lands.engine.bukkit.event.list.profile.objects.ProfileGroupChangeEvent;
 import net.server.lands.engine.bukkit.event.list.update.type.UpdateType;
 import net.server.lands.engine.bukkit.event.list.update.type.list.AsyncUpdateEvent;
@@ -14,11 +15,13 @@ import net.server.lands.hub.Hub;
 import net.server.lands.hub.architect.Architect;
 import net.server.lands.hub.user.User;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
@@ -61,13 +64,23 @@ public class ServerListener implements Listener {
     public void onSlimeJump(PlayerMoveEvent event) {
         Player player = event.getPlayer();
 
-        Material down = player.getLocation().subtract(0.0, 1.0, 0.0).getBlock().getType();
+        Location location = player.getLocation();
+
+        Material down = location.subtract(0.0, 1.0, 0.0).getBlock().getType();
 
         if (down.isType(Material.SLIME_BLOCK)) {
-            player.setVelocity(architect.getSlimeJump(player.getLocation().getDirection()));
+            player.setVelocity(architect.getSlimeJump(location.getDirection()));
 
             player.playSound(Sound.FIREWORK_LAUNCH, 2, 1);
         }
+    }
+
+    @EventHandler
+    public void onPlayerVoid(PlayerDamageEvent event) {
+        Player player = event.getPlayer();
+
+        if (event.isCause(EntityDamageEvent.DamageCause.VOID))
+            player.teleport(architect.getSpawn());
     }
 
     @EventHandler

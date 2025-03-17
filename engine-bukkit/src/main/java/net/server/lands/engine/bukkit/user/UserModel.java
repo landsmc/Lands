@@ -10,6 +10,7 @@ import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.Member;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import net.server.lands.engine.server.enums.ServerType;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.util.*;
@@ -58,6 +59,10 @@ public abstract class UserModel {
         return list.stream().filter(filter).collect(Collectors.toList());
     }
 
+    public Player getPlayer() {
+        return Bukkit.getPlayer(getProfile().getId());
+    }
+
     public <T extends Member> T getMember(Class<T> generic) {
         return Engine.getMemberController().of(profile.getId(), generic);
     }
@@ -71,7 +76,10 @@ public abstract class UserModel {
     }
 
     public void setCombat(Player target) {
-        if (target == null) return;
+        if (target == null) {
+            combat = new Combat();
+            return;
+        }
 
         if (combat.isValid() && combat.getTarget().getUniqueId().equals(target.getUniqueId())) return;
 

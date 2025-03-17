@@ -12,6 +12,7 @@ import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.user.UserModel;
 import net.server.lands.engine.profile.member.type.practice.PracticeMember;
+import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 
 @Getter
@@ -26,7 +27,7 @@ public class User extends UserModel {
     private ArcadeRoute route;
 
     // Statistic
-    private int kills = 0, assists = 0;
+    private int kills = 0, assists = 0, xpGain = 0, respawn = 0;
 
     public User(PracticeMember member, Arena arena, PlayerState state, ArcadeRoute route) {
         super(member.getId(), state);
@@ -56,6 +57,14 @@ public class User extends UserModel {
         if (!isPlayer()) return true;
 
         return !arena.isState(RoomState.PLAYING);
+    }
+
+    public boolean hasTeam() {
+        return team != null;
+    }
+
+    public String getColoredName() {
+        return (team != null ? team.getColor().toString() : ChatColor.AQUA.toString()) + getProfile().getNickname();
     }
 
     @Override

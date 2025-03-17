@@ -16,7 +16,9 @@ public class RoomSelectorMenu extends Menu {
     public void build() {
         clear();
 
-        add(2, 1, Item.of(Material.STAINED_GLASS_PANE, 14, "§aLobby #1", "§cVocê está aqui.")
+        add(2, 2, Item.of(Material.STAINED_GLASS_PANE, 14, "§eLobby #1",
+                        "",
+                "§cVocê está aqui.")
                 .click(event -> sound(MenuSound.ERROR)));
 
         show();

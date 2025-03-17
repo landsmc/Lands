@@ -82,10 +82,6 @@ public abstract class Architect implements Listener {
 
     }
 
-    public World getWorld() {
-        return Bukkit.getWorlds().get(0);
-    }
-
     public void join(Player player) {
         User user = (User) User.of(player.getUniqueId());
 
@@ -149,6 +145,14 @@ public abstract class Architect implements Listener {
 
     public Vector getSlimeJump(Vector direction) {
         return new Vector(0, 0, 0);
+    }
+
+    public World getWorld() {
+        return Bukkit.getWorlds().get(0);
+    }
+
+    public Location getSpawn() {
+        return getLocation("spawn");
     }
 
     public Location getLocation(String name) {

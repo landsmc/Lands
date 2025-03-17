@@ -97,6 +97,16 @@ public class TagBuilder {
                 .build();
     }
 
+    public static TagBuilder color(String name, String prefix, ChatColor color) {
+        return TagBuilder.builder()
+                .name(name)
+                .prefix(prefix)
+                .color(color.name())
+                .order("X")
+                .category(TagCategory.COLORED)
+                .build();
+    }
+
     public ChatColor getColor() {
         return ChatColor.valueOf(this.color);
     }

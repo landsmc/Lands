@@ -115,6 +115,24 @@ public abstract class Member {
         return 50 + (30 * level) + (2 * level * level);
     }
 
+    public void addLevelXp(ArcadeType arcade, int xp) {
+        ArcadeLevel level = getLevel(arcade);
+
+        level.addXp(xp);
+
+        getArcadeLevels().put(arcade.getNameNonSlot(), level);
+        updateInfo(info);
+    }
+
+    public void removeLevelXp(ArcadeType arcade, int xp) {
+        ArcadeLevel level = getLevel(arcade);
+
+        level.removeXp(xp);
+
+        getArcadeLevels().put(arcade.getNameNonSlot(), level);
+        updateInfo(info);
+    }
+
     public int getLevelAsInt(ArcadeType arcade) {
         return getLevel(arcade).getLevel();
     }
@@ -171,7 +189,16 @@ public abstract class Member {
     }
 
     public ArcadeStats getStats(ArcadeType arcade) {
-        return getArcadeStats().get(arcade);
+        ArcadeStats stats = getArcadeStats().get(arcade);
+
+        if (stats == null) {
+            stats = new NormalStats(arcade);
+
+            getArcadeStats().put(arcade, stats);
+            updateInfo(info);
+        }
+
+        return stats;
     }
 
     public ArcadeStats getStatsWithMerge(ArcadeType arcade) {

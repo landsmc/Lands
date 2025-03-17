@@ -14,6 +14,7 @@ import net.server.lands.engine.api.arcade.objects.room.map.area.Cuboid;
 import net.server.lands.engine.api.arcade.objects.room.map.location.SignedLocation;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
+import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.event.IgnoreEvent;
 import org.bukkit.World;
 import org.bukkit.event.Listener;
@@ -47,6 +48,10 @@ public abstract class ArcadeHandler implements Listener {
 
     public String getName() {
         return type.getName();
+    }
+
+    public boolean hasFlag(ArcadeFlag flag) {
+        return getType().hasFlag(flag);
     }
 
     // Arena

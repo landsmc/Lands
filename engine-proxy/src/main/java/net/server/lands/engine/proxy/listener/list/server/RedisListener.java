@@ -9,6 +9,7 @@ import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.ProfileUpdateFieldMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.message.ProfileSendGlobalMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.route.ProfileRouteSendMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.server.ServerCommandMessage;
 import net.server.lands.engine.profile.Profile;
@@ -124,7 +125,7 @@ public class RedisListener implements Listener {
             }
 
             case Constant.REDIS_CHANNEL_PROFILE_COMMAND_PROCESS: {
-                // Chamando quando um jogador tenta executar um comando
+                // Chamado quando um jogador tenta executar um comando
 
                 ProfileCommandProcessMessage message = event.getRedisMessage(ProfileCommandProcessMessage.class);
 
@@ -137,6 +138,21 @@ public class RedisListener implements Listener {
                 String command = message.getCommand().replace("/", "");
 
                 ProxyServer.getInstance().getPluginManager().dispatchCommand(player, command);
+                break;
+            }
+
+            case Constant.REDIS_CHANNEL_PROFILE_SEND_GLOBAL_MESSAGE: {
+                // Chamado quando é para enviar uma mensagem para o jogador
+
+                ProfileSendGlobalMessage message = event.getRedisMessage(ProfileSendGlobalMessage.class);
+
+                if (message == null) return;
+
+                ProxiedPlayer player = ProxyServer.getInstance().getPlayer(message.getId());
+
+                if (player != null)
+                    player.sendMessage(TextComponent.fromLegacyText(message.getMessage()));
+
                 break;
             }
         }

@@ -93,7 +93,7 @@ public abstract class Room {
         String[] mapSplit = map.getName().split(" ");
         String mapName = mapSplit.length > 1 ? mapSplit[0] + "-" + mapSplit[1] : map.getName();
 
-        return Bukkit.getWorld(arcade.getName().toLowerCase() + "-" + mapName.toLowerCase() + "-" + id);
+        return Bukkit.getWorld(arcade.getType().getName().toLowerCase() + "-" + mapName.toLowerCase() + "-" + id);
     }
 
     // Exclusive methods
@@ -145,6 +145,10 @@ public abstract class Room {
 
     public boolean isFull() {
         return players.size() >= maxPlayers;
+    }
+
+    public boolean isSlot(Slot slot) {
+        return this.slot == slot;
     }
 
     public String getTimeFormat() {
@@ -234,6 +238,10 @@ public abstract class Room {
         return teamList.stream()
                 .filter(team -> colorSet.contains(team.getColor()))
                 .collect(Collectors.toList());
+    }
+
+    public List<Team> getLosers() {
+        return teams.stream().filter(team -> hasWinner() && !team.equals(winner)).collect(Collectors.toList());
     }
 
     /* Rollback */

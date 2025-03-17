@@ -8,7 +8,17 @@ import lombok.Getter;
 public enum ArcadeFlag {
 
     MENU_CUSTOM("Inventário customizado"),
-    NON_NORMAL_STATS("Estatísticas não normais");
+    NON_NORMAL_STATS("Estatísticas não normais"),
+    WITHOUT_MOVING_STARTING("Sem se mover iniciando"),
+    NOT_WITHDRAW("Não retirar vida"),
+    DAMAGE("Dano"),
+    FALL_DAMAGE("Dano de queda"),
+    LEVEL_BAR_XP("Barra de XP"),
+    DROP_ALL("Dropar todos itens"),
+    CAN_MOVE_ARMOR("Não pode mover armadura"),
+    BUILD("Construções"),
+    NON_TELEPORT_STARTING("Não teleportar quando inicia"),
+    CABIN("Cabines");
 
     private final String name;
 }

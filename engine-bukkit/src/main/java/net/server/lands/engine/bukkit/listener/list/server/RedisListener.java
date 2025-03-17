@@ -2,8 +2,12 @@ package net.server.lands.engine.bukkit.listener.list.server;
 
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.arcade.ArcadeHandler;
+import net.server.lands.engine.api.arcade.objects.room.Room;
+import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.api.skin.Skin;
 import net.server.lands.engine.api.skin.library.collection.cache.SkinCollectionCacheLoader;
+import net.server.lands.engine.backend.database.type.redis.message.list.arcade.ArcadeRouteSearchMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.ProfileUpdateFieldMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanInfoMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanModifyMessage;
@@ -12,6 +16,7 @@ import net.server.lands.engine.backend.database.type.redis.message.list.profile.
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.nick.ProfileNickChangeMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.tag.ProfileTagChangeMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.server.ServerCommandMessage;
+import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.option.ServerOptions;
 import net.server.lands.engine.bukkit.api.protocol.ProtocolHandler;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
@@ -19,6 +24,7 @@ import net.server.lands.engine.bukkit.event.list.profile.objects.*;
 import net.server.lands.engine.bukkit.event.list.redis.RedisMessageEvent;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.tag.Tag;
+import net.server.lands.engine.server.Server;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -36,6 +42,55 @@ public class RedisListener implements Listener {
         String channel = event.getChannel();
 
         switch (channel.toLowerCase()) {
+            case Constant.REDIS_CHANNEL_ARCADE_ROUTE_SEARCH: {
+                // Chamado quando o jogador busca uma partida 'arcade'
+
+                ArcadeRouteSearchMessage message = event.getRedisMessage(ArcadeRouteSearchMessage.class);
+
+                if (message == null) return;
+
+                Profile profile = Engine.getProfileData().of(message.getSender());
+
+                if (profile == null) return;
+
+                ArcadeRoute route = message.getRoute();
+
+                if (!route.isValid()) {
+                    Engine.getLogger().warning("[Arcade Route] Erro ao localizar a rota. Rota inválida!");
+                    return;
+                }
+
+                Server server = Engine.getServerData().getServerList(s -> s.getType() == route.getArcade().getServer()).stream().findFirst().orElse(null);
+
+                if (server == null) {
+                    profile.sendGlobal(String.format(Constant.SERVER_NOT_FOUND_MESSAGE, route.getArcade().getServer().getName()));
+                    return;
+                }
+
+                if (!Engine.getServerType().equals(server.getType())) return;
+
+                ArcadeHandler arcade = BukkitEngine.getManager().getArcade().read(route.getArcade());
+
+                if (arcade == null) {
+                    profile.sendGlobal(Constant.ARCADE_INVALID_MESSAGE);
+                    return;
+                }
+
+                Room arena = arcade.matchMaking(profile.getId(), route);
+
+                profile.sendGlobal("§aBuscando...");
+
+                if (arena == null) {
+                    profile.sendGlobal(Constant.ROOM_INVALID_MESSAGE);
+                    return;
+                }
+
+                profile.sendGlobal("§aEnviando para " + arena.id() + "...");
+
+                profile.redirectTo(arena, route.getState());
+
+                break;
+            }
             case Constant.REDIS_CHANNEL_PROFILE_FIELD_UPDATE: {
                 // Chamado quando o jogador atualiza um campo da sua conta
 

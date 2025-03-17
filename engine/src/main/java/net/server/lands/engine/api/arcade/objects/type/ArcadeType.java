@@ -55,6 +55,7 @@ public enum ArcadeType {
                     "§7Atinja a marca de 100 hits",
                     "§7e vença a partida!"
             ))
+            .flags(asList(ArcadeFlag.NOT_WITHDRAW, ArcadeFlag.DAMAGE))
             .build()),
     PRACTICE_THE_BRIDGE_1V1(ArcadeTypeBuilder.builder()
             .name("The Bridge")
@@ -272,6 +273,7 @@ public enum ArcadeType {
                 .stream()
                 .filter(condition)
                 .distinct()
+                .sorted(Comparator.comparing(ArcadeType::getName))
                 .collect(Collectors.toList());
     }
 
@@ -298,6 +300,8 @@ public enum ArcadeType {
 
             return new ArrayList<>(uniqueArcades.values());
         }
+
+        arcades.sort(Comparator.comparing(ArcadeType::getName));
 
         return arcades;
     }

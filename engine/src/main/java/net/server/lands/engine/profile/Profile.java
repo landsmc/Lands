@@ -28,8 +28,10 @@ import net.server.lands.engine.api.punishment.enums.PunishmentReason;
 import net.server.lands.engine.api.skin.Skin;
 import net.server.lands.engine.api.skin.enums.SkinCategory;
 import net.server.lands.engine.api.skin.texture.SkinTexture;
+import net.server.lands.engine.backend.database.type.redis.message.list.arcade.ArcadeRouteSearchMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanModifyMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.group.ProfileGroupChangeMessage;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.message.ProfileSendGlobalMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.route.ProfileRouteSendMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.tag.ProfileTagChangeMessage;
 import net.server.lands.engine.profile.metadata.ProfileMetadata;
@@ -55,6 +57,7 @@ import net.server.lands.engine.server.Server;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.TimeUtil;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.github.paperspigot.Title;
 
@@ -166,12 +169,24 @@ public class Profile {
         Engine.getService().send(id, message);
     }
 
+    public void sendGlobal(String message) {
+        new ProfileSendGlobalMessage(id, message).submit();
+    }
+
     public void title(String title, String subTitle) {
         player().sendTitle(new Title(Util.color(title), Util.color(subTitle), 0, 20, 60));
     }
 
     public void title(String title) {
         title(title, "");
+    }
+
+    public void sound(Sound sound) {
+        player().playSound(sound);
+    }
+
+    public void sound(Sound sound, float volume, float pitch) {
+        player().playSound(sound, volume, pitch);
     }
 
     /* Managing metadata */
@@ -470,10 +485,34 @@ public class Profile {
     protected ArcadeRoute getArcadeRouteFromArena(Room arena, PlayerState state) {
         ArcadeType arcade = arena.getArcade().getType();
 
+        // Lista de companheiros
+        List<UUID> companions = new ArrayList<>();
+
+        if (hasParty()) {
+            Party party = getParty();
+
+            // É o dono da party
+            if (party.isChief(id)) {
+                int maxPlayers = arcade.getSlot().getMaxPlayers() - 1; // Ex: SOLO (Max Players: 2 - 1 = 1)
+
+                List<PartyUser> users = party.getUsersExceptChief();
+
+                // Tem usuários na party
+                if (!users.isEmpty()) {
+                    users = users.subList(0, Math.min(users.size(), maxPlayers));
+
+                    companions.addAll(users.stream()
+                            .map(PartyUser::getId)
+                            .collect(Collectors.toList()));
+                }
+            }
+        }
+
         return ArcadeRoute.builder()
                 .arcade(arcade)
                 .slot(arcade.getSlot())
                 .state(state)
+                .companions(companions)
                 .mapId(arena.getMap().getId())
                 .arenaId(arena.id())
                 .build();
@@ -528,34 +567,10 @@ public class Profile {
     }
 
     public void redirectTo(ArcadeType arcade) {
-        // Lista de companheiros
-        List<UUID> companions = new ArrayList<>();
-
-        if (hasParty()) {
-            Party party = getParty();
-
-            // É o dono da party
-            if (party.isChief(id)) {
-                int maxPlayers = arcade.getSlot().getMaxPlayers() - 1; // Ex: SOLO (Max Players: 2 - 1 = 1)
-
-                List<PartyUser> users = party.getUsersExceptChief();
-
-                // Tem usuários na party
-                if (!users.isEmpty()) {
-                    users = users.subList(0, Math.min(users.size(), maxPlayers));
-
-                    companions.addAll(users.stream()
-                            .map(PartyUser::getId)
-                            .collect(Collectors.toList()));
-                }
-            }
-        }
-
-        redirectTo(ArcadeRoute.builder()
+        new ArcadeRouteSearchMessage(id, ArcadeRoute.builder()
                 .arcade(arcade)
                 .slot(arcade.getSlot())
-                .companions(companions)
-                .build());
+                .build()).submit();
     }
 
     public void redirectToLobby() {
