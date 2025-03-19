@@ -1,7 +1,5 @@
 package net.server.lands.hub.architect.type.practice;
 
-import net.md_5.bungee.api.chat.HoverEvent;
-import net.md_5.bungee.api.chat.TextComponent;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.item.Item;
@@ -19,13 +17,11 @@ import net.server.lands.engine.util.Util;
 import net.server.lands.hub.architect.Architect;
 import net.server.lands.hub.architect.type.practice.menu.PracticeModeMenu;
 import net.server.lands.hub.menu.collectible.CollectibleMenu;
-import net.server.lands.hub.menu.navigation.mode.ModeSelectorMenu;
 import net.server.lands.hub.menu.navigation.room.RoomSelectorMenu;
 import net.server.lands.hub.user.User;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.util.Vector;
 
@@ -134,34 +130,22 @@ public class PracticeArchitect extends Architect {
     }
 
     @Override
-    public void chat(AsyncPlayerChatEvent event) {
-        super.chat(event);
-
-        Player player = event.getPlayer();
-        String message = event.getMessage();
-
+    public void chat(Player player, String message) {
         User user = (User) User.of(player.getUniqueId());
 
         Profile profile = user.getProfile();
 
+        PracticeMember member = user.getMember(PracticeMember.class);
+
         Medal medal = profile.getMedal();
 
         Engine.getProfileController().listUnblocked(profile).forEach(target -> {
-            TextComponent text = new TextComponent();
+            String builder = (!medal.isNone() ? medal.getColoredSymbol() : " ")
+                    + (!member.isLevelToShow(ArcadeType.NONE) ? member.getLevelId() + " " : "")
+                    + profile.getTag().getByPrefix(target.getTagPrefix()) + profile.getNickname() + ": "
+                    + (profile.isAllowColoredChat() ? "§f" + Util.color(message) : "§7" + message);
 
-            TextComponent medalComponent = new TextComponent(!medal.isNone() ? medal.getColoredSymbol() + " " : "");
-
-            if (!medal.isNone())
-                medalComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, TextComponent.fromLegacyText(medal.getColoredName())));
-
-            TextComponent tagComponent = new TextComponent(profile.getTag().getByPrefix(target.getTagPrefix()) + profile.getNickname() + ": ");
-
-            text.addExtra(medalComponent);
-            text.addExtra(tagComponent);
-
-            text.addExtra(profile.isAllowColoredChat() ? "§f" + Util.color(message) : "§7" + message);
-
-            target.send(text);
+            target.send(builder);
         });
     }
 

@@ -2,6 +2,7 @@ package net.server.lands.engine.api.arcade.objects.route;
 
 import lombok.Builder;
 import lombok.Getter;
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
@@ -45,5 +46,10 @@ public class ArcadeRoute {
 
     public boolean hasPreRequired() {
         return isValid() && hasMap();
+    }
+
+    @Override
+    public String toString() {
+        return Engine.getGson().toJson(this);
     }
 }

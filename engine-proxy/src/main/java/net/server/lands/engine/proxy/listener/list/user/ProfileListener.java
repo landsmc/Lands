@@ -12,6 +12,9 @@ import net.md_5.bungee.event.EventHandler;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.mojang.status.MojangStatus;
+import net.server.lands.engine.api.punishment.Punishment;
+import net.server.lands.engine.api.punishment.enums.PunishmentCategory;
+import net.server.lands.engine.backend.data.list.api.PunishmentData;
 import net.server.lands.engine.backend.data.list.profile.ProfileData;
 import net.server.lands.engine.controller.list.ProfileController;
 import net.server.lands.engine.profile.Profile;
@@ -37,6 +40,8 @@ public class ProfileListener implements Listener {
     private final ProfileData data;
     private final ProfileController controller;
 
+    private final PunishmentData punishmentData;
+
     private static final ExecutorService executor = Executors.newFixedThreadPool(10);
 
     public ProfileListener() {
@@ -44,6 +49,8 @@ public class ProfileListener implements Listener {
 
         this.data = Engine.getProfileData();
         this.controller = Engine.getProfileController();
+
+        this.punishmentData = Engine.getPunishmentData();
     }
 
     @EventHandler
@@ -67,8 +74,6 @@ public class ProfileListener implements Listener {
 
             // Verificando se o nome do jogador é válido
             if (!Validator.isNickname(name)) {
-                engine.getLogger().info("Ex0001");
-
                 event.setCancelReason(TextComponent.fromLegacyText(Constant.SERVER_TITLE + "\n\n"
                         + "§cO seu nome atual é inválido."
                         + "§cTroque-o e tente entrar novamente!"
@@ -78,10 +83,21 @@ public class ProfileListener implements Listener {
                 return;
             }
 
+            // Verificando se o jogador não tem um banimento pelo endereço
+            Punishment punishment = punishmentData.get(address, PunishmentCategory.BAN);
+
+            if (punishment != null) {
+                event.setCancelReason(TextComponent.fromLegacyText(String.format(Constant.BAN_TEMPLATE_MESSAGE,
+                        punishment.isTemporary() ? "temporariamente" : "permanentemente",
+                        punishment.getReason().getName(),
+                        punishment.getCode())));
+
+                event.setCancelled(true);
+                return;
+            }
+
             // Verificando se o jogador já atingiu o limite de contas
             if (data.isLimitAlternatives(name, address)) {
-                engine.getLogger().info("Ex0002");
-
                 event.setCancelReason(TextComponent.fromLegacyText(Constant.SERVER_TITLE + "\n\n"
                         + "§cO seu IP alcançou o limite de contas."
                         + "\n§cPara acessar, entre em uma conta existente."
@@ -129,11 +145,22 @@ public class ProfileListener implements Listener {
         PendingConnection connection = event.getConnection();
 
         UUID id = connection.getUniqueId();
-
-        String name = connection.getName(),
-                address = connection.getAddress().getAddress().getHostAddress();
+        String name = connection.getName();
 
         event.registerIntent(engine);
+
+        // Verificando se o jogador não tem um banimento pelo ID
+        Punishment punishment = punishmentData.get(id, PunishmentCategory.BAN);
+
+        if (punishment != null) {
+            event.setCancelReason(TextComponent.fromLegacyText(String.format(Constant.BAN_TEMPLATE_MESSAGE,
+                    punishment.isTemporary() ? "temporariamente" : "permanentemente",
+                    punishment.getReason().getName(),
+                    punishment.getCode())));
+
+            event.setCancelled(true);
+            return;
+        }
 
         if (!Engine.isSpecial(id)) {
             data.removeCache(id);

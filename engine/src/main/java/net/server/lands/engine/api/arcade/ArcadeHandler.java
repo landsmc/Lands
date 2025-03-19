@@ -84,7 +84,7 @@ public abstract class ArcadeHandler implements Listener {
 
     // Map
     public boolean loadMaps(File mapsFile) {
-        File mapDirectory = new File(mapsFile, getName().toLowerCase());
+        File mapDirectory = new File(mapsFile, getMapSource().toLowerCase());
 
         if (!mapDirectory.isDirectory()) {
             Engine.getLogger().warning("O arquivo " + mapDirectory.getName() + " não é uma pasta.");

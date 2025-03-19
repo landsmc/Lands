@@ -27,14 +27,14 @@ public enum PunishmentReason {
         this(name, Arrays.asList(PunishmentCategory.values()));
     }
 
-    public static PunishmentReason fromName(String name) {
+    public static PunishmentReason from(String name) {
         return Arrays.stream(values())
                 .filter(reason -> reason.name().equalsIgnoreCase(name) || reason.getName().equalsIgnoreCase(name))
                 .findFirst()
                 .orElse(null);
     }
 
-    public boolean isValid(PunishmentCategory category) {
+    public boolean hasCategory(PunishmentCategory category) {
         return categories.contains(category);
     }
 }

@@ -181,34 +181,6 @@ public class ServerListener implements Listener {
         event.setCancelled(!ServerOptions.BLOCK_EXPLODE);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void onAsyncPlayerChat(AsyncPlayerChatEvent event) {
-        Player player = event.getPlayer();
-
-        Profile profile = Engine.getProfileController().of(player.getUniqueId());
-
-        if (profile == null) {
-            event.setCancelled(true);
-            return;
-        }
-
-        if (!profile.getToggle().isChatMessagesEnabled()) {
-            event.setCancelled(true);
-
-            profile.send("§cO seu chat está desativado. Utilize /prefs para alternar!");
-            return;
-        }
-
-        if (!ServerOptions.CHAT_ENABLED && !profile.isStaffer()) {
-            event.setCancelled(true);
-
-            profile.send("§cO chat do servidor está desativado neste momento.");
-            return;
-        }
-
-        event.setCancelled(false);
-    }
-
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void command(PlayerCommandPreprocessEvent event) {
         Player player = event.getPlayer();

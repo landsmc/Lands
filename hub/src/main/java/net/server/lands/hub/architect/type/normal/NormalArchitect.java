@@ -1,7 +1,5 @@
 package net.server.lands.hub.architect.type.normal;
 
-import net.md_5.bungee.api.chat.HoverEvent;
-import net.md_5.bungee.api.chat.TextComponent;
 import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
@@ -15,7 +13,6 @@ import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.server.enums.ServerType;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.util.Vector;
 
 import java.util.List;
@@ -81,12 +78,7 @@ public class NormalArchitect extends Architect {
     }
 
     @Override
-    public void chat(AsyncPlayerChatEvent event) {
-        super.chat(event);
-
-        Player player = event.getPlayer();
-        String message = event.getMessage();
-
+    public void chat(Player player, String message) {
         User user = (User) User.of(player.getUniqueId());
 
         Profile profile = user.getProfile();
@@ -94,22 +86,11 @@ public class NormalArchitect extends Architect {
         Medal medal = profile.getMedal();
 
         Engine.getProfileController().listUnblocked(profile).forEach(target -> {
-            TextComponent text = new TextComponent();
+            String builder = (!medal.isNone() ? medal.getColoredSymbol() + " " : "") +
+                    profile.getTag().getByPrefix(target.getTagPrefix()) + profile.getNickname() + ": " +
+                    (profile.isAllowColoredChat() ? "§f" + Util.color(message) : "§7" + message);
 
-            TextComponent medalComponent = new TextComponent(!medal.isNone() ? medal.getColoredSymbol() + " " : "");
-
-            if (!medal.isNone())
-                medalComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, TextComponent.fromLegacyText(medal.getColoredName())));
-
-            TextComponent tagComponent = new TextComponent(profile.getTag().getByPrefix(target.getTagPrefix()) + profile.getNickname() + ": ");
-
-            text.addExtra(medalComponent);
-            text.addExtra(tagComponent);
-
-            TextComponent messageComponent = new TextComponent(profile.isAllowColoredChat() ? "§f" + Util.color(message) : "§7" + message);
-            text.addExtra(messageComponent);
-
-            target.send(text);
+            target.send(builder);
         });
     }
 

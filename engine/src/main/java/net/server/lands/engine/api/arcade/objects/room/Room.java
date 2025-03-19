@@ -64,6 +64,8 @@ public abstract class Room {
         this.map = map;
 
         this.slot = slot;
+
+        this.state = RoomState.WAITING;
         this.type = RoomType.TRAIN;
 
         this.maxPlayers = slot.getMaxPlayers();

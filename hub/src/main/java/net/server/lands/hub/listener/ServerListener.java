@@ -5,6 +5,7 @@ import net.server.lands.engine.backend.database.type.redis.message.list.profile.
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
+import net.server.lands.engine.bukkit.event.list.player.objects.PlayerChatEvent;
 import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageEvent;
 import net.server.lands.engine.bukkit.event.list.profile.objects.ProfileGroupChangeEvent;
 import net.server.lands.engine.bukkit.event.list.update.type.UpdateType;
@@ -55,9 +56,9 @@ public class ServerListener implements Listener {
             user.getSidebar().updateRow("rank", "Rank: " + group.getColoredName());
     }
 
-    @EventHandler(ignoreCancelled = true)
-    public void onAsyncChat(AsyncPlayerChatEvent event) {
-        architect.chat(event);
+    @EventHandler
+    public void onPlayerChat(PlayerChatEvent event) {
+        architect.chat(event.getSender(), event.getMessage());
     }
 
     @EventHandler

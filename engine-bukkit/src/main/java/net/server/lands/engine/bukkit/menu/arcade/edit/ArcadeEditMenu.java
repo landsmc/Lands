@@ -176,7 +176,7 @@ public class ArcadeEditMenu extends Menu {
         for (int i = 0; i < 9; i++)
             add((getRows() - 3) * 9 + i, Item.of(Material.STAINED_GLASS_PANE, 7, " "), true);
 
-        addBackButtons();
+        addBackButtons(45);
 
         show();
     }

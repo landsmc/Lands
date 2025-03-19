@@ -69,12 +69,19 @@ public class TimeUtil {
     }
 
     public static boolean isValidTime(String timeFormat) {
-        try {
-            getTime(timeFormat);
-            return true;
-        } catch (Exception e) {
-            return false;
+        if (timeFormat == null || timeFormat.trim().isEmpty()) return false;
+
+        if (timeFormat.equals("-1") || timeFormat.equals("-1L") || timeFormat.equalsIgnoreCase("never") || timeFormat.equalsIgnoreCase("n")) return true;
+
+        String[] times = timeFormat.split(",");
+        for (String time : times) {
+            time = time.trim().toLowerCase();
+            if (!time.matches("\\d+[dhms]")) { // Exemplo válido: "1d", "2h", "30m", "45s"
+                return false;
+            }
         }
+
+        return true;
     }
 
     public static String formatTimeInDays(long time) {

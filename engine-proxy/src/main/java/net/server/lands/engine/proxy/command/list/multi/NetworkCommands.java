@@ -1,0 +1,84 @@
+package net.server.lands.engine.proxy.command.list.multi;
+
+import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
+import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
+import net.server.lands.engine.command.CommandInheritor;
+import net.server.lands.engine.command.annotation.Command;
+import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.profile.metadata.group.type.GroupType;
+import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
+import net.server.lands.engine.server.Server;
+import net.server.lands.engine.server.enums.ServerType;
+
+public class NetworkCommands implements CommandInheritor {
+
+    @Command(name = "go", aliases = {"ir"}, onlyStaffer = true)
+    public void go(ProxyCommandContext context) {
+        handleRedirect(context);
+    }
+
+    @Command(name = "spec", aliases = {"espectar"}, group = GroupType.PRO)
+    public void spectator(ProxyCommandContext context) {
+        handleRedirect(context);
+    }
+
+    protected void handleRedirect(ProxyCommandContext context) {
+        Profile profile = context.getProfile();
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            profile.send("§cUso: /" + context.getLabel() + " <jogador>.");
+            return;
+        }
+
+        Profile target = context.getProfile(args[0]);
+
+        if (target == null || !Engine.getService().isOnlinePlayer(profile.getId())) {
+            profile.send(TARGET_NOT_FOUND);
+            return;
+        }
+
+        if (profile.equals(target)) {
+            profile.send(SAME_SENDER);
+            return;
+        }
+
+        Server server = target.getServer();
+
+        if (server.isType(ServerType.PROXY) || server.isType(ServerType.AUTH)) {
+            profile.send("§cVocê não pode ir até este jogador no momento.");
+            return;
+        }
+
+        // Se o jogador estiver em partida, mandar para lá
+        if (server.isArcade()) {
+
+            if (!target.inMatch()) {
+                profile.send("§c" + target.getNickname() + " não está jogando nenhuma partida.");
+                return;
+            }
+
+            ArcadeRoute origin = target.getArcadeRoute();
+
+            profile.send("§aEnviando...");
+
+            profile.buildRedirect(target.getId());
+
+            profile.redirectTo(ArcadeRoute.builder()
+                    .arcade(origin.getArcade())
+                    .slot(origin.getSlot())
+                    .arenaId(origin.getArenaId())
+                    .mapId(origin.getMapId())
+                    .state(PlayerState.SPECTATOR)
+                    .build());
+        } else {
+            profile.send("§aEnviando...");
+
+            profile.buildRedirect(target.getId());
+
+            profile.redirectTo(server.getType());
+        }
+    }
+}

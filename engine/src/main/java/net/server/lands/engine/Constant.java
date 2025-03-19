@@ -1,6 +1,7 @@
 package net.server.lands.engine;
 
 import net.md_5.bungee.api.ChatColor;
+import net.server.lands.engine.util.list.StringUtil;
 
 import java.util.Set;
 import java.util.UUID;
@@ -116,4 +117,13 @@ public class Constant {
     public static final String ROUTE_INVALID_MESSAGE = "§cNenhuma rota foi encontrada.";
     public static final String ARCADE_INVALID_MESSAGE = "§cO jogo solicitado não foi encontrado.";
     public static final String ROOM_INVALID_MESSAGE = "§cNão há arenas disponíveis.";
+
+    public static final String BAN_TEMPLATE_MESSAGE = StringUtil.StringHelper.makeCenteredMessage(
+            SERVER_TITLE + "\n\n"
+                    + "§cA sua conta está %s suspensa.\n"
+                    + "§cMotivo: %s\n"
+                    + "§cID: %s\n"
+                    + "\n"
+                    + "§eAdquira seu unban em §6" + SERVER_WEBSITE + "/unban\n"
+                    + "§cPunição injusta? Contate-nos em: §e" + SERVER_DISCORD + "\n");
 }

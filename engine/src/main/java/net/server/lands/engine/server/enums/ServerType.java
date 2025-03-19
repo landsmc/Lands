@@ -91,8 +91,6 @@ public enum ServerType {
     }
 
     public ServerType getServerLobby() {
-        if (isLobby()) return HUB;
-
         return list(type -> type.isLobby() && type.name.endsWith(name)).stream().findFirst().orElse(null);
     }
 

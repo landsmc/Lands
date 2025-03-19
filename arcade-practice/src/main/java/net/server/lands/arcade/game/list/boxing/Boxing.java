@@ -51,6 +51,7 @@ public class Boxing extends Arcade {
         if (arena.ok(player)) {
 
             player.clearInventory();
+            player.clearPotionEffects();
 
             player.getInventory().setItem(0, Item.of(Material.DIAMOND_SWORD)
                     .enchantment(Enchantment.DAMAGE_ALL, 1));

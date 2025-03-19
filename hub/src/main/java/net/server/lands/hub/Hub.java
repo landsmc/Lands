@@ -52,9 +52,9 @@ public class Hub extends BukkitEngine {
 
     @Override
     public void onDisable() {
-        super.onDisable();
-
         loader.getArchitect().unload();
+
+        super.onDisable();
 
         getLogger().info("Hub desligado com sucesso.");
     }

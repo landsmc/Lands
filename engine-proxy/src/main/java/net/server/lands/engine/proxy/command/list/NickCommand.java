@@ -12,13 +12,28 @@ import net.server.lands.engine.command.annotation.Command;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
+import net.server.lands.engine.server.Server;
 import net.server.lands.engine.util.list.MinecraftNameUtil;
 import net.server.lands.engine.util.list.Validator;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 public class NickCommand implements CommandInheritor {
+
+    private final List<String> RANDOM_NAMES = Arrays.asList(
+            "JoaoZika_47", "Brav0Tezão", "XablauPikao21", "ZezinDaQuebra", "CachorroLokoZ",
+            "FogueteDoido12", "MlkDoSertao87", "ZicaDoBagui21", "TropaSombraZZ", "CoringaBRv",
+            "JorginTopZera", "RatoLocoBR", "MlkDoBonde77", "SombraTigre21", "VagabundoDoMorro",
+            "Lendario_15", "MacacoAtomic", "AzulaoBR_v2", "VyytorZK", "FuraOlho99",
+            "CapitaoM4to", "FuscaoPreto_77", "FantasmaRoxo", "BrisaSincera", "PegasusBR99",
+            "TigreNegroZX", "TonhaoDoRole", "VerdaoDoMorumbi", "PanteraBrava44", "GaludoDaRoça",
+            "FuracaoBR_01", "LeoDoValeXX", "Skullzinho123", "JucaTatu_vip", "PirataRoxo",
+            "BRNinja_42", "ZePorrada_", "TigreManco88", "UrubuNervoso", "RaposaVeloz_",
+            "JacareDoPantano", "CaveiraDoMorrao", "BrasilBala_", "PatraoMalucoX", "AranhaFumante",
+            "DragaoZord_v2", "TropinhaMonstro", "CabraMacho_", "Pantheraz_", "GoianoBruto_7"
+    );
 
     @Command(name = "nick", aliases = {"fake"}, group = GroupType.PRO, runAsync = true)
     public void nick(ProxyCommandContext context) {
@@ -27,6 +42,8 @@ public class NickCommand implements CommandInheritor {
         String[] args = context.getArgs();
 
         String label = "/" + context.getLabel();
+
+        Server server = profile.getServer();
 
         if (args.length == 0) {
             profile.send("§cUso do " + label + ":",
@@ -81,13 +98,13 @@ public class NickCommand implements CommandInheritor {
 
             profile.setFake("");
 
-            new ProfileNickChangeMessage(profile, profile.getNickname()).submit();
+            new ProfileNickChangeMessage(profile, profile.getNickname(), server).submit();
             return;
         }
 
         /* Nome Aleatório */
         if (name.equalsIgnoreCase("random")) {
-            do name = MinecraftNameUtil.generateRandomName(16);
+            do name = RANDOM_NAMES.get(Engine.getRandom().nextInt(RANDOM_NAMES.size()));
 
             while (isNotValidName(name));
         }
@@ -104,7 +121,7 @@ public class NickCommand implements CommandInheritor {
 
         profile.setFake(name);
 
-        new ProfileNickChangeMessage(profile, name).submit();
+        new ProfileNickChangeMessage(profile, name, server).submit();
 
         if (!profile.hasGroup(GroupType.CREATOR_PLUS))
             profile.setCooldown(Constant.NICK_CHANGE_COOLDOWN_KEY, TimeUnit.SECONDS.toMillis(15));

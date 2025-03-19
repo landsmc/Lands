@@ -12,7 +12,9 @@ import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class PracticeModeMenu extends Menu {
 
@@ -24,7 +26,10 @@ public class PracticeModeMenu extends Menu {
     public void build() {
         clear();
 
-        List<ArcadeType> arcadeList = ArcadeType.fromServer(ServerType.PRACTICE);
+        List<ArcadeType> arcadeList = ArcadeType.fromServer(ServerType.PRACTICE)
+                .stream()
+                .sorted(Comparator.comparingInt(arcade -> arcade.getSlot().ordinal()))
+                .collect(Collectors.toList());
 
         if (arcadeList.isEmpty())
             addErrorButton("§cNão há modos...");
@@ -40,7 +45,7 @@ public class PracticeModeMenu extends Menu {
                         "§e" + Util.formatNumber(arcade.getPlayingNow()) + " jogando."
                 ));
 
-                add(slot, Item.of(arcade.getIcon(), "§a" + arcade.getName(), lore)
+                add(slot, Item.of(arcade.getIcon(), "§a" + arcade.getFullName(), lore)
                         .amount(arcade.getSlot().ordinal())
                         .click(event -> {
                             sound(MenuSound.PAGINATED);

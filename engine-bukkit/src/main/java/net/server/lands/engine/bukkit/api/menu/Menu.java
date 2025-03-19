@@ -316,6 +316,13 @@ public abstract class Menu {
             addCloseButton();
     }
 
+    public void addBackButtons(int slot) {
+        if (isReturnable())
+            addBackButton(slot);
+        else
+            addCloseButton(slot);
+    }
+
     public Item toggleButton(boolean preference, String name) {
         return new Item(Material.INK_SACK, 1, (preference ? 10 : 8))
                 .name(getColorByToggle(preference) + Util.removeColor(name))

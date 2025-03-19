@@ -25,6 +25,7 @@ import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.geography.builder.GeographyBuilder;
 import net.server.lands.engine.api.punishment.enums.PunishmentReason;
+import net.server.lands.engine.api.redirect.Redirect;
 import net.server.lands.engine.api.skin.Skin;
 import net.server.lands.engine.api.skin.enums.SkinCategory;
 import net.server.lands.engine.api.skin.texture.SkinTexture;
@@ -474,12 +475,25 @@ public class Profile {
         updateMetadata(metadata);
     }
 
+    public ArcadeRoute getArcadeRoute() {
+        return getRoute().getArcade();
+    }
+
+    public boolean inMatch() {
+        ArcadeRoute route = getArcadeRoute();
+
+        return route.isValid() && !route.getArenaId().isEmpty() && route.hasMap();
+    }
+
     public void setArcadeRoute(Room arena, PlayerState state) {
-        Route route = getRoute();
+        Server local = Engine.getLocalServer();
 
-        route.setArcade(getArcadeRouteFromArena(arena, state));
-
-        setRoute(route);
+        setRoute(Route.builder()
+                .serverType(local.getType())
+                .serverPort(local.getPort())
+                .arcade(getArcadeRouteFromArena(arena, state))
+                .updatedAt(System.currentTimeMillis())
+                .build());
     }
 
     protected ArcadeRoute getArcadeRouteFromArena(Room arena, PlayerState state) {
@@ -536,6 +550,10 @@ public class Profile {
 
     public boolean inArcade(ArcadeType arcade) {
         return getRoute().hasArcade() && getRoute().getArcade().getArcade().equals(arcade);
+    }
+
+    public void buildRedirect(UUID receiver) {
+        Engine.getRedirectData().save(new Redirect(id, receiver));
     }
 
     public void redirectTo(Route route) {

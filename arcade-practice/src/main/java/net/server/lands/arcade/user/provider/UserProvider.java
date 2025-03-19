@@ -10,7 +10,6 @@ import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.profile.member.type.practice.PracticeMember;
 import net.server.lands.engine.util.list.loader.ClassLoader;
-import org.bukkit.Material;
 
 import java.lang.reflect.Constructor;
 import java.util.List;
@@ -21,11 +20,17 @@ public class UserProvider {
 
     @SuppressWarnings("unchecked")
     private static final List<Class<? extends User>> USER_CLASSES = ClassLoader.getClassesForPackage(
-                    Practice.getInstance(), Constant.SOURCE_DIR + ".arcade.practice.user.provider.types"
-            ).stream()
-            .filter(User.class::isAssignableFrom)
-            .map(user -> (Class<? extends User>) user)
+                    Practice.getInstance(), Constant.SOURCE_DIR + ".arcade.user.provider.types")
+            .stream()
+            .filter(user -> user != null && User.class.isAssignableFrom(user))
+            .map(user -> (Class<? extends User>) user) // Faz o cast para Class<? extends User>
             .collect(Collectors.toList());
+
+    static {
+        System.out.println("Usuários:");
+
+        USER_CLASSES.forEach(userClass -> System.out.println(userClass.getSimpleName()));
+    }
 
     public static Class<? extends User> of(Arcade arcade) {
         return USER_CLASSES.stream()
@@ -39,30 +44,30 @@ public class UserProvider {
                 .orElse(null);
     }
 
-    public static void handle(Arcade arcade, PracticeMember member, Arena arena, ArcadeRoute route, PlayerState state) {
+    public static void handle(Arcade arcade, PracticeMember member, Arena arena, PlayerState state, ArcadeRoute route) {
         Class<? extends User> user = of(arcade);
 
         if (user == null) {
-            handleDefault(member, arena, route, state);
+            handleDefault(member, arena, state, route);
             return;
         }
 
         try {
-            Constructor<? extends User> build = user.getConstructor(PracticeMember.class, Arena.class, ArcadeRoute.class, PlayerState.class);
+            Constructor<? extends User> build = user.getConstructor(PracticeMember.class, Arena.class, PlayerState.class, ArcadeRoute.class);
 
-            build.newInstance(member, arena, route, state);
+            build.newInstance(member, arena, state, route);
         } catch (NoSuchMethodException e) {
             Engine.getLogger().log(Level.SEVERE, "Construtor não esperado para a classe: " + user.getSimpleName(), e);
 
-            handleDefault(member, arena, route, state);
+            handleDefault(member, arena, state, route);
         } catch (Exception e) {
             Engine.getLogger().log(Level.SEVERE, "Erro inesperado ao construir usuário para " + member.getId(), e);
 
-            handleDefault(member, arena, route, state);
+            handleDefault(member, arena, state, route);
         }
     }
 
-    private static void handleDefault(PracticeMember member, Arena arena, ArcadeRoute route, PlayerState state) {
+    private static void handleDefault(PracticeMember member, Arena arena, PlayerState state, ArcadeRoute route) {
         new User(member, arena, state, route);
     }
 }

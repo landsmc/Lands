@@ -13,7 +13,7 @@ public class Practice extends BukkitEngine {
     public void onLoad() {
         super.onLoad();
 
-        getLogger().info("Iniciando Practice...");
+        getLogger().info("Iniciando...");
 
         Engine.setServerType(ServerType.PRACTICE);
     }
@@ -32,9 +32,9 @@ public class Practice extends BukkitEngine {
 
     @Override
     public void onDisable() {
-        super.onDisable();
-
         getManager().getArcade().unload();
+
+        super.onDisable();
 
         getLogger().info("Practice desligado com sucesso.");
     }

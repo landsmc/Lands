@@ -136,8 +136,7 @@ public abstract class Architect implements Listener {
 
     public abstract void handleSidebar(User user);
 
-    public void chat(AsyncPlayerChatEvent event) {
-        event.setCancelled(true);
+    public void chat(Player player, String message) {
     }
 
     public void handleEntities() {

@@ -35,7 +35,7 @@ public class PunishmentData {
                 new IndexModel(Indexes.ascending("code")),
                 new IndexModel(Indexes.ascending("id"))));
 
-        this.cache = new CopyOnWriteArrayList<>();
+        this.cache = Collections.synchronizedList(new CopyOnWriteArrayList<>());
 
         cache.addAll(this.list());
     }
@@ -84,6 +84,14 @@ public class PunishmentData {
         }
 
         return punishment;
+    }
+
+    public Punishment get(UUID id, PunishmentCategory category) {
+        return of(id, category).stream().filter(Punishment::isValid).findFirst().orElse(null);
+    }
+
+    public Punishment get(String address, PunishmentCategory category) {
+        return list(category).stream().filter(punishment -> punishment.isValid() && punishment.getAddress().equalsIgnoreCase(address)).findFirst().orElse(null);
     }
 
     public List<Punishment> of(UUID id) {

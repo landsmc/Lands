@@ -10,6 +10,7 @@ import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.map.rollback.RollbackBlock;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.bukkit.BukkitEngine;
+import net.server.lands.engine.bukkit.event.list.player.objects.PlayerChatEvent;
 import net.server.lands.engine.bukkit.event.list.update.type.UpdateType;
 import net.server.lands.engine.bukkit.event.list.update.type.list.AsyncUpdateEvent;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
@@ -37,8 +38,8 @@ import java.util.stream.Collectors;
 public class ArcadeListener implements Listener {
 
     @EventHandler
-    public void onChat(AsyncPlayerChatEvent event) {
-        Player player = event.getPlayer();
+    public void onChat(PlayerChatEvent event) {
+        Player player = event.getSender();
 
         User user = (User) User.of(player.getUniqueId());
 

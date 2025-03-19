@@ -122,6 +122,10 @@ public class Engine {
     private static PracticeData practiceData;
 
     @Getter
+    @Setter
+    private static RedirectData redirectData;
+
+    @Getter
     private final static ProfileController profileController = new ProfileController();
 
     @Getter
@@ -176,6 +180,8 @@ public class Engine {
 
         setPartyData(new PartyData(redis));
         setRouteData(new RouteData(redis));
+
+        setRedirectData(new RedirectData(redis));
 
         // Users
         setProfileData(new ProfileData(mongo, redis, profileController));

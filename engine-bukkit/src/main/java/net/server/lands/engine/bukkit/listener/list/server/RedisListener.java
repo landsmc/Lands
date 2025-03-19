@@ -139,7 +139,7 @@ public class RedisListener implements Listener {
 
                 ProfileNickChangeMessage message = event.getRedisMessage(ProfileNickChangeMessage.class);
 
-                if (message == null) return;
+                if (message == null || !message.isSameServer()) return;
 
                 Profile profile = Engine.getProfileController().of(message.getSender());
 
@@ -152,7 +152,7 @@ public class RedisListener implements Listener {
 
                 String name = message.getName();
 
-                boolean reset = name.equalsIgnoreCase(bukkitPlayer.getName());
+                boolean reset = name.equalsIgnoreCase(profile.getName());
 
                 Skin skin = reset ? profile.getMainSkin() : SkinCollectionCacheLoader.getRandomSkin();
 
@@ -171,7 +171,7 @@ public class RedisListener implements Listener {
 
                 profile.send(reset
                         ? "§eVocê voltou para o seu nome original."
-                        : "§aAlteração efetuada! O seu nome foi trocado.");
+                        : "§aO seu apelido foi alterado para '" + name + "'.");
 
                 Engine.getLogger().info("[Nick-Change] " + profile.getName() + " trocou o nome para " + name + ".");
                 break;

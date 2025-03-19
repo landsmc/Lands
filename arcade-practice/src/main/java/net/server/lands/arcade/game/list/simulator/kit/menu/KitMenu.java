@@ -18,7 +18,7 @@ public class KitMenu extends Menu {
     private final SimulatorUser user;
 
     public KitMenu(Player player) {
-        super(player, "Selecionar kit", 3);
+        super(player, "Selecionar kit", 4, 14);
 
         this.user = (SimulatorUser) SimulatorUser.of(player.getUniqueId());
     }
@@ -70,12 +70,12 @@ public class KitMenu extends Menu {
 
                             Sidebar sidebar = user.getSidebar();
 
+                            user.setKit(kit);
+
                             if (sidebar.hasRow("kit") && !kit.isNone())
                                 sidebar.updateRow("kit", "Kit: §a" + kit.getName());
                             else
                                 user.getArcade().handleSidebar(user);
-
-                            user.setKit(kit);
 
                             getPlayer().sendMessage("§aO kit '" + kit.getName() + "' foi selecionado.");
                         });
@@ -83,6 +83,8 @@ public class KitMenu extends Menu {
                 add(slot, item);
             });
         }
+
+        addCloseButton();
 
         show();
     }

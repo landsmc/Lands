@@ -21,6 +21,9 @@ public class Punishment {
     @Builder.Default
     private final UUID author = Constant.CONSOLE_ID;
 
+    @Builder.Default
+    private final String address = "0.0.0.0";
+
     private final PunishmentCategory category;
     private final PunishmentReason reason;
 

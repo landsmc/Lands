@@ -27,6 +27,7 @@ import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
 import net.server.lands.engine.bukkit.menu.arcade.type.practice.PracticeMenu;
 import net.server.lands.engine.event.IgnoreEvent;
+import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
 import net.server.lands.engine.profile.member.type.practice.PracticeMember;
@@ -111,26 +112,20 @@ public abstract class Arcade extends ArcadeHandler {
                 .filter(arena -> arena instanceof Arena && arena.getSlot().equals(route.getSlot()))
                 .map(arena -> (Arena) arena);
 
-        // Buscando partida pré-requisitada
-        if (route.hasPreRequired()) {
-            return arenas
+        List<Arena> filteredArenas = arenas.collect(Collectors.toList());
+
+        if (route.hasPreRequired())
+            return filteredArenas.stream()
                     .filter(arena -> arena.isArcade(getType()) && arena.id().equalsIgnoreCase(route.getArenaId()) && arena.getMap().getId() == route.getMapId())
                     .findFirst()
                     .orElse(null);
-        }
 
-        arenas = arenas.filter(Room::isAvailable);
+        filteredArenas = filteredArenas.stream().filter(Room::isAvailable).collect(Collectors.toList());
 
-        // Buscando partidas pelo mapa
-        if (route.hasMap()) {
-            arenas = arenas.filter(arena -> arena.getMap().getId() == route.getMapId());
-        }
+        if (route.hasMap())
+            filteredArenas = filteredArenas.stream().filter(arena -> arena.getMap().getId() == route.getMapId()).collect(Collectors.toList());
 
-        return arenas.filter(arena -> {
-            Engine.getLogger().info("[Match Making] Filtrando arena " + arena.getId() + " para " + sender);
-
-            return arena.isAvailable();
-        }).findFirst().orElse(createArena(route));
+        return filteredArenas.stream().findFirst().orElseGet(() -> createArena(route));
     }
 
     @Override
@@ -311,7 +306,12 @@ public abstract class Arcade extends ArcadeHandler {
             handleDeathHotbar(inv);
 
         if (!user.isState(PlayerState.RESPAWNING))
-            inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar").interact(event -> event.getPlayer().performCommand("lobby")));
+            inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar").interact(event -> {
+                Profile profile = Engine.getProfileController().of(event.getPlayer().getUniqueId());
+
+                if (profile != null)
+                    profile.redirectToLobby();
+            }));
     }
 
     public void handleWaitingHotbar(PlayerInventory inv) {
@@ -399,7 +399,6 @@ public abstract class Arcade extends ArcadeHandler {
         if (isStyle(ArcadeStyle.POINT)) {
             handlePoint(arena, damager, death);
         } else {
-
             // Jogo padrão
 
             // Definindo vencedor

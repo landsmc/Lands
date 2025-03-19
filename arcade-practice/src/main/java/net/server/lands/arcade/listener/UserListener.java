@@ -67,7 +67,7 @@ public class UserListener implements Listener {
             Engine.getMemberController().save(member);
             Engine.getPracticeData().cancelExpiration(id);
 
-            UserProvider.handle(arcade, member, arena, arcadeRoute, arcadeRoute.getState());
+            UserProvider.handle(arcade, member, arena, arcadeRoute.getState(), arcadeRoute);
         }
     }
 

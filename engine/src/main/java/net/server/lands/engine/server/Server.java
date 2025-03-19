@@ -48,6 +48,10 @@ public class Server {
         return type.isStyle(ServerStyle.ARCADE_GAMES);
     }
 
+    public boolean isType(ServerType type) {
+        return this.type == type;
+    }
+
     public String getName() {
         return type.getName();
     }
