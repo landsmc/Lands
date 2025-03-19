@@ -396,16 +396,29 @@ public abstract class Arcade extends ArcadeHandler {
 
         sendDiedMessage(arena, damager, user, death);
 
-        if (isStyle(ArcadeStyle.POINT)) {
-            handlePoint(arena, damager, death);
+        // Partidas solos
+        if (arena.isSlot(Slot.SOLO)) {
+            if (isStyle(ArcadeStyle.POINT)) {
+                handlePoint(arena, damager, death);
+            } else {
+                // Jogo padrão
+
+                // Definindo vencedor
+                arena.getTeamsList().stream().filter(winner -> !winner.equals(team)).findFirst().ifPresent(arena::setWinner);
+
+                arena.setState(RoomState.ENDING);
+                user.setState(PlayerState.DEAD);
+            }
         } else {
-            // Jogo padrão
+            // Partidas 2v2, 3v3, 4v4
+            // É necessário verificar se o time todo está morto
 
-            // Definindo vencedor
-            arena.getTeamsList().stream().filter(winner -> !winner.equals(team)).findFirst().ifPresent(arena::setWinner);
+            if (isStyle(ArcadeStyle.POINT)) {
+            } else {
+                // Jogo padrão
 
-            arena.setState(RoomState.ENDING);
-            user.setState(PlayerState.DEAD);
+
+            }
         }
 
         BukkitEngine.getManager().getCooldown().resetCooldown(player);

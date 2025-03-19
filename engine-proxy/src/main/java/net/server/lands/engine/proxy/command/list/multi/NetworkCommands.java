@@ -15,15 +15,15 @@ public class NetworkCommands implements CommandInheritor {
 
     @Command(name = "go", aliases = {"ir"}, onlyStaffer = true)
     public void go(ProxyCommandContext context) {
-        handleRedirect(context);
+        handleRedirect(context, PlayerState.VANISH);
     }
 
     @Command(name = "spec", aliases = {"espectar"}, group = GroupType.PRO)
     public void spectator(ProxyCommandContext context) {
-        handleRedirect(context);
+        handleRedirect(context, PlayerState.SPECTATOR);
     }
 
-    protected void handleRedirect(ProxyCommandContext context) {
+    protected void handleRedirect(ProxyCommandContext context, PlayerState state) {
         Profile profile = context.getProfile();
 
         String[] args = context.getArgs();
@@ -71,7 +71,7 @@ public class NetworkCommands implements CommandInheritor {
                     .slot(origin.getSlot())
                     .arenaId(origin.getArenaId())
                     .mapId(origin.getMapId())
-                    .state(PlayerState.SPECTATOR)
+                    .state(state)
                     .build());
         } else {
             profile.send("§aEnviando...");

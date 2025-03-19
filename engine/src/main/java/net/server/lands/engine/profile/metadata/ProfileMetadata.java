@@ -6,6 +6,7 @@ import net.server.lands.engine.Constant;
 import net.server.lands.engine.profile.metadata.block.Block;
 import net.server.lands.engine.profile.metadata.clan.ClanInfo;
 import net.server.lands.engine.profile.metadata.fake.Fake;
+import net.server.lands.engine.profile.metadata.friend.info.FriendInfo;
 import net.server.lands.engine.profile.metadata.group.data.GroupData;
 import net.server.lands.engine.profile.metadata.medal.MedalData;
 import net.server.lands.engine.profile.metadata.permission.Permission;
@@ -33,6 +34,7 @@ public class ProfileMetadata {
     private MedalData medalData = new MedalData();
 
     private ClanInfo clanInfo = new ClanInfo();
+    private FriendInfo friendInfo = new FriendInfo();
 
     private Fake fake = new Fake();
 

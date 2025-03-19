@@ -3,6 +3,7 @@ package net.server.lands.arcade;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.bukkit.BukkitEngine;
+import net.server.lands.engine.bukkit.api.option.ServerOptions;
 import net.server.lands.engine.bukkit.command.structure.BukkitCommandHandler;
 import net.server.lands.engine.bukkit.listener.ListenerHandler;
 import net.server.lands.engine.server.enums.ServerType;
@@ -14,6 +15,18 @@ public class Practice extends BukkitEngine {
         super.onLoad();
 
         getLogger().info("Iniciando...");
+
+        // Configurações do Servidor
+        ServerOptions.CHANGE_SKIN_AND_TAG_IN_FAKE = false;
+        ServerOptions.DAMAGE_ENABLED = true;
+
+        ServerOptions.DROP_ITEM_ENABLED = true;
+        ServerOptions.DEFAULT_CHAT = false;
+
+        ServerOptions.BLOCK_PLACE = true;
+        ServerOptions.BLOCK_BREAK = true;
+
+        ServerOptions.BLOCK_INTERACTION_ENABLED = true;
 
         Engine.setServerType(ServerType.PRACTICE);
     }

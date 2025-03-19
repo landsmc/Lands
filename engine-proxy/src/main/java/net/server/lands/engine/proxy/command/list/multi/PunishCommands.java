@@ -7,6 +7,7 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.punishment.Punishment;
 import net.server.lands.engine.api.punishment.enums.PunishmentCategory;
 import net.server.lands.engine.api.punishment.enums.PunishmentReason;
+import net.server.lands.engine.backend.data.list.api.PunishmentData;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.CommandSender;
 import net.server.lands.engine.command.annotation.Command;
@@ -16,6 +17,8 @@ import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
 import net.server.lands.engine.util.list.TimeUtil;
 
 public class PunishCommands implements CommandInheritor {
+
+    private final PunishmentData data = Engine.getPunishmentData();
 
     @Command(name = "punish", aliases = {"p"}, group = GroupType.TRIAL, onlyPlayer = false)
     public void punish(ProxyCommandContext context) {
@@ -109,5 +112,62 @@ public class PunishCommands implements CommandInheritor {
 
         ProxyServer.getInstance().getPluginManager().dispatchCommand(sender.isPlayer() ? context.getPlayer() : ProxyServer.getInstance().getConsole(),
                 String.format("punish ban cheating never %s %s", nickname, reason));
+    }
+
+    @Command(name = "unpunish", aliases = {"up", "pardon"}, group = GroupType.TRIAL, onlyPlayer = false)
+    public void unpunish(ProxyCommandContext context) {
+        CommandSender sender = context.getSender();
+
+        String[] args = context.getArgs();
+
+        String label = "/" + context.getLabel();
+
+        if (args.length == 0) {
+            sender.send("§cUso do " + label + ":",
+                    "§c* " + label + " <jogador> <categoria>",
+                    "§c* " + label + " <código>");
+            return;
+        }
+
+        if (args.length == 1) {
+            Punishment punishment = data.of(args[0]);
+
+            if (punishment == null || !punishment.isValid()) {
+                sender.send("§cNão foi possível encontrar a punição desejada.");
+                return;
+            }
+
+            punishment.revoke(sender.getId());
+
+            sender.send("§aVocê revogou a punição '" + punishment.getCode() + "' com sucesso.");
+            return;
+        }
+
+        Profile target = context.getProfile(args[0]);
+
+        if (target == null) {
+            sender.send(TARGET_NOT_FOUND);
+            return;
+        }
+
+        if (args.length == 2) {
+            PunishmentCategory category = PunishmentCategory.from(args[1]);
+
+            if (category == null) {
+                sender.send("§cA categoria de punição desejada não foi encontrada.");
+                return;
+            }
+
+            Punishment punishment = target.getPunishment(category);
+
+            if (punishment == null) {
+                sender.send("§cO jogador " + target.getNickname() + " não possui punições nesta categoria.");
+                return;
+            }
+
+            punishment.revoke(sender.getId());
+
+            sender.send("§aVocê revogou a punição de '" + target.getNickname() + "' com sucesso.");
+        }
     }
 }

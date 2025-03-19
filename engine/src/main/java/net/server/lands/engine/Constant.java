@@ -11,7 +11,7 @@ import java.util.stream.Stream;
 public class Constant {
 
     /* Server Information */
-    public static final String ARROW_SYMBOL = "→";
+    public static final String ARROW_SYMBOL = "▶";
     public static final String ARROW_ALT_SYMBOL = "»";
     public static final String STAR_SYMBOL = "✦";
     public static final String CHECK_SYMBOL = "✔";
@@ -29,10 +29,10 @@ public class Constant {
     public static final String SERVER_WEBSITE = System.getProperty("server_website", "www." + SERVER_DOMAIN);
 
     public static final String SERVER_STORE = System.getProperty("server_store", SERVER_WEBSITE + "/loja");
-    public static final String SERVER_DISCORD = System.getProperty("server_discord", "discord.gg/" + SERVER_NAME.toLowerCase());
+    public static final String SERVER_DISCORD = System.getProperty("server_discord", "dc." + SERVER_NAME.toLowerCase() + "mc.com");
 
     public static final String SERVER_TAB_HEADER = "\n " + SERVER_TITLE + " \n §e" + SERVER_WEBSITE + " \n";
-    public static final String SERVER_TAB_FOOTER = "\n §6Loja: §f" + SERVER_STORE + " \n§6Discord: §f" + SERVER_DISCORD + " \n";
+    public static final String SERVER_TAB_FOOTER = "\n §6Loja: §e" + SERVER_STORE + " \n§6Discord: §e" + SERVER_DISCORD + " \n";
 
     /* Server Request */
     public static final String REQUEST_USER_AGENT = "Mozilla/5.0 (compatible; " + SERVER_NAME + "/1.0)";
@@ -50,8 +50,8 @@ public class Constant {
     };
 
     /* Server Prefixes */
-    public static final String STAFF_CHAT_PREFIX = "§d[Staff] §r";
-    public static final String CLAN_CHAT_PREFIX = "§8[Clan] §r";
+    public static final String STAFF_CHAT_PREFIX = "§d(STAFF) §r";
+    public static final String CLAN_CHAT_PREFIX = "§8(CLAN) §r";
 
     /* Database URLs */
     public static final String MONGO_DATABASE_NAME = SERVER_NAME.toLowerCase() + "_storage";

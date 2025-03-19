@@ -101,14 +101,16 @@ public class Simulator1v1 extends Arcade {
             if (user.isPlayer()) {
                 arena.handleTimer(sidebar);
 
+                sidebar.blankRow();
+
                 if (kit != null && !kit.isNone()) {
-                    sidebar.blankRow();
                     sidebar.addRow("kit", "Kit: §a" + kit.getName());
                 }
-            } else
+            } else {
                 sidebar.addRow("state", user.isVanish() ? "§cMODO VANISH" : "§eMODO ESPECTADOR");
+                sidebar.blankRow();
+            }
 
-            sidebar.blankRow();
             sidebar.addRow("players", "Players: §a" + arena.getUsers().size() + "/" + arena.getMaxPlayers());
         }
 
@@ -155,7 +157,7 @@ public class Simulator1v1 extends Arcade {
             handleDefaultHotbar(player);
 
             if (arena.isPreGame() && user.isPlayer())
-                player.getInventory().setItem(0, Item.of(Material.CHEST, "§aSelecionar Kit")
+                player.getInventory().setItem(0, Item.of(Material.CHEST, "§aSelecionar kit")
                         .interact(event -> new KitMenu(event.getPlayer()).build()));
         }
     }

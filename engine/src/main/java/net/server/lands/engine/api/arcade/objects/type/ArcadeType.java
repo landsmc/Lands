@@ -265,7 +265,7 @@ public enum ArcadeType {
 
         slotCache = arcadeCache.values().stream()
                 .distinct()
-                .collect(Collectors.groupingBy(ArcadeType::name, Collectors.mapping(ArcadeType::getSlot, Collectors.toList())));
+                .collect(Collectors.groupingBy(ArcadeType::getName, Collectors.mapping(ArcadeType::getSlot, Collectors.toList())));
     }
 
     public static List<ArcadeType> list(Predicate<ArcadeType> condition) {
@@ -357,7 +357,7 @@ public enum ArcadeType {
     }
 
     public List<Slot> getSlots() {
-        return slotCache.getOrDefault(name(), Collections.emptyList());
+        return slotCache.getOrDefault(getName(), Collections.emptyList());
     }
 
     public List<String> getLore() {

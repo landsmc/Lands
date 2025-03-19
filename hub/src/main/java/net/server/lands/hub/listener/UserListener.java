@@ -2,6 +2,7 @@ package net.server.lands.hub.listener;
 
 import net.server.lands.engine.backend.data.list.member.list.HubData;
 import net.server.lands.engine.profile.member.type.hub.HubMember;
+import net.server.lands.engine.profile.metadata.route.Route;
 import net.server.lands.hub.Hub;
 import net.server.lands.hub.user.User;
 import net.server.lands.engine.Constant;
@@ -69,6 +70,10 @@ public class UserListener implements Listener {
             player.kickPlayer(Constant.PROFILE_LOAD_FAILED_MESSAGE);
             return;
         }
+
+        Profile profile = user.getProfile();
+
+        profile.setRoute(Engine.getLocalServer());
 
         user.handle();
     }

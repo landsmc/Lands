@@ -225,6 +225,8 @@ public class ProfileListener implements Listener {
 
         profile.setOnline(true);
 
+        profile.sendFriendsOnline();
+
         player.setTabHeader(TextComponent.fromLegacyText(Constant.SERVER_TAB_HEADER),
                 TextComponent.fromLegacyText(Constant.SERVER_TAB_FOOTER));
 
@@ -241,6 +243,8 @@ public class ProfileListener implements Listener {
             profile.setRoute(Route.builder().build());
 
             profile.setOnline(false);
+
+            profile.sendFriendQuitMessage();
 
             profile.updateLastJoin();
 

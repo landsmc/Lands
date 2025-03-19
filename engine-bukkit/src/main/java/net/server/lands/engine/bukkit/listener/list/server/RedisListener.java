@@ -24,6 +24,7 @@ import net.server.lands.engine.bukkit.event.list.profile.objects.*;
 import net.server.lands.engine.bukkit.event.list.redis.RedisMessageEvent;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.tag.Tag;
+import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import net.server.lands.engine.server.Server;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -162,12 +163,14 @@ public class RedisListener implements Listener {
                 if (ServerOptions.CHANGE_SKIN_AND_TAG_IN_FAKE) {
                     ProtocolHandler.changePlayerSkin(bukkitPlayer, skin, false);
 
-                    profile.setTag(reset ? profile.getMainTag() : Tag.DEFAULT.getBuilder());
+                    TagBuilder tag = reset ? profile.getMainTag() : Tag.DEFAULT.getBuilder();
+
+                    profile.setTag(tag);
+
+                    TagHandler.updateTag(profile, tag);
                 }
 
                 ProtocolHandler.changePlayerName(bukkitPlayer, name);
-
-                Engine.getService().runTask(() -> TagHandler.updateTag(profile), 10);
 
                 profile.send(reset
                         ? "§eVocê voltou para o seu nome original."

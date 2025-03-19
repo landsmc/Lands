@@ -38,6 +38,8 @@ public class Party {
 
         this.users = new ArrayList<>(Collections.singletonList(new PartyUser(chief.getId())));
 
+        chief.setParty(id);
+
         send(chief.getColoredName() + "§e entrou.");
 
         Engine.getPartyData().save(this);
@@ -102,7 +104,7 @@ public class Party {
             Profile profile = user.getProfile();
 
             if (profile != null && profile.isOnline())
-                profile.send("§d[PARTY] " + message);
+                profile.send("§d(PARTY) " + message);
         });
     }
 

@@ -140,7 +140,7 @@ public class PracticeArchitect extends Architect {
         Medal medal = profile.getMedal();
 
         Engine.getProfileController().listUnblocked(profile).forEach(target -> {
-            String builder = (!medal.isNone() ? medal.getColoredSymbol() : " ")
+            String builder = (!medal.isNone() ? medal.getColoredSymbol() + " " : "")
                     + (!member.isLevelToShow(ArcadeType.NONE) ? member.getLevelId() + " " : "")
                     + profile.getTag().getByPrefix(target.getTagPrefix()) + profile.getNickname() + ": "
                     + (profile.isAllowColoredChat() ? "§f" + Util.color(message) : "§7" + message);

@@ -40,6 +40,8 @@ import net.server.lands.engine.profile.metadata.block.Block;
 import net.server.lands.engine.profile.metadata.clan.ClanInfo;
 import net.server.lands.engine.profile.metadata.clan.display.ClanDisplay;
 import net.server.lands.engine.profile.metadata.fake.Fake;
+import net.server.lands.engine.profile.metadata.friend.Friend;
+import net.server.lands.engine.profile.metadata.friend.info.FriendInfo;
 import net.server.lands.engine.profile.metadata.group.Group;
 import net.server.lands.engine.profile.metadata.group.data.GroupData;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
@@ -475,6 +477,13 @@ public class Profile {
         updateMetadata(metadata);
     }
 
+    public void setRoute(Server server) {
+        setRoute(Route.builder()
+                .serverType(server.getType())
+                .serverPort(server.getPort())
+                .build());
+    }
+
     public ArcadeRoute getArcadeRoute() {
         return getRoute().getArcade();
     }
@@ -752,6 +761,70 @@ public class Profile {
     public void setParty(String partyId) {
         metadata.setPartyId(partyId);
         updateMetadata(metadata);
+    }
+
+    // Topic: Friend
+    public FriendInfo getFriendInfo() {
+        return metadata.getFriendInfo();
+    }
+
+    public List<Friend> getFriends() {
+        return getFriendInfo().getFriendList();
+    }
+
+    public void addFriend(UUID id) {
+        getFriendInfo().addFriend(new Friend(id));
+        updateMetadata(metadata);
+    }
+
+    public void removeFriend(UUID id) {
+        getFriendInfo().removeFriend(id);
+        updateMetadata(metadata);
+    }
+
+    public List<Friend> getOnlineFriends() {
+        return getFriends().stream()
+                .filter(friend -> {
+                    Profile profile = Engine.getProfileData().of(friend.getId());
+
+                    return profile != null && profile.isOnline();
+                })
+                .collect(Collectors.toList());
+    }
+
+    public void sendFriendsOnline() {
+        List<Friend> onlines = getOnlineFriends();
+
+        if (onlines.size() > 5)
+            onlines = onlines.subList(0, 5);
+
+        for (Friend online : onlines) {
+            Profile profile = Engine.getProfileData().of(online.getId());
+
+            sendGlobal("§6(AMIGOS) " + profile.getColoredName() + "§e está online.");
+        }
+
+        sendFriendJoinMessage();
+    }
+
+    protected void sendFriendJoinMessage() {
+        for (Friend friend : getFriends()) {
+            Profile profile = Engine.getProfileData().of(friend.getId());
+
+            if (profile == null || !profile.isOnline()) continue;
+
+            profile.sendGlobal("§6(AMIGOS) " + profile.getColoredName() + "§e entrou.");
+        }
+    }
+
+    public void sendFriendQuitMessage() {
+        for (Friend friend : getFriends()) {
+            Profile profile = Engine.getProfileData().of(friend.getId());
+
+            if (profile == null || !profile.isOnline()) continue;
+
+            profile.sendGlobal("§6(AMIGOS) " + profile.getColoredName() + "§e saiu.");
+        }
     }
 
     // Topic: Original

@@ -64,8 +64,7 @@ public class PracticeMenu extends Menu {
     }
 
     protected Item handleLevelItem() {
-        Item item = Item.of(Material.SKULL_ITEM, 3, "§aNíveis")
-                .skullByBase64("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjg5NTEzOTlkMGViZDBkZmU4N2U1MGYwZDZkZWUyNTI3NGQ5M2YxZmJiMzg1MDVlYzk3MWI2MDFkMWMyY2I5In19fQ==");
+        Item item = Item.of(Material.BREWING_STAND_ITEM, "§aNíveis");
 
         List<String> lore = new ArrayList<>(Collections.singletonList(""));
 

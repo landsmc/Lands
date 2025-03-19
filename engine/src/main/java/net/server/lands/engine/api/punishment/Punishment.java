@@ -47,7 +47,7 @@ public class Punishment {
             return false;
         }
 
-        return true;
+        return revoke.isValid();
     }
 
     public void revoke(UUID author) {

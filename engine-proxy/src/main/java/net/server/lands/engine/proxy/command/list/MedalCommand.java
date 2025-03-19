@@ -40,7 +40,7 @@ public class MedalCommand implements CommandInheritor {
 
         profile.setMedal(medal);
 
-        profile.send("§aA medalha " + medal.getColoredName() + "§a foi selecionada.");
+        profile.send("§aA medalha '" + medal.getColoredName() + "§a' foi selecionada.");
     }
 
     protected void sendTagList(Profile profile) {

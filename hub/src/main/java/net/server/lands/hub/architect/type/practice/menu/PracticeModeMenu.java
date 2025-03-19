@@ -26,10 +26,7 @@ public class PracticeModeMenu extends Menu {
     public void build() {
         clear();
 
-        List<ArcadeType> arcadeList = ArcadeType.fromServer(ServerType.PRACTICE)
-                .stream()
-                .sorted(Comparator.comparingInt(arcade -> arcade.getSlot().ordinal()))
-                .collect(Collectors.toList());
+        List<ArcadeType> arcadeList = ArcadeType.fromServer(ServerType.PRACTICE, false);
 
         if (arcadeList.isEmpty())
             addErrorButton("§cNão há modos...");
@@ -41,15 +38,13 @@ public class PracticeModeMenu extends Menu {
 
                 lore.addAll(Arrays.asList(
                         "",
-                        "§a" + Constant.ARROW_SYMBOL + " Clique para jogar!",
-                        "§e" + Util.formatNumber(arcade.getPlayingNow()) + " jogando."
+                        "§eClique para jogar."
                 ));
 
-                add(slot, Item.of(arcade.getIcon(), "§a" + arcade.getFullName(), lore)
-                        .amount(arcade.getSlot().ordinal())
+                add(slot, Item.of(arcade.getIcon(), "§a" + arcade.getName(), lore)
                         .click(event -> {
                             sound(MenuSound.PAGINATED);
-                            new ArcadeMenu(getPlayer(), arcade, this, false).build();
+                            new ArcadeMenu(getPlayer(), arcade, this).build();
                         }));
             });
         }
