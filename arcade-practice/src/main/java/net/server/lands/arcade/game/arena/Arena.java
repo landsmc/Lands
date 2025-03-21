@@ -1,5 +1,6 @@
 package net.server.lands.arcade.game.arena;
 
+import net.server.lands.arcade.Practice;
 import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.state.ArenaStateProvider;
 import net.server.lands.arcade.user.User;
@@ -60,6 +61,94 @@ public class Arena extends Room {
     @Override
     public boolean isFullTeams() {
         return getUsers().size() >= getMaxPlayers();
+    }
+
+    @Override
+    public void onEnter(Player player) {
+        User user = (User) User.of(player.getUniqueId());
+
+        if (user == null) {
+            player.kickPlayer(Constant.PROFILE_LOAD_FAILED_MESSAGE);
+            return;
+        }
+
+        ArcadeRoute route = user.getRoute();
+
+        Arcade arcade = getArcade();
+
+        Profile profile = user.getProfile();
+
+        getPlayers().add(player);
+
+        if (!user.getArena().equals(this))
+            user.setArena(this);
+
+        user.setXpGain(0);
+        user.setKills(0);
+
+        user.setTag(!route.isState(PlayerState.PLAYING) ? Tag.SPECTATOR.getBuilder() : Tag.MASKED.getBuilder());
+
+        if (route.isState(PlayerState.PLAYING)) {
+            player.teleport(getLocation("spawn"));
+
+            // Definir time se não tiver
+            if (!user.hasTeam()) {
+                for (TeamPreset team : getTeamsList()) {
+                    if (team == null || team.isFull()) continue;
+
+                    user.setTeam(team);
+                    break;
+                }
+            }
+
+            send(profile.getTag().getColor() + "§k" + profile.getNickname() + "§e entrou na sala. (§b" + getUsers().size() + "§e/§b" + getMaxPlayers() + "§e)");
+        } else if (route.isState(PlayerState.SPECTATOR) || route.isState(PlayerState.VANISH)) {
+
+            user.setState(route.getState());
+        }
+
+        arcade.handleEnter(player);
+
+        profile.setArcadeRoute(this, user.getState());
+
+        profile.title("");
+
+        BukkitEngine.getManager().getCooldown().resetCooldown(player);
+
+        new ArcadeArenaEnterEvent(this, player, user.getRoute()).call();
+    }
+
+    @Override
+    public void onQuit(Player player) {
+        User user = (User) User.of(player.getUniqueId());
+
+        if (user != null) {
+
+            if (user.isPlayer()) {
+
+                if (isState(RoomState.PLAYING)) {
+                    ArcadeStats stats = user.getMember().getStats(getArcade().getType());
+
+                    stats.addInt(ArcadeNormalStat.DEFEATS, 1);
+                    user.getMember().updateStats(stats);
+                }
+
+                TeamPreset team = user.getTeam();
+
+                if (team != null) {
+                    team.getMembers().remove(player.getUniqueId());
+
+                    send(user.getColoredName() + "§e saiu da sala. §7(" + getUsers().size() + "/" + getMaxPlayers() + ")");
+                }
+            }
+        }
+
+        player.removeMetadata("trapped", Practice.getInstance());
+
+        BukkitEngine.getManager().getHologram().removeClients(player);
+        BukkitEngine.getManager().getNpc().removeClients(player);
+
+        getPlayers().remove(player);
     }
 
     public void pulse() {
@@ -143,7 +232,7 @@ public class Arena extends Room {
                     }
 
                     if (time == 0) {
-                        Location spawn = user.getTeam().getBase();
+                        Location spawn = user.getTeam().getSpawn();
 
                         if (spawn != null)
                             player.teleport(spawn);
@@ -161,9 +250,18 @@ public class Arena extends Room {
                 }
             } else {
                 // Encerrar a partida (Jogadores Insuficientes)
-                getTeams().stream().filter(team -> !team.getMembers().isEmpty()).findFirst().ifPresent(this::setWinner);
+                TeamPreset winner = getTeamsList().stream()
+                        .filter(team -> !team.isDead())
+                        .findFirst()
+                        .orElse(null);
 
-                send("§4§lAVISO §cNão há jogadores suficientes para continuar!");
+                if (winner != null) {
+                    setWinner(winner);
+
+                    Engine.getLogger().info("O time '" + winner.getName() + "' venceu a partida de " + getArcade().getName());
+                } else
+                    send("§4§lAVISO §cNão há jogadores suficientes para continuar!");
+
                 setState(RoomState.ENDING);
             }
         }
@@ -237,78 +335,6 @@ public class Arena extends Room {
         }
     }
 
-    @Override
-    public void onEnter(Player player) {
-        User user = (User) User.of(player.getUniqueId());
-
-        if (user == null) {
-            player.kickPlayer(Constant.PROFILE_LOAD_FAILED_MESSAGE);
-            return;
-        }
-
-        ArcadeRoute route = user.getRoute();
-
-        Arcade arcade = getArcade();
-
-        Profile profile = user.getProfile();
-
-        getPlayers().add(player);
-
-        if (!user.getArena().equals(this))
-            user.setArena(this);
-
-        user.setXpGain(0);
-        user.setKills(0);
-
-        user.setTag(!route.isState(PlayerState.PLAYING) ? Tag.SPECTATOR.getBuilder() : Tag.MASKED.getBuilder());
-
-        if (route.isState(PlayerState.PLAYING)) {
-            player.teleport(getLocation("spawn"));
-        }
-
-        arcade.handleEnter(player);
-
-        profile.setArcadeRoute(this, user.getState());
-
-        profile.title("");
-
-        BukkitEngine.getManager().getCooldown().resetCooldown(player);
-
-        new ArcadeArenaEnterEvent(this, player, user.getRoute()).call();
-    }
-
-    @Override
-    public void onQuit(Player player) {
-        User user = (User) User.of(player.getUniqueId());
-
-        if (user != null) {
-
-            if (user.isPlayer()) {
-
-                if (isState(RoomState.PLAYING)) {
-                    ArcadeStats stats = user.getMember().getStats(getArcade().getType());
-
-                    stats.addInt(ArcadeNormalStat.DEFEATS, 1);
-                    user.getMember().updateStats(stats);
-                }
-
-                TeamPreset team = user.getTeam();
-
-                if (team != null) {
-                    team.getMembers().remove(player.getUniqueId());
-
-                    if (isState(RoomState.PLAYING))
-                        send(user.getColoredName() + "§e saiu da sala. §7(" + getUsers().size() + "/" + getMaxPlayers() + ")");
-                }
-            }
-        }
-
-        BukkitEngine.getManager().getHologram().removeClients(player);
-        BukkitEngine.getManager().getNpc().removeClients(player);
-
-        getPlayers().remove(player);
-    }
-
     public List<TeamPreset> getTeamsList() {
         return getTeams().stream()
                 .map(team -> (TeamPreset) team)
@@ -355,6 +381,12 @@ public class Arena extends Room {
                 .collect(Collectors.toList());
     }
 
+    public List<User> getAliveUsers(TeamPreset team) {
+        return getUsers().stream()
+                .filter(user -> user.getTeam().equals(team) && user.isState(PlayerState.PLAYING))
+                .collect(Collectors.toList());
+    }
+
     public <T extends User> List<T> getUsers(Class<T> userClass) {
         return getUsers().stream()
                 .filter(userClass::isInstance)
@@ -362,7 +394,7 @@ public class Arena extends Room {
                 .collect(Collectors.toList());
     }
 
-    public boolean ok(Player player) {
+    public boolean isReady(Player player) {
         User user = (User) User.of(player.getUniqueId());
 
         return isState(RoomState.PLAYING) && user != null && user.isPlayer();
@@ -373,5 +405,9 @@ public class Arena extends Room {
         pushDirection.setY(0.6);
 
         player.setVelocity(pushDirection);
+    }
+
+    public TeamPreset getTeamByBed(Location blockLocation) {
+        return getTeamsList().stream().filter(team -> team.isYourBed(blockLocation)).findFirst().orElse(null);
     }
 }

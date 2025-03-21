@@ -130,7 +130,7 @@ public class ToggleMenu extends Menu {
                             .click(event -> handleToggle(toggle::isFriendRequestEnabled, toggle::setFriendRequestEnabled, menu, profile)),
                             menu.toggleButton(toggle.isFriendRequestEnabled(), "Pedidos de amizade")),
 
-                    new ToggleItemBuilder(32, Item.of(Material.BED, menu.getColorByToggle(toggle.isViewStatsEnabled()) + "Ver estatísticas",
+                    new ToggleItemBuilder(32, Item.of(Material.EXP_BOTTLE, menu.getColorByToggle(toggle.isViewStatsEnabled()) + "Ver estatísticas",
                                     "§7Permita que outros jogadores",
                                     "§7vejam suas estatísticas.",
                                     "",

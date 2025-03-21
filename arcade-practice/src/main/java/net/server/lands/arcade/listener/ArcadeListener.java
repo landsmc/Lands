@@ -167,7 +167,7 @@ public class ArcadeListener implements Listener {
 
         if (arena.isState(RoomState.STARTING) && arcade.hasFlag(ArcadeFlag.WITHOUT_MOVING_STARTING)) {
             if (event.getTo().getY() > event.getFrom().getY())
-                player.teleport(user.getTeam().getBase());
+                player.teleport(user.getTeam().getSpawn());
 
             player.setWalkSpeed(0f);
             return;

@@ -57,6 +57,7 @@ public class ProxyEngine extends Plugin {
     @Override
     public void onDisable() {
         Engine.getReportData().clear();
+        Engine.getPartyData().clear();
 
         Engine.getProfileData().refreshAll();
 

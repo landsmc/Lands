@@ -58,11 +58,13 @@ public class ArenaStateProvider {
 
                     TeamPreset team = user.getTeam();
 
-                    Location spawn = user.getTeam().getBase();
+                    Location spawn = user.getTeam().getSpawn();
 
                     if (arcade.hasFlag(ArcadeFlag.WITHOUT_MOVING_STARTING)) {
                         player.clearInventory();
-                        player.teleport(spawn);
+
+                        if (spawn != null)
+                            player.teleport(spawn);
 
                         user.setTag(team.getTag());
                     }
@@ -87,20 +89,10 @@ public class ArenaStateProvider {
                         stats.addInt(ArcadeNormalStat.MATCHES, 1);
                         member.updateStats(stats);
 
-                        // Definir time se não tiver
-                        if (!user.hasTeam()) {
-                            for (TeamPreset team : arena.getTeamsList()) {
-                                if (team == null || team.isFull()) continue;
-
-                                user.setTeam(team);
-                                break;
-                            }
-                        }
-
                         if (!arcade.hasFlag(ArcadeFlag.WITHOUT_MOVING_STARTING))
                             user.setTag(user.getTeam().getTag());
 
-                        Location spawn = user.getTeam().getBase();
+                        Location spawn = user.getTeam().getSpawn();
 
                         if (!arcade.hasFlag(ArcadeFlag.NON_TELEPORT_STARTING))
                             player.teleport(spawn);
@@ -216,7 +208,7 @@ public class ArenaStateProvider {
                     player.setLevel(0);
 
                     if (arcade.hasFlag(ArcadeFlag.CABIN))
-                        player.teleport(arena.getWinner().getBase());
+                        player.teleport(arena.getWinner().getSpawn());
 
                     BukkitEngine.getManager().getCooldown().resetCooldown(player);
                 });

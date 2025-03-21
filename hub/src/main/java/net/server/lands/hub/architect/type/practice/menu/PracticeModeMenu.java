@@ -1,25 +1,23 @@
 package net.server.lands.hub.architect.type.practice.menu;
 
-import net.server.lands.engine.Constant;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.server.lands.engine.server.enums.ServerType;
-import net.server.lands.engine.util.Util;
 import net.server.lands.hub.menu.navigation.arcade.ArcadeMenu;
+import net.server.lands.hub.menu.navigation.mode.ModeSelectorMenu;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class PracticeModeMenu extends Menu {
 
     public PracticeModeMenu(Player player) {
-        super(player, "Selecionar modo", 5, 21);
+        super(player, "Selecionar modo", 4, 14);
     }
 
     @Override
@@ -48,6 +46,13 @@ public class PracticeModeMenu extends Menu {
                         }));
             });
         }
+
+        add(getTotalSlots() - 5, Item.of(Material.ARROW, "§aVoltar para modos",
+                "§eClique para voltar.")
+                .click(event -> {
+                    sound(MenuSound.PAGINATED);
+                    new ModeSelectorMenu(getPlayer()).build();
+                }));
 
         show();
     }

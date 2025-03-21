@@ -2,6 +2,7 @@ package net.server.lands.arcade.game.list.boxing;
 
 import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
+import net.server.lands.arcade.game.objects.ArcadeStyle;
 import net.server.lands.arcade.user.provider.types.boxing.BoxingUser;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
@@ -22,6 +23,8 @@ public class Boxing extends Arcade {
 
     public Boxing(String mapSource, Integer minRooms, Integer maxRooms) {
         super(ArcadeType.PRACTICE_BOXING_1V1, mapSource, minRooms, maxRooms);
+
+        setStyle(ArcadeStyle.POINT);
     }
 
     @Override
@@ -48,7 +51,7 @@ public class Boxing extends Arcade {
 
     @Override
     public void handleHotbar(Player player, Arena arena) {
-        if (arena.ok(player)) {
+        if (arena.isReady(player)) {
 
             player.clearInventory();
             player.clearPotionEffects();

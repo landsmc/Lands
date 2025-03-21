@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import net.server.lands.arcade.game.list.simulator.kit.list.Neo;
 import net.server.lands.arcade.game.list.simulator.kit.list.None;
+import net.server.lands.arcade.user.User;
 import net.server.lands.arcade.user.provider.types.simulator.SimulatorUser;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.BukkitEngine;
@@ -68,9 +69,13 @@ public abstract class Kit implements Listener {
     }
 
     public boolean isUsing(Player player) {
-        SimulatorUser user = (SimulatorUser) SimulatorUser.of(player.getUniqueId());
+        User userObj = (User) User.of(player.getUniqueId());
 
-        return user != null && user.isSelected(this);
+        if (!(userObj instanceof SimulatorUser)) return false;
+
+        SimulatorUser user = (SimulatorUser) userObj;
+
+        return user.isSelected(this);
     }
 
     public boolean isUsingNeo(Player player) {

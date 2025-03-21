@@ -41,7 +41,7 @@ public class ArcadeEditMenu extends Menu {
         clear();
 
         if (member == null)
-            addErrorButton("§cNão foi possível carregar os dados...");
+            addErrorButton("§cNão foi possível carregar a sua conta.");
         else {
             ArcadeMenuData data = member.getArcadeMenu(arcade);
 
@@ -50,7 +50,7 @@ public class ArcadeEditMenu extends Menu {
             String[] menu = base64.split(" @ ");
 
             if (menu.length <= 1)
-                addErrorButton("§cNão foi possível carregar o inventário...");
+                addErrorButton("§cNão foi possível carregar o inventário.");
             else {
                 String inside64 = menu[0], hotbar64 = menu[1];
 

@@ -8,6 +8,8 @@ import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.game.objects.ArcadeStyle;
 import net.server.lands.arcade.game.objects.DeathStyle;
 import net.server.lands.arcade.user.User;
+import net.server.lands.arcade.user.provider.UserProvider;
+import net.server.lands.arcade.user.provider.types.simulator.SimulatorUser;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
@@ -62,6 +64,7 @@ public abstract class Arcade extends ArcadeHandler {
 
         this.mapDirectory = new File(Practice.getInstance().getDataFolder().getAbsolutePath(), "/maps");
 
+        this.style = ArcadeStyle.NORMAL;
         this.blocksAllowedToBreak = new ArrayList<>();
     }
 
@@ -218,12 +221,18 @@ public abstract class Arcade extends ArcadeHandler {
     }
 
     // Métodos utilitários
+    public int getRespawnTime() {
+        return 5;
+    }
+
     public boolean isStyle(ArcadeStyle style) {
         return this.style == style;
     }
 
     public boolean isAllowedToReceive(Player player) {
         User user = (User) User.of(player.getUniqueId());
+
+        if (UserProvider.hasInstance(this) && !UserProvider.isInstance(this, user)) return false;
 
         return user != null && user.isPlayer() && user.getArcade().getType() == getType();
     }
@@ -259,13 +268,14 @@ public abstract class Arcade extends ArcadeHandler {
         if (arena.isState(RoomState.PLAYING)) {
             handleTeamStyle(arena, sidebar);
 
+            sidebar.blankRow();
+
             if (user.isPlayer()) {
                 ArcadeStats stats = member.getStats(getType());
 
                 sidebar.addRow("level", "Seu nível: " + member.getLevelId(getType()));
                 sidebar.addRow("winstreak", "Winstreak: §a" + Util.formatNumber(stats.getInt(ArcadeNormalStat.WIN_STREAK)));
             } else {
-                sidebar.blankRow();
                 sidebar.addRow("state", user.isVanish() ? "§cMODO VANISH" : "§eMODO ESPECTADOR");
             }
 
@@ -301,10 +311,12 @@ public abstract class Arcade extends ArcadeHandler {
 
         player.clearInventory();
 
+        boolean spectator = user.isSpectator() || user.isState(PlayerState.VANISH);
+
         if (user.isPlayer() && arena.isPreGame())
             handleWaitingHotbar(inv);
 
-        if (user.isState(PlayerState.DEAD) || arena.isState(RoomState.ENDING))
+        if ((user.isState(PlayerState.DEAD) || spectator) || arena.isState(RoomState.ENDING))
             handleDeathHotbar(inv);
 
         if (!user.isState(PlayerState.RESPAWNING))
@@ -327,9 +339,48 @@ public abstract class Arcade extends ArcadeHandler {
     }
 
     public void handleTeamStyle(Arena arena, Sidebar sidebar) {
+        List<TeamPreset> teamList = arena.getTeamsList();
+
+        switch (getStyle()) {
+            case NORMAL: {
+                teamList.forEach(team -> {
+                    for (Player player : team.getPlayers()) {
+                        if (!player.isOnline()) continue;
+
+                        sidebar.addRow(team.getCodeId(), team.getColor() + player.getName() + ": §7" + Util.formatNumber(player.spigot().getPing()));
+                    }
+                });
+                break;
+            }
+
+            case BED: {
+                teamList.forEach(team -> sidebar.addRow(team.getCodeId(), team.getBracketsName() + ": " + team.getBedName(arena.getAliveUsers(team).size())));
+                break;
+            }
+
+        }
     }
 
     public void updateTeamStyle(Arena arena, Sidebar sidebar) {
+        List<TeamPreset> teamList = arena.getTeamsList();
+
+        switch (getStyle()) {
+            case NORMAL: {
+                teamList.forEach(team -> {
+                    for (Player player : team.getPlayers()) {
+                        if (!player.isOnline()) continue;
+
+                        sidebar.updateRow(team.getCodeId(), team.getColor() + player.getName() + ": §7" + Util.formatNumber(player.spigot().getPing()));
+                    }
+                });
+                break;
+            }
+
+            case BED: {
+                teamList.forEach(team -> sidebar.updateRow(team.getCodeId(), team.getBracketsName() + ": " + team.getBedName(arena.getAliveUsers(team).size())));
+                break;
+            }
+        }
     }
 
     public void updateTeamStyleAll(Arena arena) {

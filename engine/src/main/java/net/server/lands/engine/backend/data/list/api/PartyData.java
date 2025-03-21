@@ -37,6 +37,10 @@ public class PartyData {
                 .orElse(null);
     }
 
+    public void clear() {
+        list().forEach(Party::disband);
+    }
+
     public List<Party> list() {
         return redis.loadAll(PARTY_KEY, Party.class);
     }

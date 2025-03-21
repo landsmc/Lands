@@ -3,9 +3,9 @@ package net.server.lands.engine.api.arcade.objects.room.team;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 import net.md_5.bungee.api.ChatColor;
 import net.server.lands.engine.api.arcade.objects.room.Room;
-import net.server.lands.engine.profile.metadata.tag.Tag;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import net.server.lands.engine.profile.metadata.tag.cache.TagCacheLoader;
 import org.bukkit.Bukkit;
@@ -22,6 +22,7 @@ import java.util.stream.Collectors;
 @Getter
 @Setter
 @AllArgsConstructor
+@ToString
 public abstract class Team {
 
     private final String name;
@@ -31,7 +32,7 @@ public abstract class Team {
     private final Color rgb;
 
     private final Room arena;
-    private final Location base;
+    private final Location spawn;
 
     private final Set<UUID> members = new HashSet<>();
 

@@ -41,6 +41,7 @@ public enum ArcadeType {
             .iconId("APPLE")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.NOT_WITHDRAW, ArcadeFlag.WITHOUT_MOVING_STARTING))
             .lore(asList(
                     "§7Seja o último de pé",
                     "§7e vença a partida!"

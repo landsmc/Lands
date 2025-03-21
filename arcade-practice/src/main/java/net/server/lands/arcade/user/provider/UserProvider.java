@@ -38,6 +38,18 @@ public class UserProvider {
                 .orElse(null);
     }
 
+    public static boolean hasInstance(Arcade arcade) {
+        return of(arcade) != null;
+    }
+
+    public static boolean isInstance(Arcade arcade, User user) {
+        if (!hasInstance(arcade)) return false;
+
+        Class<? extends User> userClass = of(arcade);
+
+        return userClass.isInstance(user);
+    }
+
     public static void handle(Arcade arcade, PracticeMember member, Arena arena, PlayerState state, ArcadeRoute route) {
         Class<? extends User> user = of(arcade);
 

@@ -22,6 +22,10 @@ public class ArcadeMenuData {
         this.lastUpdate = System.currentTimeMillis();
     }
 
+    public String getBase64() {
+        return base64 == null || base64.isEmpty() ? arcade.getBase64() : base64;
+    }
+
     public String getOriginBase64() {
         return arcade.getBase64();
     }
