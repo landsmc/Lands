@@ -26,12 +26,6 @@ public class UserProvider {
             .map(user -> (Class<? extends User>) user) // Faz o cast para Class<? extends User>
             .collect(Collectors.toList());
 
-    static {
-        System.out.println("Usuários:");
-
-        USER_CLASSES.forEach(userClass -> System.out.println(userClass.getSimpleName()));
-    }
-
     public static Class<? extends User> of(Arcade arcade) {
         return USER_CLASSES.stream()
                 .filter(user -> {

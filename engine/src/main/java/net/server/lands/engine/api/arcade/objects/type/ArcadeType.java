@@ -257,9 +257,8 @@ public enum ArcadeType {
     private static final Map<String, ArcadeType> arcadeCache = new HashMap<>();
 
     static {
-        for (ArcadeType arcade : values()) {
+        for (ArcadeType arcade : values())
             arcadeCache.put(arcade.name().toLowerCase(), arcade);
-        }
     }
 
     public static List<ArcadeType> list(Predicate<ArcadeType> condition) {
@@ -332,11 +331,11 @@ public enum ArcadeType {
     }
 
     public String getOnlyName() {
-        String name = this.name();
+        String name = getNameNonSlot();
 
         String[] parts = name.split("_");
 
-        return parts.length > 1 ? parts[1] : parts[0];
+        return parts.length > 2 ? parts[1] + parts[2] : parts.length > 1 ? parts[1] : parts[0];
     }
 
     public ServerType getServer() {

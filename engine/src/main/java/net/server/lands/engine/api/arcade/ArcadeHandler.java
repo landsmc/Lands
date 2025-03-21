@@ -47,7 +47,7 @@ public abstract class ArcadeHandler implements Listener {
     public abstract void disable();
 
     public String getName() {
-        return type.getName();
+        return type.getOnlyName();
     }
 
     public boolean hasFlag(ArcadeFlag flag) {

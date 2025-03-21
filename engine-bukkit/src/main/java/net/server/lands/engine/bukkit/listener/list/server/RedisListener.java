@@ -88,9 +88,15 @@ public class RedisListener implements Listener {
                     return;
                 }
 
-                profile.sendGlobal("§aEnviando para " + arena.id() + "...");
+                Engine.getService().runTask(() -> {
+                    if (arena.isLoaded()) {
+                        profile.sendGlobal("§aEnviando para " + arena.id() + "...");
 
-                profile.redirectTo(arena, route.getState());
+                        profile.redirectTo(arena, route.getState());
+                    } else {
+                        profile.sendGlobal(Constant.ROOM_INVALID_MESSAGE);
+                    }
+                }, 5L);
 
                 break;
             }

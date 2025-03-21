@@ -7,12 +7,14 @@ import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
+import net.server.lands.engine.event.IgnoreEvent;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.PlayerInventory;
 
+@IgnoreEvent
 public class Soup1v1 extends Arcade {
 
     public Soup1v1(String mapSource, Integer minRooms, Integer maxRooms) {

@@ -56,6 +56,8 @@ public abstract class Room {
     private Team winner;
     private int time, minPlayers, maxPlayers;
 
+    private boolean loaded = false;
+
     public Room(int id, ArcadeHandler arcade, Map map, Slot slot) {
         this.id = id;
         this.code = StringUtil.generateExclusiveCode(4);
@@ -95,7 +97,7 @@ public abstract class Room {
         String[] mapSplit = map.getName().split(" ");
         String mapName = mapSplit.length > 1 ? mapSplit[0] + "-" + mapSplit[1] : map.getName();
 
-        return Bukkit.getWorld(arcade.getType().getName().toLowerCase() + "-" + mapName.toLowerCase() + "-" + id);
+        return Bukkit.getWorld(arcade.getName().toLowerCase() + "-" + mapName.toLowerCase() + "-" + id);
     }
 
     // Exclusive methods
@@ -265,7 +267,7 @@ public abstract class Room {
 
     // Booleans methods
     public boolean isAvailable() {
-        return !isFull() && isPreGame();
+        return !isFull() && isPreGame() && isLoaded();
     }
 
     public boolean isArcade(ArcadeType arcade) {
