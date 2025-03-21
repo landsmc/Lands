@@ -17,8 +17,12 @@ public class Friend {
     private final Instant createdAt = Instant.now();
 
     public String getName() {
-        Profile profile = Engine.getProfileData().of(id);
+        Profile profile = getProfile();
 
         return profile != null ? profile.getName() : "...";
+    }
+
+    public Profile getProfile() {
+        return Engine.getProfileData().of(id);
     }
 }
