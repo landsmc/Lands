@@ -36,7 +36,7 @@ public abstract class CommandContext {
         this.label = commandLabel;
     }
 
-    public String getCommandLabel() {
+    public String getSubCommand() {
         return label.replace(".", " ");
     }
 

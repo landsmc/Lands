@@ -164,7 +164,7 @@ public class Clan {
         getUserList().forEach(user -> {
             Profile profile = Engine.getProfileController().of(user.getId());
 
-            if (profile != null)
+            if (profile != null && profile.getToggle().isClanChatEnabled())
                 profile.send(Constant.CLAN_CHAT_PREFIX + message);
         });
     }

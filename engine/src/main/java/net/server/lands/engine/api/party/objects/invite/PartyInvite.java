@@ -1,7 +1,7 @@
 package net.server.lands.engine.api.party.objects.invite;
 
 import lombok.Getter;
-import net.server.lands.engine.util.list.cache.CacheCreator;
+import net.server.lands.engine.util.list.cache.CacheProvider;
 
 import java.time.Duration;
 import java.util.*;
@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 @Getter
 public class PartyInvite {
 
-    private static final CacheCreator<String, PartyInvite> cache = new CacheCreator<>(
+    private static final CacheProvider<String, PartyInvite> cache = new CacheProvider<>(
             key -> null,
             Duration.ofSeconds(90),
             1000

@@ -1,13 +1,13 @@
 package net.server.lands.engine.util.list.cache.extra;
 
-import net.server.lands.engine.util.list.cache.CacheCreator;
+import net.server.lands.engine.util.list.cache.CacheProvider;
 
 import java.time.Duration;
 import java.util.UUID;
 
 public class ConfirmationCache {
 
-    private static final CacheCreator<String, UUID> cache = new CacheCreator<>(
+    private static final CacheProvider<String, UUID> cache = new CacheProvider<>(
             code -> null,
             Duration.ofSeconds(3),
             100

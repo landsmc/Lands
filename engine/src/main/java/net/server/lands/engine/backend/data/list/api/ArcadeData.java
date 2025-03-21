@@ -37,6 +37,10 @@ public class ArcadeData {
         return redis.load(ARCADE_PAYLOAD_KEY + arcade.id(), ArcadePayload.class);
     }
 
+    public List<ArcadePayload> getPayloads(ArcadeType arcade) {
+        return list(payload -> payload.getType().getName().equalsIgnoreCase(arcade.getName()));
+    }
+
     public void update(ArcadePayload payload) {
         redis.update(ARCADE_PAYLOAD_KEY + payload.getType().id(), payload);
     }
@@ -52,6 +56,17 @@ public class ArcadeData {
         }
 
         return currentPlayers;
+    }
+
+    public int getTotalPlayers(ArcadeType arcade) {
+        int totalPlayers = 0;
+
+        List<ArcadePayload> payloads = getPayloads(arcade);
+
+        for (ArcadePayload payload : payloads)
+            totalPlayers += payload.getCurrentPlayers();
+
+        return totalPlayers;
     }
 
     /**

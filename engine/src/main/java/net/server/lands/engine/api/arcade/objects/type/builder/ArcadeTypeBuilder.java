@@ -13,8 +13,10 @@ import java.util.List;
 @Builder
 public class ArcadeTypeBuilder {
 
-    private final String name;
-    private final ServerType server;
+    @Builder.Default
+    private final String name = "";
+    @Builder.Default
+    private final ServerType server = ServerType.PROXY;
 
     @Builder.Default
     private final String iconId = "WEB";

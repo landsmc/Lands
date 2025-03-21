@@ -10,13 +10,13 @@ import java.time.Duration;
 
 @Getter
 @RequiredArgsConstructor
-public class CacheCreator<K, V> {
+public class CacheProvider<K, V> {
 
     private final LoadingCache<K, V> cache;
 
-    public CacheCreator(CacheLoader<K, V> loader, Duration duration, int maximumSize) {
+    public CacheProvider(CacheLoader<K, V> loader, Duration duration, int maximumSize) {
         this(Caffeine.newBuilder()
-                .expireAfterAccess(duration)
+                .expireAfterWrite(duration)
                 .maximumSize(maximumSize)
                 .build(loader));
 

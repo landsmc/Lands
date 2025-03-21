@@ -12,6 +12,7 @@ import net.server.lands.engine.api.collectible.type.companion.CompanionCollectib
 import net.server.lands.engine.api.collectible.type.companion.type.CompanionType;
 import net.server.lands.engine.api.collectible.type.emotion.EmotionCollectible;
 import net.server.lands.engine.api.collectible.type.hat.HatCollectible;
+import net.server.lands.engine.api.collectible.type.join.JoinCollectible;
 import net.server.lands.engine.controller.Controller;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.loader.ClassLoader;
@@ -38,7 +39,7 @@ public class CollectibleController extends Controller<String, Collectible> {
 
         List<Class<? extends Collectible>> prohibitedClasses = Arrays.asList(
                 Collectible.class, EmotionCollectible.class, BalloonCollectible.class, CompanionCollectible.class, HatCollectible.class, ArtifactCollectible.class,
-                BannerCollectible.class);
+                BannerCollectible.class, JoinCollectible.class);
 
         for (Class<?> cosmeticClass : ClassLoader.getClassesForPackage(instance, path)) {
             if (prohibitedClasses.contains(cosmeticClass)) continue;

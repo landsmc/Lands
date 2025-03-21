@@ -82,7 +82,7 @@ public class ToggleMenu extends Menu {
             Toggle toggle = profile.getToggle();
 
             return asList(
-                    new ToggleItemBuilder(10, Item.of(Material.PAPER, (toggle.isDirectEnabled() ? "§a" : "§c") + "Mensagens diretas",
+                    new ToggleItemBuilder(10, Item.of(Material.PAPER, menu.getColorByToggle(toggle.isDirectEnabled()) + "Mensagens diretas",
                                     "§7Ative ou desative o recebimento",
                                     "§7de mensagens diretas.",
                                     "",
@@ -90,15 +90,56 @@ public class ToggleMenu extends Menu {
                             .click(event -> handleToggle(toggle::isDirectEnabled, toggle::setDirectEnabled, menu, profile)),
                             menu.toggleButton(toggle.isDirectEnabled(), "Mensagens diretas")),
 
-                    new ToggleItemBuilder(12, Item.of(Material.ITEM_FRAME, (toggle.isClanInviteEnabled() ? "§a" : "§c") + "Convites de clã",
+                    new ToggleItemBuilder(12, Item.of(Material.ITEM_FRAME, menu.getColorByToggle(toggle.isClanInviteEnabled()) + "Convites de clã",
                                     "§7Ative ou desative os",
                                     "§7convites de clãs.",
                                     "",
                                     "§eClique para alternar.")
                             .click(event -> handleToggle(toggle::isClanInviteEnabled, toggle::setClanInviteEnabled, menu, profile)),
-                            menu.toggleButton(toggle.isClanInviteEnabled(), "Convites de clã"))
+                            menu.toggleButton(toggle.isClanInviteEnabled(), "Convites de clã")),
+
+                    new ToggleItemBuilder(14, Item.of(Material.EMPTY_MAP, menu.getColorByToggle(toggle.isClanChatEnabled()) + "Chat do clã",
+                                    "§7Ative ou desative",
+                                    "§7o chat do seu clã.",
+                                    "",
+                                    "§eClique para alternar.")
+                            .click(event -> handleToggle(toggle::isClanChatEnabled, toggle::setClanChatEnabled, menu, profile)),
+                            menu.toggleButton(toggle.isClanChatEnabled(), "Chat do clã")),
+
+                    new ToggleItemBuilder(16, Item.of(Material.BED, menu.getColorByToggle(toggle.isConfirmHubEnabled()) + "Confirmar voltar para lobby",
+                                    "§7Ative ou desative",
+                                    "§7a confirmação para voltar ao lobby.",
+                                    "",
+                                    "§eClique para alternar.")
+                            .click(event -> handleToggle(toggle::isConfirmHubEnabled, toggle::setConfirmHubEnabled, menu, profile)),
+                            menu.toggleButton(toggle.isConfirmHubEnabled(), "Confirmar voltar para lobby")),
+
+                    new ToggleItemBuilder(28, Item.of(Material.CAKE, menu.getColorByToggle(toggle.isPartyInviteEnabled()) + "Convites de party",
+                                    "§7Ative ou desative",
+                                    "§7os convites de party.",
+                                    "",
+                                    "§eClique para alternar.")
+                            .click(event -> handleToggle(toggle::isPartyInviteEnabled, toggle::setPartyInviteEnabled, menu, profile)),
+                            menu.toggleButton(toggle.isPartyInviteEnabled(), "Convites de party")),
+
+                    new ToggleItemBuilder(30, Item.of(Material.COOKIE, menu.getColorByToggle(toggle.isFriendRequestEnabled()) + "Pedidos de amizade",
+                                    "§7Ative ou desative",
+                                    "§7os pedidos de amizade.",
+                                    "",
+                                    "§eClique para alternar.")
+                            .click(event -> handleToggle(toggle::isFriendRequestEnabled, toggle::setFriendRequestEnabled, menu, profile)),
+                            menu.toggleButton(toggle.isFriendRequestEnabled(), "Pedidos de amizade")),
+
+                    new ToggleItemBuilder(32, Item.of(Material.BED, menu.getColorByToggle(toggle.isViewStatsEnabled()) + "Ver estatísticas",
+                                    "§7Permita que outros jogadores",
+                                    "§7vejam suas estatísticas.",
+                                    "",
+                                    "§eClique para alternar.")
+                            .click(event -> handleToggle(toggle::isViewStatsEnabled, toggle::setViewStatsEnabled, menu, profile)),
+                            menu.toggleButton(toggle.isViewStatsEnabled(), "Ver estatísticas"))
             );
         }),
+
         VIP("VIPs", (profile, menu) -> {
             Toggle toggle = profile.getToggle();
 
@@ -125,7 +166,40 @@ public class ToggleMenu extends Menu {
         STAFF("Equipe", (profile, menu) -> {
             Toggle toggle = profile.getToggle();
 
-            return new ArrayList<>();
+            return asList(
+
+                    new ToggleItemBuilder(10, Item.of(Material.EMPTY_MAP, menu.getColorByToggle(toggle.isCommandLogsEnabled()) + "Logs de comandos",
+                                    "§7Ative ou desative",
+                                    "§7as logs de comandos.",
+                                    "",
+                                    "§eClique para alternar.")
+                            .click(event -> handleToggle(toggle::isCommandLogsEnabled, toggle::setCommandLogsEnabled, menu, profile)),
+                            menu.toggleButton(toggle.isCommandLogsEnabled(), "Logs de comandos")),
+
+                    new ToggleItemBuilder(12, Item.of(Material.BOOK, menu.getColorByToggle(toggle.isReportNotifyEnabled()) + "Notificação de denúncia",
+                                    "§7Ative ou desative",
+                                    "§7as notificações de denúncias.",
+                                    "",
+                                    "§eClique para alternar.")
+                            .click(event -> handleToggle(toggle::isReportNotifyEnabled, toggle::setReportNotifyEnabled, menu, profile)),
+                            menu.toggleButton(toggle.isReportNotifyEnabled(), "Notificação de denúncia")),
+
+                    new ToggleItemBuilder(14, Item.of(Material.HOPPER, menu.getColorByToggle(toggle.isAutoVanishEnabled()) + "Vanish automático",
+                                    "§7Ative ou desative",
+                                    "§7o vanish automático.",
+                                    "",
+                                    "§eClique para alternar.")
+                            .click(event -> handleToggle(toggle::isAutoVanishEnabled, toggle::setAutoVanishEnabled, menu, profile)),
+                            menu.toggleButton(toggle.isAutoVanishEnabled(), "Vanish automático")),
+
+                    new ToggleItemBuilder(16, Item.of(Material.PAPER, menu.getColorByToggle(toggle.isStaffChatMessagesEnabled()) + "Mensagens da equipe",
+                                    "§7Ative ou desative",
+                                    "§7as mensagens do chat da equipe.",
+                                    "",
+                                    "§eClique para alternar.")
+                            .click(event -> handleToggle(toggle::isStaffChatMessagesEnabled, toggle::setStaffChatMessagesEnabled, menu, profile)),
+                            menu.toggleButton(toggle.isStaffChatMessagesEnabled(), "Mensagens da equipe"))
+            );
         });
 
         private final String name;

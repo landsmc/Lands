@@ -1,0 +1,57 @@
+package net.server.lands.hub.menu.navigation.arcade.map;
+
+import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.arcade.objects.payload.ArcadePayload;
+import net.server.lands.engine.api.arcade.objects.room.map.Map;
+import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
+import net.server.lands.engine.api.item.Item;
+import net.server.lands.engine.bukkit.api.menu.Menu;
+import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
+import net.server.lands.hub.user.User;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+
+import java.util.List;
+
+public class MapSelectorMenu extends Menu {
+
+    private final User user;
+
+    private final ArcadeType arcade;
+
+    public MapSelectorMenu(Player player, ArcadeType arcade, Menu last) {
+        super(player, "Mapas - " + arcade.getFullName(), last, 5, 21);
+
+        this.user = (User) User.of(player.getUniqueId());
+        this.arcade = arcade;
+    }
+
+    @Override
+    public void build() {
+        clear();
+
+        ArcadePayload payload = Engine.getArcadeData().fromType(arcade);
+
+        if (payload == null)
+            addErrorButton(22, "§cNão há jogos.");
+        else {
+            List<Map> mapList = payload.getMaps();
+
+            if (mapList.isEmpty())
+                addErrorButton(22, "§cNão há mapas.");
+            else
+                page(mapList, 10, (map, slot) -> add(slot, Item.of(Material.EMPTY_MAP, "§a" + map.getName(),
+                                "§eClique para jogar.")
+                        .click(event -> {
+                            close();
+                            sound(MenuSound.DONE);
+
+                            user.getProfile().redirectTo(arcade, map);
+                        })));
+        }
+
+        addBackButtons();
+
+        show();
+    }
+}

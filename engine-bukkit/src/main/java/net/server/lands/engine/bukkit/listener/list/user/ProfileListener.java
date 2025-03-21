@@ -12,6 +12,7 @@ import net.server.lands.engine.bukkit.user.UserModel;
 import net.server.lands.engine.controller.list.ProfileController;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.route.Route;
+import net.server.lands.engine.server.Server;
 import net.server.lands.engine.server.enums.ServerStyle;
 import net.server.lands.engine.util.Util;
 import org.bukkit.entity.Player;
@@ -148,12 +149,10 @@ public class ProfileListener implements Listener {
         if (profile.getSkin().isValid())
             ProtocolHandler.changePlayerSkin(player, profile.getSkin());
 
-        if (!Engine.getServerType().isStyle(ServerStyle.ARCADE_GAMES)) {
-            profile.setRoute(Route.builder()
-                    .serverPort(Engine.getServerPort())
-                    .updatedAt(System.currentTimeMillis())
-                    .build());
-        }
+        Server local = Engine.getLocalServer();
+
+        if (!local.isArcade())
+            profile.setRoute(local);
 
         PermissionManager.loadPermissions(player);
     }

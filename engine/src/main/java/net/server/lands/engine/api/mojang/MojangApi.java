@@ -8,7 +8,7 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.mojang.status.MojangStatus;
 import net.server.lands.engine.api.skin.texture.SkinTexture;
 import net.server.lands.engine.util.list.Validator;
-import net.server.lands.engine.util.list.cache.CacheCreator;
+import net.server.lands.engine.util.list.cache.CacheProvider;
 import net.server.lands.engine.util.list.http.HttpRequest;
 
 import java.time.Duration;
@@ -20,9 +20,9 @@ import java.util.logging.Level;
 public class MojangApi {
 
     /* API Caches */
-    private final CacheCreator<UUID, SkinTexture> skinCache = new CacheCreator<>(this::requestSkinTexture, Duration.ofMinutes(2), 500);
-    private final CacheCreator<String, MojangStatus> originalCache = new CacheCreator<>(this::requestOriginal, Duration.ofMinutes(10), 1000);
-    private final CacheCreator<String, UUID> uuidCache = new CacheCreator<>(this::requestUuid, Duration.ofMinutes(5), 100);
+    private final CacheProvider<UUID, SkinTexture> skinCache = new CacheProvider<>(this::requestSkinTexture, Duration.ofMinutes(2), 500);
+    private final CacheProvider<String, MojangStatus> originalCache = new CacheProvider<>(this::requestOriginal, Duration.ofMinutes(10), 1000);
+    private final CacheProvider<String, UUID> uuidCache = new CacheProvider<>(this::requestUuid, Duration.ofMinutes(5), 100);
 
     public UUID getUuid(String name) {
         Objects.requireNonNull(name, "O nome não pode ser nulo.");

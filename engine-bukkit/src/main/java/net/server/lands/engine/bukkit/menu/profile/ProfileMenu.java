@@ -5,6 +5,7 @@ import net.server.lands.engine.backend.database.type.redis.message.list.profile.
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
+import net.server.lands.engine.bukkit.menu.profile.friend.FriendMenu;
 import net.server.lands.engine.bukkit.menu.profile.toggle.ToggleMenu;
 import net.server.lands.engine.bukkit.menu.server.skin.SkinMenu;
 import net.server.lands.engine.profile.Profile;
@@ -72,6 +73,16 @@ public class ProfileMenu extends Menu {
                 .click(event -> {
                     sound(MenuSound.PAGINATED);
                     new ToggleMenu(profile, this).build();
+                }));
+
+        add(4, 7, Item.of(Material.COOKIE, "§aAmigos",
+                        "§7Veja os amigos que",
+                        "§7você fez no servidor.",
+                        "",
+                        "§eClique para ver.")
+                .click(event -> {
+                    sound(MenuSound.PAGINATED);
+                    new FriendMenu(getPlayer(), this).build();
                 }));
 
         show();

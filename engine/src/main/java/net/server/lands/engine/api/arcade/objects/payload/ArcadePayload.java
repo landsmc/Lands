@@ -5,12 +5,13 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
 import net.server.lands.engine.api.arcade.objects.payload.room.RoomPayload;
 import net.server.lands.engine.api.arcade.objects.room.Room;
+import net.server.lands.engine.api.arcade.objects.room.map.Map;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
@@ -19,12 +20,15 @@ public class ArcadePayload {
 
     private final ArcadeType type;
 
-    private final List<RoomPayload> payloads = Collections.synchronizedList(new ArrayList<>());
+    private final List<RoomPayload> payloads = new CopyOnWriteArrayList<>();
+    private final List<Map> maps = new ArrayList<>();
 
     private final long createdAt = System.currentTimeMillis();
 
     public ArcadePayload(ArcadeHandler arcade) {
         this.type = arcade.getType();
+
+        this.maps.addAll(arcade.getMaps());
 
         arcade.getArenas().forEach(arena -> payloads.add(new RoomPayload(arena)));
     }

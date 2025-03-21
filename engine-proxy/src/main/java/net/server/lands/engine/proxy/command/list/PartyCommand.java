@@ -171,7 +171,7 @@ public class PartyCommand implements CommandInheritor {
         if (!ConfirmationCache.has(code, id)) {
 
             profile.send("",
-                    "§cDigite /" + context.getCommandLabel() + " novamente para acabar a sua party.",
+                    "§cDigite /" + context.getSubCommand() + " novamente para acabar a sua party.",
                     "");
 
             ConfirmationCache.save(code, id);
@@ -213,7 +213,7 @@ public class PartyCommand implements CommandInheritor {
         String[] args = context.getArgs();
 
         if (args.length == 0) {
-            profile.send("§cUso: /" + context.getCommandLabel() + " <mensagem>.");
+            profile.send("§cUso: /" + context.getSubCommand() + " <mensagem>.");
             return;
         }
 
@@ -236,7 +236,7 @@ public class PartyCommand implements CommandInheritor {
         String[] args = context.getArgs();
 
         if (args.length == 0) {
-            receiver.send("§cUso: /" + context.getCommandLabel() + " <jogador>.");
+            receiver.send("§cUso: /" + context.getSubCommand() + " <jogador>.");
             return;
         }
 
@@ -295,7 +295,7 @@ public class PartyCommand implements CommandInheritor {
         String[] args = context.getArgs();
 
         if (args.length == 0) {
-            profile.send("§cUso: /" + context.getCommandLabel() + " <jogador>.");
+            profile.send("§cUso: /" + context.getSubCommand() + " <jogador>.");
             return;
         }
 
@@ -330,7 +330,7 @@ public class PartyCommand implements CommandInheritor {
         if (args.length == 0) {
             profile.send(profile.hasParty()
                     ? getPartyMembersList(profile.getParty())
-                    : "§cUso: /" + context.getCommandLabel() + " <jogador>.");
+                    : "§cUso: /" + context.getSubCommand() + " <jogador>.");
             return;
         }
 
@@ -390,7 +390,7 @@ public class PartyCommand implements CommandInheritor {
         String[] args = context.getArgs();
 
         if (args.length == 0) {
-            profile.send("§cUso: /" + context.getCommandLabel() + " <jogador>.");
+            profile.send("§cUso: /" + context.getSubCommand() + " <jogador>.");
             return;
         }
 
@@ -447,7 +447,7 @@ public class PartyCommand implements CommandInheritor {
         String[] args = context.getArgs();
 
         if (args.length == 0) {
-            profile.send("§cUso: /" + context.getCommandLabel() + " <jogador>.");
+            profile.send("§cUso: /" + context.getSubCommand() + " <jogador>.");
             return;
         }
 
@@ -479,7 +479,7 @@ public class PartyCommand implements CommandInheritor {
         if (!ConfirmationCache.has(code, id)) {
 
             profile.send("",
-                    "§cDigite /" + context.getCommandLabel() + " " + target.getNickname() + " novamente para transferir a party.",
+                    "§cDigite /" + context.getSubCommand() + " " + target.getNickname() + " novamente para transferir a party.",
                     "");
 
             ConfirmationCache.save(code, id);
@@ -511,7 +511,7 @@ public class PartyCommand implements CommandInheritor {
         String[] args = context.getArgs();
 
         if (args.length == 0) {
-            profile.send("§cUso: /" + context.getCommandLabel() + " <nome>.");
+            profile.send("§cUso: /" + context.getSubCommand() + " <nome>.");
             return;
         }
 

@@ -7,6 +7,9 @@ import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.server.lands.engine.bukkit.menu.arcade.edit.ArcadeEditMenu;
+import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.profile.metadata.group.type.GroupType;
+import net.server.lands.hub.menu.navigation.arcade.map.MapSelectorMenu;
 import net.server.lands.hub.user.User;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -33,15 +36,24 @@ public class ArcadeMenu extends Menu {
         List<Slot> slots = arcade.getSlots();
 
         if (slots.size() > 1) {
-            int column = 4;
+            int totalSlots = slots.size();
+
+            int column = Math.max(1, 6 - totalSlots);
 
             for (Slot slot : slots) {
-                add(2, column, buildArcade(slot));
+                ArcadeType arcade = ArcadeType.getArcadeWithSlot(this.arcade.getName(), slot);
+
+                add(2, column, buildArcade(arcade));
+
+                add(3, column, buildMapSelector(user.getProfile(), arcade));
 
                 column += 2;
             }
-        } else
-            add(2, 5, buildArcade(arcade.getSlot()));
+
+        } else {
+            add(2, 5, buildArcade(arcade));
+            add(3, 5, buildMapSelector(user.getProfile(), arcade));
+        }
 
         if (arcade.hasFlag(ArcadeFlag.MENU_CUSTOM))
             add(4, 9, Item.of(Material.ANVIL, "§aEditar inventário",
@@ -54,11 +66,15 @@ public class ArcadeMenu extends Menu {
                         new ArcadeEditMenu(getPlayer(), arcade, this).build();
                     }));
 
+        addBackButtons();
+
         show();
     }
 
-    protected Item buildArcade(Slot slot) {
-        return Item.of(arcade.getIcon(), "§a" + arcade.getName() + " " + slot.getTag(),
+    protected Item buildArcade(ArcadeType arcade) {
+        Slot slot = arcade.getSlot();
+
+        return Item.of(arcade.getIcon(), "§a" + arcade.getFullName(),
                         "§eClique para jogar.")
                 .amount(slot.ordinal())
                 .flags(ItemFlag.values())
@@ -67,6 +83,27 @@ public class ArcadeMenu extends Menu {
                     sound(MenuSound.SUCCESS);
 
                     user.getProfile().redirectTo(arcade);
+                });
+    }
+
+    protected Item buildMapSelector(Profile profile, ArcadeType arcade) {
+        Slot slot = arcade.getSlot();
+
+        return Item.of(Material.EMPTY_MAP, "§aSelecionar mapa (" + slot.getTag() + ")",
+                        "§7Disponível apenas",
+                        "§7para jogadores " + GroupType.PRO.getColoredName() + "§7,",
+                        "§7ou superior.",
+                        "",
+                        "§eClique para selecionar.")
+                .click(event -> {
+
+                    if (!profile.hasGroup(GroupType.PRO)) {
+                        sound(MenuSound.ERROR);
+                        return;
+                    }
+
+                    sound(MenuSound.PAGINATED);
+                    new MapSelectorMenu(getPlayer(), arcade, this).build();
                 });
     }
 }

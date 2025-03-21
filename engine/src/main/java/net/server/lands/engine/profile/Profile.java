@@ -42,6 +42,8 @@ import net.server.lands.engine.profile.metadata.clan.display.ClanDisplay;
 import net.server.lands.engine.profile.metadata.fake.Fake;
 import net.server.lands.engine.profile.metadata.friend.Friend;
 import net.server.lands.engine.profile.metadata.friend.info.FriendInfo;
+import net.server.lands.engine.profile.metadata.friend.info.request.FriendRequest;
+import net.server.lands.engine.profile.metadata.friend.info.request.submit.FriendSubmit;
 import net.server.lands.engine.profile.metadata.group.Group;
 import net.server.lands.engine.profile.metadata.group.data.GroupData;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
@@ -114,6 +116,8 @@ public class Profile {
     public void check() {
         checkGroupsExpiration();
         checkPermissionsExpiration();
+
+        checkFriends();
     }
 
     public boolean isAllowColoredChat() {
@@ -600,6 +604,14 @@ public class Profile {
                 .build()).submit();
     }
 
+    public void redirectTo(ArcadeType arcade, net.server.lands.engine.api.arcade.objects.room.map.Map map) {
+        new ArcadeRouteSearchMessage(id, ArcadeRoute.builder()
+                .arcade(arcade)
+                .slot(arcade.getSlot())
+                .mapId(map.getId())
+                .build()).submit();
+    }
+
     public void redirectToLobby() {
         redirectTo(getServerType().getServerLobby());
     }
@@ -768,6 +780,54 @@ public class Profile {
         return metadata.getFriendInfo();
     }
 
+    public Set<FriendRequest> getFriendRequests() {
+        return getFriendInfo().getRequests();
+    }
+
+    public void addFriendRequest(UUID author) {
+        getFriendInfo().addRequest(new FriendRequest(author));
+        updateMetadata(metadata);
+    }
+
+    public void removeFriendRequest(UUID author) {
+        getFriendInfo().removeRequest(author);
+        updateMetadata(metadata);
+    }
+
+    public boolean hasFriendRequest(UUID author) {
+        return getFriendRequests().stream().anyMatch(request -> !request.hasExpired() && request.getAuthor().equals(author));
+    }
+
+    public Set<FriendSubmit> getFriendSubmits() {
+        return getFriendInfo().getSubmits();
+    }
+
+    public void addFriendSubmit(UUID receiver) {
+        getFriendInfo().addSubmit(new FriendSubmit(receiver));
+        updateMetadata(metadata);
+    }
+
+    public void removeFriendSubmit(UUID receiver) {
+        getFriendInfo().removeSubmit(receiver);
+        updateMetadata(metadata);
+    }
+
+    public boolean hasFriendSubmit(UUID receiver) {
+        return getFriendSubmits().stream().anyMatch(submit -> submit.getReceiver().equals(receiver));
+    }
+
+    public void checkFriends() {
+        getFriendRequests().forEach(request -> {
+            if (request.hasExpired())
+                removeFriendRequest(request.getAuthor());
+        });
+
+        getFriendSubmits().forEach(submit -> {
+            if (submit.hasExpired())
+                removeFriendSubmit(submit.getReceiver());
+        });
+    }
+
     public List<Friend> getFriends() {
         return getFriendInfo().getFriendList();
     }
@@ -780,6 +840,10 @@ public class Profile {
     public void removeFriend(UUID id) {
         getFriendInfo().removeFriend(id);
         updateMetadata(metadata);
+    }
+
+    public boolean isFriend(UUID id) {
+        return getFriendInfo().getFriends().containsKey(id);
     }
 
     public List<Friend> getOnlineFriends() {

@@ -104,9 +104,11 @@ public enum ServerType {
                     .orElse(null);
         }
 
-        String realName = name().split("_")[1];
+        String[] split = name().split("_");
 
-        return list(type -> !type.isLobby() && (type.name().equalsIgnoreCase(realName) || type.getName().equalsIgnoreCase(getName())))
+        String name = split.length > 1 ? split[1] : split[0];
+
+        return list(type -> !type.isLobby() && (type.name().equalsIgnoreCase(name) || type.getName().equalsIgnoreCase(getName())))
                 .stream()
                 .findFirst()
                 .orElse(null);

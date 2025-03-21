@@ -15,7 +15,7 @@ import net.server.lands.engine.command.annotation.Command;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
-import net.server.lands.engine.util.list.cache.CacheCreator;
+import net.server.lands.engine.util.list.cache.CacheProvider;
 
 import java.time.Duration;
 import java.util.List;
@@ -27,7 +27,7 @@ public class ClanCommand implements CommandInheritor {
     private final ClanData data = Engine.getClanData();
 
     // Caches
-    private final CacheCreator<UUID, Boolean> deleteCache = new CacheCreator<>(id -> false, Duration.ofSeconds(3), 100);
+    private final CacheProvider<UUID, Boolean> deleteCache = new CacheProvider<>(id -> false, Duration.ofSeconds(3), 100);
 
     // Validators
     private final Pattern VALIDATE_NAME = Pattern.compile("^[a-zA-Z0-9]{2,16}$"),
@@ -81,7 +81,7 @@ public class ClanCommand implements CommandInheritor {
         }
 
         if (args.length <= 1) {
-            profile.send("§cUso: /" + context.getCommandLabel() + " (nome) (tag).");
+            profile.send("§cUso: /" + context.getSubCommand() + " (nome) (tag).");
             return;
         }
 
@@ -138,7 +138,7 @@ public class ClanCommand implements CommandInheritor {
 
         if (!Boolean.TRUE.equals(deleteCache.getCache().getIfPresent(profile.getId()))) {
             profile.send("",
-                    "§cDigite /" + context.getCommandLabel() + " novamente para apagar o seu clã.",
+                    "§cDigite /" + context.getSubCommand() + " novamente para apagar o seu clã.",
                     "");
 
             deleteCache.getCache().put(profile.getId(), true);
@@ -171,7 +171,7 @@ public class ClanCommand implements CommandInheritor {
         String[] args = context.getArgs();
 
         if (args.length == 0) {
-            profile.send("§cUso: /" + context.getCommandLabel() + " (jogador).");
+            profile.send("§cUso: /" + context.getSubCommand() + " (jogador).");
             return;
         }
 
@@ -236,7 +236,7 @@ public class ClanCommand implements CommandInheritor {
         String[] args = context.getArgs();
 
         if (args.length == 0) {
-            profile.send("§cUso: /" + context.getCommandLabel() + " (jogador).");
+            profile.send("§cUso: /" + context.getSubCommand() + " (jogador).");
             return;
         }
 
@@ -283,7 +283,7 @@ public class ClanCommand implements CommandInheritor {
         String[] args = context.getArgs();
 
         if (args.length == 0) {
-            profile.send("§cUso: /" + context.getCommandLabel() + " (jogador).");
+            profile.send("§cUso: /" + context.getSubCommand() + " (jogador).");
             return;
         }
 
@@ -332,7 +332,7 @@ public class ClanCommand implements CommandInheritor {
         String[] args = context.getArgs();
 
         if (args.length == 0) {
-            profile.send("§cUso: /" + context.getCommandLabel() + " (jogador).");
+            profile.send("§cUso: /" + context.getSubCommand() + " (jogador).");
             return;
         }
 
@@ -395,7 +395,7 @@ public class ClanCommand implements CommandInheritor {
         String[] args = context.getArgs();
 
         if (args.length == 0) {
-            receiver.send("§cUso: /" + context.getCommandLabel() + " (nome/tag/jogador).");
+            receiver.send("§cUso: /" + context.getSubCommand() + " (nome/tag/jogador).");
             return;
         }
 
@@ -429,7 +429,7 @@ public class ClanCommand implements CommandInheritor {
         String[] args = context.getArgs();
 
         if (args.length == 0) {
-            profile.send("§cUso: /" + context.getCommandLabel() + " (nome/tag).");
+            profile.send("§cUso: /" + context.getSubCommand() + " (nome/tag).");
             return;
         }
 
@@ -494,7 +494,7 @@ public class ClanCommand implements CommandInheritor {
         String[] args = context.getArgs();
 
         if (args.length == 0) {
-            profile.send("§cUso: /" + context.getCommandLabel() + " (mensagem).");
+            profile.send("§cUso: /" + context.getSubCommand() + " (mensagem).");
             return;
         }
 

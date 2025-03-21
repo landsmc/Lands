@@ -20,7 +20,7 @@ public class ProfileController extends Controller<UUID, Profile> {
     }
 
     public List<Profile> listUnblocked(Profile profile) {
-        return list(target -> !profile.hasBlock(target.getId()));
+        return list(target -> profile.getToggle().isChatMessagesEnabled() && !profile.hasBlock(target.getId()));
     }
 
     public void send(String... message) {

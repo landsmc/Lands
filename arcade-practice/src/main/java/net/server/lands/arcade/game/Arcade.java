@@ -43,6 +43,7 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -51,6 +52,8 @@ import java.util.stream.Stream;
 @IgnoreEvent
 public abstract class Arcade extends ArcadeHandler {
 
+    private static final Logger logger = Logger.getLogger("Arcade");
+    
     private final File mapDirectory;
 
     private ArcadeStyle style;
@@ -67,17 +70,17 @@ public abstract class Arcade extends ArcadeHandler {
 
     @Override
     public boolean handle() {
-        Engine.getLogger().info("[Arcade] Iniciando -> " + getName() + "...");
+        logger.info("Iniciando -> " + getName() + "...");
 
         if (!loadMaps(mapDirectory)) {
-            Engine.getLogger().warning("[Arcade] Não foi possível carregar os mapas de " + getName() + ".");
+            logger.warning("Não foi possível carregar os mapas de " + getName() + ".");
             return false;
         }
 
         List<Map> mapList = getMaps();
 
         if (mapList.isEmpty()) {
-            Engine.getLogger().warning("[Arcade] Não há mapas no modo de jogo '" + getName() + "'...");
+            logger.warning("Não há mapas no modo de jogo '" + getName() + "'...");
             return false;
         }
 
@@ -95,7 +98,7 @@ public abstract class Arcade extends ArcadeHandler {
             mapIndex = (mapIndex + 1) % mapList.size();
         }
 
-        Engine.getLogger().info("[Arcade] Modo '" + getName() + "' iniciado com " + mapList.size() + " mapas.");
+        logger.info("Modo '" + getName() + "' iniciado com " + mapList.size() + " mapas.");
 
         return true;
     }
@@ -132,7 +135,7 @@ public abstract class Arcade extends ArcadeHandler {
     public Arena createArena(Map map, Slot slot, RoomType type) {
         int id = (getIdCounter().getAndIncrement() + 1);
 
-        Engine.getLogger().info("[" + getName() + "/" + id + "] Gerando arena...");
+        logger.info("[" + getName() + "/" + id + "] Gerando arena...");
 
         Arena arena = new Arena(id, this, map, slot);
 
@@ -145,7 +148,7 @@ public abstract class Arcade extends ArcadeHandler {
         Map map = route.hasMap() ? getMap(route.getMapId()) : getRandomMap();
 
         if (map == null) {
-            Engine.getLogger().severe("[Match Making] Erro ao gerar uma partida por requisição. Nenhum mapa foi encontrado!");
+            logger.severe("[Match Making] Erro ao gerar uma partida por requisição. Nenhum mapa foi encontrado!");
             return null;
         }
 
@@ -153,7 +156,7 @@ public abstract class Arcade extends ArcadeHandler {
 
         Arena arena = new Arena(id, this, map, getType().getSlot());
 
-        Engine.getLogger().info("[Match Making - " + getName() + "/" + id + "] Gerando arena por requisição...");
+        logger.info("[Match Making - " + getName() + "/" + id + "] Gerando arena por requisição...");
 
         buildData(id, arena);
 
@@ -165,7 +168,7 @@ public abstract class Arcade extends ArcadeHandler {
 
         Map map = origin.getMap();
 
-        Engine.getLogger().info("[" + getName() + "/" + id + "] Copiando arena...");
+        logger.info("[" + getName() + "/" + id + "] Copiando arena...");
 
         Arena arena = new Arena(id, origin.getArcade(), map, origin.getSlot());
 
@@ -211,7 +214,7 @@ public abstract class Arcade extends ArcadeHandler {
 
             getArenas().add(arena);
 
-            Engine.getLogger().info("[" + getName() + "/" + id + "] Arena gerada com sucesso. (Tempo: " + Util.formatInstant(start) + ")");
+            logger.info("[" + getName() + "/" + id + "] Arena gerada com sucesso. (Tempo: " + Util.formatInstant(start) + ")");
         });
     }
 

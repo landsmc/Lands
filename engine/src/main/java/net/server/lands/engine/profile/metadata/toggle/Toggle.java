@@ -13,8 +13,10 @@ public class Toggle {
 
     private boolean directEnabled = true;
 
-    private boolean partyInviteEnabled = true;
-    private boolean clanTagEnabled = true, clanInviteEnabled = true;
+    private boolean confirmHubEnabled = true, viewStatsEnabled = true;
+
+    private boolean partyInviteEnabled = true, friendRequestEnabled = true;
+    private boolean clanTagEnabled = true, clanInviteEnabled = true, clanChatEnabled = true;
 
     /* VIP Toggles */
     private boolean joinMessageEnabled = true, chatMessagesEnabled = true;

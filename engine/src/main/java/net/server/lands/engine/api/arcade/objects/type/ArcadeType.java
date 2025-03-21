@@ -256,16 +256,10 @@ public enum ArcadeType {
 
     private static final Map<String, ArcadeType> arcadeCache = new HashMap<>();
 
-    private static final Map<String, List<Slot>> slotCache;
-
     static {
         for (ArcadeType arcade : values()) {
             arcadeCache.put(arcade.name().toLowerCase(), arcade);
         }
-
-        slotCache = arcadeCache.values().stream()
-                .distinct()
-                .collect(Collectors.groupingBy(ArcadeType::getName, Collectors.mapping(ArcadeType::getSlot, Collectors.toList())));
     }
 
     public static List<ArcadeType> list(Predicate<ArcadeType> condition) {
@@ -304,6 +298,15 @@ public enum ArcadeType {
         arcades.sort(Comparator.comparing(ArcadeType::getName));
 
         return arcades;
+    }
+
+    public static List<ArcadeType> getSimilarArcades(ArcadeType arcade) {
+        return list(search -> search.getName() != null && search.getName().equalsIgnoreCase(arcade.getName()));
+    }
+
+    public static ArcadeType getArcadeWithSlot(String name, Slot slot) {
+        return list(arcade -> arcade.getName() != null && arcade.getName().equalsIgnoreCase(name) && arcade.getSlot().equals(slot))
+                .stream().findFirst().orElse(null);
     }
 
     public boolean isSimilar(ArcadeType another) {
@@ -357,7 +360,12 @@ public enum ArcadeType {
     }
 
     public List<Slot> getSlots() {
-        return slotCache.getOrDefault(getName(), Collections.emptyList());
+        List<ArcadeType> similar = getSimilarArcades(this);
+
+        return similar.stream()
+                .map(ArcadeType::getSlot)
+                .sorted(Comparator.comparingInt(Enum::ordinal))
+                .collect(Collectors.toList());
     }
 
     public List<String> getLore() {
@@ -373,6 +381,6 @@ public enum ArcadeType {
     }
 
     public int getPlayingNow() {
-        return Engine.getArcadeData().getCurrentPlayers(this);
+        return Engine.getArcadeData().getTotalPlayers(this);
     }
 }

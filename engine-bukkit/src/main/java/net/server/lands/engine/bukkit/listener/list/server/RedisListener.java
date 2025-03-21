@@ -12,6 +12,7 @@ import net.server.lands.engine.backend.database.type.redis.message.list.profile.
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanInfoMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanModifyMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.friend.ProfileFriendSeeMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.group.ProfileGroupChangeMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.nick.ProfileNickChangeMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.tag.ProfileTagChangeMessage;
@@ -22,6 +23,7 @@ import net.server.lands.engine.bukkit.api.protocol.ProtocolHandler;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
 import net.server.lands.engine.bukkit.event.list.profile.objects.*;
 import net.server.lands.engine.bukkit.event.list.redis.RedisMessageEvent;
+import net.server.lands.engine.bukkit.menu.profile.friend.FriendMenu;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.tag.Tag;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
@@ -254,6 +256,21 @@ public class RedisListener implements Listener {
 
                 if (profile != null && Engine.getService().isOnlinePlayer(profile.getId()))
                     new ProfileClanInfoEvent(profile, message.getClan(), message.getInfo()).call();
+
+                break;
+            }
+
+            case Constant.REDIS_CHANNEL_PROFILE_FRIEND_SEE_MESSAGE: {
+                // Chamado para abrir inventário de amigos
+
+                ProfileFriendSeeMessage message = event.getRedisMessage(ProfileFriendSeeMessage.class);
+
+                if (message == null) return;
+
+                Player player = Bukkit.getPlayer(message.getId());
+
+                if (player != null)
+                    new FriendMenu(player, null).build();
 
                 break;
             }

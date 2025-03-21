@@ -1,11 +1,10 @@
 package net.server.lands.engine.api.geography;
 
 import com.google.gson.JsonObject;
-import lombok.NonNull;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.geography.builder.GeographyBuilder;
-import net.server.lands.engine.util.list.cache.CacheCreator;
+import net.server.lands.engine.util.list.cache.CacheProvider;
 import net.server.lands.engine.util.list.http.HttpRequest;
 
 import java.time.Duration;
@@ -20,7 +19,7 @@ public class GeographyApi {
 
     private static final String API_URL = "https://get.geojs.io/v1/ip/geo/%s.json";
 
-    private final CacheCreator<String, GeographyBuilder> cache = new CacheCreator<>(this::requestGeographySync, Duration.ofMinutes(5), 1000);
+    private final CacheProvider<String, GeographyBuilder> cache = new CacheProvider<>(this::requestGeographySync, Duration.ofMinutes(5), 1000);
 
     public CompletableFuture<GeographyBuilder> getGeography(String address) {
         Objects.requireNonNull(address, "O endereço não pode ser nulo.");
