@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.chat.BaseComponent;
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
@@ -17,6 +18,7 @@ import net.server.lands.engine.api.arcade.objects.room.team.Team;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPresetType;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
+import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.util.list.StringUtil;
 import net.server.lands.engine.util.list.TimeUtil;
 import org.bukkit.Bukkit;
@@ -52,6 +54,8 @@ public abstract class Room {
 
     private final List<Player> players = new CopyOnWriteArrayList<>();
     private final Set<RollbackBlock> rollbackBlocks = new CopyOnWriteArraySet<>();
+
+    private final java.util.Map<String, Object> properties = new HashMap<>();
 
     private Team winner;
     private int time, minPlayers, maxPlayers;
@@ -266,6 +270,10 @@ public abstract class Room {
     }
 
     // Booleans methods
+    public List<Profile> getProfiles() {
+        return Engine.getProfileController().list(profile -> getPlayers().stream().anyMatch(player -> player.getUniqueId().equals(profile.getId())));
+    }
+
     public boolean isAvailable() {
         return !isFull() && isPreGame() && isLoaded();
     }
@@ -309,5 +317,22 @@ public abstract class Room {
 
     public boolean canBeCount() {
         return false;
+    }
+
+    /* Properties */
+    public void writeProperty(String name, Object value) {
+        properties.put(name.toLowerCase(), value);
+    }
+
+    public Object getProperty(String name) {
+        return properties.get(name.toLowerCase());
+    }
+
+    public void removeProperty(String name) {
+        properties.remove(name.toLowerCase());
+    }
+
+    public boolean hasProperty(String name) {
+        return properties.containsKey(name.toLowerCase());
     }
 }

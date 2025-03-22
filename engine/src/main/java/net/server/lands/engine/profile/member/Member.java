@@ -185,7 +185,6 @@ public abstract class Member {
 
     public void addStats(ArcadeStats... statsList) {
         Arrays.asList(statsList).forEach(stats -> getArcadeStats().put(stats.getArcade(), stats));
-        updateInfo(info);
     }
 
     public ArcadeStats getStats(ArcadeType arcade) {

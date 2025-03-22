@@ -23,6 +23,23 @@ public enum ArcadeType {
 
     NONE(ArcadeTypeBuilder.builder().build()),
 
+    /* PvP Modes */
+    PVP_ARENA(ArcadeTypeBuilder.builder()
+            .name("Arena")
+            .iconId("IRON_CHESTPLATE")
+            .server(ServerType.PVP)
+            .build()),
+    PVP_FPS(ArcadeTypeBuilder.builder()
+            .name("FPS")
+            .iconId("GLASS")
+            .server(ServerType.PVP)
+            .build()),
+    PVP_LAVA(ArcadeTypeBuilder.builder()
+            .name("Lava")
+            .iconId("LAVA_BUCKET")
+            .server(ServerType.PVP)
+            .build()),
+
     /* Practice Modes */
     PRACTICE_UHC_1V1(ArcadeTypeBuilder.builder()
             .name("UHC")

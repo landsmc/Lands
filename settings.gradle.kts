@@ -8,3 +8,4 @@ include("hub")
 
 // Arcades
 include("arcade-practice")
+include("arcade-pvp")

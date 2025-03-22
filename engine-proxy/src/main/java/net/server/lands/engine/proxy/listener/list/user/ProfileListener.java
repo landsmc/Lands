@@ -138,17 +138,17 @@ public class ProfileListener implements Listener {
             return;
         }
 
-        if (!Engine.isSpecial(id)) {
-            data.removeCache(id);
-
-            event.setCancelReason(TextComponent.fromLegacyText(Constant.SERVER_TITLE +
-                    "\n\n§cServidores em manutenção. \nTente novamente mais tarde!" +
-                    "\n\n§cDúvidas? Consulte: §e" + Constant.SERVER_DISCORD));
-            event.setCancelled(true);
-
-            event.completeIntent(engine);
-            return;
-        }
+//        if (!Engine.isSpecial(id)) {
+//            data.removeCache(id);
+//
+//            event.setCancelReason(TextComponent.fromLegacyText(Constant.SERVER_TITLE +
+//                    "\n\n§cServidores em manutenção. \nTente novamente mais tarde!" +
+//                    "\n\n§cDúvidas? Consulte: §e" + Constant.SERVER_DISCORD));
+//            event.setCancelled(true);
+//
+//            event.completeIntent(engine);
+//            return;
+//        }
 
         Instant start = Instant.now();
 

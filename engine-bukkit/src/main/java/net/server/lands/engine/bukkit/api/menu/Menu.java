@@ -194,9 +194,9 @@ public abstract class Menu {
         holder.setItem(slot, Item.of(Material.AIR));
     }
 
-    public <T> void page(List<T> list, int initialSlot, ItemPageBuilder<T> itemPageBuilder) {
+    public <T> void page(List<T> list, int lastPageSlot, int nextPageSlot, int initialSlot, ItemPageBuilder<T> itemPageBuilder) {
         setTotalPages((list.size() + maxItems - 1) / maxItems);
-        addBorderPage();
+        addBorderPage(lastPageSlot, nextPageSlot);
 
         if (totalPages > 1 && showTitlePage)
             setTitle(initialTitle + " (" + pageNumber + "/" + totalPages + ")");
@@ -220,10 +220,18 @@ public abstract class Menu {
         }
     }
 
+    public <T> void page(List<T> list, int initialSlot, ItemPageBuilder<T> itemPageBuilder) {
+        page(list, getTotalSlots() - 6, getTotalSlots() - 4, initialSlot, itemPageBuilder);
+    }
+
     public void addBorderPage() {
+        addBorderPage(getTotalSlots() - 6, getTotalSlots() - 4);
+    }
+
+    public void addBorderPage(int lastSlot, int nextSlot) {
         // Adicionar botão de página anterior.
         if (pageNumber > 1) {
-            add(getTotalSlots() - 6, Item.of(Material.ARROW, "§aPágina anterior",
+            add(lastSlot, Item.of(Material.ARROW, "§aPágina anterior",
                             "§ePágina " + (pageNumber - 1))
                     .click(event -> {
                         setPageNumber(pageNumber - 1);
@@ -238,7 +246,7 @@ public abstract class Menu {
 
         // Adicionar botão de próxima página.
         if (pageNumber < totalPages) {
-            add(getTotalSlots() - 4, Item.of(Material.ARROW, "§aPróxima página",
+            add(nextSlot, Item.of(Material.ARROW, "§aPróxima página",
                             "§ePágina " + (pageNumber + 1))
                     .click(event -> {
                         setPageNumber(pageNumber + 1);

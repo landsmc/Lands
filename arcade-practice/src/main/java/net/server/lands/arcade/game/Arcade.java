@@ -9,7 +9,6 @@ import net.server.lands.arcade.game.objects.ArcadeStyle;
 import net.server.lands.arcade.game.objects.DeathStyle;
 import net.server.lands.arcade.user.User;
 import net.server.lands.arcade.user.provider.UserProvider;
-import net.server.lands.arcade.user.provider.types.simulator.SimulatorUser;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
