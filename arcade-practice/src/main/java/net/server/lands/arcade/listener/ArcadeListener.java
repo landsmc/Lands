@@ -12,7 +12,7 @@ import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.event.list.player.objects.PlayerChatEvent;
 import net.server.lands.engine.bukkit.event.list.update.type.UpdateType;
-import net.server.lands.engine.bukkit.event.list.update.type.list.AsyncUpdateEvent;
+import net.server.lands.engine.bukkit.event.list.update.type.list.SyncUpdateEvent;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import org.bukkit.Bukkit;
@@ -58,7 +58,7 @@ public class ArcadeListener implements Listener {
     }
 
     @EventHandler
-    public void onUpdater(AsyncUpdateEvent event) {
+    public void onUpdater(SyncUpdateEvent event) {
         if (event.isType(UpdateType.SECOND)) {
             for (ArcadeHandler handler : Practice.getManager().getArcade().getArcades()) {
                 if (handler.getArenas().isEmpty()) continue;

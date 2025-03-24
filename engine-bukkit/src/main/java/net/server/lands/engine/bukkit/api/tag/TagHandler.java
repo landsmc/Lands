@@ -51,11 +51,16 @@ public class TagHandler {
         for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             if (onlinePlayer.equals(player)) continue;
 
+            Profile onlineProfile = Engine.getProfileController().of(onlinePlayer.getUniqueId());
+
             // Exibe a tag do jogador `player` para `onlinePlayer`
             applyTagForViewer(player, onlinePlayer, tag);
 
             // Exibe a tag do `onlinePlayer` para o `player`
-            TagBuilder onlineTag = UserModel.of(onlinePlayer.getUniqueId()).getTag();
+            TagBuilder onlineTag = onlineProfile.getTag();
+
+            if (UserModel.has(onlinePlayer.getUniqueId()))
+                tag = UserModel.of(onlinePlayer.getUniqueId()).getTag();
 
             applyTagForViewer(onlinePlayer, player, onlineTag);
         }

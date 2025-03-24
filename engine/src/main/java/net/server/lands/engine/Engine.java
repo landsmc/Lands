@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.server.lands.engine.api.geography.GeographyApi;
 import net.server.lands.engine.api.mojang.MojangApi;
+import net.server.lands.engine.backend.data.list.member.list.AuthData;
 import net.server.lands.engine.backend.data.list.member.list.HubData;
 import net.server.lands.engine.backend.data.list.member.list.PracticeData;
 import net.server.lands.engine.backend.data.list.member.list.PvPData;
@@ -131,6 +132,10 @@ public class Engine {
     private static PvPData pvpData;
 
     @Getter
+    @Setter
+    private static AuthData authData;
+
+    @Getter
     private final static ProfileController profileController = new ProfileController();
 
     @Getter
@@ -195,6 +200,7 @@ public class Engine {
         setHubData(new HubData(mongo, redis));
         setPracticeData(new PracticeData(mongo, redis));
         setPvpData(new PvPData(mongo, redis));
+        setAuthData(new AuthData(mongo, redis));
     }
 
     public static void unload() {
