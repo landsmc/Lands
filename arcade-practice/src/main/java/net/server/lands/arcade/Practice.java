@@ -16,6 +16,8 @@ public class Practice extends BukkitEngine {
 
         getLogger().info("Iniciando...");
 
+        saveDefaultConfig();
+
         // Configurações do Servidor
         ServerOptions.CHANGE_SKIN_AND_TAG_IN_FAKE = false;
         ServerOptions.DAMAGE_ENABLED = true;

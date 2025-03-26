@@ -11,7 +11,7 @@ import java.util.Set;
 public class FireballAssets {
 
     public static final List<Material> DESTRUCTIBLE_BLOCKS = ImmutableList.of(
-            Material.ENDER_STONE, Material.WOOD, Material.BED_BLOCK
+            Material.ENDER_STONE, Material.WOOD
     );
 
     public static final List<EntityDamageEvent.DamageCause> CAUSES = ImmutableList.of(

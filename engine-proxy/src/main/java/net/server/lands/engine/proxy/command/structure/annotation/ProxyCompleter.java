@@ -28,7 +28,7 @@ public class ProxyCompleter implements Listener {
 
         if (profile == null) return;
 
-        String[] split = event.getCursor().replaceAll("\\s+", "").split(" ");
+        String[] split = event.getCursor().trim().split("\\s+");
 
         if (split.length == 0) return;
 

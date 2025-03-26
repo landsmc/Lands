@@ -20,6 +20,11 @@ import java.util.concurrent.TimeUnit;
 
 public class ReportCommand implements CommandInheritor {
 
+    @Completer(name = "report", subCommands = {"reportar", "denunciar"})
+    public List<String> reportCompleter(ProxyCommandContext context) {
+        return getNameCompleterList(context, context.getPlayersNames());
+    }
+
     @Command(name = "report", aliases = {"reportar", "denunciar"})
     public void report(ProxyCommandContext context) {
         Profile profile = context.getProfile();

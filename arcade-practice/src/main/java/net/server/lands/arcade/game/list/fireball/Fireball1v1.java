@@ -6,6 +6,7 @@ import net.server.lands.arcade.game.objects.ArcadeStyle;
 import net.server.lands.arcade.user.User;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.map.area.Cuboid;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
@@ -66,7 +67,7 @@ public class Fireball1v1 extends Arcade {
     }
 
     @EventHandler
-    public void onBreak(BlockBreakEvent event) {
+    public void onBedBreak(BlockBreakEvent event) {
         Player player = event.getPlayer();
 
         if (isAllowedToReceive(player)) {
@@ -86,25 +87,33 @@ public class Fireball1v1 extends Arcade {
                 return DESTRUCTIBLE_BLOCKS.contains(block.getType()) && bedLocation.distance(blockLoc) <= 8;
             });
 
-            if (destruct) {
-                event.setCancelled(false);
+            if (block.getType().name().contains("BED") && destruct) {
+                TeamPreset found = arena.getTeamByBed(blockLoc);
 
-                if (block.getType().isType(Material.BED_BLOCK) && !team.isYourBed(blockLoc)) {
-                    TeamPreset found = arena.getTeamByBed(blockLoc);
+                if (team.isYourBed(blockLoc)) {
+                    event.setCancelled(true);
 
-                    if (found != null) {
-                        block.setType(Material.AIR);
-
-                        arena.send("",
-                                "§f§lCAMA DESTRUÍDA §f" + Constant.ARROW_SYMBOL + "§7 A " + found.getColor() + "Cama do " + found.getName()
-                                        + "§7 foi destruída por " + team.getColor() + player.getName() + "§7.",
-                                "");
-
-                        arena.sound(Sound.ENDERDRAGON_GROWL, 13, 1);
-
-                        this.updateTeamStyleAll(arena);
-                    }
+                    player.sendMessage("§cVocê não pode destruir a sua própria cama.");
+                    return;
                 }
+
+                if (found == null) {
+                    event.setCancelled(true);
+
+                    player.sendMessage("§cA cama do time não foi encontrada.");
+                    return;
+                }
+
+                block.setType(Material.AIR);
+
+                arena.send("",
+                        "§f§lCAMA DESTRUÍDA §f" + Constant.ARROW_SYMBOL + "§7 A " + found.getColor() + "Cama do " + found.getName()
+                                + "§7 foi destruída por " + team.getColor() + player.getName() + "§7.",
+                        "");
+
+                arena.sound(Sound.ENDERDRAGON_GROWL, 13, 1);
+
+                this.updateTeamStyleAll(arena);
             }
         }
     }

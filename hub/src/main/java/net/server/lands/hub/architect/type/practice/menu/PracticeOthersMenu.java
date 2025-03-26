@@ -22,7 +22,6 @@ public class PracticeOthersMenu extends Menu {
         clear();
 
         List<ArcadeType> arcades = Arrays.asList(
-                ArcadeType.PRACTICE_SOUP_1V1,
                 ArcadeType.PRACTICE_GLADIATOR_1V1,
                 ArcadeType.PRACTICE_BOXING_1V1,
                 ArcadeType.PRACTICE_SKY_WARS_1V1);

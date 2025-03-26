@@ -17,9 +17,9 @@ import org.bukkit.util.Vector;
 
 import java.util.List;
 
-public class NormalArchitect extends Architect {
+public class Normal extends Architect {
 
-    public NormalArchitect() {
+    public Normal() {
         super(ServerType.HUB);
     }
 
@@ -31,12 +31,14 @@ public class NormalArchitect extends Architect {
 
         sidebar.clear();
         sidebar.setTitle(Constant.SERVER_TITLE);
+
+        sidebar.addRow("id", "§8" + getId());
         sidebar.blankRow();
 
         sidebar.addRow("rank", "Rank: " + profile.getGroup().getColoredName());
         sidebar.blankRow();
 
-        sidebar.addRow("id", "Sala: §7#" + Engine.getServerId());
+        sidebar.addRow("room", "Sala: §7#" + Engine.getServerId());
         sidebar.addRow("players", "Players: §a" + Engine.getServerData().getOnlinePlayers());
 
         sidebar.blankRow();
@@ -48,8 +50,7 @@ public class NormalArchitect extends Architect {
 
     @Override
     public void handleEntities() {
-        List<Location> locations = getLocationsByKey("npc_bw", "npc_aquatic", "npc_practice", "npc_pvp",
-                "npc_manoel", "discord_head");
+        List<Location> locations = getLocationsByKey("npc_bw", "npc_aquatic", "npc_practice", "npc_pvp", "npc_manoel", "discord_head");
 
         if (locations.isEmpty()) return;
 

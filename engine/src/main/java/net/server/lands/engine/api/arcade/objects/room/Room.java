@@ -27,6 +27,9 @@ import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
+import org.bukkit.scoreboard.DisplaySlot;
+import org.bukkit.scoreboard.Objective;
+import org.bukkit.scoreboard.Scoreboard;
 import org.github.paperspigot.Title;
 
 import java.util.*;
@@ -313,6 +316,17 @@ public abstract class Room {
                 notFull = (int) teams.stream().filter(team -> !team.isFull() && !team.getMembers().isEmpty()).count();
 
         return full != 1 || notFull < 1;
+    }
+
+    public void handleHealthBar() {
+        Scoreboard scoreboard = Bukkit.getScoreboardManager().getMainScoreboard();
+
+        Objective objective = scoreboard.registerNewObjective("healthBar", "health");
+
+        objective.setDisplayName("§c❤");
+        objective.setDisplaySlot(DisplaySlot.BELOW_NAME);
+
+        getPlayers().forEach(player -> player.setScoreboard(scoreboard));
     }
 
     public boolean canBeCount() {

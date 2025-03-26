@@ -6,7 +6,7 @@ import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.hologram.type.server.HologramServer;
-import net.server.lands.engine.bukkit.api.npc.type.server.NpcServer;
+import net.server.lands.engine.bukkit.api.npc.list.server.NpcServer;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
 import net.server.lands.engine.bukkit.menu.arcade.type.practice.PracticeMenu;
@@ -32,9 +32,9 @@ import org.bukkit.util.Vector;
 import java.util.Arrays;
 import java.util.List;
 
-public class PracticeArchitect extends Architect {
+public class Practice extends Architect {
 
-    public PracticeArchitect() {
+    public Practice() {
         super(ServerType.HUB_PRACTICE);
     }
 
@@ -68,6 +68,8 @@ public class PracticeArchitect extends Architect {
 
         sidebar.clear();
         sidebar.setTitle("§6§lPRACTICE");
+
+        sidebar.addRow("id", "§8" + getId());
         sidebar.blankRow();
 
         sidebar.addRow("lore_one", "§7Bem-vindo(a)!");
@@ -158,7 +160,7 @@ public class PracticeArchitect extends Architect {
     public void handleEntities() {
         List<Location> list = getLocationsByKey("npc_stats", "npc_others", "npc_pearl",
                 "npc_bedsumo", "npc_simulator", "npc_fireball", "npc_thebridge", "npc_uhc",
-                "npc_sumo", "npc_potpvp", "npc_chamber", "npc_bedfight");
+                "npc_sumo", "npc_potpvp", "npc_chamber", "npc_bedfight", "npc_soup");
 
         if (list.isEmpty()) return;
 
@@ -205,6 +207,10 @@ public class PracticeArchitect extends Architect {
         handleArcadeNpc(ArcadeType.PRACTICE_BED_FIGHT_1V1, list.get(11),
                 "ewogICJ0aW1lc3RhbXAiIDogMTcxMjg0NDg4OTEwOSwKICAicHJvZmlsZUlkIiA6ICI4YjA2ZmU5ZGNjNjg0NDNmYWNmM2QzODA0NWNkNTMyNiIsCiAgInByb2ZpbGVOYW1lIiA6ICJDYXN0aWVsY3ZyIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzU3OWViNDgwOTUzMGZiMTZmZDU2OWI4MTNlZTg5NmRhM2QzNjllYzllNDRhMjkyMzFiOWIxYTE5YWZlZjM4NzEiCiAgICB9CiAgfQp9",
                 "cNveAW4j0zcWQqMcKaK0npvTjyv8j8c+bZNetGB+why98tnsvzcta3+O2bkjotddolKcJtyK+UjJlS0l0+p6N3MsqrDrzxmhcY9deeXXsCrbVlCd+qStXHjN3Mw4tRhs01LlxqN5jg2UHfu4IJF9sjNLGI5WqAjd5DTvrUserl2Y8w0BImdIjdFNxiYdn+F6qLMtpQm2Kal9sFOfrNZKCBMxsdAabdL+r9Xm2mTnPgs3eUEanAoKeEyoq0uAlwmI1IcOnO4ZIGlaBEE/fSZBg6N07NZ06ZIS1EeSBF7F2U91ogJZAVwx9PdDBjdVn1WF4XKzc6PxuUdZZvBWCzae99uXfQncgMUSMRY+amUluIv6d9y5IuZB9BqPJ37RivzHX3+42zLl0JG8+Lnz6cC5XYgu26OcC1ICvqRvgiwyLfyO8IXcpU+Hr7Q5qWrVON/5ZuFgwOARfB6jZeNSn2d7/9CK8gjl4tal2Bc2nVLLDu5/cebvfcJe5IUN8tQmWg2aE3QcdOJxKDoa5UNe33LnEAeWvnWaTeZ12QiKeSu9rhGAg6uQL1IpXWSvPsFcJTwd2oSATNIF90M8OK2oICBhuUG64I821ApSI+SBsYx3tFKUaRFZGdKBFClu0jOPvIdwZlyCEeZXVGFpo9U5b8nhWw9DGl8X8RN9sGlSdCp7RnU=");
+
+        handleArcadeNpc(ArcadeType.PRACTICE_SOUP_1V1, list.get(12),
+                "eyJ0aW1lc3RhbXAiOjE1ODY2MDkyMDU4MjcsInByb2ZpbGVJZCI6ImIwZDRiMjhiYzFkNzQ4ODlhZjBlODY2MWNlZTk2YWFiIiwicHJvZmlsZU5hbWUiOiJNaW5lU2tpbl9vcmciLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzdlMDZjZmMzZDQzZGIxMmRhMmRiYjYwMjkzZjA0ODIxNDk0YjAwMjdiMjc3MTU0NzNmMWMxNGRiZjUzMGU4YTkifX19",
+                "QcwpXqAjlurqUHnm+QKs2aGmW/Fb7gcSQFCA8KrtENUp4E5ftBhDhHaAZAxIMb53KElRc/4kSpL2C8FB139EOOnv1kLIOumz/HDFYfThZp4KxzU03ffAaZ58c4q4ja1T4ackVHqAurWvneGjgGpkpy1QDG+rCwD28g1vloppjd1OYpgIQ7Er6NO3psDuQRrWR4Ywdi1ZqC1ipQbvQgK/R8GWpX7yBmDbrPfh3PKgyPvT/aQBh1klmGcfPb6GZCFpInYZJSvW0izFop+mlpBIXnUs6K7M8mzuQRlcC8FQrgrXrSJW4co9anHpT5xBoC3NbWv2O0iV1qmVQrFHVbzOJvEZTYT1lc3G1TnXl63cLUvebgKfWMlRphQe9efqvKRHVnz+xYorINOefs7cVVao7ysn/6fy7mtKOIgi6eoOUPX7A7lUg5w3hMGggww3qNQSDn3HE9klF967pAovuSvAc8IU/xEEsbvB9KgB19QAPRLdzWXPiC1oQlpNzymlJGhLANjT3tyKGa1Y14kmuZza3d4v07ZMX7gj33jHbdLUhspCng4e5E1aK0SLIXAyh38KwkIUsowljh9vzkgJ8OU85q4OuMYBBh2pegnXoD9qRn3DcihCqvfEawsJ8WGh3fhDkrhe2RyLJZLOAcOAPOjgF1QMlv/J/RKjdi4DQP+gRs8=");
     }
 
     protected void handleOther(Location location) {
@@ -212,7 +218,9 @@ public class PracticeArchitect extends Architect {
                 "ewogICJ0aW1lc3RhbXAiIDogMTc0MjEwNjY3OTk0NSwKICAicHJvZmlsZUlkIiA6ICI5NjFlZjYzYTE0ZDQ0ZjdhODM1ZGFiMTRlMmFmNmUwOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJ1UGlwZSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS83OWM0YTZkYTI5NmRiZjIwNTA0N2M3ZmQ4YzVlNDllYjRmZmMzOWExZjMwM2U0ZTkxNDQwYmIxOWJlZWE2ZWI4IgogICAgfQogIH0KfQ==",
                 "cIdxi8zTbv4JfKdaqTA4UALzChCqrFdI/044LWzLf4PB3HK1R2BI7wAyzrSySyrNFqdNcF6FUIMvxGE0rzFKSl65zVxI7Lv31HvRSF/N4NGpQW9cPRva0BewwBiVgno+fkX1g6yGGCq1S8iwBqFofREHF6Ens8cZm4fPn9QvahQuvryzXSk89hSRYYXD1JL/tIT1gUFlB9iFNaHcxH3nGa0ZCnryzisMZuCqUfFjGs4E1S80/SClguaXW1D6Opf1Ap45UVTOJ0VvHlfGstLu1coH3jov4R2V5qIIhTRMd/UrHiBX1JYrhZNH2bSmgktNsKXpYbme2PnX8djF21uWckzZKdCpZnGZl0nC/rpx+d+FjVz1yLnhJvA5T4YrRzNxwvdpqOpgPRbrVSIJG6Nd/0xglLhZpY4JRBfWN0WaFO/nXsiKGF3ddl4gapzCPpmt9dAigFqORO1ZGhrT6CvHvG5/ZJWP3CoWE4UdOg6o2StRs9JNUW+iqQgsMfom4ajznhff1O349ErszT4kDRHGPqTEKXlcqisxgNHstcaW+8jmYz6w6h+HboY5gzzdwZGGGxfoMLqvcf8/5l9PBLUQ8pT2BE6T6QqGnXLzAjhudj5SsAEe/RfLOXEcaK22PMgsKRntwiVNc4YuB2GdjmVwo/Z2fHkowRIFyuvBQ/Ng2z4=");
 
-        npc.setAction((player, action) -> new PracticeOthersMenu(player).build());
+        npc.setTouch((player, action) -> new PracticeOthersMenu(player).build());
+
+        npc.setContact(true);
         npc.display();
 
         HologramServer hologram = BukkitEngine.getManager().getHologram().spawnServer("other_practice", location);

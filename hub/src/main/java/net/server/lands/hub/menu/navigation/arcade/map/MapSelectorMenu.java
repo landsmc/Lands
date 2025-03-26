@@ -40,7 +40,7 @@ public class MapSelectorMenu extends Menu {
             if (mapList.isEmpty())
                 addErrorButton(22, "§cNão há mapas.");
             else
-                page(mapList, 10, (map, slot) -> add(slot, Item.of(Material.EMPTY_MAP, "§a" + map.getName(),
+                page(mapList, 10, (map, slot) -> add(slot, Item.of(Material.MAP, "§a" + map.getName(),
                                 "§eClique para jogar.")
                         .click(event -> {
                             close();

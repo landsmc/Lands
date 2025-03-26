@@ -2,8 +2,8 @@ package net.server.lands.engine.bukkit.service.manager.list;
 
 import com.mojang.authlib.properties.Property;
 import net.server.lands.engine.bukkit.api.npc.Npc;
-import net.server.lands.engine.bukkit.api.npc.type.client.NpcClient;
-import net.server.lands.engine.bukkit.api.npc.type.server.NpcServer;
+import net.server.lands.engine.bukkit.api.npc.list.client.NpcClient;
+import net.server.lands.engine.bukkit.api.npc.list.server.NpcServer;
 import net.minecraft.server.v1_8_R3.Entity;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;

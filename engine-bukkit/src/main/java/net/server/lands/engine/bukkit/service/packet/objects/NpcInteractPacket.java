@@ -9,9 +9,9 @@ import com.comphenix.protocol.wrappers.EnumWrappers.EntityUseAction;
 
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.bukkit.api.npc.Npc;
-import net.server.lands.engine.bukkit.api.npc.action.Action;
-import net.server.lands.engine.bukkit.api.npc.action.NpcAction;
-import net.server.lands.engine.bukkit.api.npc.type.client.NpcClient;
+import net.server.lands.engine.bukkit.api.npc.touch.TouchType;
+import net.server.lands.engine.bukkit.api.npc.touch.Touch;
+import net.server.lands.engine.bukkit.api.npc.list.client.NpcClient;
 import net.server.lands.engine.bukkit.service.manager.list.NpcManager;
 import org.bukkit.Location;
 import org.bukkit.Sound;
@@ -46,14 +46,14 @@ public class NpcInteractPacket extends PacketAdapter {
                     Location loc = player.getLocation();
 
                     if (loc.distance(npc.getLocation()) < 5) {
-                        NpcAction npcAction = npc.getAction();
+                        Touch touch = npc.getTouch();
 
-                        if (npcAction == null) return;
+                        if (touch == null) return;
 
                         player.playSound(Sound.ORB_PICKUP, 2f, 1.5f);
 
-                        Engine.getService().runTask(() -> npcAction.handleAction(player,
-                                action.equals(EntityUseAction.ATTACK) ? Action.LEFT : Action.RIGHT));
+                        Engine.getService().runTask(() -> touch.handle(player,
+                                action.equals(EntityUseAction.ATTACK) ? TouchType.LEFT : TouchType.RIGHT));
                     }
                     break;
                 }

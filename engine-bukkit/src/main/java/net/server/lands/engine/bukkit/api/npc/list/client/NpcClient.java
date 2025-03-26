@@ -1,4 +1,4 @@
-package net.server.lands.engine.bukkit.api.npc.type.client;
+package net.server.lands.engine.bukkit.api.npc.list.client;
 
 import com.mojang.authlib.properties.Property;
 import lombok.Getter;

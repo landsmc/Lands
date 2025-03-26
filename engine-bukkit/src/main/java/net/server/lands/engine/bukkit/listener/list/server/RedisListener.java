@@ -79,9 +79,9 @@ public class RedisListener implements Listener {
                     return;
                 }
 
-                Room arena = arcade.matchMaking(profile.getId(), route);
-
                 profile.sendGlobal("§aBuscando...");
+
+                Room arena = arcade.matchMaking(profile.getId(), route);
 
                 if (arena == null) {
                     profile.sendGlobal(Constant.ROOM_INVALID_MESSAGE);

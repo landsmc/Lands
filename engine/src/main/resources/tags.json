@@ -22,10 +22,10 @@
     "createdAt": "25/12/2024"
   },
   {
-    "name": "Carnaval",
-    "prefix": "&6&lCARNAVAL &6",
+    "name": "Pascoa",
+    "prefix": "&6&lPASCOA &6",
     "color": "GOLD",
-    "aliases": ["carnival"],
+    "aliases": ["easter"],
     "createdAt": "03/03/2025"
   },
   {

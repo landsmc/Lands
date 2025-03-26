@@ -4,13 +4,22 @@ import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
+import net.server.lands.engine.command.annotation.Completer;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.toggle.Toggle;
 import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class MessageCommands implements CommandInheritor {
 
     private final String MESSAGE_FORMAT = "§8[%s §f" + Constant.ARROW_SYMBOL + " %s§8] §e%s";
+
+    @Completer(name = "tell", subCommands = {"msg", "message"})
+    public List<String> tellCompleter(ProxyCommandContext context) {
+        return getNameCompleterList(context, context.getPlayersNames());
+    }
 
     @Command(name = "tell", aliases = {"msg", "message"})
     public void tell(ProxyCommandContext context) {

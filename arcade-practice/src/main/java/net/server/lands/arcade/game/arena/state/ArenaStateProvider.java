@@ -99,12 +99,10 @@ public class ArenaStateProvider {
 
                         arcade.handleHotbar(player, arena);
 
-                        Engine.getService().runTask(() -> player.setWalkSpeed(0.2f));
+                        player.setWalkSpeed(0.2f);
 
-                        Engine.getService().runTask(() -> {
-                            arena.hideAndShow(user);
-                            arcade.handleSidebar(user);
-                        }, 2L);
+                        arena.hideAndShow(user);
+                        arcade.handleSidebar(user);
                     }
                 }
                 break;
@@ -207,7 +205,7 @@ public class ArenaStateProvider {
                     player.setExp(0);
                     player.setLevel(0);
 
-                    if (arcade.hasFlag(ArcadeFlag.CABIN))
+                    if (arcade.hasFlag(ArcadeFlag.CABIN) && arena.hasWinner())
                         player.teleport(arena.getWinner().getSpawn());
 
                     BukkitEngine.getManager().getCooldown().resetCooldown(player);

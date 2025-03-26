@@ -24,7 +24,7 @@ public class CollectibleMenu extends Menu {
     private final CollectibleController controller = Engine.getCollectibleController();
 
     public CollectibleMenu(Player player) {
-        super(player, "Colecionáveis", 5);
+        super(player, "Colecionáveis", 6);
 
         User user = (User) User.of(player.getUniqueId());
 
@@ -40,22 +40,21 @@ public class CollectibleMenu extends Menu {
             addErrorButton("§cErro ao iniciar usuário...");
         else {
 
-            buildComponent(10, CollectibleCategory.COMPANION, Item.of(Material.SKULL_ITEM, 3)
+            buildComponent(11, CollectibleCategory.HAT, Item.of(Material.GOLD_HELMET));
+
+            buildComponent(13, CollectibleCategory.PARTICLE, Item.of(Material.ENCHANTMENT_TABLE));
+
+            buildComponent(15, CollectibleCategory.ARTIFACT, Item.of(Material.BREWING_STAND_ITEM));
+
+            buildComponent(28, CollectibleCategory.COMPANION, Item.of(Material.SKULL_ITEM, 3)
                     .skullByBase64("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGIzNmQ3OWJhNDA3MDUzYzI1MWJkNGFhOTEzYTVlMjgxY2NkMjRkOGQ5ZWJlOTNkMjhiYjYyZjE0MGFkYzUifX19"));
 
-            buildComponent(11, CollectibleCategory.ARTIFACT, Item.of(Material.BREWING_STAND_ITEM));
-
-            buildComponent(13, CollectibleCategory.BALLOON, Item.of(Material.SKULL_ITEM, 3)
-                    .skullByBase64("eyJ0aW1lc3RhbXAiOjE1MTMzMDU3MjcxOTYsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzczNGQzZjQ2NjQ4YTZiZjVlMzdjNjFkMmNiNzVhNmI4ZTI0NTExODExMWI5YzYwMzE0NTg4ZWYwNzMzM2U4In19fQ"));
-
-            buildComponent(15, CollectibleCategory.EMOTION, Item.of(Material.SKULL_ITEM, 3)
+            buildComponent(30, CollectibleCategory.EMOTION, Item.of(Material.SKULL_ITEM, 3)
                     .skullByUrl("8c54055ee8f9e7638830c79ff12de81e9c7c4e8f3ba3db555019a65872b9c6c"));
 
-            buildComponent(16, CollectibleCategory.HAT, Item.of(Material.DIAMOND_HELMET));
+            buildComponent(32, CollectibleCategory.BANNER, BannerCollectible.getFirst());
 
-            buildComponent(29, CollectibleCategory.BANNER, BannerCollectible.getFirst());
-            buildComponent(31, CollectibleCategory.PARTICLE, Item.of(Material.ENCHANTMENT_TABLE));
-            buildComponent(33, CollectibleCategory.TITLE, Item.of(Material.NAME_TAG));
+            buildComponent(34, CollectibleCategory.TITLE, Item.of(Material.NAME_TAG));
 
             add(getTotalSlots() - 6, Item.of(Material.BARRIER, "§cDesativar",
                             "§7Desabilite todos os",

@@ -1,9 +1,9 @@
 package net.server.lands.engine.bukkit.api.npc;
 
 import net.server.lands.engine.bukkit.BukkitEngine;
-import net.server.lands.engine.bukkit.api.npc.action.Action;
-import net.server.lands.engine.bukkit.api.npc.action.NpcAction;
-import net.server.lands.engine.bukkit.api.npc.type.client.NpcClient;
+import net.server.lands.engine.bukkit.api.npc.touch.TouchType;
+import net.server.lands.engine.bukkit.api.npc.touch.Touch;
+import net.server.lands.engine.bukkit.api.npc.list.client.NpcClient;
 import net.server.lands.engine.bukkit.event.list.update.type.UpdateType;
 import net.server.lands.engine.bukkit.event.list.update.type.list.SyncUpdateEvent;
 import net.server.lands.engine.bukkit.service.manager.list.NpcManager;
@@ -61,10 +61,10 @@ public class NpcListener implements Listener {
             if (npc != null) {
                 event.setCancelled(true);
 
-                NpcAction action = npc.getAction();
+                Touch action = npc.getTouch();
 
                 if (action != null)
-                    action.handleAction(event.getPlayer(), Action.RIGHT);
+                    action.handle(event.getPlayer(), TouchType.RIGHT);
             }
         }
     }

@@ -8,13 +8,46 @@ import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageEvent;
 import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageTargetEvent;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.player.PlayerMoveEvent;
 
 public class DiedListener implements Listener {
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void onPlayerMove(PlayerMoveEvent event) {
+        Player player = event.getPlayer();
+
+        User user = (User) User.of(player.getUniqueId());
+
+        if (user == null || !user.isPlayer() || !user.isPlayer()) return;
+
+        Arena arena = user.getArena();
+        Arcade arcade = arena.getArcade();
+
+        if (arena.isState(RoomState.STARTING) && arcade.hasFlag(ArcadeFlag.WITHOUT_MOVING_STARTING)) {
+            if (event.getTo().getY() > event.getFrom().getY())
+                player.teleport(user.getTeam().getSpawn());
+
+            player.setWalkSpeed(0f);
+            return;
+        }
+
+        Location to = event.getTo(), spawn = arena.getLocation("spawn");
+
+        if (to.getY() <= (spawn.getY() - 30)) {
+            if (!user.isProtected()) {
+                User killer = user.inCombat() ? (User) User.of(user.getCombat().getTarget().getUniqueId()) : null;
+
+                arcade.handleDied(user, killer, DeathStyle.VOID);
+            } else
+                player.teleport(spawn);
+        }
+    }
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onPlayerDamage(PlayerDamageEvent event) {
@@ -31,6 +64,11 @@ public class DiedListener implements Listener {
         /* Condições da Partida */
         if (arena.isState(RoomState.PLAYING)) {
             if (!arcade.hasFlag(ArcadeFlag.DAMAGE)) {
+                event.setCancelled(true);
+                return;
+            }
+
+            if (arcade.hasFlag(ArcadeFlag.ONLY_PLAYER_DAMAGE) && !event.getCause().equals(EntityDamageEvent.DamageCause.ENTITY_ATTACK)) {
                 event.setCancelled(true);
                 return;
             }

@@ -138,18 +138,6 @@ public class ProfileListener implements Listener {
             return;
         }
 
-//        if (!Engine.isSpecial(id)) {
-//            data.removeCache(id);
-//
-//            event.setCancelReason(TextComponent.fromLegacyText(Constant.SERVER_TITLE +
-//                    "\n\n§cServidores em manutenção. \nTente novamente mais tarde!" +
-//                    "\n\n§cDúvidas? Consulte: §e" + Constant.SERVER_DISCORD));
-//            event.setCancelled(true);
-//
-//            event.completeIntent(engine);
-//            return;
-//        }
-
         Instant start = Instant.now();
 
         Profile profile = Optional.ofNullable(data.of(id, true))
@@ -160,6 +148,18 @@ public class ProfileListener implements Listener {
 
             event.setCancelled(true);
             event.setCancelReason(TextComponent.fromLegacyText(Constant.PROFILE_LOAD_FAILED_MESSAGE));
+            return;
+        }
+
+        if (!profile.isStaffer()) {
+            data.removeCache(id);
+
+            event.setCancelReason(TextComponent.fromLegacyText(Constant.SERVER_TITLE +
+                    "\n\n§cServidores em manutenção. \nTente novamente mais tarde!" +
+                    "\n\n§cDúvidas? Consulte: §e" + Constant.SERVER_DISCORD));
+            event.setCancelled(true);
+
+            event.completeIntent(engine);
             return;
         }
 

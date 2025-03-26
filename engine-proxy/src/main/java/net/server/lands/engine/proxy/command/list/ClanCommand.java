@@ -12,12 +12,14 @@ import net.server.lands.engine.backend.data.list.api.ClanData;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanInfoMessage;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
+import net.server.lands.engine.command.annotation.Completer;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
 import net.server.lands.engine.util.list.cache.CacheProvider;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.regex.Pattern;
@@ -36,6 +38,28 @@ public class ClanCommand implements CommandInheritor {
     // Messages
     private final String ALREADY_CLAN_MESSAGE = "§cVocê já está em um clan.",
             NOT_ALREADY_CLAN_MESSAGE = "§cVocê não possui um clan.";
+
+    @Completer(name = "clan")
+    public List<String> clanCompleter(ProxyCommandContext context) {
+        List<String> list = new ArrayList<>(),
+                subCommands = context.getSubCommands();
+
+        String[] args = context.getArgs();
+
+        if (args.length > 0 && !args[0].isEmpty()) {
+            String search = args[0].toLowerCase();
+
+            for (String subCommand : subCommands) {
+                if (subCommand.toLowerCase().startsWith(search))
+                    list.add(subCommand);
+            }
+
+        } else {
+            list.addAll(subCommands);
+        }
+
+        return list;
+    }
 
     @Command(name = "clan")
     public void clan(ProxyCommandContext context) {

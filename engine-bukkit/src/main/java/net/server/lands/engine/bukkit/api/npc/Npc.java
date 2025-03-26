@@ -10,8 +10,7 @@ import lombok.Setter;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.skin.Skin;
 import net.server.lands.engine.bukkit.BukkitEngine;
-import net.server.lands.engine.bukkit.api.npc.action.NpcAction;
-import net.server.lands.engine.bukkit.api.npc.facing.NpcFacing;
+import net.server.lands.engine.bukkit.api.npc.touch.Touch;
 import net.server.lands.engine.bukkit.service.manager.list.NpcManager;
 import net.server.lands.engine.util.list.ReflectionUtil;
 import net.minecraft.server.v1_8_R3.*;
@@ -41,14 +40,12 @@ public class Npc {
     private final UUID uuid = UUID.randomUUID();
     private final GameProfile profile;
 
-    private NpcFacing facing = NpcFacing.NONE;
-
     private Location location;
 
     private String tag;
     private ItemStack hand, helmet, chestPlate, leggings, boots;
 
-    private NpcAction action;
+    private Touch touch;
     private final Set<Player> viewers = new HashSet<>();
 
     private int entityId, batEntityId;
@@ -82,51 +79,6 @@ public class Npc {
         setBatEntityId(npcManager.nextEntityId());
 
         npcManager.add(this);
-    }
-
-    public void setFacing(NpcFacing facing) {
-        Location clone = location.clone();
-
-        float yaw = clone.getYaw();
-
-        switch (facing) {
-            case FRONT:
-                if (yaw < 0) {
-                    yaw = -yaw; // convert negative yaw to positive
-                }
-                yaw = normalizeYaw(yaw);
-                break;
-            case LEFT_SIDE:
-                if (yaw < 0) {
-                    yaw = -yaw - 90; // convert negative yaw to positive and subtract 90
-                } else {
-                    yaw = yaw - 90;
-                }
-                yaw = normalizeYaw(yaw);
-                break;
-            case RIGHT_SIDE:
-                if (yaw < 0) {
-                    yaw = -yaw + 90; // convert negative yaw to positive and add 90
-                } else {
-                    yaw = yaw + 90;
-                }
-                yaw = normalizeYaw(yaw);
-                break;
-        }
-
-        clone.setYaw(yaw);
-
-        this.facing = facing;
-        this.location = clone;
-    }
-
-    private float normalizeYaw(float yaw) {
-        if (yaw < -180) {
-            yaw += 360;
-        } else if (yaw > 180) {
-            yaw -= 360;
-        }
-        return yaw;
     }
 
     public void destroy() {
@@ -171,7 +123,7 @@ public class Npc {
         connection.sendPacket(buildDestroyPacket(entityId, batEntityId));
     }
 
-    public void releaseContact() {
+    public void hasContact() {
         this.contact = true;
     }
 

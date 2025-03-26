@@ -877,7 +877,7 @@ public class Profile {
 
             if (profile == null || !profile.isOnline()) continue;
 
-            profile.sendGlobal("§6(AMIGOS) " + profile.getColoredName() + "§e entrou.");
+            profile.sendGlobal("§6(AMIGOS) " + getColoredName() + "§e entrou.");
         }
     }
 

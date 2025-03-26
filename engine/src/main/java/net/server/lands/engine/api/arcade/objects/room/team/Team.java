@@ -6,6 +6,7 @@ import lombok.Setter;
 import lombok.ToString;
 import net.md_5.bungee.api.ChatColor;
 import net.server.lands.engine.api.arcade.objects.room.Room;
+import net.server.lands.engine.profile.metadata.tag.Tag;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import net.server.lands.engine.profile.metadata.tag.cache.TagCacheLoader;
 import org.bukkit.Bukkit;
@@ -72,6 +73,11 @@ public abstract class Team {
     }
 
     public TagBuilder getTag() {
-        return TagCacheLoader.from(color.name());
+        TagBuilder tag = TagCacheLoader.from(name);
+
+        if (tag == null)
+            tag = Tag.SPECTATOR.getBuilder();
+
+        return tag;
     }
 }

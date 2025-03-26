@@ -5,13 +5,27 @@ import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
+import net.server.lands.engine.command.annotation.Completer;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
 import net.server.lands.engine.server.Server;
 import net.server.lands.engine.server.enums.ServerType;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class NetworkCommands implements CommandInheritor {
+
+    @Completer(name = "go", subCommands = {"ir"}, group = GroupType.TRIAL)
+    public List<String> goCompleter(ProxyCommandContext context) {
+        return getNameCompleterList(context, context.getPlayersNames());
+    }
+
+    @Completer(name = "spec", subCommands = {"espectar"}, group = GroupType.PRO)
+    public List<String> specCompleter(ProxyCommandContext context) {
+        return getNameCompleterList(context, context.getPlayersNames());
+    }
 
     @Command(name = "go", aliases = {"ir"}, onlyStaffer = true)
     public void go(ProxyCommandContext context) {

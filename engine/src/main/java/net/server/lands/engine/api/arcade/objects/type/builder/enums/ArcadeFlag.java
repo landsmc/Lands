@@ -12,6 +12,8 @@ public enum ArcadeFlag {
     WITHOUT_MOVING_STARTING("Sem se mover iniciando"),
     NOT_WITHDRAW("Não retirar vida"),
     DAMAGE("Dano"),
+    ONLY_PLAYER_DAMAGE("Apenas dano de jogador"),
+    NON_BLOCK_BREAK_NOTIFY("Não notificar quebrar bloco"),
     FALL_DAMAGE("Dano de queda"),
     LEVEL_BAR_XP("Barra de XP"),
     DROP_ALL("Dropar todos itens"),

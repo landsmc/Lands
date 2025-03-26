@@ -8,6 +8,7 @@ import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import net.server.lands.engine.profile.metadata.tag.builder.enums.TagCategory;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 @Getter
@@ -29,21 +30,32 @@ public enum Tag {
     SPECTATOR(TagBuilder.color("Espectador", "§7", ChatColor.GRAY)),
 
     /* Vip Tags */
-    PRO(TagBuilder.vip("Pro", "§6§lPRO §r§6", "K", GroupType.PRO, ChatColor.GOLD, new ArrayList<>(), -1)),
-    LANDS(TagBuilder.vip("Lands", "§d§lLANDS §r§d", "J", GroupType.LANDS, ChatColor.LIGHT_PURPLE, new ArrayList<>(), -1)),
-    AURA(TagBuilder.vip("Aura", "§5§lAURA §r§5", "I", GroupType.AURA, ChatColor.DARK_PURPLE, new ArrayList<>(), -1)),
+    PRO(TagBuilder.vip("Pro", "§6§lPRO §r§6", "L", GroupType.PRO, ChatColor.GOLD, new ArrayList<>(), -1)),
+    LANDS(TagBuilder.vip("Lands", "§d§lLANDS §r§d", "K", GroupType.LANDS, ChatColor.LIGHT_PURPLE, new ArrayList<>(), -1)),
+    AURA(TagBuilder.vip("Aura", "§5§lAURA §r§5", "J", GroupType.AURA, ChatColor.DARK_PURPLE, new ArrayList<>(), -1)),
+    BETA(TagBuilder.vip("Beta", "§1§lBETA §r§1", "I", GroupType.BETA, ChatColor.DARK_BLUE, new ArrayList<>(), -1)),
+
+    /* Special Tags */
     CREATOR(TagBuilder.vip("Creator", "§b§lCREATOR §r§b", "H", GroupType.CREATOR, ChatColor.AQUA, new ArrayList<>(), -1)),
 
     /* Staff Tags */
+    HELPER(TagBuilder.staff("Helper", "§9§lHELPER §r§9", "G", GroupType.HELPER, ChatColor.BLUE, new ArrayList<>())),
     CREATOR_PLUS(TagBuilder.staff("Creator+", "§3§lCREATOR§3+ ", "G", GroupType.CREATOR_PLUS, ChatColor.DARK_AQUA, new ArrayList<>())),
-    STUDIO(TagBuilder.staff("Studio", "§2§lSTUDIO §2", "F", GroupType.STUDIO, ChatColor.DARK_GREEN, new ArrayList<>())),
-    BUILDER(TagBuilder.staff("Builder", "§2§lBUILDER §r§2", "E", GroupType.BUILDER, ChatColor.DARK_GREEN, new ArrayList<>())),
+    STUDIO(TagBuilder.staff("Studio", "§3§lSTUDIO §3", "F", GroupType.STUDIO, ChatColor.DARK_AQUA, new ArrayList<>())),
+    BUILDER(TagBuilder.staff("Builder", "§3§lBUILDER §r§3", "E", GroupType.BUILDER, ChatColor.DARK_AQUA, new ArrayList<>())),
     TRIAL(TagBuilder.staff("Trial", "§5§lTRIAL §r§5", "D", GroupType.TRIAL, ChatColor.DARK_PURPLE, new ArrayList<>())),
     MOD(TagBuilder.staff("Mod", "§5§lMOD §r§5", "C", GroupType.MOD, ChatColor.DARK_PURPLE, new ArrayList<>())),
     MOD_PLUS(TagBuilder.staff("Mod+", "§5§lMOD§5+ §r§5", "B", GroupType.MOD_PLUS, ChatColor.DARK_PURPLE, new ArrayList<>())),
     ADMIN(TagBuilder.staff("Admin", "§4§lADMIN §r§4", "A", GroupType.ADMIN, ChatColor.DARK_RED, new ArrayList<>()));
 
     private final TagBuilder builder;
+
+    public static Tag fromColor(String colorId) {
+        return Arrays.stream(values())
+                .filter(tag -> tag.name().equalsIgnoreCase(colorId))
+                .findFirst()
+                .orElse(null);
+    }
 
     public String getName() {
         return builder.getName();

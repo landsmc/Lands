@@ -68,7 +68,7 @@ public class PlayCommand implements CommandInheritor {
 
     }
 
-    @Completer(name = "play", subCommands = {"jogar"})
+    @Completer(name = "play")
     public List<String> playCompleter(ProxyCommandContext context) {
         List<String> names = getModesNamesToPlay();
 

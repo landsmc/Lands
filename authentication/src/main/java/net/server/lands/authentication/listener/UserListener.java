@@ -5,6 +5,8 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.skin.Skin;
 import net.server.lands.engine.bukkit.api.protocol.ProtocolHandler;
 import net.server.lands.engine.profile.member.type.auth.AuthMember;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -12,10 +14,17 @@ import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerKickEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.spigotmc.event.player.PlayerSpawnLocationEvent;
 
 import java.util.UUID;
 
 public class UserListener implements Listener {
+
+    private final Location spawn;
+
+    public UserListener() {
+        this.spawn = new Location(Bukkit.getWorlds().get(0), 0, 50, 0);
+    }
 
     @EventHandler
     public void onAsyncPlayerPreLogin(AsyncPlayerPreLoginEvent event) {
@@ -33,6 +42,11 @@ public class UserListener implements Listener {
 
             new User(member);
         }
+    }
+
+    @EventHandler
+    public void onPlayerSpawn(PlayerSpawnLocationEvent event) {
+        event.setSpawnLocation(spawn);
     }
 
     @EventHandler

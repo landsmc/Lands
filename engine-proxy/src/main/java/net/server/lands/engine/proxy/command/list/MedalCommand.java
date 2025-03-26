@@ -8,12 +8,41 @@ import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.api.medal.cache.MedalCacheLoader;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
+import net.server.lands.engine.command.annotation.Completer;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class MedalCommand implements CommandInheritor {
+
+    @Completer(name = "medal")
+    public List<String> medalCompleter(ProxyCommandContext context) {
+        Profile profile = context.getProfile();
+
+        Set<String> medalNames = getMedalList(profile)
+                .stream()
+                .map(Medal::getName)
+                .collect(Collectors.toSet());
+
+        List<String> list = new ArrayList<>();
+
+        String[] args = context.getArgs();
+
+        if (args.length > 0 && !args[0].isEmpty()) {
+            String name = args[0].toLowerCase();
+
+            medalNames.stream()
+                    .filter(search -> name.toLowerCase().startsWith(search))
+                    .forEach(list::add);
+        } else
+            list.addAll(medalNames);
+
+        return list;
+    }
 
     @Command(name = "medal", aliases = {"medalha"})
     public void medal(ProxyCommandContext context) {
@@ -22,7 +51,7 @@ public class MedalCommand implements CommandInheritor {
         String[] args = context.getArgs();
 
         if (args.length == 0) {
-            sendTagList(profile);
+            sendMedalList(profile);
             return;
         }
 
@@ -43,8 +72,12 @@ public class MedalCommand implements CommandInheritor {
         profile.send("§aA medalha '" + medal.getColoredName() + "§a' foi selecionada.");
     }
 
-    protected void sendTagList(Profile profile) {
-        Set<Medal> list = profile.getMedals();
+    protected Set<Medal> getMedalList(Profile profile) {
+        return profile.getMedals();
+    }
+
+    protected void sendMedalList(Profile profile) {
+        Set<Medal> list = getMedalList(profile);
 
         if (list.stream().allMatch(Medal::isNone)) {
             profile.send("§cVocê não possui medalhas! Adquira medalhas acessando a nossa loja em: §e" + Constant.SERVER_STORE);

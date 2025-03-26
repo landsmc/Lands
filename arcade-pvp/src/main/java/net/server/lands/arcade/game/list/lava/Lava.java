@@ -8,7 +8,7 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.hologram.type.server.HologramServer;
-import net.server.lands.engine.bukkit.api.npc.type.server.NpcServer;
+import net.server.lands.engine.bukkit.api.npc.list.server.NpcServer;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
 import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageEvent;
@@ -164,7 +164,7 @@ public class Lava extends Arcade {
     protected void handleDifficultyNpc(LavaStats.LavaLevel level, Location location, String value, String signature) {
         NpcServer server = BukkitEngine.getManager().getNpc().spawnServer(location, value, signature);
 
-        server.setAction((player, a) -> {
+        server.setTouch((player, a) -> {
             User userObj = (User) User.of(player.getUniqueId());
 
             if (userObj != null && userObj.getArcade().getType() == ArcadeType.PVP_LAVA) {

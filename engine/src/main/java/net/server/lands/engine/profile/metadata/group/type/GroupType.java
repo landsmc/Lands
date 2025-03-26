@@ -19,14 +19,16 @@ public enum GroupType {
     PRO("Pro", ChatColor.GOLD, new ArrayList<>()),
     LANDS("Lands", ChatColor.LIGHT_PURPLE, new ArrayList<>()),
     AURA("Aura", ChatColor.DARK_PURPLE, new ArrayList<>()),
+    BETA("Beta", ChatColor.DARK_BLUE, new ArrayList<>()),
 
     /* Special Groups */
     CREATOR("Creator", ChatColor.AQUA, new ArrayList<>()),
 
     /* Staff Groups */
+    HELPER("Helper", ChatColor.BLUE, new ArrayList<>()),
     CREATOR_PLUS("Creator+", ChatColor.DARK_AQUA, new ArrayList<>()),
-    STUDIO("Studio", ChatColor.DARK_GREEN, new ArrayList<>()),
-    BUILDER("Builder", ChatColor.DARK_GREEN, new ArrayList<>()),
+    STUDIO("Studio", ChatColor.DARK_AQUA, new ArrayList<>()),
+    BUILDER("Builder", ChatColor.DARK_AQUA, new ArrayList<>()),
     TRIAL("Trial", ChatColor.DARK_PURPLE, new ArrayList<>()),
     MOD("Mod", ChatColor.DARK_PURPLE, new ArrayList<>()),
     MOD_PLUS("Mod+", ChatColor.DARK_PURPLE, new ArrayList<>()),

@@ -52,7 +52,9 @@ public class Collectible {
     }
 
     public boolean hasAccess(GroupType group) {
-        return group.ordinal() >= GroupType.ADMIN.ordinal() || isFree() || ranks.stream().anyMatch(type -> group.ordinal() >= type.ordinal());
+        if (group.ordinal() <= GroupType.ADMIN.ordinal()) return false;
+
+        return isFree();
     }
 
     public String getIdentifier() {

@@ -17,9 +17,9 @@ import net.server.lands.hub.user.User;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.hologram.type.server.HologramServer;
-import net.server.lands.engine.bukkit.api.npc.action.NpcAction;
-import net.server.lands.engine.bukkit.api.npc.type.client.NpcClient;
-import net.server.lands.engine.bukkit.api.npc.type.server.NpcServer;
+import net.server.lands.engine.bukkit.api.npc.touch.Touch;
+import net.server.lands.engine.bukkit.api.npc.list.client.NpcClient;
+import net.server.lands.engine.bukkit.api.npc.list.server.NpcServer;
 import net.server.lands.engine.event.IgnoreEvent;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
@@ -34,7 +34,6 @@ import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.util.Vector;
 
@@ -116,7 +115,7 @@ public abstract class Architect implements Listener {
                         profile.getSkin().getValue(), profile.getSkin().getSignature());
 
                 stats.setContact(true);
-                stats.setAction((target, action) -> {
+                stats.setTouch((target, action) -> {
                     Profile clicker = Engine.getProfileController().of(target.getUniqueId());
 
                     if (clicker != null) {
@@ -234,7 +233,7 @@ public abstract class Architect implements Listener {
     public void handleManoelNpc(Location location) {
         NpcServer npc = BukkitEngine.getManager().getNpc().spawnServer(location, Constant.MANOEL_SKIN_VALUE, Constant.MANOEL_SKIN_SIGNATURE);
 
-        npc.setAction((player, action) -> player.performCommand("store"));
+        npc.setTouch((player, action) -> player.performCommand("store"));
 
         npc.display();
 
@@ -250,7 +249,7 @@ public abstract class Architect implements Listener {
     public void handleServerNpc(ServerType server, Location location, String value, String signature) {
         NpcServer npc = BukkitEngine.getManager().getNpc().spawnServer(location, value, signature);
 
-        npc.setAction((player, action) -> {
+        npc.setTouch((player, action) -> {
             User user = (User) User.of(player.getUniqueId());
 
             if (user != null)
@@ -269,11 +268,11 @@ public abstract class Architect implements Listener {
         ));
     }
 
-    public void handleArcadeNpc(ArcadeType arcade, Location location, NpcAction action, String value, String signature) {
+    public void handleArcadeNpc(ArcadeType arcade, Location location, Touch action, String value, String signature) {
         NpcServer npc = BukkitEngine.getManager().getNpc().spawnServer(location, value, signature);
 
         npc.setContact(true);
-        npc.setAction(action);
+        npc.setTouch(action);
 
         npc.display();
 

@@ -5,14 +5,38 @@ import net.md_5.bungee.api.chat.TextComponent;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.friend.ProfileFriendSeeMessage;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
+import net.server.lands.engine.command.annotation.Completer;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
 import net.server.lands.engine.util.list.cache.extra.ConfirmationCache;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
 public class FriendCommand implements CommandInheritor {
+
+    @Completer(name = "amigo")
+    public List<String> friendCompleter(ProxyCommandContext context) {
+        List<String> list = new ArrayList<>(),
+                subCommands = context.getSubCommands();
+
+        String[] args = context.getArgs();
+
+        if (args.length > 0 && !args[0].isEmpty()) {
+            String search = args[0].toLowerCase();
+
+            for (String subCommand : subCommands) {
+                if (subCommand.toLowerCase().startsWith(search))
+                    list.add(subCommand);
+            }
+
+        } else {
+            list.addAll(subCommands);
+        }
+
+        return list;
+    }
 
     @Command(name = "amigo", aliases = {"friend"})
     public void friend(ProxyCommandContext context) {

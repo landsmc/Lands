@@ -1,4 +1,4 @@
-package net.server.lands.engine.bukkit.api.npc.type.server;
+package net.server.lands.engine.bukkit.api.npc.list.server;
 
 import com.mojang.authlib.properties.Property;
 import net.server.lands.engine.bukkit.api.npc.Npc;

@@ -10,6 +10,7 @@ import net.server.lands.engine.api.party.objects.type.PartyType;
 import net.server.lands.engine.api.party.objects.user.PartyUser;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
+import net.server.lands.engine.command.annotation.Completer;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
@@ -17,6 +18,7 @@ import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.cache.extra.ConfirmationCache;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -26,6 +28,34 @@ public class PartyCommand implements CommandInheritor {
             PARTY_CHIEF_ONLY = "§cApenas o líder da party pode fazer isso.",
             IN_PARTY = "§cVocê já está em uma party.",
             NOT_IN_PARTY = "§cVocê não está em uma party.";
+
+    @Completer(name = "party")
+    public List<String> partyCompleter(ProxyCommandContext context) {
+        List<String> list = new ArrayList<>(),
+                subCommands = context.getSubCommands(),
+                playerList = context.getPlayersNames();
+
+        String[] args = context.getArgs();
+
+        if (args.length > 0 && !args[0].isEmpty()) {
+            String search = args[0].toLowerCase();
+
+            for (String subCommand : subCommands) {
+                if (subCommand.toLowerCase().startsWith(search))
+                    list.add(subCommand);
+            }
+
+            for (String playerName : playerList) {
+                if (playerName.toLowerCase().startsWith(search))
+                    list.add(playerName);
+            }
+        } else {
+            list.addAll(subCommands);
+            list.addAll(playerList);
+        }
+
+        return list;
+    }
 
     @Command(name = "party")
     public void party(ProxyCommandContext context) {

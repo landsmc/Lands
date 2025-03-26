@@ -25,6 +25,11 @@ public class Gladiator extends Arcade {
     }
 
     @Override
+    public void handleQuit(Player player) {
+        player.removeMetadata("trapped", Practice.getInstance());
+    }
+
+    @Override
     public void handleHotbar(Player player, Arena arena) {
         if (arena.isReady(player)) {
             User user = (User) User.of(player.getUniqueId());

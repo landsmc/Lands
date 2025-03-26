@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 public class TagCommand implements CommandInheritor {
 
     @Completer(name = "tag")
-    public List<String> completer(ProxyCommandContext context) {
+    public List<String> tagCompleter(ProxyCommandContext context) {
         Profile profile = context.getProfile();
 
         Set<String> tagNames = getTagList(profile)

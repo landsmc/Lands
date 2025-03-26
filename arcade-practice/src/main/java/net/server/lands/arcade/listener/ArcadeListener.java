@@ -3,7 +3,6 @@ package net.server.lands.arcade.listener;
 import net.server.lands.arcade.Practice;
 import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
-import net.server.lands.arcade.game.objects.DeathStyle;
 import net.server.lands.arcade.user.User;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
@@ -69,18 +68,7 @@ public class ArcadeListener implements Listener {
                         .stream().map(arena -> (Arena) arena)
                         .collect(Collectors.toList());
 
-                for (Arena arena : arenas) {
-                    arena.pulse();
-
-                    if (arena.isState(RoomState.PLAYING)) {
-                        for (Player player : arena.getPlayers()) {
-                            User user = (User) User.of(player.getUniqueId());
-
-                            if (user != null)
-                                arcade.updateTeamStyle(arena, user.getSidebar());
-                        }
-                    }
-                }
+                arenas.forEach(Arena::pulse);
             }
         }
 
@@ -151,37 +139,6 @@ public class ArcadeListener implements Listener {
                     && clicked.getType().equals(InventoryType.PLAYER) && event.getSlot() >= 36 && event.getSlot() <= 39)
                 event.setCancelled(true);
 
-        }
-    }
-
-    @EventHandler(priority = EventPriority.LOW)
-    public void onMove(PlayerMoveEvent event) {
-        Player player = event.getPlayer();
-
-        User user = (User) User.of(player.getUniqueId());
-
-        if (user == null || !user.isPlayer() || !user.isPlayer()) return;
-
-        Arena arena = user.getArena();
-        Arcade arcade = arena.getArcade();
-
-        if (arena.isState(RoomState.STARTING) && arcade.hasFlag(ArcadeFlag.WITHOUT_MOVING_STARTING)) {
-            if (event.getTo().getY() > event.getFrom().getY())
-                player.teleport(user.getTeam().getSpawn());
-
-            player.setWalkSpeed(0f);
-            return;
-        }
-
-        Location to = event.getTo(), spawn = arena.getLocation("spawn");
-
-        if (to.getY() <= (spawn.getY() - 20)) {
-            if (!user.isProtected()) {
-                User killer = user.inCombat() ? (User) User.of(user.getCombat().getTarget().getUniqueId()) : null;
-
-                arcade.handleDied(user, killer, DeathStyle.VOID);
-            } else
-                player.teleport(spawn);
         }
     }
 
@@ -287,7 +244,9 @@ public class ArcadeListener implements Listener {
         if (!arena.isReversible(block) && !(arcade.getBlocksAllowedToBreak().contains(block.getType()) || block.getType().name().contains("BED"))) {
             event.setCancelled(true);
 
-            player.sendMessage("§cVocê não pode quebrar este bloco.");
+            if (!arcade.hasFlag(ArcadeFlag.NON_BLOCK_BREAK_NOTIFY))
+                player.sendMessage("§cVocê não pode quebrar este bloco.");
+
             return;
         }
 

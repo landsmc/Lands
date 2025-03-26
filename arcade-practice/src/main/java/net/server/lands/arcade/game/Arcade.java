@@ -3,6 +3,7 @@ package net.server.lands.arcade.game;
 import com.grinderwolf.swm.plugin.SWMPlugin;
 import lombok.Getter;
 import lombok.Setter;
+import net.md_5.bungee.api.ChatColor;
 import net.server.lands.arcade.Practice;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.game.objects.ArcadeStyle;
@@ -199,17 +200,21 @@ public abstract class Arcade extends ArcadeHandler {
 
             final int maxPlayers = slot.getMaxPlayers();
 
-            arena.setMinPlayers(maxPlayers);
-            arena.setMaxPlayers(maxPlayers);
-
-            List<TeamPreset> teams = arena.buildTeamList()
+            List<TeamPreset> teams = arena.buildTeamList(ChatColor.RED, ChatColor.BLUE)
                     .stream()
                     .map(team -> (TeamPreset) team)
                     .collect(Collectors.toList());
 
-            this.handleEntities(arena);
+            int minPlayersByTeam = maxPlayers / 2;
+
+            teams.forEach(team -> team.setMaxPlayers(minPlayersByTeam));
+
+            arena.setMinPlayers(maxPlayers);
+            arena.setMaxPlayers(maxPlayers);
 
             arena.getTeams().addAll(teams);
+
+            this.handleEntities(arena);
 
             arena.setLoaded(true);
 
@@ -233,7 +238,14 @@ public abstract class Arcade extends ArcadeHandler {
 
         if (UserProvider.hasInstance(this) && !UserProvider.isInstance(this, user)) return false;
 
-        return user != null && user.isPlayer() && user.getArcade().getType() == getType();
+        return user != null && user.isState(PlayerState.PLAYING) && user.getArcade().getType() == getType()
+                && user.getArena().isState(RoomState.PLAYING);
+    }
+
+    public boolean inArcade(Player player) {
+        User user = (User) User.of(player.getUniqueId());
+
+        return user != null && user.getArcade().getType() == getType();
     }
 
     public void handleEnter(Player player) {
@@ -246,6 +258,10 @@ public abstract class Arcade extends ArcadeHandler {
 
         handleSidebar(user);
         handleHotbar(player, user.getArena());
+    }
+
+    public void handleQuit(Player player) {
+
     }
 
     public void handleSidebar(User user) {
@@ -292,7 +308,7 @@ public abstract class Arcade extends ArcadeHandler {
         sidebar.addWebsiteRow();
 
         sidebar.display();
-        TagHandler.updateTag(user.getProfile());
+        TagHandler.updateTag(user.getProfile(), user.getTag());
     }
 
     public void handleEntities(Arena arena) {
@@ -451,15 +467,27 @@ public abstract class Arcade extends ArcadeHandler {
         // Partidas solos
         if (arena.isSlot(Slot.SOLO)) {
             if (isStyle(ArcadeStyle.POINT)) {
-                handlePoint(arena, damager, death);
+                handlePoint(arena, user, damager, death);
+            } else if (isStyle(ArcadeStyle.BED)) {
+
+                if (team.hasBed())
+                    user.setState(PlayerState.RESPAWNING);
+                else {
+                    // Definindo vencedor
+                    arena.getTeamsList().stream().filter(winner -> !winner.equals(team)).findFirst().ifPresent(arena::setWinner);
+
+                    user.setState(PlayerState.DEAD);
+                    arena.setState(RoomState.ENDING);
+                }
+
             } else {
                 // Jogo padrão
 
                 // Definindo vencedor
                 arena.getTeamsList().stream().filter(winner -> !winner.equals(team)).findFirst().ifPresent(arena::setWinner);
 
-                arena.setState(RoomState.ENDING);
                 user.setState(PlayerState.DEAD);
+                arena.setState(RoomState.ENDING);
             }
         } else {
             // Partidas 2v2, 3v3, 4v4
@@ -479,7 +507,7 @@ public abstract class Arcade extends ArcadeHandler {
             player.setHealth(player.getMaxHealth());
     }
 
-    public void handlePoint(Arena arena, User user, DeathStyle death) {
+    public void handlePoint(Arena arena, User user, User killer, DeathStyle death) {
     }
 
     public void sendDiedMessage(Arena arena, User damager, User user, DeathStyle death) {

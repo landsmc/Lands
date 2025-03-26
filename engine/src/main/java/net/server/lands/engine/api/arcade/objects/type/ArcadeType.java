@@ -46,7 +46,7 @@ public enum ArcadeType {
             .iconId("FISHING_ROD")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
-            .flags(singletonList(ArcadeFlag.MENU_CUSTOM))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.MENU_CUSTOM))
             .base64(ArcadeAssets.PRACTICE_UHC_1V1_DATA)
             .lore(asList(
                     "§7Mate o seu oponente",
@@ -73,14 +73,14 @@ public enum ArcadeType {
                     "§7Atinja a marca de 100 hits",
                     "§7e vença a partida!"
             ))
-            .flags(asList(ArcadeFlag.NOT_WITHDRAW, ArcadeFlag.DAMAGE))
+            .flags(asList(ArcadeFlag.NOT_WITHDRAW, ArcadeFlag.DAMAGE, ArcadeFlag.ONLY_PLAYER_DAMAGE))
             .build()),
     PRACTICE_THE_BRIDGE_1V1(ArcadeTypeBuilder.builder()
             .name("The Bridge")
             .iconId("STAINED_CLAY")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
-            .flags(singletonList(ArcadeFlag.MENU_CUSTOM))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.CABIN, ArcadeFlag.MENU_CUSTOM))
             .base64(ArcadeAssets.PRACTICE_THE_BRIDGE_DATA)
             .lore(asList(
                     "§7Marque 3 pontos na ilha inimiga",
@@ -92,7 +92,7 @@ public enum ArcadeType {
             .iconId("IRON_FENCE")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
-            .flags(singletonList(ArcadeFlag.MENU_CUSTOM))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.MENU_CUSTOM))
             .base64(ArcadeAssets.PRACTICE_GLADIATOR_DATA)
             .lore(asList(
                     "§7Mate o seu oponente",
@@ -104,7 +104,7 @@ public enum ArcadeType {
             .iconId("POTION")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
-            .flags(singletonList(ArcadeFlag.MENU_CUSTOM))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.MENU_CUSTOM))
             .base64(ArcadeAssets.PRACTICE_POT_PVP_DATA)
             .lore(asList(
                     "§7Mate o seu oponente",
@@ -116,6 +116,7 @@ public enum ArcadeType {
             .iconId("BED")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD))
             .lore(asList(
                     "§7Destrua a cama inimiga",
                     "§73x e torne-se o vencedor!"
@@ -126,6 +127,7 @@ public enum ArcadeType {
             .iconId("ENDER_PEARL")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NOT_WITHDRAW, ArcadeFlag.ONLY_PLAYER_DAMAGE, ArcadeFlag.NON_BLOCK_BREAK_NOTIFY))
             .lore(asList(
                     "§7Você tem 3 vidas,",
                     "§7se perder todas, já era!"
@@ -136,6 +138,7 @@ public enum ArcadeType {
             .iconId("MUSHROOM_SOUP")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
+            .flags(singletonList(ArcadeFlag.DAMAGE))
             .lore(asList(
                     "§7Mate o seu oponente",
                     "§7e torne-se o vencedor!"
@@ -146,6 +149,7 @@ public enum ArcadeType {
             .iconId("MUSHROOM_SOUP")
             .server(ServerType.PRACTICE)
             .slot(Slot.DUO)
+            .flags(singletonList(ArcadeFlag.DAMAGE))
             .lore(asList(
                     "§7Mate os oponentes",
                     "§7e vença com seu time!"
@@ -155,7 +159,7 @@ public enum ArcadeType {
             .name("Simulator")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
-            .flags(singletonList(ArcadeFlag.MENU_CUSTOM))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.MENU_CUSTOM))
             .base64(ArcadeAssets.PRACTICE_SIMULATOR_1V1_DATA)
             .lore(asList(
                     "§7O Simulator 1v1 é um modo de combate",
@@ -167,7 +171,7 @@ public enum ArcadeType {
             .name("Simulator")
             .server(ServerType.PRACTICE)
             .slot(Slot.DUO)
-            .flags(singletonList(ArcadeFlag.MENU_CUSTOM))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.MENU_CUSTOM))
             .base64(ArcadeAssets.PRACTICE_SIMULATOR_2V2_DATA)
             .lore(asList(
                     "§7O Simulator 2v2 é um modo de combate",
@@ -180,7 +184,7 @@ public enum ArcadeType {
             .iconId("FIREBALL")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
-            .flags(singletonList(ArcadeFlag.MENU_CUSTOM))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.MENU_CUSTOM))
             .base64(ArcadeAssets.PRACTICE_FIREBALL_DATA)
             .lore(asList(
                     "§7Destrua a cama inimiga,",
@@ -192,7 +196,7 @@ public enum ArcadeType {
             .iconId("FIREBALL")
             .server(ServerType.PRACTICE)
             .slot(Slot.DUO)
-            .flags(singletonList(ArcadeFlag.MENU_CUSTOM))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.MENU_CUSTOM))
             .base64(ArcadeAssets.PRACTICE_FIREBALL_DATA)
             .lore(asList(
                     "§7Destrua a cama inimiga,",
@@ -204,6 +208,8 @@ public enum ArcadeType {
             .iconId("BED")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD))
+            .base64(ArcadeAssets.PRACTICE_BED_FIGHT_DATA)
             .lore(asList(
                     "§7Destrua a cama inimiga,",
                     "§7e derrote seu oponente."
@@ -214,6 +220,7 @@ public enum ArcadeType {
             .iconId("BED")
             .server(ServerType.PRACTICE)
             .slot(Slot.DUO)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD))
             .lore(asList(
                     "§7Destrua a cama inimiga,",
                     "§7e derrote seus oponentes."
@@ -224,6 +231,7 @@ public enum ArcadeType {
             .iconId("ARROW")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
+            .flags(singletonList(ArcadeFlag.DAMAGE))
             .lore(asList(
                     "§7A cada morte,",
                     "§7você marcará."
@@ -238,6 +246,7 @@ public enum ArcadeType {
                     "§7A cada morte,",
                     "§7você marcará."
             ))
+            .flags(singletonList(ArcadeFlag.DAMAGE))
             .build()),
     PRACTICE_SKY_WARS_1V1(ArcadeTypeBuilder.builder()
             .name("Sky Wars")

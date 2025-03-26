@@ -19,6 +19,6 @@ public class ChamberUser extends User {
     }
 
     public boolean died() {
-        return lives <= 0;
+        return lives <= 1;
     }
 }

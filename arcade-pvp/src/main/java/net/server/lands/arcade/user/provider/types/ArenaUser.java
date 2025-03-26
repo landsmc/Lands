@@ -8,6 +8,7 @@ import net.server.lands.arcade.game.list.arena.objects.kit.Kit;
 import net.server.lands.arcade.game.list.arena.objects.kit.enums.KitCategory;
 import net.server.lands.arcade.user.User;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
+import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
 import net.server.lands.engine.profile.member.type.pvp.PvPMember;
 import net.server.lands.engine.profile.member.type.pvp.stats.DefaultStats;
 import net.server.lands.engine.profile.member.type.pvp.stats.asset.DefaultStatsAssets;
@@ -25,8 +26,8 @@ public class ArenaUser extends User {
         this.secondary = KitController.empty();
     }
 
-    public DefaultStats getStats() {
-        return (DefaultStats) getMember().getStats(ArcadeType.PVP_ARENA);
+    public ArcadeStats getStats() {
+        return getMember().getStats(ArcadeType.PVP_ARENA);
     }
 
     public int getInt(DefaultStatsAssets assets) {

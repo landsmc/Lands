@@ -35,7 +35,7 @@ public class ProfileCommand implements CommandInheritor {
     protected final List<String> subCommandList = Arrays.asList("group", "permission", "packet", "tag", "clantag", "medal");
 
     @Completer(name = "account", subCommands = {"acc", "profile", "perfil"})
-    public List<String> completer(ProxyCommandContext context) {
+    public List<String> profileCompleter(ProxyCommandContext context) {
         return getNameCompleterList(context, context.getPlayersNames());
     }
 

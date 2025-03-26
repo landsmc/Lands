@@ -1,6 +1,5 @@
 package net.server.lands.arcade.game.arena;
 
-import net.server.lands.arcade.Practice;
 import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.state.ArenaStateProvider;
 import net.server.lands.arcade.user.User;
@@ -86,19 +85,19 @@ public class Arena extends Room {
         user.setXpGain(0);
         user.setKills(0);
 
-        user.setTag(!route.isState(PlayerState.PLAYING) ? Tag.SPECTATOR.getBuilder() : Tag.MASKED.getBuilder());
+        user.setTag(!user.isPlayer() ? Tag.SPECTATOR.getBuilder() : Tag.MASKED.getBuilder());
 
-        if (route.isState(PlayerState.PLAYING)) {
+        if (user.isPlayer()) {
             player.teleport(getLocation("spawn"));
 
             // Definir time se não tiver
-            if (!user.hasTeam()) {
-                for (TeamPreset team : getTeamsList()) {
-                    if (team == null || team.isFull()) continue;
+            for (TeamPreset team : getTeamsList()) {
+                if (team == null || team.isFull()) continue;
 
-                    user.setTeam(team);
-                    break;
-                }
+                user.setTeam(team);
+
+                team.getMembers().add(player.getUniqueId());
+                break;
             }
 
             send(profile.getTag().getColor() + "§k" + profile.getNickname() + "§e entrou na sala. (§b" + getUsers().size() + "§e/§b" + getMaxPlayers() + "§e)");
@@ -106,6 +105,8 @@ public class Arena extends Room {
 
             user.setState(route.getState());
         }
+
+        hideAndShow(user);
 
         arcade.handleEnter(player);
 
@@ -121,6 +122,8 @@ public class Arena extends Room {
     @Override
     public void onQuit(Player player) {
         User user = (User) User.of(player.getUniqueId());
+
+        getPlayers().remove(player);
 
         if (user != null) {
 
@@ -143,12 +146,10 @@ public class Arena extends Room {
             }
         }
 
-        player.removeMetadata("trapped", Practice.getInstance());
+        getArcade().handleQuit(player);
 
         BukkitEngine.getManager().getHologram().removeClients(player);
         BukkitEngine.getManager().getNpc().removeClients(player);
-
-        getPlayers().remove(player);
     }
 
     public void pulse() {
@@ -216,7 +217,7 @@ public class Arena extends Room {
                 for (Player player : getPlayers()) {
                     User user = (User) User.of(player.getUniqueId());
 
-                    if (user == null || user.isPlayer()) continue;
+                    if (user == null || user.isState(PlayerState.PLAYING)) continue;
 
                     Profile profile = user.getProfile();
 
@@ -226,7 +227,7 @@ public class Arena extends Room {
                         user.setRespawn(time - 1);
 
                     if (time >= 1 && time <= 5) {
-                        profile.title("", "§c" + time + "...");
+                        profile.title("§c§lVOCÊ MORREU!", "§eRenascendo em §c" + time + "§es!");
 
                         profile.sound(Sound.NOTE_PLING);
                     }
@@ -264,6 +265,8 @@ public class Arena extends Room {
 
                 setState(RoomState.ENDING);
             }
+
+            arcade.updateTeamStyleAll(this);
         }
 
         // Partida encerrando
@@ -275,7 +278,10 @@ public class Arena extends Room {
                 setState(RoomState.RESET);
 
             if (hasWinner())
-                getWinner().getPlayers().forEach(player -> Engine.getService().runTask(() -> FireworkUtil.playFirework(player.getLocation(), FireworkUtil.getRandomEffect())));
+                getWinner().getPlayers().forEach(player -> {
+                    if (player != null)
+                        FireworkUtil.playFirework(player.getLocation(), FireworkUtil.getRandomEffect());
+                });
         }
 
         updateTimer();
@@ -316,17 +322,30 @@ public class Arena extends Room {
                 return;
             }
 
-            if (user.isPlayer()) {
-                if (isState(RoomState.ENDING) && other.isPlayer()) {
+            if (user.isState(PlayerState.RESPAWNING) || user.isState(PlayerState.DEAD)) {
+
+                // Se não for vanish ou spectator, mostrar o alvo para o player
+                if (!(other.isVanish() || other.isSpectator()))
+                    player.showPlayer(target);
+
+                // Se o alvo não estiver jogando, mostrar você para ele
+                if (!other.isState(PlayerState.PLAYING))
+                    target.showPlayer(player);
+
+                return;
+            }
+
+            if (user.isState(PlayerState.PLAYING)) {
+                if (isState(RoomState.ENDING) && other.isState(PlayerState.PLAYING)) {
                     player.showPlayer(target);
                     target.showPlayer(player);
                 }
 
-                if (other.isPlayer()) {
-                    if (other.isPlayer() && user.isPlayer()) {
+                if (other.isState(PlayerState.PLAYING)) {
+                    if (other.isState(PlayerState.PLAYING) && user.isState(PlayerState.PLAYING)) {
                         player.showPlayer(target);
                         target.showPlayer(player);
-                    } else if (!other.isPlayer() && !user.isPlayer()) {
+                    } else if (!other.isState(PlayerState.PLAYING) && !user.isState(PlayerState.PLAYING)) {
                         player.showPlayer(target);
                         target.showPlayer(player);
                     }

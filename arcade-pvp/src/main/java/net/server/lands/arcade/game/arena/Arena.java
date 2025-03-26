@@ -26,7 +26,7 @@ public class Arena extends Room {
 
     @Override
     public World getWorld() {
-        return Bukkit.getWorld(getArcade().getName() + "-" + getId());
+        return Bukkit.getWorld(getArcade().getType().getName() + "-" + getId());
     }
 
     @Override

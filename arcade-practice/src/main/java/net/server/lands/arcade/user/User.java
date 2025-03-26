@@ -2,6 +2,7 @@ package net.server.lands.arcade.user;
 
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.engine.Engine;
@@ -60,7 +61,7 @@ public class User extends UserModel {
     }
 
     public boolean isProtected() {
-        if (!isPlayer()) return true;
+        if (!isState(PlayerState.PLAYING)) return true;
 
         return !arena.isState(RoomState.PLAYING);
     }
@@ -117,7 +118,7 @@ public class User extends UserModel {
 
                 player.addPotionEffects(
                         new PotionEffect(PotionEffectType.BLINDNESS, 45, 3),
-                        new PotionEffect(PotionEffectType.INVISIBILITY, time * 20, 3)
+                        new PotionEffect(PotionEffectType.INVISIBILITY, (time * 20) + 15, 3)
                 );
 
                 player.setFlying(true);

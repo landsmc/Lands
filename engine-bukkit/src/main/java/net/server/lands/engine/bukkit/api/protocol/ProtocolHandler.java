@@ -13,7 +13,7 @@ import io.netty.buffer.Unpooled;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.skin.Skin;
 import net.server.lands.engine.bukkit.BukkitEngine;
-import net.server.lands.engine.bukkit.api.npc.type.client.NpcClient;
+import net.server.lands.engine.bukkit.api.npc.list.client.NpcClient;
 import net.minecraft.server.v1_8_R3.*;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
