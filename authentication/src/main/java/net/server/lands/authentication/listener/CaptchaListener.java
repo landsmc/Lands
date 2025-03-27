@@ -79,7 +79,9 @@ public class CaptchaListener implements Listener {
 
                 Profile profile = user.getProfile();
 
-                Player player = profile.player();
+                Player player = user.getPlayer();
+
+                if (player == null) continue;
 
                 if (player.getLevel() > 0 && !(user.isCaptcha() || user.isLocked()))
                     player.setLevel(0);

@@ -28,16 +28,19 @@ public enum ArcadeType {
             .name("Arena")
             .iconId("IRON_CHESTPLATE")
             .server(ServerType.PVP)
+            .flags(singletonList(ArcadeFlag.NOT_PULL_PARTY))
             .build()),
     PVP_FPS(ArcadeTypeBuilder.builder()
             .name("FPS")
             .iconId("GLASS")
             .server(ServerType.PVP)
+            .flags(singletonList(ArcadeFlag.NOT_PULL_PARTY))
             .build()),
     PVP_LAVA(ArcadeTypeBuilder.builder()
             .name("Lava")
             .iconId("LAVA_BUCKET")
             .server(ServerType.PVP)
+            .flags(singletonList(ArcadeFlag.NOT_PULL_PARTY))
             .build()),
 
     /* Practice Modes */

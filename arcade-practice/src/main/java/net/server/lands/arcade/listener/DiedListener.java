@@ -41,7 +41,9 @@ public class DiedListener implements Listener {
 
         if (to.getY() <= (spawn.getY() - 30)) {
             if (!user.isProtected()) {
-                User killer = user.inCombat() ? (User) User.of(user.getCombat().getTarget().getUniqueId()) : null;
+                User killer = user.inCombat()
+                        ? (User) User.of(user.getCombat().getTarget().getUniqueId())
+                        : null;
 
                 arcade.handleDied(user, killer, DeathStyle.VOID);
             } else

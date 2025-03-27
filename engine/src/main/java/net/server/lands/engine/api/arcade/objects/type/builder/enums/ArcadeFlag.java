@@ -20,6 +20,7 @@ public enum ArcadeFlag {
     CAN_MOVE_ARMOR("Não pode mover armadura"),
     BUILD("Construções"),
     NON_TELEPORT_STARTING("Não teleportar quando inicia"),
+    NOT_PULL_PARTY("Não puxar party"),
     CABIN("Cabines");
 
     private final String name;

@@ -14,8 +14,8 @@ import net.server.lands.engine.api.arcade.objects.room.map.Map;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
-import net.server.lands.engine.api.collectible.util.firework.FireworkUtil;
 import net.server.lands.engine.bukkit.BukkitEngine;
+import net.server.lands.engine.bukkit.api.firework.FireworkApi;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.event.list.arcade.ArcadeArenaEnterEvent;
 import net.server.lands.engine.bukkit.user.UserModel;
@@ -280,7 +280,7 @@ public class Arena extends Room {
             if (hasWinner())
                 getWinner().getPlayers().forEach(player -> {
                     if (player != null)
-                        FireworkUtil.playFirework(player.getLocation(), FireworkUtil.getRandomEffect());
+                        FireworkApi.random(player.getLocation());
                 });
         }
 
@@ -372,6 +372,13 @@ public class Arena extends Room {
     }
 
     public void updateTimer() {
+        String prefix = isState(RoomState.STARTING) ? "Inicia em: " : isState(RoomState.ENDING) ? "Acaba em: "
+                : isState(RoomState.WAITING) ? "§7Aguardando..." : "Tempo: ";
+
+        String suffix = isState(RoomState.WAITING) ? ""
+                : (isState(RoomState.STARTING) || isState(RoomState.ENDING)) ? "§a" + getTime() + "s"
+                : "§7" + getTimeFormat();
+
         for (Player player : getPlayers()) {
             User user = (User) User.of(player.getUniqueId());
 
@@ -381,13 +388,6 @@ public class Arena extends Room {
 
             sidebar.updateRow("players", "Players: §a" + getUsers().size() + "/" + getMaxPlayers());
             sidebar.updateRow("id", "§7" + DateUtil.getCurrentDate() + " §8" + user.getArena().id());
-
-            String prefix = isState(RoomState.STARTING) ? "Inicia em: " : isState(RoomState.ENDING) ? "Acaba em: "
-                    : isState(RoomState.WAITING) ? "§7Aguardando..." : "Tempo: ";
-
-            String suffix = isState(RoomState.WAITING) ? ""
-                    : (isState(RoomState.STARTING) || isState(RoomState.ENDING)) ? "§a" + getTime() + "s"
-                    : "§7" + getTimeFormat();
 
             sidebar.updateRow("time", prefix + suffix);
         }

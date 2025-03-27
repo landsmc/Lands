@@ -2,6 +2,7 @@ package net.server.lands.engine.proxy;
 
 import com.google.gson.JsonObject;
 import lombok.Getter;
+import lombok.Setter;
 import net.md_5.bungee.api.plugin.Plugin;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
@@ -18,12 +19,13 @@ import net.server.lands.engine.proxy.service.task.UpdateTask;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
+@Getter
+@Setter
 public class ProxyEngine extends Plugin {
 
     @Getter
     private static ProxyEngine instance;
 
-    @Getter
     private JsonObject config;
 
     @Override

@@ -34,9 +34,10 @@ public class TagCommand implements CommandInheritor {
         if (args.length > 0 && !args[0].isEmpty()) {
             String name = args[0].toLowerCase();
 
-            tagNames.stream()
-                    .filter(search -> name.toLowerCase().startsWith(search))
-                    .forEach(list::add);
+            for (String tagName : tagNames) {
+                if (tagName.toLowerCase().startsWith(name))
+                    list.add(tagName);
+            }
         } else
             list.addAll(tagNames);
 

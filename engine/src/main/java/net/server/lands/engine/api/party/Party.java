@@ -2,6 +2,7 @@ package net.server.lands.engine.api.party;
 
 import lombok.Getter;
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.party.objects.reconnect.PartyReconnect;
 import net.server.lands.engine.api.party.objects.type.PartyType;
 import net.server.lands.engine.api.party.objects.user.PartyUser;
 import net.server.lands.engine.profile.Profile;
@@ -11,6 +12,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
 
 @Getter
@@ -22,6 +24,7 @@ public class Party {
     private PartyType type;
 
     private final List<PartyUser> users;
+    private final List<PartyReconnect> reconnects;
 
     private int slots;
 
@@ -37,6 +40,7 @@ public class Party {
         this.slots = slots;
 
         this.users = new ArrayList<>(Collections.singletonList(new PartyUser(chief.getId())));
+        this.reconnects = new CopyOnWriteArrayList<>();
 
         chief.setParty(id);
 
@@ -56,7 +60,7 @@ public class Party {
 
             if (profile == null) continue;
 
-            profile.setParty("");
+            profile.removeParty();
         }
 
         send("§eA party foi desfeita.");
@@ -108,7 +112,48 @@ public class Party {
         });
     }
 
+    // Reconnect
+    public boolean hasReconnect(UUID id) {
+        return getReconnect(id) != null;
+    }
+
+    public PartyReconnect getReconnect(UUID id) {
+        return reconnects.stream().filter(reconnect -> reconnect.getId().equals(id)).findFirst().orElse(null);
+    }
+
+    public void reconnect(Profile profile) {
+        if (isFull())
+            setSlots(slots + 1);
+
+        profile.setParty(this.id);
+
+        send(profile.getColoredName() + "§e reconectou-se.");
+
+        this.users.add(new PartyUser(profile.getId()));
+        update();
+    }
+
+    public void disconnect(Profile profile) {
+        if (!isUser(profile.getId())) return;
+
+        if (getTotalUsers() - 1 <= 1) {
+            disband();
+            return;
+        }
+
+        PartyUser user = getUser(profile.getId());
+
+        this.users.remove(user);
+        profile.removeParty();
+
+        Engine.getPartyData().saveReconnect(profile.getId(), id);
+
+        send(profile.getColoredName() + "§e desconectou e será retirado em 3 minutos.");
+        update();
+    }
+
     // Users
+
     public void addUser(UUID id) {
         if (isUser(id)) return;
 
@@ -135,13 +180,19 @@ public class Party {
     public void removeUser(UUID id) {
         if (!isUser(id)) return;
 
+        // Se só existir ele e mais outro, acabar a party.
+        if (getTotalUsers() - 1 <= 1) {
+            disband();
+            return;
+        }
+
         PartyUser user = getUser(id);
 
         if (user != null) {
             Profile profile = user.getProfile();
 
             if (profile != null) {
-                profile.setParty("");
+                profile.removeParty();
 
                 send(profile.getColoredName() + "§e saiu.");
             }
@@ -149,6 +200,10 @@ public class Party {
             this.users.remove(user);
             update();
         }
+    }
+
+    public int getTotalUsers() {
+        return users.size();
     }
 
     public List<PartyUser> getUsersExceptChief() {

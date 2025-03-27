@@ -115,18 +115,13 @@ public class PearlFight extends Arcade {
         if (user.died()) {
             arena.getTeamsList().stream().filter(team -> !team.equals(user.getTeam())).findFirst().ifPresent(arena::setWinner);
 
-            user.setState(PlayerState.DEAD);
             arena.setState(RoomState.ENDING);
+            user.setState(PlayerState.DEAD);
             return;
         }
 
         user.setState(PlayerState.RESPAWNING);
         user.setLives(user.getLives() - 1);
-    }
-
-    @Override
-    public void handleDied(User user, User damager, DeathStyle death) {
-        super.handleDied(user, damager, death);
     }
 
     @EventHandler

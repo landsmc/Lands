@@ -21,7 +21,7 @@ import java.util.List;
 public class FeastCommand implements CommandInheritor {
 
     @Completer(name = "feast", group = GroupType.MOD_PLUS)
-    public List<String> completer(BukkitCommandContext context) {
+    public List<String> feastCompleter(BukkitCommandContext context) {
         List<String> list = new ArrayList<>();
 
         List<String> subCommands = Arrays.asList("tempo", "spawn", "destruct");

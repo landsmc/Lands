@@ -126,6 +126,8 @@ public class ProfileData implements EntityTemplate<Profile> {
 
     public void refreshAll() {
         listAllOfRedis().forEach(profile -> refreshData(profile.getId()));
+
+        redis.removeAll(Constant.REDIS_PROFILE_BACKUP_KEY);
     }
 
     public List<Profile> listAllOfRedis() {

@@ -2,7 +2,6 @@ package net.server.lands.arcade.user;
 
 import lombok.Getter;
 import lombok.Setter;
-import lombok.ToString;
 import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.engine.Engine;
@@ -99,7 +98,7 @@ public class User extends UserModel {
 
                 player.addPotionEffects(
                         new PotionEffect(PotionEffectType.BLINDNESS, 45, 3),
-                        new PotionEffect(PotionEffectType.INVISIBILITY, Integer.MAX_VALUE, Integer.MAX_VALUE)
+                        new PotionEffect(PotionEffectType.INVISIBILITY, Integer.MAX_VALUE, 3)
                 );
 
                 player.setFlying(true);
@@ -118,7 +117,7 @@ public class User extends UserModel {
 
                 player.addPotionEffects(
                         new PotionEffect(PotionEffectType.BLINDNESS, 45, 3),
-                        new PotionEffect(PotionEffectType.INVISIBILITY, (time * 20) + 15, 3)
+                        new PotionEffect(PotionEffectType.INVISIBILITY, (time * 20) + 20, 3)
                 );
 
                 player.setFlying(true);
@@ -131,7 +130,7 @@ public class User extends UserModel {
             case VANISH: {
                 player.setFlying(true);
 
-                player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, Integer.MAX_VALUE, Integer.MAX_VALUE));
+                player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, Integer.MAX_VALUE, 3));
                 break;
             }
         }

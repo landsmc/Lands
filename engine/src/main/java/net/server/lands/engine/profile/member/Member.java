@@ -120,6 +120,13 @@ public abstract class Member {
 
         level.addXp(xp);
 
+        int minXp = getMinXpLevel(arcade);
+
+        if (level.getXp() >= minXp) {
+            level.setXp(0);
+            level.addLevel();
+        }
+
         getArcadeLevels().put(arcade.getNameNonSlot(), level);
         updateInfo(info);
     }

@@ -47,10 +47,10 @@ public class Sumo extends Arcade {
 
                 arena.send(user.getTeam().getColor() + player.getName() + "§e caiu no void.");
 
+                arena.setState(RoomState.ENDING);
+
                 user.setState(PlayerState.DEAD);
                 player.teleport(spawn.clone().add(0, 4, 0));
-
-                arena.setState(RoomState.ENDING);
             }
         }
     }

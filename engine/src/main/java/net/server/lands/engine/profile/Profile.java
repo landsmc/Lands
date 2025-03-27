@@ -4,6 +4,7 @@ import net.server.lands.engine.api.arcade.objects.room.Room;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
+import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.api.clan.Clan;
 import net.server.lands.engine.api.clan.metadata.tag.ClanTag;
 import net.server.lands.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
@@ -232,7 +233,7 @@ public class Profile {
     }
 
     public boolean isStaffer() {
-        return hasGroup(GroupType.CREATOR_PLUS);
+        return hasGroup(GroupType.HELPER);
     }
 
     protected void checkGroupsExpiration() {
@@ -598,6 +599,12 @@ public class Profile {
     }
 
     public void redirectTo(ArcadeType arcade) {
+        // Se o jogo puxar jogadores de party, e ele tiver party e não for o líder, não liberar
+        if (!arcade.hasFlag(ArcadeFlag.NOT_PULL_PARTY) && hasParty() && !getParty().isChief(id)) {
+            send("§cApenas o dono da party pode procurar partidas.");
+            return;
+        }
+
         new ArcadeRouteSearchMessage(id, ArcadeRoute.builder()
                 .arcade(arcade)
                 .slot(arcade.getSlot())
@@ -605,6 +612,12 @@ public class Profile {
     }
 
     public void redirectTo(ArcadeType arcade, net.server.lands.engine.api.arcade.objects.room.map.Map map) {
+        // Se o jogo puxar jogadores de party, e ele tiver party e não for o líder, não liberar
+        if (!arcade.hasFlag(ArcadeFlag.NOT_PULL_PARTY) && hasParty() && !getParty().isChief(id)) {
+            send("§cApenas o dono da party pode procurar partidas.");
+            return;
+        }
+
         new ArcadeRouteSearchMessage(id, ArcadeRoute.builder()
                 .arcade(arcade)
                 .slot(arcade.getSlot())
@@ -773,6 +786,10 @@ public class Profile {
     public void setParty(String partyId) {
         metadata.setPartyId(partyId);
         updateMetadata(metadata);
+    }
+
+    public void removeParty() {
+        setParty("");
     }
 
     // Topic: Friend

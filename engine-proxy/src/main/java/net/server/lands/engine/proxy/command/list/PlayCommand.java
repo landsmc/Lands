@@ -79,9 +79,10 @@ public class PlayCommand implements CommandInheritor {
         if (args.length > 0 && !args[0].isEmpty()) {
             String name = args[0].toLowerCase();
 
-            names.stream()
-                    .filter(search -> name.toLowerCase().startsWith(search))
-                    .forEach(list::add);
+            for (String game : names) {
+                if (game.toLowerCase().startsWith(name))
+                    list.add(game);
+            }
         } else
             list.addAll(names);
 
@@ -94,20 +95,23 @@ public class PlayCommand implements CommandInheritor {
         for (ServerType server : ServerType.list(false)) {
             if (server == ServerType.PROXY || server == ServerType.HUB || server == ServerType.AUTH) continue;
 
-            names.add(server.getName().toLowerCase());
+            names.add(server.name().toLowerCase());
 
             ServerType real = server.getRealServer();
 
             if (server.isStyle(ServerStyle.ARCADE_GAMES) || (real != null && real.isStyle(ServerStyle.ARCADE_GAMES))) {
                 List<ArcadeType> arcades = ArcadeType.fromServer(real != null ? real : server);
 
+                if (!arcades.isEmpty() && arcades.size() > 5)
+                    arcades = arcades.subList(0, 5);
+
                 for (ArcadeType arcade : arcades)
                     names.add(arcade.name().toLowerCase());
             }
         }
 
-        if (!names.isEmpty() && names.size() > 20)
-            names = names.subList(0, 20);
+        if (!names.isEmpty() && names.size() > 15)
+            names = names.subList(0, 15);
 
         return names;
     }

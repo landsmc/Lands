@@ -16,6 +16,8 @@ public class UpdateListener implements Listener {
         CompletableFuture.runAsync(() -> {
             Engine.getServerData().updatePlayerList(ProxyServer.getInstance().getOnlineCount());
 
+            Engine.getPartyData().checkReconnections();
+
             Engine.getProfileController().list().forEach(Profile::check);
         });
     }

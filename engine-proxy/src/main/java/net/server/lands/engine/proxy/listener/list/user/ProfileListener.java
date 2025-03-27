@@ -9,6 +9,8 @@ import net.md_5.bungee.event.EventHandler;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.mojang.status.MojangStatus;
+import net.server.lands.engine.api.party.Party;
+import net.server.lands.engine.api.party.objects.reconnect.PartyReconnect;
 import net.server.lands.engine.api.punishment.enums.PunishmentCategory;
 import net.server.lands.engine.backend.data.list.api.PunishmentData;
 import net.server.lands.engine.backend.data.list.profile.ProfileData;
@@ -155,7 +157,7 @@ public class ProfileListener implements Listener {
             data.removeCache(id);
 
             event.setCancelReason(TextComponent.fromLegacyText(Constant.SERVER_TITLE +
-                    "\n\n§cServidores em manutenção. \nTente novamente mais tarde!" +
+                    "\n\n§cOs servidores estão em manutenção. \nTente novamente mais tarde!" +
                     "\n\n§cDúvidas? Consulte: §e" + Constant.SERVER_DISCORD));
             event.setCancelled(true);
 
@@ -175,34 +177,51 @@ public class ProfileListener implements Listener {
     public void onPostLogin(PostLoginEvent event) {
         ProxiedPlayer player = event.getPlayer();
 
-        Optional.ofNullable(controller.of(player.getUniqueId()))
-                .ifPresent(profile -> {
-                    profile.setOnline(true);
-                    profile.sendFriendsOnline();
+        Profile profile = controller.of(player.getUniqueId());
 
-                    player.setTabHeader(TextComponent.fromLegacyText(Constant.SERVER_TAB_HEADER),
-                            TextComponent.fromLegacyText(Constant.SERVER_TAB_FOOTER));
+        if (profile != null) {
+            profile.setOnline(true);
+            profile.sendFriendsOnline();
 
-                    Engine.getLogger().info(player.getName() + " entrou.");
-                });
+            // Se tiver reconexão de party, reconectar o jogador
+            PartyReconnect reconnect = Engine.getPartyData().getReconnect(player.getUniqueId());
+
+            if (reconnect != null && !reconnect.hasExpired() && reconnect.getParty() != null) {
+                Party party = reconnect.getParty();
+
+                Engine.getPartyData().removeReconnect(player.getUniqueId());
+
+                party.reconnect(profile);
+            }
+
+            player.setTabHeader(TextComponent.fromLegacyText(Constant.SERVER_TAB_HEADER),
+                    TextComponent.fromLegacyText(Constant.SERVER_TAB_FOOTER));
+
+            Engine.getLogger().info(player.getName() + " entrou.");
+        } else
+            player.disconnect(TextComponent.fromLegacyText(Constant.PROFILE_LOAD_FAILED_MESSAGE));
     }
 
     @EventHandler
     public void onPlayerDisconnect(PlayerDisconnectEvent event) {
         ProxiedPlayer player = event.getPlayer();
 
-        Optional.ofNullable(controller.of(player.getUniqueId()))
-                .ifPresent(profile -> {
-                    profile.setRoute(Route.builder().build());
-                    profile.setOnline(false);
+        Profile profile = controller.of(player.getUniqueId());
 
-                    profile.updateLastJoin();
-                    profile.sendFriendQuitMessage();
+        if (profile != null) {
+            profile.setOnline(false);
+            profile.setRoute(Route.builder().build());
 
-                    CompletableFuture.runAsync(() -> {
-                        data.refreshData(profile.getId());
-                        data.startExpiration(profile);
-                    }, executor).thenRun(() -> Engine.getLogger().info(player.getName() + " saiu."));
-                });
+            profile.updateLastJoin();
+            profile.sendFriendQuitMessage();
+
+            if (profile.hasParty())
+                profile.getParty().disconnect(profile);
+
+            data.refreshData(profile.getId());
+            data.startExpiration(profile);
+        }
+
+        Engine.getLogger().info(player.getName() + " saiu.");
     }
 }

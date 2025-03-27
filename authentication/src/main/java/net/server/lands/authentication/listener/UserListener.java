@@ -23,7 +23,7 @@ public class UserListener implements Listener {
     private final Location spawn;
 
     public UserListener() {
-        this.spawn = new Location(Bukkit.getWorlds().get(0), 0, 50, 0);
+        this.spawn = new Location(Bukkit.getWorlds().get(0), 44.5, 174, 70.5, -90f, -1.7f);
     }
 
     @EventHandler
@@ -39,8 +39,6 @@ public class UserListener implements Listener {
 
             Engine.getMemberController().save(member);
             Engine.getAuthData().cancelExpiration(id);
-
-            new User(member);
         }
     }
 
@@ -52,6 +50,12 @@ public class UserListener implements Listener {
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
+
+        AuthMember member = Engine.getMemberController().of(player.getUniqueId(), AuthMember.class);
+
+        User user = new User(member);
+
+        user.handle();
 
         ProtocolHandler.changePlayerSkin(player, Skin.unknown());
     }

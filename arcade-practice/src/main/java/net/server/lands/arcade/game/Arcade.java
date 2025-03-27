@@ -416,6 +416,8 @@ public abstract class Arcade extends ArcadeHandler {
             ArcadeStats stats = member.getStats(getType());
 
             stats.addInt(ArcadeNormalStat.WINS, 1);
+            stats.addInt(ArcadeNormalStat.WIN_STREAK, 1);
+
             member.updateStats(stats);
 
             member.addLevelXp(getType(), xp);
@@ -440,6 +442,8 @@ public abstract class Arcade extends ArcadeHandler {
                 ArcadeStats stats = member.getStats(getType());
 
                 stats.addInt(ArcadeNormalStat.DEFEATS, 1);
+                stats.setInt(ArcadeNormalStat.WIN_STREAK, 0);
+
                 member.updateStats(stats);
 
                 member.removeLevelXp(getType(), xp);
@@ -476,8 +480,8 @@ public abstract class Arcade extends ArcadeHandler {
                     // Definindo vencedor
                     arena.getTeamsList().stream().filter(winner -> !winner.equals(team)).findFirst().ifPresent(arena::setWinner);
 
-                    user.setState(PlayerState.DEAD);
                     arena.setState(RoomState.ENDING);
+                    user.setState(PlayerState.DEAD);
                 }
 
             } else {
@@ -486,8 +490,8 @@ public abstract class Arcade extends ArcadeHandler {
                 // Definindo vencedor
                 arena.getTeamsList().stream().filter(winner -> !winner.equals(team)).findFirst().ifPresent(arena::setWinner);
 
-                user.setState(PlayerState.DEAD);
                 arena.setState(RoomState.ENDING);
+                user.setState(PlayerState.DEAD);
             }
         } else {
             // Partidas 2v2, 3v3, 4v4

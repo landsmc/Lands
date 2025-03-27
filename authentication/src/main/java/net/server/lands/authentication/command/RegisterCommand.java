@@ -6,6 +6,7 @@ import net.server.lands.engine.bukkit.command.structure.BukkitCommandContext;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
 import net.server.lands.engine.profile.member.type.auth.AuthMember;
+import net.server.lands.engine.server.enums.ServerType;
 import org.bukkit.entity.Player;
 
 public class RegisterCommand implements CommandInheritor {
@@ -51,6 +52,8 @@ public class RegisterCommand implements CommandInheritor {
         user.setLocked(false);
 
         member.setPassword(ArgonUtil.generateHash(password));
+
+        user.getProfile().redirectTo(ServerType.HUB);
 
         player.sendMessage("§aVocê se cadastrou com sucesso.");
     }

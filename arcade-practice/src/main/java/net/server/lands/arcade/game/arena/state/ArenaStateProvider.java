@@ -20,7 +20,10 @@ import org.bukkit.Location;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class ArenaStateProvider {
@@ -136,12 +139,21 @@ public class ArenaStateProvider {
                 if (arena.hasWinner()) {
                     TeamPreset winner = (TeamPreset) arena.getWinner();
 
-                    List<TeamPreset> losers = arena.getLosers().stream().map(team -> (TeamPreset) team).collect(Collectors.toList());
+                    if (winner == null) return;
+
+                    List<TeamPreset> losers = Optional.ofNullable(arena.getLosers())
+                            .orElse(Collections.emptyList()) // Se for null, retorna lista vazia
+                            .stream()
+                            .filter(Objects::nonNull) // Remove possíveis valores nulos
+                            .map(team -> (TeamPreset) team)
+                            .collect(Collectors.toList());
 
                     // Enviar títulos (Vitória / Derrota)
-                    sendEndGameTitles(winner, losers, winner.getColor()
+                    String victoryMessage = winner.getColor()
                             + (arena.isSlot(Slot.SOLO) ? winner.getPlayers().stream().map(HumanEntity::getName).findFirst().orElse(winner.getName()) : winner.getName())
-                            + "§e venceu!");
+                            + "§e venceu!";
+
+                    sendEndGameTitles(winner, losers, victoryMessage);
 
                     // Atualizando estatísticas
                     arcade.handleStatistics(winner, losers);
@@ -151,46 +163,15 @@ public class ArenaStateProvider {
                             + (arena.isSlot(Slot.SOLO) ? winner.getPlayers().stream().map(HumanEntity::getName).findFirst().orElse(winner.getName()) : winner.getName());
 
                     arena.send(winnerName + "§e venceu a partida.");
+                } else {
+                    Engine.getLogger().severe("[" + arena.id() + "/" + arcade.getType().getName() + "] Nenhum vencedor foi definido na arena.");
                 }
 
-//                /* Visualizar inventário da batalha */
-//                if (arena.isSlot(Slot.SOLO) && arena.hasWinner()) {
-//                    /* Recolhendo inventários */
-//                    players.forEach(player -> {
-//                        User user = (User) User.of(player.getUniqueId());
-//
-//                        if (user != null)
-//                            user.setInventoryBase64(Serialization.serializeInventoryOfPlayer(player));
-//                    });
-//
-//                    User winner = (User) User.of(arena.getWinner().getMembers().stream().findFirst().orElse(null)),
-//                            loser = (User) User.of(arena.getLoser().getMembers().stream().findFirst().orElse(null));
-//
-//                    if (winner == null || loser == null) {
-//                        Lands.getLogger().log(Level.WARNING, "Não foi possível enviar os inventários de batalha.");
-//                    } else {
-//                        MenuViewer winnerMenu = new MenuViewer(winner.getAccount().getNickname(), winner.getInventoryBase64(), arena.getModeName(), winner.getAccount().player().getHealth()),
-//                                loserMenu = new MenuViewer(loser.getAccount().getNickname(), loser.getInventoryBase64(), arena.getModeName(), loser.getAccount().player().getHealth());
-//
-//                        TextComponent message = new TextComponent("§aInventários de batalha (Clique para ver) ");
-//
-//                        TextComponent winnerButton = new TextComponent(arena.getWinner().getColor() + winner.getAccount().getNickname());
-//                        winnerButton.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/mvw " + winnerMenu.getId()));
-//
-//                        TextComponent loserButton = new TextComponent(arena.getLoser().getColor() + loser.getAccount().getNickname());
-//                        loserButton.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/mvw " + loserMenu.getId()));
-//
-//                        message.addExtra(winnerButton);
-//                        message.addExtra(" §7/ ");
-//                        message.addExtra(loserButton);
-//
-//                        arena.send(message);
-//                    }
-//                }
-
                 // Ajeitando os jogadores
-                players.forEach(player -> {
+                for (Player player : players) {
                     User user = (User) User.of(player.getUniqueId());
+
+                    if (user == null) continue;
 
                     if (user.isPlayer()) {
                         player.clearPotionEffects();
@@ -205,14 +186,18 @@ public class ArenaStateProvider {
                     player.setExp(0);
                     player.setLevel(0);
 
-                    if (arcade.hasFlag(ArcadeFlag.CABIN) && arena.hasWinner())
-                        player.teleport(arena.getWinner().getSpawn());
+                    if (arcade.hasFlag(ArcadeFlag.CABIN) && arena.hasWinner()) {
+                        Location winnerSpawn = arena.getWinner().getSpawn();
+
+                        if (winnerSpawn != null)
+                            player.teleport(winnerSpawn);
+                    }
 
                     BukkitEngine.getManager().getCooldown().resetCooldown(player);
-                });
-
+                }
                 break;
             }
+
         }
     }
 

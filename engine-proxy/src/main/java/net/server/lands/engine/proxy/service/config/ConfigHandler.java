@@ -2,6 +2,7 @@ package net.server.lands.engine.proxy.service.config;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.proxy.ProxyEngine;
 
 import java.io.*;
@@ -13,8 +14,8 @@ public class ConfigHandler {
     public static final String MOTD_HEADER_KEY = "motd_header",
             MOTD_FOOTERS_KEY = "motd_footers";
 
-    public static JsonObject handle(ProxyEngine pylon) {
-        File configFile = new File(pylon.getDataFolder(), "config.json");
+    public static JsonObject handle(ProxyEngine engine) {
+        File configFile = new File(engine.getDataFolder(), "config.json");
 
         if (!configFile.getParentFile().exists()) {
             configFile.getParentFile().mkdirs();
@@ -40,5 +41,17 @@ public class ConfigHandler {
             e.printStackTrace();
             return null;
         }
+    }
+
+    public static boolean reload() {
+        JsonObject data = handle(ProxyEngine.getInstance());
+
+        if (data != null) {
+            ProxyEngine.getInstance().setConfig(data);
+            return true;
+        }
+
+        Engine.getLogger().warning("[Reload/Config] Erro ao tentar reiniciar as configurações.");
+        return false;
     }
 }
