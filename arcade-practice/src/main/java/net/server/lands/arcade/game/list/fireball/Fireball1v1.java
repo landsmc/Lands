@@ -6,7 +6,6 @@ import net.server.lands.arcade.game.objects.ArcadeStyle;
 import net.server.lands.arcade.user.User;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
-import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.map.area.Cuboid;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
@@ -35,6 +34,7 @@ import org.bukkit.util.Vector;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static net.server.lands.arcade.game.list.fireball.assets.FireballAssets.*;
@@ -66,7 +66,7 @@ public class Fireball1v1 extends Arcade {
             handleDefaultHotbar(player);
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onBedBreak(BlockBreakEvent event) {
         Player player = event.getPlayer();
 
@@ -79,18 +79,18 @@ public class Fireball1v1 extends Arcade {
 
             Block block = event.getBlock();
 
-            Location blockLoc = block.getLocation();
+            boolean canDestruct = arena.getTeamsList().stream().anyMatch(search -> {
+                Location bed = search.getBedLocation();
 
-            boolean destruct = arena.getTeamsList().stream().anyMatch(found -> {
-                Location bedLocation = found.getBedLocation();
-
-                return DESTRUCTIBLE_BLOCKS.contains(block.getType()) && bedLocation.distance(blockLoc) <= 8;
+                return DESTRUCTIBLE_BLOCKS.contains(block.getType()) && bed.distance(block.getLocation()) <= 3;
             });
 
-            if (block.getType().name().contains("BED") && destruct) {
-                TeamPreset found = arena.getTeamByBed(blockLoc);
+            if (!block.getType().name().contains("BED")) {
+                event.setCancelled(!canDestruct);
+            } else {
+                TeamPreset found = arena.getTeamByBed(block.getLocation());
 
-                if (team.isYourBed(blockLoc)) {
+                if (team.isYourBed(block.getLocation())) {
                     event.setCancelled(true);
 
                     player.sendMessage("§cVocê não pode destruir a sua própria cama.");
@@ -129,6 +129,9 @@ public class Fireball1v1 extends Arcade {
 
             // Fireball
             if (hand.isType(Material.FIREBALL)) {
+
+                if (hasCooldown(player, "Fireball")) return;
+
                 Fireball fireball = player.launchProjectile(Fireball.class);
 
                 fireball.getWorld().playSound(fireball.getLocation(), Sound.GHAST_FIREBALL, 1, 1);
@@ -136,6 +139,8 @@ public class Fireball1v1 extends Arcade {
                 fireball.setYield(0);
                 fireball.setFireTicks(0);
                 fireball.setIsIncendiary(false);
+
+                setCooldown(player, "Fireball", 1);
 
                 consumeItem(player);
             }
@@ -148,6 +153,11 @@ public class Fireball1v1 extends Arcade {
 
         if (isAllowedToReceive(player)) {
             Block block = event.getBlockPlaced();
+
+            if (isNearSpawn(player, block.getLocation())) {
+                event.setCancelled(true);
+                return;
+            }
 
             User user = (User) User.of(player.getUniqueId());
 

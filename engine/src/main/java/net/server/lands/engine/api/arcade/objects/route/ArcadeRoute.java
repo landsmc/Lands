@@ -32,6 +32,16 @@ public class ArcadeRoute {
     @Builder.Default
     private final int mapId = -1;
 
+    @Override
+    public boolean equals(Object routeObj) {
+        if (this == routeObj) return true;
+        if (routeObj.getClass() != this.getClass()) return false;
+
+        ArcadeRoute route = (ArcadeRoute) routeObj;
+
+        return route.getArcade() == arcade && route.getSlot() == slot && route.getArenaId().equalsIgnoreCase(arenaId);
+    }
+
     public boolean isValid() {
         return arcade != ArcadeType.NONE;
     }

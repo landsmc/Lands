@@ -38,6 +38,12 @@ public class VanishHandler {
         }
     }
 
+    public static void force(Player player) {
+        vanishList.remove(player);
+
+        handle(player);
+    }
+
     public static boolean has(Player player) {
         return vanishList.contains(player);
     }
@@ -60,7 +66,7 @@ public class VanishHandler {
 
             profile.send("",
                     "§dVocê entrou no modo vanish.",
-                    "§dAgora você está invisível para " + bellowGroup.getName() + " e inferiores.",
+                    "§dAgora você está invisível para " + bellowGroup.getColoredName() + "§d e inferiores.",
                     "");
         } else {
 

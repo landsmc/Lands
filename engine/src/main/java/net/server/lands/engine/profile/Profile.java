@@ -435,8 +435,9 @@ public class Profile {
         getTagData().change(tag);
         updateMetadata(metadata);
 
-        // Enviando atualização de tag
-        new ProfileTagChangeMessage(this, old, tag).submit();
+        if (!getServer().isArcade())
+            // Enviando atualização de tag
+            new ProfileTagChangeMessage(this, old, tag).submit();
     }
 
     // Topic: Medal
@@ -519,21 +520,9 @@ public class Profile {
         if (hasParty()) {
             Party party = getParty();
 
-            // É o dono da party
-            if (party.isChief(id)) {
-                int maxPlayers = arcade.getSlot().getMaxPlayers() - 1; // Ex: SOLO (Max Players: 2 - 1 = 1)
-
-                List<PartyUser> users = party.getUsersExceptChief();
-
-                // Tem usuários na party
-                if (!users.isEmpty()) {
-                    users = users.subList(0, Math.min(users.size(), maxPlayers));
-
-                    companions.addAll(users.stream()
-                            .map(PartyUser::getId)
-                            .collect(Collectors.toList()));
-                }
-            }
+            // É o líder da party
+            if (party.isChief(id))
+                companions.addAll(party.getPossibleReserves(arena.getSlot()));
         }
 
         return ArcadeRoute.builder()
@@ -564,6 +553,10 @@ public class Profile {
 
     public boolean inArcade(ArcadeType arcade) {
         return getRoute().hasArcade() && getRoute().getArcade().getArcade().equals(arcade);
+    }
+
+    public boolean inArcade(ArcadeRoute route) {
+        return getArcadeRoute().equals(route);
     }
 
     public void buildRedirect(UUID receiver) {
@@ -601,7 +594,7 @@ public class Profile {
     public void redirectTo(ArcadeType arcade) {
         // Se o jogo puxar jogadores de party, e ele tiver party e não for o líder, não liberar
         if (!arcade.hasFlag(ArcadeFlag.NOT_PULL_PARTY) && hasParty() && !getParty().isChief(id)) {
-            send("§cApenas o dono da party pode procurar partidas.");
+            send("§cApenas o líder da party pode procurar partidas.");
             return;
         }
 
@@ -614,7 +607,7 @@ public class Profile {
     public void redirectTo(ArcadeType arcade, net.server.lands.engine.api.arcade.objects.room.map.Map map) {
         // Se o jogo puxar jogadores de party, e ele tiver party e não for o líder, não liberar
         if (!arcade.hasFlag(ArcadeFlag.NOT_PULL_PARTY) && hasParty() && !getParty().isChief(id)) {
-            send("§cApenas o dono da party pode procurar partidas.");
+            send("§cApenas o líder da party pode procurar partidas.");
             return;
         }
 

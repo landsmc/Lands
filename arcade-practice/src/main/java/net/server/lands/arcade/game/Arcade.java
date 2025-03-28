@@ -19,15 +19,19 @@ import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.room.map.Map;
+import net.server.lands.engine.api.arcade.objects.room.team.Team;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
+import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.api.arcade.slime.SlimeWorldApi;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.BukkitEngine;
+import net.server.lands.engine.bukkit.api.cooldown.Cooldown;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
 import net.server.lands.engine.bukkit.menu.arcade.type.practice.PracticeMenu;
+import net.server.lands.engine.bukkit.service.manager.list.CooldownManager;
 import net.server.lands.engine.event.IgnoreEvent;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
@@ -35,16 +39,19 @@ import net.server.lands.engine.profile.member.objects.arcade.stats.normal.stat.A
 import net.server.lands.engine.profile.member.type.practice.PracticeMember;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.DateUtil;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.PlayerInventory;
 
 import java.io.File;
+import java.text.DecimalFormat;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -128,7 +135,7 @@ public abstract class Arcade extends ArcadeHandler {
         if (route.hasMap())
             filteredArenas = filteredArenas.stream().filter(arena -> arena.getMap().getId() == route.getMapId()).collect(Collectors.toList());
 
-        return filteredArenas.stream().findFirst().orElseGet(() -> createArena(route));
+        return filteredArenas.stream().findFirst().orElseGet(() -> CompletableFuture.supplyAsync(() -> createArena(route)).join());
     }
 
     @Override
@@ -317,6 +324,18 @@ public abstract class Arcade extends ArcadeHandler {
     public void handleHotbar(Player player, Arena arena) {
     }
 
+    public void spawn(Player player, Arena arena) {
+        User user = (User) User.of(player.getUniqueId());
+
+        if (user == null) return;
+
+        Location spawn = user.hasTeam() && arena.isState(RoomState.PLAYING)
+                ? user.getTeam().getSpawn()
+                : arena.getLocation("spawn");
+
+        player.teleport(spawn);
+    }
+
     public void handleDefaultHotbar(Player player) {
         User user = (User) User.of(player.getUniqueId());
 
@@ -362,7 +381,7 @@ public abstract class Arcade extends ArcadeHandler {
                     for (Player player : team.getPlayers()) {
                         if (!player.isOnline()) continue;
 
-                        sidebar.addRow(team.getCodeId(), team.getColor() + player.getName() + ": §7" + Util.formatNumber(player.spigot().getPing()));
+                        sidebar.addRow(team.getCodeId(), team.getColor() + player.getName() + ": §f" + Util.formatNumber(player.spigot().getPing()) + "ms");
                     }
                 });
                 break;
@@ -385,7 +404,7 @@ public abstract class Arcade extends ArcadeHandler {
                     for (Player player : team.getPlayers()) {
                         if (!player.isOnline()) continue;
 
-                        sidebar.updateRow(team.getCodeId(), team.getColor() + player.getName() + ": §7" + Util.formatNumber(player.spigot().getPing()));
+                        sidebar.updateRow(team.getCodeId(), team.getColor() + player.getName() + ": §f" + Util.formatNumber(player.spigot().getPing()) + "ms");
                     }
                 });
                 break;
@@ -437,16 +456,12 @@ public abstract class Arcade extends ArcadeHandler {
 
                 PracticeMember member = user.getMember();
 
-                int xp = Engine.getRandom().ints(3, 6).findFirst().orElse(3);
-
                 ArcadeStats stats = member.getStats(getType());
 
                 stats.addInt(ArcadeNormalStat.DEFEATS, 1);
                 stats.setInt(ArcadeNormalStat.WIN_STREAK, 0);
 
                 member.updateStats(stats);
-
-                member.removeLevelXp(getType(), xp);
             }
         }
     }
@@ -465,6 +480,8 @@ public abstract class Arcade extends ArcadeHandler {
 
             damager.setKills(damager.getKills() + 1);
         }
+
+        Arcade arcade = arena.getArcade();
 
         sendDiedMessage(arena, damager, user, death);
 
@@ -505,10 +522,15 @@ public abstract class Arcade extends ArcadeHandler {
             }
         }
 
+        arena.hideAndShow(user);
+
         BukkitEngine.getManager().getCooldown().resetCooldown(player);
 
         if (player.getHealth() < player.getMaxHealth())
             player.setHealth(player.getMaxHealth());
+
+        if (!death.equals(DeathStyle.VOID) && !arcade.hasFlag(ArcadeFlag.NOT_PULL_BACK))
+            arena.pullBack(player);
     }
 
     public void handlePoint(Arena arena, User user, User killer, DeathStyle death) {
@@ -527,5 +549,45 @@ public abstract class Arcade extends ArcadeHandler {
                 death.getRandomUniqueMessage();
 
         arena.send(user.getColoredName() + " §e" + message + "§e.");
+    }
+
+    public boolean isNearSpawn(Player player, Location location) {
+        Arena arena = (Arena) getArena(player.getWorld());
+
+        if (arena == null) return false;
+
+        List<Location> spawnList = arena.getTeamsList()
+                .stream()
+                .map(Team::getSpawn)
+                .collect(Collectors.toList());
+
+        if (spawnList.stream()
+                .anyMatch(spawn -> spawn.getWorld().getName().equalsIgnoreCase(location.getWorld().getName())
+                        && spawn.distance(location) <= 3)) {
+            player.sendMessage("§cVocê não pode colocar blocos perto do spawn.");
+            return true;
+        }
+
+        return false;
+    }
+
+    public void setCooldown(Player player, String name, long time) {
+        BukkitEngine.getManager().getCooldown().addCooldown(player.getUniqueId(), name, time);
+    }
+
+    public boolean hasCooldown(Player player, String name) {
+        CooldownManager manager = BukkitEngine.getManager().getCooldown();
+
+        if (manager.hasCooldown(player, name)) {
+
+            Cooldown cooldown = manager.getCooldown(player, name);
+
+            if (cooldown == null) return false;
+
+            player.sendMessage("§cAguarde " + new DecimalFormat("#.#").format(cooldown.getRemaining()) + "s para usar '" + name + "' novamente.");
+            return true;
+        }
+
+        return false;
     }
 }

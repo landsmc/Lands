@@ -56,6 +56,12 @@ public class Simulator1v1 extends Arcade {
             if (user.isPlayer()) {
                 ArcadeStats stats = member.getStats(getType());
 
+                sidebar.blankRow();
+                if (kit != null && !kit.isNone()) {
+                    sidebar.addRow("kit", "Kit: §a" + kit.getName());
+                }
+
+                sidebar.blankRow();
                 sidebar.addRow("level", "Seu nível: " + member.getLevelId(getType()));
                 sidebar.addRow("winstreak", "Winstreak: §a" + Util.formatNumber(stats.getInt(ArcadeNormalStat.WIN_STREAK)));
             } else

@@ -2,6 +2,7 @@ package net.server.lands.engine.api.party;
 
 import lombok.Getter;
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.party.objects.reconnect.PartyReconnect;
 import net.server.lands.engine.api.party.objects.type.PartyType;
 import net.server.lands.engine.api.party.objects.user.PartyUser;
@@ -100,6 +101,25 @@ public class Party {
 
     public boolean isFull() {
         return users.size() >= slots;
+    }
+
+    public List<UUID> getPossibleReserves(Slot slot) {
+        List<UUID> reserves = new ArrayList<>();
+
+        int maxPlayers = slot.getMaxPlayers() - 1; // Ex: SOLO (Max Players: 2 - 1 = 1)
+
+        List<PartyUser> users = getUsersExceptChief();
+
+        // Tem usuários na party
+        if (!users.isEmpty()) {
+            users = users.subList(0, Math.min(users.size(), maxPlayers));
+
+            reserves.addAll(users.stream()
+                    .map(PartyUser::getId)
+                    .collect(Collectors.toList()));
+        }
+
+        return reserves;
     }
 
     // Message Sender

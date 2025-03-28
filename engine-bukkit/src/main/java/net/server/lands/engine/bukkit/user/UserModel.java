@@ -87,6 +87,10 @@ public abstract class UserModel {
     }
 
     /* Join Methods */
+    public void setOnlyState(PlayerState state) {
+        this.state = state;
+    }
+
     public boolean isState(PlayerState state) {
         return this.state.equals(state);
     }

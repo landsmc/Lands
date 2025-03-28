@@ -56,6 +56,8 @@ public abstract class Room {
     private final List<Team> teams = new ArrayList<>();
 
     private final List<Player> players = new CopyOnWriteArrayList<>();
+
+    private final Set<UUID> reserves = new CopyOnWriteArraySet<>();
     private final Set<RollbackBlock> rollbackBlocks = new CopyOnWriteArraySet<>();
 
     private final java.util.Map<String, Object> properties = new HashMap<>();
@@ -331,6 +333,19 @@ public abstract class Room {
 
     public boolean canBeCount() {
         return false;
+    }
+
+    /* Reserves */
+    public boolean hasReserve(UUID id) {
+        return reserves.contains(id);
+    }
+
+    public void addReserve(UUID id) {
+        reserves.add(id);
+    }
+
+    public void removeReserve(UUID id) {
+        reserves.remove(id);
     }
 
     /* Properties */

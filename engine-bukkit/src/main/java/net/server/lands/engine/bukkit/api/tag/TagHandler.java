@@ -60,7 +60,7 @@ public class TagHandler {
             TagBuilder onlineTag = onlineProfile.getTag();
 
             if (UserModel.has(onlinePlayer.getUniqueId()))
-                tag = UserModel.of(onlinePlayer.getUniqueId()).getTag();
+                onlineTag = UserModel.of(onlinePlayer.getUniqueId()).getTag();
 
             applyTagForViewer(onlinePlayer, player, onlineTag);
         }

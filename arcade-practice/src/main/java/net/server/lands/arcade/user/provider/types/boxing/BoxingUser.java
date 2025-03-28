@@ -18,6 +18,14 @@ public class BoxingUser extends User {
         super(member, arena, state, route);
     }
 
+    @Override
+    public void reset() {
+        super.reset();
+
+        hits = 0;
+        comboSequence = 0;
+    }
+
     public boolean win() {
         return hits >= 100;
     }

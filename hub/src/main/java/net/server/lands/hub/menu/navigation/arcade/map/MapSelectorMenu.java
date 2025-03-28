@@ -10,6 +10,7 @@ import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.server.lands.hub.user.User;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemFlag;
 
 import java.util.List;
 
@@ -42,6 +43,7 @@ public class MapSelectorMenu extends Menu {
             else
                 page(mapList, 10, (map, slot) -> add(slot, Item.of(Material.MAP, "§a" + map.getName(),
                                 "§eClique para jogar.")
+                        .flags(ItemFlag.values())
                         .click(event -> {
                             close();
                             sound(MenuSound.DONE);

@@ -74,7 +74,7 @@ public class ApiListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @EventHandler(priority = EventPriority.MONITOR)
     public void onPlayerSpawnRedirect(PlayerSpawnLocationEvent event) {
         Player player = event.getPlayer();
 

@@ -3,6 +3,7 @@ package net.server.lands.engine.proxy.command.list.multi;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.route.ProfileRouteArcadeSendMessage;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
 import net.server.lands.engine.command.annotation.Completer;
@@ -12,7 +13,6 @@ import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
 import net.server.lands.engine.server.Server;
 import net.server.lands.engine.server.enums.ServerType;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class NetworkCommands implements CommandInheritor {
@@ -76,17 +76,30 @@ public class NetworkCommands implements CommandInheritor {
 
             ArcadeRoute origin = target.getArcadeRoute();
 
+            if (profile.inArcade(origin)) {
+                profile.send("§cVocê já está conectado nesta sala!");
+                return;
+            }
+
             profile.send("§aEnviando...");
 
-            profile.buildRedirect(target.getId());
-
-            profile.redirectTo(ArcadeRoute.builder()
+            ArcadeRoute route = ArcadeRoute.builder()
                     .arcade(origin.getArcade())
                     .slot(origin.getSlot())
                     .arenaId(origin.getArenaId())
                     .mapId(origin.getMapId())
                     .state(state)
-                    .build());
+                    .build();
+
+            // Está no mesmo servidor, enviar para a sala dele
+            if (profile.inServer(server.getType())) {
+                new ProfileRouteArcadeSendMessage(profile.getId(), route).submit();
+            } else {
+                profile.buildRedirect(target.getId());
+
+                profile.redirectTo(route);
+            }
+
         } else {
             profile.send("§aEnviando...");
 

@@ -18,6 +18,13 @@ public class ChamberUser extends User {
         super(member, arena, state, route);
     }
 
+    @Override
+    public void reset() {
+        super.reset();
+
+        lives = 3;
+    }
+
     public boolean died() {
         return lives <= 1;
     }

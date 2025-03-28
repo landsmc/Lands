@@ -6,6 +6,7 @@ import net.server.lands.arcade.game.objects.ArcadeStyle;
 import net.server.lands.arcade.game.objects.DeathStyle;
 import net.server.lands.arcade.user.User;
 import net.server.lands.arcade.user.provider.types.pearl.PearlFightUser;
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
@@ -18,6 +19,7 @@ import net.server.lands.engine.bukkit.event.list.block.BlockBreakerReturnEvent;
 import net.server.lands.engine.event.IgnoreEvent;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import net.server.lands.engine.util.list.bukkit.ColorUtil;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
@@ -30,6 +32,8 @@ import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.PlayerInventory;
 
+import java.util.List;
+
 @IgnoreEvent
 public class PearlFight extends Arcade {
 
@@ -37,6 +41,18 @@ public class PearlFight extends Arcade {
         super(ArcadeType.PRACTICE_PEARL_FIGHT_1V1, mapSource, minRooms, maxRooms);
 
         setStyle(ArcadeStyle.POINT);
+    }
+
+    @Override
+    public void spawn(Player player, Arena arena) {
+        List<Location> spawnList = arena.getSpawnList();
+
+        if (!spawnList.isEmpty()) {
+            Location spawn = spawnList.get(Engine.getRandom().nextInt(spawnList.size()));
+
+            if (spawn != null)
+                player.teleport(spawn);
+        }
     }
 
     @Override
@@ -182,6 +198,11 @@ public class PearlFight extends Arcade {
             }
 
             Block block = event.getBlockPlaced();
+
+            if (isNearSpawn(player, block.getLocation())) {
+                event.setCancelled(true);
+                return;
+            }
 
             if (block.getType() != Material.WOOL) {
                 event.setCancelled(true);

@@ -23,7 +23,7 @@ public class PracticeOthersMenu extends Menu {
 
         List<ArcadeType> arcades = Arrays.asList(
                 ArcadeType.PRACTICE_GLADIATOR_1V1,
-                ArcadeType.PRACTICE_BOXING_1V1,
+                ArcadeType.PRACTICE_POT_PVP_1V1,
                 ArcadeType.PRACTICE_SKY_WARS_1V1);
 
         page(arcades, 10, (arcade, slot) -> {

@@ -5,6 +5,7 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
 import net.server.lands.engine.api.arcade.objects.room.Room;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
+import net.server.lands.engine.api.party.Party;
 import net.server.lands.engine.api.skin.Skin;
 import net.server.lands.engine.api.skin.library.collection.cache.SkinCollectionCacheLoader;
 import net.server.lands.engine.backend.database.type.redis.message.list.arcade.ArcadeRouteSearchMessage;
@@ -15,7 +16,9 @@ import net.server.lands.engine.backend.database.type.redis.message.list.profile.
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.friend.ProfileFriendSeeMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.group.ProfileGroupChangeMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.nick.ProfileNickChangeMessage;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.route.ProfileRouteArcadeSendMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.tag.ProfileTagChangeMessage;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.teleport.ProfileTeleportRequestMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.server.ServerCommandMessage;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.option.ServerOptions;
@@ -24,6 +27,7 @@ import net.server.lands.engine.bukkit.api.tag.TagHandler;
 import net.server.lands.engine.bukkit.event.list.profile.objects.*;
 import net.server.lands.engine.bukkit.event.list.redis.RedisMessageEvent;
 import net.server.lands.engine.bukkit.menu.profile.friend.FriendMenu;
+import net.server.lands.engine.bukkit.user.UserModel;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.tag.Tag;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
@@ -34,6 +38,8 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
 import java.lang.reflect.Field;
+import java.util.List;
+import java.util.UUID;
 import java.util.logging.Level;
 
 import static net.server.lands.engine.util.list.ReflectionUtil.getField;
@@ -88,6 +94,28 @@ public class RedisListener implements Listener {
                     return;
                 }
 
+                if (profile.hasParty()) {
+                    Party party = profile.getParty();
+
+                    int totalReserves = 0;
+
+                    if (party.isChief(profile.getId())) {
+                        // Adicionar reservas
+
+                        List<UUID> reserves = party.getPossibleReserves(arena.getSlot());
+
+                        for (UUID id : reserves) {
+                            arena.addReserve(id);
+
+                            totalReserves++;
+                        }
+                    }
+
+                    if (!arena.getReserves().isEmpty() && totalReserves > 0)
+                        Engine.getLogger().info("[" + arena.id() + "/" + arcade.getType().getName() + "] "
+                                + totalReserves + " reservas foram alocadas para a party '" + party.getId() + "'.");
+                }
+
                 Engine.getService().runTask(() -> {
                     if (arena.isLoaded()) {
                         profile.sendGlobal("§aEnviando para " + arena.id() + "...");
@@ -96,10 +124,67 @@ public class RedisListener implements Listener {
                     } else {
                         profile.sendGlobal(Constant.ROOM_INVALID_MESSAGE);
                     }
-                }, 5L);
+                }, 3L);
 
                 break;
             }
+
+            case Constant.REDIS_CHANNEL_PROFILE_ARCADE_SEND_MESSAGE: {
+                // Chamado quando precisa enviar o jogador para uma arena por /go, ou /spec;
+
+                ProfileRouteArcadeSendMessage message = event.getRedisMessage(ProfileRouteArcadeSendMessage.class);
+
+                if (message == null || !UserModel.has(message.getSender())) return;
+
+                UserModel model = UserModel.of(message.getSender());
+
+                ArcadeRoute route = message.getRoute();
+
+                Profile profile = model.getProfile();
+
+                ArcadeHandler arcade = BukkitEngine.getManager().getArcade().read(route.getArcade());
+
+                if (arcade == null) {
+                    profile.sendGlobal(Constant.ARCADE_INVALID_MESSAGE);
+                    return;
+                }
+
+                Room arena = arcade.matchMaking(profile.getId(), route);
+
+                if (arena == null) {
+                    profile.sendGlobal(Constant.ROOM_INVALID_MESSAGE);
+                    return;
+                }
+
+                model.setOnlyState(route.getState());
+
+                Engine.getService().runTask(() -> arena.onEnter(model.getPlayer()));
+                break;
+            }
+
+            case Constant.REDIS_CHANNEL_PROFILE_TELEPORT_REQUEST_MESSAGE: {
+                // Chamado quando o jogador tenta teleportar até outro
+
+                ProfileTeleportRequestMessage message = event.getRedisMessage(ProfileTeleportRequestMessage.class);
+
+                if (message == null) return;
+
+                Player sender = Bukkit.getPlayer(message.getSender()),
+                        receiver = Bukkit.getPlayer(message.getReceiver());
+
+                if (sender == null) return;
+
+                if (receiver == null) {
+                    sender.sendMessage("§cO seu alvo não foi localizado.");
+                    return;
+                }
+
+                sender.teleport(receiver);
+
+                sender.sendMessage("§aEnviado para '" + sender.getName() + "'");
+                break;
+            }
+
             case Constant.REDIS_CHANNEL_PROFILE_FIELD_UPDATE: {
                 // Chamado quando o jogador atualiza um campo da sua conta
 

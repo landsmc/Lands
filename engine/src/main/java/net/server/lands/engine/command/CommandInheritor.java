@@ -31,7 +31,11 @@ public interface CommandInheritor {
         if (args.length > 0 && !args[0].isEmpty()) {
             String playerName = args[0].toLowerCase();
 
-            nameList.stream().filter(name -> name.toLowerCase().startsWith(playerName)).forEach(list::add);
+            for (String name : nameList) {
+                if (name.toLowerCase().startsWith(playerName))
+                    list.add(name);
+            }
+
         } else
             list.addAll(nameList);
 

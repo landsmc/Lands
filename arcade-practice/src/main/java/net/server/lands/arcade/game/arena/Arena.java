@@ -3,6 +3,7 @@ package net.server.lands.arcade.game.arena;
 import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.state.ArenaStateProvider;
 import net.server.lands.arcade.user.User;
+import net.server.lands.arcade.user.provider.UserProvider;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
@@ -11,12 +12,14 @@ import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.room.map.Map;
+import net.server.lands.engine.api.arcade.objects.room.team.Team;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.firework.FireworkApi;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
+import net.server.lands.engine.bukkit.api.vanish.VanishHandler;
 import net.server.lands.engine.bukkit.event.list.arcade.ArcadeArenaEnterEvent;
 import net.server.lands.engine.bukkit.user.UserModel;
 import net.server.lands.engine.profile.Profile;
@@ -58,8 +61,17 @@ public class Arena extends Room {
     }
 
     @Override
+    public boolean isFull() {
+        return getUsers().size() >= getMaxPlayers();
+    }
+
+    @Override
     public boolean isFullTeams() {
         return getUsers().size() >= getMaxPlayers();
+    }
+
+    public List<Location> getSpawnList() {
+        return getTeamsList().stream().map(Team::getSpawn).collect(Collectors.toList());
     }
 
     @Override
@@ -71,25 +83,36 @@ public class Arena extends Room {
             return;
         }
 
+        Arcade arcade = getArcade();
+
         ArcadeRoute route = user.getRoute();
 
-        Arcade arcade = getArcade();
+        if (UserProvider.hasInstance(arcade) && !UserProvider.isInstance(arcade, user))
+            user = UserProvider.copyUser(player, this, user);
 
         Profile profile = user.getProfile();
 
+        Arena arena = user.getArena();
+
+        if (arena != null && !arena.equals(this)) {
+            arena.onQuit(player);
+
+            user.setArena(this);
+        }
+
         getPlayers().add(player);
 
-        if (!user.getArena().equals(this))
-            user.setArena(this);
+        user.reset();
 
-        user.setXpGain(0);
-        user.setKills(0);
-
+        user.setState(route.getState());
         user.setTag(!user.isPlayer() ? Tag.SPECTATOR.getBuilder() : Tag.MASKED.getBuilder());
 
-        if (user.isPlayer()) {
-            player.teleport(getLocation("spawn"));
+        if (player.getFireTicks() > 0)
+            Engine.getService().runTask(() -> player.setFireTicks(0), 5L);
 
+        player.teleport(getLocation("spawn"));
+
+        if (user.isPlayer()) {
             // Definir time se não tiver
             for (TeamPreset team : getTeamsList()) {
                 if (team == null || team.isFull()) continue;
@@ -103,7 +126,8 @@ public class Arena extends Room {
             send(profile.getTag().getColor() + "§k" + profile.getNickname() + "§e entrou na sala. (§b" + getUsers().size() + "§e/§b" + getMaxPlayers() + "§e)");
         } else if (route.isState(PlayerState.SPECTATOR) || route.isState(PlayerState.VANISH)) {
 
-            user.setState(route.getState());
+            if (route.isState(PlayerState.VANISH))
+                VanishHandler.force(player);
         }
 
         hideAndShow(user);
@@ -217,7 +241,8 @@ public class Arena extends Room {
                 for (Player player : getPlayers()) {
                     User user = (User) User.of(player.getUniqueId());
 
-                    if (user == null || user.isState(PlayerState.PLAYING)) continue;
+                    if (user == null || user.isState(PlayerState.PLAYING) || user.isVanish() || user.isSpectator())
+                        continue;
 
                     Profile profile = user.getProfile();
 
@@ -233,16 +258,12 @@ public class Arena extends Room {
                     }
 
                     if (time == 0) {
-                        Location spawn = user.getTeam().getSpawn();
-
-                        if (spawn != null)
-                            player.teleport(spawn);
-
                         profile.sound(Sound.SUCCESSFUL_HIT);
 
                         user.setState(PlayerState.PLAYING);
-
                         hideAndShow(user);
+
+                        arcade.spawn(player, this);
 
                         arcade.handleHotbar(player, this);
 
@@ -304,13 +325,12 @@ public class Arena extends Room {
 
             User other = (User) User.of(target.getUniqueId());
 
+            // Se o jogador estiver no vanish
             if (user.isVanish()) {
                 player.showPlayer(target);
 
                 if (other.isVanish())
                     target.showPlayer(player);
-
-                return;
             }
 
             if (user.isSpectator() && !other.isVanish()) {
@@ -318,21 +338,24 @@ public class Arena extends Room {
 
                 if (other.isSpectator())
                     target.showPlayer(player);
-
-                return;
             }
 
-            if (user.isState(PlayerState.RESPAWNING) || user.isState(PlayerState.DEAD)) {
+            if (user.isState(PlayerState.RESPAWNING)) {
 
-                // Se não for vanish ou spectator, mostrar o alvo para o player
-                if (!(other.isVanish() || other.isSpectator()))
+                if (other.isState(PlayerState.PLAYING) || other.isState(PlayerState.RESPAWNING))
                     player.showPlayer(target);
 
-                // Se o alvo não estiver jogando, mostrar você para ele
-                if (!other.isState(PlayerState.PLAYING))
+                if (other.isVanish() || other.isSpectator() || other.isState(PlayerState.RESPAWNING))
                     target.showPlayer(player);
+            }
 
-                return;
+            if (user.isState(PlayerState.DEAD)) {
+
+                if (other.isState(PlayerState.PLAYING) || other.isState(PlayerState.DEAD))
+                    player.showPlayer(target);
+
+                if (other.isVanish() || other.isSpectator() || other.isState(PlayerState.DEAD))
+                    target.showPlayer(player);
             }
 
             if (user.isState(PlayerState.PLAYING)) {
@@ -341,14 +364,11 @@ public class Arena extends Room {
                     target.showPlayer(player);
                 }
 
-                if (other.isState(PlayerState.PLAYING)) {
-                    if (other.isState(PlayerState.PLAYING) && user.isState(PlayerState.PLAYING)) {
-                        player.showPlayer(target);
-                        target.showPlayer(player);
-                    } else if (!other.isState(PlayerState.PLAYING) && !user.isState(PlayerState.PLAYING)) {
-                        player.showPlayer(target);
-                        target.showPlayer(player);
-                    }
+                if (other.isVanish() || other.isSpectator())
+                    target.showPlayer(player);
+                else if (other.isState(PlayerState.PLAYING)) {
+                    player.showPlayer(target);
+                    target.showPlayer(player);
                 }
             }
         }

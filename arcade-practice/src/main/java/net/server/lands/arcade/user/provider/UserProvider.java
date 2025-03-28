@@ -8,8 +8,10 @@ import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
+import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.profile.member.type.practice.PracticeMember;
 import net.server.lands.engine.util.list.loader.ClassLoader;
+import org.bukkit.entity.Player;
 
 import java.lang.reflect.Constructor;
 import java.util.List;
@@ -50,6 +52,47 @@ public class UserProvider {
         return userClass.isInstance(user);
     }
 
+    public static User copyUser(Player player, Arena arena, User mainUser) {
+        Arcade arcade = arena.getArcade();
+
+        Class<? extends User> userClass = of(arcade);
+
+        PracticeMember member = mainUser.getMember();
+
+        PlayerState state = mainUser.getState();
+        ArcadeRoute route = mainUser.getRoute();
+
+        if (userClass == null) {
+            return handleDefault(member, arena, state, route);
+        }
+
+        try {
+            Constructor<? extends User> constructor = userClass.getConstructor(PracticeMember.class, Arena.class, PlayerState.class, ArcadeRoute.class);
+
+            User.remove(player.getUniqueId());
+
+            Arena userArena = mainUser.getArena();
+
+            userArena.getPlayers().remove(player);
+
+            System.out.println("Arena id: " + userArena.id() + " : Player: " + userArena.getPlayers());
+
+            User newUser = constructor.newInstance(member, arena, state, route);
+
+            newUser.setArena(arena);
+            newUser.setSidebar(new Sidebar(newUser.getPlayer(), "§6§l" + Engine.getServerType().name()));
+
+            return newUser;
+        } catch (NoSuchMethodException e) {
+            Engine.getLogger().log(Level.SEVERE, "Construtor não esperado para a classe: " + userClass.getSimpleName(), e);
+        } catch (Exception e) {
+            Engine.getLogger().log(Level.SEVERE, "Erro inesperado ao construir usuário para " + member.getId(), e);
+        }
+
+        return handleDefault(member, arena, state, route);
+    }
+
+
     public static void handle(Arcade arcade, PracticeMember member, Arena arena, PlayerState state, ArcadeRoute route) {
         Class<? extends User> user = of(arcade);
 
@@ -73,7 +116,7 @@ public class UserProvider {
         }
     }
 
-    private static void handleDefault(PracticeMember member, Arena arena, PlayerState state, ArcadeRoute route) {
-        new User(member, arena, state, route);
+    private static User handleDefault(PracticeMember member, Arena arena, PlayerState state, ArcadeRoute route) {
+        return new User(member, arena, state, route);
     }
 }

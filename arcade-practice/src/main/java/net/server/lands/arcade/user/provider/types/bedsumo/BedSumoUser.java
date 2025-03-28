@@ -21,6 +21,14 @@ public class BedSumoUser extends User {
         super(member, arena, state, route);
     }
 
+    @Override
+    public void reset() {
+        super.reset();
+
+        bed = null;
+        lives = 3;
+    }
+
     public boolean hasBed() {
         return bed != null;
     }

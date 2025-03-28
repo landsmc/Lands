@@ -2,6 +2,7 @@ package net.server.lands.arcade.user;
 
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.engine.Engine;
@@ -23,6 +24,7 @@ import java.util.Arrays;
 
 @Getter
 @Setter
+@ToString
 public class User extends UserModel {
 
     private final PracticeMember member;
@@ -53,6 +55,11 @@ public class User extends UserModel {
 
             arena.onEnter(player);
         }
+    }
+
+    public void reset() {
+        xpGain = 0;
+        kills = 0;
     }
 
     public Arcade getArcade() {

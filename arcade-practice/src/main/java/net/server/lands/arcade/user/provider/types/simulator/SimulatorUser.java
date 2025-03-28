@@ -21,6 +21,13 @@ public class SimulatorUser extends User {
         super(member, arena, state, route);
     }
 
+    @Override
+    public void reset() {
+        super.reset();
+
+        kit = KitContainer.of(None.class);
+    }
+
     public boolean isSelected(Kit kit) {
         return this.kit != null && this.kit.getName().equalsIgnoreCase(kit.getName());
     }

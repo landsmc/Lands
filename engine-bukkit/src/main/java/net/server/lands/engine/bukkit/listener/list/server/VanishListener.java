@@ -20,7 +20,7 @@ public class VanishListener implements Listener {
 
         Profile profile = Engine.getProfileController().of(player.getUniqueId());
 
-        if (profile.isStaffer() && profile.getToggle().isAutoVanishEnabled())
+        if (profile.isStaffer() && profile.getToggle().isAutoVanishEnabled() && !Engine.isArcadeServer())
             VanishHandler.handle(player);
 
         // Filtrar admins ativos

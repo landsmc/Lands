@@ -16,11 +16,13 @@ public enum ArcadeFlag {
     NON_BLOCK_BREAK_NOTIFY("Não notificar quebrar bloco"),
     FALL_DAMAGE("Dano de queda"),
     LEVEL_BAR_XP("Barra de XP"),
+    NOT_DROP("Não dropar itens"),
     DROP_ALL("Dropar todos itens"),
     CAN_MOVE_ARMOR("Não pode mover armadura"),
     BUILD("Construções"),
     NON_TELEPORT_STARTING("Não teleportar quando inicia"),
     NOT_PULL_PARTY("Não puxar party"),
+    NOT_PULL_BACK("Não voltar atrás"),
     CABIN("Cabines");
 
     private final String name;

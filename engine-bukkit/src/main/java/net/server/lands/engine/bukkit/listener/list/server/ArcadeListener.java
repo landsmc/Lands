@@ -6,7 +6,11 @@ import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.bukkit.event.list.arcade.ArcadeArenaEnterEvent;
+import net.server.lands.engine.bukkit.user.UserModel;
 import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.server.enums.ServerType;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
@@ -21,26 +25,54 @@ public class ArcadeListener implements Listener {
 
         ArcadeRoute route = event.getRoute();
 
-        if (route.getCompanions().isEmpty()) return;
+        Player player = event.getPlayer();
+
         if (!route.isState(PlayerState.PLAYING)) return;
 
         if (arena.isFull()) return;
 
-        // Caso a rota tenha companheiros, enviar eles para a arena
-        Slot slot = route.getSlot();
+        if (!route.getCompanions().isEmpty()) {
+            // Caso a rota tenha companheiros, enviar eles para a arena
+            ServerType server = route.getArcade().getServer();
 
-        // Pegar somente o necessário
-        List<UUID> companions = route.getCompanions().subList(0, slot.getMaxPlayers() - 1);
+            Slot slot = route.getSlot();
 
-        for (UUID id : companions) {
-            Profile profile = Engine.getProfileData().of(id);
+            // Pegar somente o necessário
+            int minCompanions = slot.getMaxPlayers() - 1;
 
-            if (profile == null || !profile.isOnline()) {
-                continue;
+            List<UUID> companions = route.getCompanions();
+
+            if (companions.size() >= minCompanions)
+                companions = companions.subList(0, minCompanions);
+
+            for (UUID id : companions) {
+                Profile profile = Engine.getProfileData().of(id);
+
+                if (profile == null || !profile.isOnline()) continue;
+
+                // Não está no servidor, enviar para lá
+                if (!profile.inServer(server))
+                    profile.redirectTo(arena, PlayerState.PLAYING);
+                else {
+                    // Está no servidor, enviar para a sala
+
+                    Player target = Bukkit.getPlayer(id);
+
+                    if (target == null) continue;
+
+                    UserModel model = UserModel.of(player.getUniqueId());
+
+                    if (model != null)
+                        model.setOnlyState(PlayerState.PLAYING);
+
+                    arena.onEnter(target);
+                }
             }
-
-            profile.redirectTo(arena, PlayerState.PLAYING);
         }
+
+        // Se tiver reserva, cancelar agora
+        if (arena.hasReserve(player.getUniqueId()))
+            arena.removeReserve(player.getUniqueId());
 
     }
 }

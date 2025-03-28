@@ -111,7 +111,7 @@ public class DiedListener implements Listener {
 
         Arcade arcade = user.getArcade();
 
-        if (killer.isProtected()) {
+        if (user.isProtected() || killer.isProtected()) {
             event.setCancelled(true);
             return;
         }

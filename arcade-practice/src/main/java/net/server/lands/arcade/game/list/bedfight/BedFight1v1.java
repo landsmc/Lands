@@ -11,7 +11,6 @@ import net.server.lands.engine.event.IgnoreEvent;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import net.server.lands.engine.util.list.bukkit.ColorUtil;
 import net.server.lands.engine.util.list.serialization.Serialization;
-import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
@@ -20,8 +19,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.BlockBreakEvent;
 
 import java.util.Arrays;
-
-import static net.server.lands.arcade.game.list.fireball.assets.FireballAssets.DESTRUCTIBLE_BLOCKS;
 
 @IgnoreEvent
 public class BedFight1v1 extends Arcade {
@@ -62,18 +59,10 @@ public class BedFight1v1 extends Arcade {
 
             Block block = event.getBlock();
 
-            Location blockLoc = block.getLocation();
+            if (block.getType().name().contains("BED")) {
+                TeamPreset found = arena.getTeamByBed(block.getLocation());
 
-            boolean destruct = arena.getTeamsList().stream().anyMatch(found -> {
-                Location bedLocation = found.getBedLocation();
-
-                return DESTRUCTIBLE_BLOCKS.contains(block.getType()) && bedLocation.distance(blockLoc) <= 8;
-            });
-
-            if (block.getType().name().contains("BED") && destruct) {
-                TeamPreset found = arena.getTeamByBed(blockLoc);
-
-                if (team.isYourBed(blockLoc)) {
+                if (team.isYourBed(block.getLocation())) {
                     event.setCancelled(true);
 
                     player.sendMessage("§cVocê não pode destruir a sua própria cama.");

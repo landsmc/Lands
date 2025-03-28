@@ -106,12 +106,19 @@ public class ArcadeListener implements Listener {
 
         if (stack == null || stack.isType(Material.AIR)) return;
 
+        Arcade arcade = arena.getArcade();
+
+        if (arcade.hasFlag(ArcadeFlag.NOT_DROP)) {
+            event.setCancelled(true);
+            return;
+        }
+
         if (!arena.isState(RoomState.PLAYING)) {
             event.setCancelled(true);
             return;
         }
 
-        if (arena.getArcade().hasFlag(ArcadeFlag.DROP_ALL)) {
+        if (arcade.hasFlag(ArcadeFlag.DROP_ALL)) {
             event.setCancelled(false);
             return;
         }
@@ -173,6 +180,11 @@ public class ArcadeListener implements Listener {
             return;
         }
 
+        if (arcade.isNearSpawn(player, block.getLocation())) {
+            event.setCancelled(true);
+            return;
+        }
+
         Location spawn = arena.getLocation("spawn"), blockLocation = block.getLocation();
 
         if (blockLocation.getBlockY() >= (spawn.getY() + arena.getMap().getBuildLimit())) {
@@ -220,7 +232,7 @@ public class ArcadeListener implements Listener {
         event.setCancelled(false);
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onBreak(BlockBreakEvent event) {
         Player player = event.getPlayer();
 
@@ -241,7 +253,7 @@ public class ArcadeListener implements Listener {
 
         Block block = event.getBlock();
 
-        if (!arena.isReversible(block) && !(arcade.getBlocksAllowedToBreak().contains(block.getType()) || block.getType().name().contains("BED"))) {
+        if (!arena.isReversible(block) && !(arcade.getBlocksAllowedToBreak().contains(block.getType()))) {
             event.setCancelled(true);
 
             if (!arcade.hasFlag(ArcadeFlag.NON_BLOCK_BREAK_NOTIFY))
