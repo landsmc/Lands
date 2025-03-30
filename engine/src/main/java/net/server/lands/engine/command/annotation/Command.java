@@ -1,6 +1,7 @@
 package net.server.lands.engine.command.annotation;
 
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
+import net.server.lands.engine.server.enums.ServerType;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -22,6 +23,8 @@ public @interface Command {
     String permission() default "";
 
     GroupType group() default GroupType.DEFAULT;
+
+    ServerType server() default ServerType.PROXY;
 
     boolean onlyPlayer() default true;
 

@@ -37,7 +37,7 @@ public class PracticeOthersMenu extends Menu {
             add(slot, Item.of(arcade.getIcon(), "§a" + arcade.getName(), lore)
                     .click(event -> {
                         sound(MenuSound.PAGINATED);
-                        new ArcadeMenu(getPlayer(), arcade, this).build();
+                        new ArcadeMenu(getPlayer(), arcade, null, this).build();
                     }));
         });
 

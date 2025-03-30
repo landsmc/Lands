@@ -42,7 +42,7 @@ public class Hub extends BukkitEngine {
 
             Engine.getCollectibleController().handle(this, Constant.SOURCE_DIR + ".engine.api.collectible.type");
 
-            new BukkitCommandHandler(this).handle(Constant.SOURCE_DIR + ".hub.command");
+            new BukkitCommandHandler(this).handle(Constant.SOURCE_DIR + ".hub");
             new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".hub");
 
             getLogger().info("Hub inicializado com sucesso.");

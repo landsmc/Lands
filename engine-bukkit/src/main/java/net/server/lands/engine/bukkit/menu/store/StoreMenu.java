@@ -165,9 +165,11 @@ public class StoreMenu extends Menu {
                                 .name(plan.getColor() + Util.color(product.getName()))
                                 .lore(lore)
                                 .click(event -> {
-                                    sound(MenuSound.PAGINATED);
-
-                                    new CouponMenu(getPlayer(), plan, product, this).build();
+                                    sound(MenuSound.ERROR);
+                                    getPlayer().sendMessage("§cEste sistema está em manutenção.");
+//                                    sound(MenuSound.PAGINATED);
+//
+//                                    new CouponMenu(getPlayer(), plan, product, this).build();
                                 }));
 
                         column += 2;

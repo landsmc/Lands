@@ -34,7 +34,9 @@ public class Boxing extends Arcade {
         for (BoxingUser user : arena.getUsers(BoxingUser.class)) {
             TeamPreset team = user.getTeam();
 
-            sidebar.addRow(team.getCodeId(), " " + user.getColoredName() + ": §7" + user.getHits());
+            sidebar.addRow(team.getCodeId(), " " + user.getColoredName()
+                    + ": §7" + user.getHits()
+                    + (user.hasCombo() ? " §e(" + user.getComboSequence() + " combo)" : ""));
         }
 
         sidebar.blankRow();
@@ -45,7 +47,9 @@ public class Boxing extends Arcade {
         for (BoxingUser user : arena.getUsers(BoxingUser.class)) {
             TeamPreset team = user.getTeam();
 
-            sidebar.updateRow(team.getCodeId(), " " + user.getColoredName() + ": §7" + user.getHits());
+            sidebar.updateRow(team.getCodeId(), " " + user.getColoredName()
+                    + ": §7" + user.getHits()
+                    + (user.hasCombo() ? " §e(" + user.getComboSequence() + " combo)" : ""));
         }
     }
 
@@ -66,21 +70,26 @@ public class Boxing extends Arcade {
 
     @EventHandler
     public void onHit(PlayerDamageTargetEvent event) {
-        Player damager = event.getDamager(), target = event.getTarget();
+        Player damagerPlayer = event.getDamager(), targetPlayer = event.getTarget();
 
-        if (!(isAllowedToReceive(damager) && isAllowedToReceive(target))) return;
+        if (!(isAllowedToReceive(damagerPlayer) && isAllowedToReceive(targetPlayer))) return;
 
-        BoxingUser user = (BoxingUser) BoxingUser.of(damager.getUniqueId());
+        BoxingUser damager = (BoxingUser) BoxingUser.of(damagerPlayer.getUniqueId()),
+                target = (BoxingUser) BoxingUser.of(targetPlayer.getUniqueId());
 
-        user.setHits(user.getHits() + 1);
+        damager.setHits(damager.getHits() + 1);
+        damager.setComboSequence(damager.getComboSequence() + 1);
 
-        Arena arena = user.getArena();
+        if (target.hasCombo())
+            target.setComboSequence(0);
+
+        Arena arena = damager.getArena();
 
         this.updateTeamStyleAll(arena);
 
         // Jogador ganhou a partida
-        if (user.win()) {
-            arena.setWinner(user.getTeam());
+        if (damager.win()) {
+            arena.setWinner(damager.getTeam());
 
             arena.setState(RoomState.ENDING);
         }

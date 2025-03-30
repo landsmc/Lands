@@ -10,3 +10,5 @@ include("authentication")
 // Arcades
 include("arcade-practice")
 include("arcade-pvp")
+include("arcade-bedwars")
+include("arcade-aquatic")

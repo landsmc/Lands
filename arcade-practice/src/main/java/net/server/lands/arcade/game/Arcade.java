@@ -7,7 +7,7 @@ import net.md_5.bungee.api.ChatColor;
 import net.server.lands.arcade.Practice;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.game.objects.ArcadeStyle;
-import net.server.lands.arcade.game.objects.DeathStyle;
+import net.server.lands.engine.api.arcade.objects.death.DeathStyle;
 import net.server.lands.arcade.user.User;
 import net.server.lands.arcade.user.provider.UserProvider;
 import net.server.lands.engine.Constant;
@@ -151,6 +151,7 @@ public abstract class Arcade extends ArcadeHandler {
         return arena;
     }
 
+    @Override
     public Arena createArena(ArcadeRoute route) {
         Map map = route.hasMap() ? getMap(route.getMapId()) : getRandomMap();
 
@@ -350,7 +351,7 @@ public abstract class Arcade extends ArcadeHandler {
         if (user.isPlayer() && arena.isPreGame())
             handleWaitingHotbar(inv);
 
-        if ((user.isState(PlayerState.DEAD) || spectator) || arena.isState(RoomState.ENDING))
+        if ((user.isState(PlayerState.DIED) || spectator) || arena.isState(RoomState.ENDING))
             handleDeathHotbar(inv);
 
         if (!user.isState(PlayerState.RESPAWNING))
@@ -498,7 +499,7 @@ public abstract class Arcade extends ArcadeHandler {
                     arena.getTeamsList().stream().filter(winner -> !winner.equals(team)).findFirst().ifPresent(arena::setWinner);
 
                     arena.setState(RoomState.ENDING);
-                    user.setState(PlayerState.DEAD);
+                    user.setState(PlayerState.DIED);
                 }
 
             } else {
@@ -508,7 +509,7 @@ public abstract class Arcade extends ArcadeHandler {
                 arena.getTeamsList().stream().filter(winner -> !winner.equals(team)).findFirst().ifPresent(arena::setWinner);
 
                 arena.setState(RoomState.ENDING);
-                user.setState(PlayerState.DEAD);
+                user.setState(PlayerState.DIED);
             }
         } else {
             // Partidas 2v2, 3v3, 4v4
@@ -554,6 +555,7 @@ public abstract class Arcade extends ArcadeHandler {
     public boolean isNearSpawn(Player player, Location location) {
         Arena arena = (Arena) getArena(player.getWorld());
 
+        if (!hasFlag(ArcadeFlag.NON_BUILD_SPAWN)) return false;
         if (arena == null) return false;
 
         List<Location> spawnList = arena.getTeamsList()

@@ -110,9 +110,8 @@ public abstract class Member {
         return level;
     }
 
-    public int getMinXpLevel(ArcadeType arcade) {
-        int level = getLevelAsInt(arcade);
-        return 50 + (30 * level) + (2 * level * level);
+    public int getMinXpLevel() {
+        return 50;
     }
 
     public void addLevelXp(ArcadeType arcade, int xp) {
@@ -120,7 +119,7 @@ public abstract class Member {
 
         level.addXp(xp);
 
-        int minXp = getMinXpLevel(arcade);
+        int minXp = getMinXpLevel();
 
         if (level.getXp() >= minXp) {
             level.setXp(0);

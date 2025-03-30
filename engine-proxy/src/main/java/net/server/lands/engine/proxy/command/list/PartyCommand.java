@@ -123,7 +123,10 @@ public class PartyCommand implements CommandInheritor {
                 return;
             }
 
-            profile.send("§a" + target.getNickname() + " foi convidado para a sua party.");
+            if (!profile.hasParty())
+                profile.setParty(party.getId());
+
+            profile.send("§aVocê convidou '" + target.getNickname() + "' para a sua party.");
 
             // Mensagem de convite
             TextComponent inviteMessage = new TextComponent("\n");

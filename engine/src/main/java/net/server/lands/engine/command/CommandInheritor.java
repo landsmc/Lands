@@ -1,5 +1,6 @@
 package net.server.lands.engine.command;
 
+import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 
 import java.util.ArrayList;
@@ -10,7 +11,7 @@ import java.util.List;
  */
 public interface CommandInheritor {
 
-    String TARGET_NOT_FOUND = "§cO alvo solicitado não foi encontrado.",
+    String TARGET_NOT_FOUND = Constant.TARGET_NOT_FOUND,
             SAME_SENDER = "§cVocê não pode executar o comando em si mesmo.";
 
     default void log(String message) {

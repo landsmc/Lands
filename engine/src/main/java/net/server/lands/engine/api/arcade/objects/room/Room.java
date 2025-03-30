@@ -65,7 +65,7 @@ public abstract class Room {
     private Team winner;
     private int time, minPlayers, maxPlayers;
 
-    private boolean loaded = false;
+    private boolean loaded = false, reserved = false;
 
     public Room(int id, ArcadeHandler arcade, Map map, Slot slot) {
         this.id = id;
@@ -125,6 +125,13 @@ public abstract class Room {
      * @param player Jogador
      */
     public void onQuit(Player player) {
+    }
+
+    /**
+     * Lidar com o tempo da partida
+     */
+    public void handleTimer() {
+
     }
 
     // Message
@@ -280,7 +287,7 @@ public abstract class Room {
     }
 
     public boolean isAvailable() {
-        return !isFull() && isPreGame() && isLoaded();
+        return !isFull() && isPreGame() && isLoaded() && !isReserved();
     }
 
     public boolean isArcade(ArcadeType arcade) {

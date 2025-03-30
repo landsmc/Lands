@@ -2,8 +2,10 @@ package net.server.lands.engine.bukkit.menu.server.report;
 
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.report.Report;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.api.item.Item;
+import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.util.list.DateUtil;
 import org.bukkit.Material;
@@ -35,7 +37,17 @@ public class ReportInfoMenu extends Menu {
                             "§fPrimeiro login: §7" + DateUtil.getSimpleDate(profile.getCreatedAt()))
                     .skullByBase64(profile.getSkin().getValue()));
 
+            add(20, Item.of(Material.ENDER_PEARL, "§aIr até o jogador",
+                            "§eClique para teleportar.")
+                    .click(event -> {
+                        close();
+                        sound(MenuSound.DONE);
 
+                        new ProfileCommandProcessMessage(getPlayer().getUniqueId(),
+                                "go " + profile.getName(),
+                                ProfileCommandProcessMessage.CommandServerType.PROXY)
+                                .submit();
+                    }));
         }
 
         if (isReturnable())

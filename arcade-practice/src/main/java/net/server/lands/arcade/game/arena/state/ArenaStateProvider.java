@@ -61,10 +61,10 @@ public class ArenaStateProvider {
 
                     TeamPreset team = user.getTeam();
 
-                    Location spawn = user.getTeam().getSpawn();
-
                     if (arcade.hasFlag(ArcadeFlag.WITHOUT_MOVING_STARTING)) {
                         player.clearInventory();
+
+                        Location spawn = user.getTeam().getSpawn();
 
                         if (spawn != null)
                             player.teleport(spawn);
@@ -182,6 +182,8 @@ public class ArenaStateProvider {
 
                     arena.hideAndShow(user);
                     arcade.handleSidebar(user);
+
+                    player.setHealth(player.getMaxHealth());
 
                     player.setExp(0);
                     player.setLevel(0);

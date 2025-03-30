@@ -16,17 +16,21 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 
 import java.util.List;
+import java.util.UUID;
 
 public class ArcadeMenu extends Menu {
 
     private final ArcadeType arcade;
-    private final User user;
 
-    public ArcadeMenu(Player player, ArcadeType arcade, Menu last) {
+    private final User user, target;
+
+    public ArcadeMenu(Player player, ArcadeType arcade, User target, Menu last) {
         super(player, "Jogar " + arcade.getName(), last, 4);
 
         this.arcade = arcade;
+
         this.user = (User) User.of(player.getUniqueId());
+        this.target = target;
     }
 
     @Override
@@ -82,7 +86,22 @@ public class ArcadeMenu extends Menu {
                     close();
                     sound(MenuSound.SUCCESS);
 
-                    user.getProfile().redirectTo(arcade);
+                    Profile profile = user.getProfile();
+
+                    // Se tiver duelo, enviar convite
+                    if (target != null) {
+                        Player player = target.getPlayer();
+
+                        if (player == null) {
+                            profile.send("§cO alvo não está mais no servidor.");
+                            return;
+                        }
+
+                        getPlayer().performCommand(String.format("duel %s %s",
+                                player.getName(),
+                                arcade.name().toLowerCase()));
+                    } else
+                        profile.redirectTo(arcade);
                 });
     }
 
@@ -103,7 +122,7 @@ public class ArcadeMenu extends Menu {
                     }
 
                     sound(MenuSound.PAGINATED);
-                    new MapSelectorMenu(getPlayer(), arcade, this).build();
+                    new MapSelectorMenu(getPlayer(), arcade, target, this).build();
                 });
     }
 }

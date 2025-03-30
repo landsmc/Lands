@@ -2,8 +2,10 @@ package net.server.lands.engine.api.arcade.objects.route;
 
 import lombok.Builder;
 import lombok.Getter;
+import lombok.Setter;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 
@@ -12,6 +14,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Getter
+@Setter
 @Builder
 public class ArcadeRoute {
 
@@ -24,13 +27,16 @@ public class ArcadeRoute {
     private final PlayerState state = PlayerState.PLAYING;
 
     @Builder.Default
+    private final RoomType type = RoomType.TRAIN;
+
+    @Builder.Default
     private final List<UUID> companions = new ArrayList<>();
 
     @Builder.Default
     private final String arenaId = "";
 
     @Builder.Default
-    private final int mapId = -1;
+    private int mapId = -1;
 
     @Override
     public boolean equals(Object routeObj) {

@@ -40,8 +40,14 @@ public class MemberController extends Controller<String, Member> {
         // Buscar no banco de dados
         if (member == null) {
 
-            if (server == ServerType.PRACTICE)
-                member = Engine.getPracticeData().of(id);
+            switch (server) {
+                case PRACTICE:
+                    member = Engine.getPracticeData().of(id);
+                    break;
+                case PVP:
+                    member = Engine.getPvpData().of(id);
+                    break;
+            }
 
         }
 

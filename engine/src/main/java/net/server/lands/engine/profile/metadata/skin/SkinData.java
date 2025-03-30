@@ -8,7 +8,7 @@ import net.server.lands.engine.api.skin.Skin;
 @Setter
 public class SkinData {
 
-    private Skin last = Skin.random(), skin;
+    private Skin last = Skin.random(), skin = Skin.random();
 
     private long updatedAt = System.currentTimeMillis();
 

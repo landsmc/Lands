@@ -8,6 +8,7 @@ import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.api.party.Party;
 import net.server.lands.engine.api.skin.Skin;
 import net.server.lands.engine.api.skin.library.collection.cache.SkinCollectionCacheLoader;
+import net.server.lands.engine.backend.database.type.redis.message.list.arcade.ArcadeDuelMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.arcade.ArcadeRouteSearchMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.ProfileUpdateFieldMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanInfoMessage;
@@ -123,6 +124,61 @@ public class RedisListener implements Listener {
                         profile.redirectTo(arena, route.getState());
                     } else {
                         profile.sendGlobal(Constant.ROOM_INVALID_MESSAGE);
+                    }
+                }, 3L);
+
+                break;
+            }
+
+            case Constant.REDIS_CHANNEL_ARCADE_DUEL_MESSAGE: {
+                // Chamado quando 2 jogadores querem duelar
+
+                ArcadeDuelMessage message = event.getRedisMessage(ArcadeDuelMessage.class);
+
+                if (message == null) return;
+
+                ArcadeRoute route = message.getRoute();
+
+                if (!Engine.getServerType().equals(route.getArcade().getServer())) return;
+
+                Profile sender = Engine.getProfileData().of(message.getSender()),
+                        receiver = Engine.getProfileData().of(message.getReceiver());
+
+                if (sender == null || receiver == null) return;
+
+                ArcadeHandler arcade = BukkitEngine.getManager().getArcade().read(route.getArcade());
+
+                if (arcade == null) {
+                    sender.sendGlobal(Constant.ARCADE_INVALID_MESSAGE);
+                    receiver.sendGlobal(Constant.ARCADE_INVALID_MESSAGE);
+
+                    return;
+                }
+
+                Room arena = arcade.createArena(route);
+
+                if (arena == null) {
+                    sender.sendGlobal(Constant.ROOM_INVALID_MESSAGE);
+                    receiver.sendGlobal(Constant.ROOM_INVALID_MESSAGE);
+
+                    return;
+                }
+
+                arena.addReserve(sender.getId());
+                arena.addReserve(receiver.getId());
+
+                arena.setReserved(true);
+
+                Engine.getService().runTask(() -> {
+                    if (arena.isLoaded()) {
+                        sender.sendGlobal("§aEnviando para " + arena.id() + "...");
+                        receiver.sendGlobal("§aEnviando para " + arena.id() + "...");
+
+                        sender.redirectTo(arena, route.getState());
+                        receiver.redirectTo(arena, route.getState());
+                    } else {
+                        sender.sendGlobal(Constant.ROOM_INVALID_MESSAGE);
+                        receiver.sendGlobal(Constant.ROOM_INVALID_MESSAGE);
                     }
                 }, 3L);
 

@@ -2,7 +2,7 @@ package net.server.lands.arcade.listener;
 
 import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
-import net.server.lands.arcade.game.objects.DeathStyle;
+import net.server.lands.engine.api.arcade.objects.death.DeathStyle;
 import net.server.lands.arcade.user.User;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
@@ -132,8 +132,10 @@ public class DiedListener implements Listener {
                 event.setCancelled(true);
 
                 arcade.handleDied(user, killer, DeathStyle.ENTITY);
-            } else
+            } else {
                 user.setCombat(damager);
+                killer.setCombat(target);
+            }
         }
     }
 

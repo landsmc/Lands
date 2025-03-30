@@ -48,7 +48,7 @@ public class User extends UserModel {
 
     @Override
     public void handle() {
-        Player player = getProfile().player();
+        Player player = getPlayer();
 
         if (arena != null) {
             setSidebar(new Sidebar(player, "§6§l" + Engine.getServerType().name()));
@@ -82,7 +82,7 @@ public class User extends UserModel {
 
     @Override
     public boolean isPlayer() {
-        return Arrays.asList(PlayerState.PLAYING, PlayerState.RESPAWNING, PlayerState.DEAD).contains(getState());
+        return Arrays.asList(PlayerState.PLAYING, PlayerState.RESPAWNING, PlayerState.DIED).contains(getState());
     }
 
     @Override
@@ -100,7 +100,7 @@ public class User extends UserModel {
                 break;
             }
 
-            case DEAD: {
+            case DIED: {
                 setTag(Tag.SPECTATOR.getBuilder());
 
                 player.addPotionEffects(

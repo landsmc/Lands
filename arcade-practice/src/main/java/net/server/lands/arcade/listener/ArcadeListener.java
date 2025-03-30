@@ -5,6 +5,7 @@ import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.user.User;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
+import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.map.rollback.RollbackBlock;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
@@ -12,7 +13,6 @@ import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.event.list.player.objects.PlayerChatEvent;
 import net.server.lands.engine.bukkit.event.list.update.type.UpdateType;
 import net.server.lands.engine.bukkit.event.list.update.type.list.SyncUpdateEvent;
-import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -33,6 +33,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class ArcadeListener implements Listener {
 
@@ -44,8 +45,6 @@ public class ArcadeListener implements Listener {
 
         if (user == null) return;
 
-        TagBuilder tag = user.getTag();
-
         Arena arena = user.getArena();
 
         if (!arena.isState(RoomState.PLAYING)) {
@@ -53,7 +52,27 @@ public class ArcadeListener implements Listener {
             return;
         }
 
-        arena.send(tag.getColor() + user.getProfile().getNickname() + ": §f" + event.getMessage());
+        Stream<User> stream = User.getList().stream()
+                .filter(target -> arena.getPlayers().stream().anyMatch(targetPlayer -> targetPlayer.getUniqueId().equals(target.getPlayer().getUniqueId())))
+                .map(target -> (User) target);
+
+        if (!user.isVanish())
+            stream = stream.filter(target -> target.isState(user.getState()));
+
+        String stateTitle = user.isSpectator()
+                ? "§7(ESPECTADOR) "
+                : user.isState(PlayerState.DIED)
+                ? "§7(MORTO) "
+                : "";
+
+        stream.forEach(target -> {
+            Player targetPlayer = target.getPlayer();
+
+            if (targetPlayer != null)
+                targetPlayer.sendMessage(
+                        stateTitle + user.getColoredName() + ": §f" + event.getMessage()
+                );
+        });
     }
 
     @EventHandler
@@ -68,7 +87,7 @@ public class ArcadeListener implements Listener {
                         .stream().map(arena -> (Arena) arena)
                         .collect(Collectors.toList());
 
-                arenas.forEach(Arena::pulse);
+                arenas.forEach(Arena::handleTimer);
             }
         }
 

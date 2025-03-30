@@ -15,6 +15,7 @@ public class Constant {
     public static final String ARROW_ALT_SYMBOL = "»";
     public static final String STAR_SYMBOL = "✦";
     public static final String CHECK_SYMBOL = "✔";
+    public static final String HEART_SYMBOL = "❤";
 
     public static final ChatColor SERVER_COLOR = ChatColor.GOLD;
 
@@ -75,13 +76,15 @@ public class Constant {
     public static final String REDIS_CHANNEL_PROFILE_FRIEND_SEE_MESSAGE = "redis-profile-friend-see";
     public static final String REDIS_CHANNEL_PROFILE_TELEPORT_REQUEST_MESSAGE = "redis-profile-teleport-request";
     public static final String REDIS_CHANNEL_PROFILE_ARCADE_SEND_MESSAGE = "redis-profile-arcade-send";
+    public static final String REDIS_CHANNEL_ARCADE_DUEL_MESSAGE = "redis-arcade-duel";
 
     public static final String[] REDIS_CHANNELS_LIST = new String[]{
             REDIS_CHANNEL_EXPIRATION, REDIS_CHANNEL_PROFILE_COMMAND_PROCESS, REDIS_CHANNEL_PROFILE_ROUTE_SEND,
             REDIS_CHANNEL_PROFILE_FIELD_UPDATE, REDIS_CHANNEL_PROFILE_GROUP_CHANGE, REDIS_CHANNEL_PROFILE_TAG_CHANGE,
             REDIS_CHANNEL_PROFILE_CLAN_MODIFY, REDIS_CHANNEL_PROFILE_CLAN_INFO, REDIS_CHANNEL_PROFILE_NICK_CHANGE,
             REDIS_CHANNEL_SERVER_COMMAND, REDIS_CHANNEL_ARCADE_ROUTE_SEARCH, REDIS_CHANNEL_PROFILE_SEND_GLOBAL_MESSAGE,
-            REDIS_CHANNEL_PROFILE_FRIEND_SEE_MESSAGE, REDIS_CHANNEL_PROFILE_TELEPORT_REQUEST_MESSAGE, REDIS_CHANNEL_PROFILE_ARCADE_SEND_MESSAGE};
+            REDIS_CHANNEL_PROFILE_FRIEND_SEE_MESSAGE, REDIS_CHANNEL_PROFILE_TELEPORT_REQUEST_MESSAGE, REDIS_CHANNEL_PROFILE_ARCADE_SEND_MESSAGE,
+            REDIS_CHANNEL_ARCADE_DUEL_MESSAGE};
 
     /* Useful variables */
     public static final int ALT_LIMIT_SIZE = 3;
@@ -113,6 +116,8 @@ public class Constant {
     public static final String PROFILE_LOAD_FAILED_MESSAGE = Constant.SERVER_TITLE + "\n\n"
             + "§cOcorreu um erro ao carregar a sua conta!"
             + "\n\n§cAinda com problemas? Consulte: §e" + Constant.SERVER_DISCORD;
+
+    public static final String TARGET_NOT_FOUND = "§cO alvo solicitado não foi encontrado.";
 
     public static final String WITHOUT_COMMAND_PERMISSION_MESSAGE = "§cVocê não possui permissão para executar este comando.";
     public static final String ONLY_PLAYERS_EXECUTE_MESSAGE = "§cApenas jogadores podem executar este comando.";

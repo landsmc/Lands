@@ -37,7 +37,7 @@ public class PracticeLevelMenu extends Menu {
 
                 ArcadeLevel level = member.getLevel(arcade);
 
-                int xp = level.getXp(), minXp = member.getMinXpLevel(arcade);
+                int xp = level.getXp(), minXp = member.getMinXpLevel();
 
                 String bar = "§8[" + Util.createProgressBar(ChatColor.GREEN, ChatColor.GRAY, "■", xp, minXp, 10) + "§8]";
 

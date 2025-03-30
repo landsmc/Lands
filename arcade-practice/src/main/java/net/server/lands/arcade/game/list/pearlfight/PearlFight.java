@@ -3,9 +3,10 @@ package net.server.lands.arcade.game.list.pearlfight;
 import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.game.objects.ArcadeStyle;
-import net.server.lands.arcade.game.objects.DeathStyle;
+import net.server.lands.engine.api.arcade.objects.death.DeathStyle;
 import net.server.lands.arcade.user.User;
 import net.server.lands.arcade.user.provider.types.pearl.PearlFightUser;
+import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
@@ -70,7 +71,7 @@ public class PearlFight extends Arcade {
 
             if (team == null) continue;
 
-            sidebar.addRow(team.getCodeId(), user.getColoredName() + ": §c❤ §7" + user.getLives());
+            sidebar.addRow(team.getCodeId(), user.getColoredName() + ": §7" + user.getLives() + "§c" + Constant.HEART_SYMBOL);
         }
     }
 
@@ -82,7 +83,7 @@ public class PearlFight extends Arcade {
 
             if (team == null) continue;
 
-            sidebar.updateRow(team.getCodeId(), user.getColoredName() + ": §c❤ §7" + user.getLives());
+            sidebar.updateRow(team.getCodeId(), user.getColoredName() + ": §7" + user.getLives() + "§c" + Constant.HEART_SYMBOL);
         }
     }
 
@@ -132,7 +133,7 @@ public class PearlFight extends Arcade {
             arena.getTeamsList().stream().filter(team -> !team.equals(user.getTeam())).findFirst().ifPresent(arena::setWinner);
 
             arena.setState(RoomState.ENDING);
-            user.setState(PlayerState.DEAD);
+            user.setState(PlayerState.DIED);
             return;
         }
 

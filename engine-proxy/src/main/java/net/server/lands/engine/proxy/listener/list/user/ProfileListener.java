@@ -153,17 +153,17 @@ public class ProfileListener implements Listener {
             return;
         }
 
-        if (!profile.isStaffer()) {
-            data.removeCache(id);
-
-            event.setCancelReason(TextComponent.fromLegacyText(Constant.SERVER_TITLE +
-                    "\n\n§cOs servidores estão em manutenção. \nTente novamente mais tarde!" +
-                    "\n\n§cDúvidas? Consulte: §e" + Constant.SERVER_DISCORD));
-            event.setCancelled(true);
-
-            event.completeIntent(engine);
-            return;
-        }
+//        if (!profile.isStaffer()) {
+//            data.removeCache(id);
+//
+//            event.setCancelReason(TextComponent.fromLegacyText(Constant.SERVER_TITLE +
+//                    "\n\n§cOs servidores estão em manutenção. \nTente novamente mais tarde!" +
+//                    "\n\n§cDúvidas? Consulte: §e" + Constant.SERVER_DISCORD));
+//            event.setCancelled(true);
+//
+//            event.completeIntent(engine);
+//            return;
+//        }
 
         profile.proxyEvaluation(connection);
         controller.save(profile);

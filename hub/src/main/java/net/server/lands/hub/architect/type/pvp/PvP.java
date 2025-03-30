@@ -2,6 +2,7 @@ package net.server.lands.hub.architect.type.pvp;
 
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
+import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.hologram.type.server.HologramServer;
 import net.server.lands.engine.bukkit.api.npc.list.server.NpcServer;
@@ -14,6 +15,7 @@ import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.type.pvp.PvPMember;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
+import net.server.lands.engine.util.list.DateUtil;
 import net.server.lands.hub.architect.Architect;
 import net.server.lands.hub.user.User;
 import org.bukkit.Location;
@@ -72,11 +74,14 @@ public class PvP extends Architect {
         sidebar.clear();
         sidebar.setTitle("§6§lPVP");
 
-        sidebar.addRow("id", "§8" + getId());
+        sidebar.addRow("id", "§7" + DateUtil.getCurrentDate() + " §8" + getId());
         sidebar.blankRow();
 
         sidebar.addRow("text_one", "§7Bem-vindo(a)!");
         sidebar.addRow("text_two", "§7Selecione um modo!");
+
+        sidebar.blankRow();
+        sidebar.addRow("league", "Liga: " + member.getLeagueName());
 
         sidebar.blankRow();
         sidebar.addRow("room", "Sala: §7#" + Engine.getServerId());
@@ -132,7 +137,27 @@ public class PvP extends Architect {
     }
 
     @Override
+    public void chat(Player player, String message) {
+        User user = (User) User.of(player.getUniqueId());
+
+        Profile profile = user.getProfile();
+
+        PvPMember member = user.getMember(PvPMember.class);
+
+        Medal medal = profile.getMedal();
+
+        Engine.getProfileController().listUnblocked(profile).forEach(target -> {
+            String builder = (!medal.isNone() ? medal.getColoredSymbol() + " " : "")
+                    + "§7[" + member.getLeagueColoredSymbol() + "§7] "
+                    + profile.getTag().getByPrefix(target.getTagPrefix()) + profile.getNickname() + ": "
+                    + (profile.isAllowColoredChat() ? "§f" + Util.color(message) : "§7" + message);
+
+            target.send(builder);
+        });
+    }
+
+    @Override
     public Vector getSlimeJump(Vector direction) {
-        return direction.multiply(2.2).setY(0.4);
+        return direction.multiply(1.2).setY(0.3);
     }
 }

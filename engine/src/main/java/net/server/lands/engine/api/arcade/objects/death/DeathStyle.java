@@ -1,4 +1,4 @@
-package net.server.lands.arcade.game.objects;
+package net.server.lands.engine.api.arcade.objects.death;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -40,6 +40,13 @@ public enum DeathStyle {
     ), asList(
             "foi arremessado direto pro chão por",
             "foi jogado no chão por"
+    )),
+    WATER("Água", asList(
+            "caiu na água",
+            "caiu e se afogou"
+    ), asList(
+            "foi jogado na água por",
+            "foi afogado por"
     ));
 
     private final String name;

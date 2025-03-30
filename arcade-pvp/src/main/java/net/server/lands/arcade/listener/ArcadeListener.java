@@ -13,7 +13,6 @@ import net.server.lands.engine.bukkit.event.list.update.type.UpdateType;
 import net.server.lands.engine.bukkit.event.list.update.type.list.AsyncUpdateEvent;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.type.pvp.PvPMember;
-import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import net.server.lands.engine.util.Util;
 import org.bukkit.Material;
@@ -41,18 +40,17 @@ public class ArcadeListener implements Listener {
 
         if (user == null) return;
 
-        Profile account = user.getProfile();
+        Profile profile = user.getProfile();
         PvPMember member = user.getMember();
 
         Arena arena = user.getArena();
-        TagBuilder tag = account.getTag();
+        TagBuilder tag = profile.getTag();
 
         String message = event.getMessage();
 
-
         arena.getProfiles().forEach(target -> target.send(
-                tag.getByPrefix(target.getTagPrefix()) + account.getNickname() + ": "
-                        + (account.hasGroup(GroupType.PRO) ? "§f" + Util.color(message) : "§7" + message)
+                tag.getByPrefix(target.getTagPrefix()) + profile.getNickname() + ": "
+                        + (profile.isAllowColoredChat() ? "§f" + Util.color(message) : "§7" + message)
         ));
     }
 

@@ -63,6 +63,10 @@ public abstract class ArcadeHandler implements Listener {
         return null;
     }
 
+    public Room createArena(ArcadeRoute route) {
+        return null;
+    }
+
     public boolean isArena(World world) {
         return arenas.stream().anyMatch(room -> room.getWorld() != null && room.getWorld().equals(world) && room.getArcade().getType().equals(type));
     }

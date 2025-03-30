@@ -7,6 +7,7 @@ import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.hub.menu.navigation.arcade.ArcadeMenu;
 import net.server.lands.hub.menu.navigation.mode.ModeSelectorMenu;
+import net.server.lands.hub.user.User;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
@@ -16,8 +17,12 @@ import java.util.List;
 
 public class PracticeModeMenu extends Menu {
 
-    public PracticeModeMenu(Player player) {
+    private final User target;
+
+    public PracticeModeMenu(Player player, User target) {
         super(player, "Selecionar modo", 4, 14);
+
+        this.target = target;
     }
 
     @Override
@@ -42,17 +47,18 @@ public class PracticeModeMenu extends Menu {
                 add(slot, Item.of(arcade.getIcon(), "§a" + arcade.getName(), lore)
                         .click(event -> {
                             sound(MenuSound.PAGINATED);
-                            new ArcadeMenu(getPlayer(), arcade, this).build();
+                            new ArcadeMenu(getPlayer(), arcade, target, this).build();
                         }));
             });
         }
 
-        add(getTotalSlots() - 5, Item.of(Material.ARROW, "§aVoltar para modos",
-                "§eClique para voltar.")
-                .click(event -> {
-                    sound(MenuSound.PAGINATED);
-                    new ModeSelectorMenu(getPlayer()).build();
-                }));
+        if (target == null || target.getPlayer() == null)
+            add(getTotalSlots() - 5, Item.of(Material.ARROW, "§aVoltar para modos",
+                            "§eClique para voltar.")
+                    .click(event -> {
+                        sound(MenuSound.PAGINATED);
+                        new ModeSelectorMenu(getPlayer()).build();
+                    }));
 
         show();
     }

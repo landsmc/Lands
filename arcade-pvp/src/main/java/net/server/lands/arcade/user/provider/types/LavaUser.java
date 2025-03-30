@@ -6,8 +6,8 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
 import net.server.lands.engine.profile.member.type.pvp.PvPMember;
-import net.server.lands.engine.profile.member.type.pvp.stats.LavaStats;
-import net.server.lands.engine.profile.member.type.pvp.stats.asset.LavaStatsAssets;
+import net.server.lands.engine.profile.member.type.pvp.objects.stats.LavaStats;
+import net.server.lands.engine.profile.member.type.pvp.objects.stats.asset.LavaStatsAssets;
 import org.bukkit.entity.Player;
 
 public class LavaUser extends User {

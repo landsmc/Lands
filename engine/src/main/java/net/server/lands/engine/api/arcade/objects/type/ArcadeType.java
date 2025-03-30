@@ -23,6 +23,14 @@ public enum ArcadeType {
 
     NONE(ArcadeTypeBuilder.builder().build()),
 
+    /* Aquatic Modes */
+    AQUATIC_SOLO(ArcadeTypeBuilder.builder()
+            .name("Solo")
+            .iconId("WATER_BUCKET")
+            .server(ServerType.AQUATIC)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD))
+            .build()),
+
     /* PvP Modes */
     PVP_ARENA(ArcadeTypeBuilder.builder()
             .name("Arena")
@@ -119,7 +127,7 @@ public enum ArcadeType {
             .iconId("BED")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
-            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NOT_DROP))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NOT_DROP, ArcadeFlag.NOT_WITHDRAW, ArcadeFlag.WITHOUT_MOVING_STARTING))
             .lore(asList(
                     "§7Destrua a cama inimiga",
                     "§73x e torne-se o vencedor!"
@@ -187,7 +195,7 @@ public enum ArcadeType {
             .iconId("FIREBALL")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
-            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.MENU_CUSTOM, ArcadeFlag.NOT_DROP, ArcadeFlag.NON_BLOCK_BREAK_NOTIFY))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.MENU_CUSTOM, ArcadeFlag.NOT_DROP, ArcadeFlag.NON_BLOCK_BREAK_NOTIFY, ArcadeFlag.NON_BUILD_SPAWN))
             .base64(ArcadeAssets.PRACTICE_FIREBALL_DATA)
             .lore(asList(
                     "§7Destrua a cama inimiga,",
@@ -199,7 +207,7 @@ public enum ArcadeType {
             .iconId("FIREBALL")
             .server(ServerType.PRACTICE)
             .slot(Slot.DUO)
-            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.MENU_CUSTOM, ArcadeFlag.NOT_DROP, ArcadeFlag.NON_BLOCK_BREAK_NOTIFY))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.MENU_CUSTOM, ArcadeFlag.NOT_DROP, ArcadeFlag.NON_BLOCK_BREAK_NOTIFY, ArcadeFlag.NON_BUILD_SPAWN))
             .base64(ArcadeAssets.PRACTICE_FIREBALL_DATA)
             .lore(asList(
                     "§7Destrua a cama inimiga,",
@@ -357,7 +365,7 @@ public enum ArcadeType {
     }
 
     public String getFullName() {
-        return getName() + " " + getSlot().getTag();
+        return getName() + (getSlot() != Slot.NONE ? " " + getSlot().getTag() : "");
     }
 
     public String getOnlyName() {

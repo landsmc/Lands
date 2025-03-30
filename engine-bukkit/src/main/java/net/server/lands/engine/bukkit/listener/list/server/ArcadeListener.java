@@ -31,41 +31,43 @@ public class ArcadeListener implements Listener {
 
         if (arena.isFull()) return;
 
-        if (!route.getCompanions().isEmpty()) {
-            // Caso a rota tenha companheiros, enviar eles para a arena
-            ServerType server = route.getArcade().getServer();
+        if (!arena.isReserved()) {
+            if (!route.getCompanions().isEmpty()) {
+                // Caso a rota tenha companheiros, enviar eles para a arena
+                ServerType server = route.getArcade().getServer();
 
-            Slot slot = route.getSlot();
+                Slot slot = route.getSlot();
 
-            // Pegar somente o necessário
-            int minCompanions = slot.getMaxPlayers() - 1;
+                // Pegar somente o necessário
+                int minCompanions = slot.getMaxPlayers() - 1;
 
-            List<UUID> companions = route.getCompanions();
+                List<UUID> companions = route.getCompanions();
 
-            if (companions.size() >= minCompanions)
-                companions = companions.subList(0, minCompanions);
+                if (companions.size() >= minCompanions)
+                    companions = companions.subList(0, minCompanions);
 
-            for (UUID id : companions) {
-                Profile profile = Engine.getProfileData().of(id);
+                for (UUID id : companions) {
+                    Profile profile = Engine.getProfileData().of(id);
 
-                if (profile == null || !profile.isOnline()) continue;
+                    if (profile == null || !profile.isOnline()) continue;
 
-                // Não está no servidor, enviar para lá
-                if (!profile.inServer(server))
-                    profile.redirectTo(arena, PlayerState.PLAYING);
-                else {
-                    // Está no servidor, enviar para a sala
+                    // Não está no servidor, enviar para lá
+                    if (!profile.inServer(server))
+                        profile.redirectTo(arena, PlayerState.PLAYING);
+                    else {
+                        // Está no servidor, enviar para a sala
 
-                    Player target = Bukkit.getPlayer(id);
+                        Player target = Bukkit.getPlayer(id);
 
-                    if (target == null) continue;
+                        if (target == null) continue;
 
-                    UserModel model = UserModel.of(player.getUniqueId());
+                        UserModel model = UserModel.of(player.getUniqueId());
 
-                    if (model != null)
-                        model.setOnlyState(PlayerState.PLAYING);
+                        if (model != null)
+                            model.setOnlyState(PlayerState.PLAYING);
 
-                    arena.onEnter(target);
+                        arena.onEnter(target);
+                    }
                 }
             }
         }

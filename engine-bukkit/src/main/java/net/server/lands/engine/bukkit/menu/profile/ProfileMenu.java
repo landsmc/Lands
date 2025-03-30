@@ -6,6 +6,7 @@ import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.server.lands.engine.bukkit.menu.profile.friend.FriendMenu;
+import net.server.lands.engine.bukkit.menu.profile.stats.StatsMenu;
 import net.server.lands.engine.bukkit.menu.profile.toggle.ToggleMenu;
 import net.server.lands.engine.bukkit.menu.server.skin.SkinMenu;
 import net.server.lands.engine.profile.Profile;
@@ -51,6 +52,7 @@ public class ProfileMenu extends Menu {
                         "§eClique para ver.")
                 .click(event -> {
                     sound(MenuSound.PAGINATED);
+                    new StatsMenu(getPlayer(), getPlayer().getUniqueId(), this).build();
                 }));
 
         add(4, 5, Item.of(Material.DOUBLE_PLANT, "§aMedalhas",

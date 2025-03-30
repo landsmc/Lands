@@ -1,10 +1,14 @@
 package net.server.lands.arcade.game.list.chamber;
 
+import com.google.common.collect.ImmutableList;
 import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.game.objects.ArcadeStyle;
+import net.server.lands.engine.api.arcade.objects.death.DeathStyle;
 import net.server.lands.arcade.user.User;
 import net.server.lands.arcade.user.provider.types.chamber.ChamberUser;
+import net.server.lands.engine.Constant;
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
@@ -26,10 +30,18 @@ import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.inventory.PlayerInventory;
 
+import java.util.List;
+
 import static net.server.lands.arcade.game.list.chamber.assets.ChamberAssets.ARROW_COOLDOWN_KEY;
 
 @IgnoreEvent
 public class Chamber1v1 extends Arcade {
+
+    private static final List<String> ARROW_HIT_MESSAGES = ImmutableList.of(
+            "foi atingido por",
+            "tomou uma flechada de",
+            "recebeu um headshot de"
+    );
 
     public Chamber1v1(String mapSource, Integer minRooms, Integer maxRooms) {
         super(ArcadeType.PRACTICE_CHAMBER_1V1, mapSource, minRooms, maxRooms);
@@ -47,7 +59,7 @@ public class Chamber1v1 extends Arcade {
 
             if (team == null) continue;
 
-            sidebar.addRow(team.getCodeId(), user.getColoredName() + ": §7" + user.getLives());
+            sidebar.addRow(team.getCodeId(), user.getColoredName() + ": §7" + user.getLives() + "§c" + Constant.HEART_SYMBOL);
         }
     }
 
@@ -59,7 +71,7 @@ public class Chamber1v1 extends Arcade {
 
             if (team == null) continue;
 
-            sidebar.updateRow(team.getCodeId(), user.getColoredName() + ": §7" + user.getLives());
+            sidebar.updateRow(team.getCodeId(), user.getColoredName() + ": §7" + user.getLives() + "§c" + Constant.HEART_SYMBOL);
         }
     }
 
@@ -80,6 +92,35 @@ public class Chamber1v1 extends Arcade {
             inv.setItem(2, new Item(Material.ARROW));
         } else
             handleDefaultHotbar(player);
+    }
+
+    @Override
+    public void handlePoint(Arena arena, User userObj, User shooterObj, DeathStyle death) {
+        if (!(userObj instanceof ChamberUser && shooterObj instanceof ChamberUser)) return;
+
+        ChamberUser user = (ChamberUser) userObj,
+                shooter = (ChamberUser) shooterObj;
+
+        // Diminuir vida do recebedor
+        user.setLives(user.getLives() - 1);
+
+        this.updateTeamStyleAll(arena);
+
+        if (user.died()) {
+            arena.setWinner(shooter.getTeam());
+
+            arena.setState(RoomState.ENDING);
+
+            user.setState(PlayerState.DIED);
+            arena.pullBack(user.getPlayer());
+        } else {
+            user.setState(PlayerState.RESPAWNING);
+
+            arena.hideAndShow(user);
+
+            shooterObj.getPlayer().playSound(Sound.SUCCESSFUL_HIT);
+        }
+
     }
 
     @EventHandler
@@ -141,25 +182,12 @@ public class Chamber1v1 extends Arcade {
 
                 if (arena.equals(receiverUser.getArena()) && arena.isState(RoomState.PLAYING)) {
 
-                    // Diminuir vida do recebedor
-                    receiverUser.setLives(receiverUser.getLives() - 1);
+                    String arrowMessage = ARROW_HIT_MESSAGES.get(Engine.getRandom().nextInt(ARROW_HIT_MESSAGES.size()));
 
-                    arena.send(receiverUser.getTeam().getColor() + receiver.getName() + "§e foi atingido por " + shooterUser.getColoredName() + "§e.");
+                    arena.send(receiverUser.getTeam().getColor() + receiver.getName()
+                            + "§e " + arrowMessage + " " + shooterUser.getColoredName() + "§e.");
 
-                    this.updateTeamStyleAll(arena);
-
-                    if (receiverUser.died()) {
-                        arena.setWinner(shooterUser.getTeam());
-
-                        arena.setState(RoomState.ENDING);
-
-                        receiverUser.setState(PlayerState.DEAD);
-                        arena.pullBack(receiver);
-                    } else {
-                        receiverUser.setState(PlayerState.RESPAWNING);
-
-                        shooter.playSound(Sound.SUCCESSFUL_HIT);
-                    }
+                    handlePoint(arena, receiverUser, shooterUser, DeathStyle.ENTITY);
                 }
             }
         }

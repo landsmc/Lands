@@ -19,7 +19,7 @@ import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageEven
 import net.server.lands.engine.event.IgnoreEvent;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.type.pvp.PvPMember;
-import net.server.lands.engine.profile.member.type.pvp.stats.asset.DefaultStatsAssets;
+import net.server.lands.engine.profile.member.type.pvp.objects.stats.asset.DefaultStatsAssets;
 import net.server.lands.engine.profile.metadata.permission.Permission;
 import net.server.lands.engine.util.list.DateUtil;
 import net.server.lands.engine.util.list.TimeUtil;

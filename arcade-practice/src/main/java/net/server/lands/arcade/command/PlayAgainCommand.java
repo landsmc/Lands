@@ -47,13 +47,13 @@ public class PlayAgainCommand implements CommandInheritor {
         if (profile.hasParty()) {
             Party party = profile.getParty();
 
-            // É o líder da party
-            if (party.isChief(profile.getId())) {
-                companions.addAll(party.getPossibleReserves(type.getSlot()));
-            } else {
+            if (!party.isChief(player.getUniqueId())) {
                 player.sendMessage("§cApenas o líder da party pode buscar partidas.");
                 return;
             }
+
+            // É o líder da party
+            companions.addAll(party.getPossibleReserves(type.getSlot()));
         }
 
         ArcadeRoute route = ArcadeRoute.builder()

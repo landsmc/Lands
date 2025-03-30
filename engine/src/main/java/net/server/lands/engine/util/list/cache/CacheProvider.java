@@ -19,7 +19,6 @@ public class CacheProvider<K, V> {
                 .expireAfterWrite(duration)
                 .maximumSize(maximumSize)
                 .build(loader));
-
     }
 
     public V get(K key) {

@@ -26,6 +26,10 @@ public class BoxingUser extends User {
         comboSequence = 0;
     }
 
+    public boolean hasCombo() {
+        return comboSequence > 1;
+    }
+
     public boolean win() {
         return hits >= 100;
     }

@@ -285,6 +285,6 @@ public abstract class Architect implements Listener {
     }
 
     public void handleArcadeNpc(ArcadeType arcade, Location location, String value, String signature) {
-        handleArcadeNpc(arcade, location, (player, action) -> new ArcadeMenu(player, arcade, null).build(), value, signature);
+        handleArcadeNpc(arcade, location, (player, action) -> new ArcadeMenu(player, arcade, null, null).build(), value, signature);
     }
 }

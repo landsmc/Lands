@@ -3,6 +3,7 @@ package net.server.lands.engine.api.item;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.item.objects.ItemClick;
 import net.server.lands.engine.api.item.objects.ItemInteract;
+import net.server.lands.engine.api.item.objects.ItemTag;
 import net.server.lands.engine.api.item.objects.ItemUpdater;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
@@ -36,6 +37,8 @@ public class Item extends ItemStack {
     private ItemInteract interact;
 
     private ItemUpdater updater;
+
+    private final Set<ItemTag> tags = new HashSet<>();
 
     public Item(Material type) {
         super(type);
@@ -304,6 +307,23 @@ public class Item extends ItemStack {
 
         itemList.add(this);
         return this;
+    }
+
+    public Item tags(ItemTag... tags) {
+        this.tags.addAll(Arrays.asList(tags));
+
+        itemList.add(this);
+        return this;
+    }
+
+    public boolean hasTag(String key) {
+        return tags.stream().anyMatch(tag -> tag.getKey().equalsIgnoreCase(key));
+    }
+
+    public Object getTag(String key) {
+        ItemTag tag = tags.stream().filter(search -> search.getKey().equalsIgnoreCase(key)).findFirst().orElse(null);
+
+        return tag != null ? tag.getValue() : null;
     }
 
     /* Item Stack Methods */

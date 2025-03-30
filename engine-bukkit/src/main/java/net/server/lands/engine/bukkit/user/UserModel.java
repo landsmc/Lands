@@ -47,6 +47,10 @@ public abstract class UserModel {
         return list.stream().filter(user -> user.getProfile().getId().equals(id)).findFirst().orElse(null);
     }
 
+    public static UserModel of(String name) {
+        return list.stream().filter(user -> user.getProfile().getNickname().equalsIgnoreCase(name)).findFirst().orElse(null);
+    }
+
     public static void remove(UUID id) {
         list.removeIf(user -> user.getProfile().getId().equals(id));
     }

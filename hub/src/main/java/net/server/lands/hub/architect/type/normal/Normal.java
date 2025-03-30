@@ -4,6 +4,7 @@ import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
 import net.server.lands.engine.util.Util;
+import net.server.lands.engine.util.list.DateUtil;
 import net.server.lands.hub.architect.Architect;
 import net.server.lands.hub.user.User;
 import net.server.lands.engine.Constant;
@@ -32,7 +33,7 @@ public class Normal extends Architect {
         sidebar.clear();
         sidebar.setTitle(Constant.SERVER_TITLE);
 
-        sidebar.addRow("id", "§8" + getId());
+        sidebar.addRow("id", "§7" + DateUtil.getCurrentDate() + " §8" + getId());
         sidebar.blankRow();
 
         sidebar.addRow("rank", "Rank: " + profile.getGroup().getColoredName());

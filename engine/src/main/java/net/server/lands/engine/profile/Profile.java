@@ -731,6 +731,10 @@ public class Profile {
         return null;
     }
 
+    public boolean hasSkin() {
+        return getSkin() != null && getSkin().isValid();
+    }
+
     public boolean isUsingOwnSkin() {
         return isUsingSkin(getId());
     }

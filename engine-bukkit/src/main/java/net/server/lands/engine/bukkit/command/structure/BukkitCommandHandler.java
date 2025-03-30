@@ -11,6 +11,7 @@ import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
 import net.server.lands.engine.command.annotation.Completer;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
+import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.loader.ClassLoader;
 import org.bukkit.command.CommandMap;
@@ -99,6 +100,9 @@ public class BukkitCommandHandler implements CommandHandler {
                 Command command = method.getAnnotation(Command.class);
 
                 if (command == null) break;
+
+                if (command.server() != ServerType.PROXY && !Engine.getServerType().equals(command.server()))
+                    continue;
 
                 for (String alias : command.aliases())
                     handleCommand(alias, method, inheritor, command);

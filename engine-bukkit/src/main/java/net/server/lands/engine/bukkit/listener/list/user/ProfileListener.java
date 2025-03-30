@@ -146,13 +146,11 @@ public class ProfileListener implements Listener {
         if (profile.isUsingFake())
             ProtocolHandler.changePlayerName(player, profile.getNickname(), false);
 
-        if (profile.getSkin().isValid())
+        if (profile.hasSkin())
             ProtocolHandler.changePlayerSkin(player, profile.getSkin());
 
-        Server local = Engine.getLocalServer();
-
-        if (!local.isArcade())
-            profile.setRoute(local);
+        if (!Engine.isArcadeServer())
+            profile.setRoute(Engine.getLocalServer());
 
         PermissionManager.loadPermissions(player);
     }

@@ -8,10 +8,10 @@ import org.bukkit.Sound;
 @AllArgsConstructor
 public enum MenuSound {
 
-    DONE(Sound.ITEM_PICKUP),
-    ERROR(Sound.ITEM_BREAK),
-    SUCCESS(Sound.ORB_PICKUP),
-    PAGINATED(Sound.CLICK);
+    DONE(Sound.NOTE_PIANO),
+    ERROR(Sound.LAVA_POP),
+    SUCCESS(Sound.NOTE_PLING),
+    PAGINATED(Sound.WOOD_CLICK);
 
     private final Sound sound;
 }

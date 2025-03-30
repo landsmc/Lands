@@ -49,7 +49,7 @@ public class Sumo extends Arcade {
 
                 arena.setState(RoomState.ENDING);
 
-                user.setState(PlayerState.DEAD);
+                user.setState(PlayerState.DIED);
                 player.teleport(spawn.clone().add(0, 4, 0));
             }
         }

@@ -32,6 +32,11 @@ public class BedFight1v1 extends Arcade {
     }
 
     @Override
+    public int getRespawnTime() {
+        return 3;
+    }
+
+    @Override
     public void handleHotbar(Player player, Arena arena) {
         if (arena.isReady(player)) {
             User user = (User) User.of(player.getUniqueId());

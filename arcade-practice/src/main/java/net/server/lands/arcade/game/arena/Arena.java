@@ -107,6 +107,8 @@ public class Arena extends Room {
         user.setState(route.getState());
         user.setTag(!user.isPlayer() ? Tag.SPECTATOR.getBuilder() : Tag.MASKED.getBuilder());
 
+        player.setHealth(player.getMaxHealth());
+
         if (player.getFireTicks() > 0)
             Engine.getService().runTask(() -> player.setFireTicks(0), 5L);
 
@@ -157,6 +159,8 @@ public class Arena extends Room {
                     ArcadeStats stats = user.getMember().getStats(getArcade().getType());
 
                     stats.addInt(ArcadeNormalStat.DEFEATS, 1);
+                    stats.setInt(ArcadeNormalStat.WIN_STREAK, 0);
+
                     user.getMember().updateStats(stats);
                 }
 
@@ -176,7 +180,8 @@ public class Arena extends Room {
         BukkitEngine.getManager().getNpc().removeClients(player);
     }
 
-    public void pulse() {
+    @Override
+    public void handleTimer() {
         Arcade arcade = getArcade();
 
         // Aguardando jogadores, e partir para o Starting...
@@ -232,6 +237,14 @@ public class Arena extends Room {
                 setState(RoomState.WAITING);
         }
 
+        // Partida reiniciando
+        if (isState(RoomState.RESTARTING)) {
+            if (getTime() > 0)
+                setTime(getTime() - 1);
+
+
+        }
+
         // Partida em andamento
         if (isState(RoomState.PLAYING)) {
             setTime(getTime() + 1);
@@ -252,7 +265,7 @@ public class Arena extends Room {
                         user.setRespawn(time - 1);
 
                     if (time >= 1 && time <= 5) {
-                        profile.title("§c§lVOCÊ MORREU!", "§eRenascendo em §c" + time + "§es!");
+                        profile.title("§c§lVOCÊ ESTÁ MORTO!", "§eRenascendo em §c" + time + "§e segundos!");
 
                         profile.sound(Sound.NOTE_PLING);
                     }
@@ -349,12 +362,12 @@ public class Arena extends Room {
                     target.showPlayer(player);
             }
 
-            if (user.isState(PlayerState.DEAD)) {
+            if (user.isState(PlayerState.DIED)) {
 
-                if (other.isState(PlayerState.PLAYING) || other.isState(PlayerState.DEAD))
+                if (other.isState(PlayerState.PLAYING) || other.isState(PlayerState.DIED))
                     player.showPlayer(target);
 
-                if (other.isVanish() || other.isSpectator() || other.isState(PlayerState.DEAD))
+                if (other.isVanish() || other.isSpectator() || other.isState(PlayerState.DIED))
                     target.showPlayer(player);
             }
 

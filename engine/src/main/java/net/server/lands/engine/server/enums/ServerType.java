@@ -28,19 +28,20 @@ public enum ServerType {
     HUB_AQUATIC("Water Fight", "hub-aquatic", ServerStyle.NORMAL, emptyList()),
 
     /* Arcade Servers */
-    PRACTICE("Practice", "practice", "DIAMOND_SWORD", ServerStyle.ARCADE_GAMES, emptyList()),
-    PVP("PvP", "pvp", "IRON_CHESTPLATE", ServerStyle.ARCADE_GAMES, emptyList()),
-    BEDWARS("BedWars", "bedwars", "BED", ServerStyle.ARCADE_GAMES, emptyList()),
-    AQUATIC("Water Fight", "aquatic", "WATER_BUCKET", ServerStyle.ARCADE_GAMES, emptyList()),
+    PRACTICE("Practice", "practice", "DIAMOND_SWORD", ServerStyle.ARCADE_GAMES, emptyList(), true),
+    PVP("PvP", "pvp", "IRON_CHESTPLATE", ServerStyle.ARCADE_GAMES, emptyList(), true),
+    BEDWARS("BedWars", "bedwars", "BED", ServerStyle.ARCADE_GAMES, emptyList(), true),
+    AQUATIC("Water Fight", "aquatic", "WATER_BUCKET", ServerStyle.ARCADE_GAMES, emptyList(), true),
     ;
 
     private final String name, id, icon;
     private final ServerStyle style;
 
     private final List<ServerFlag> flags;
+    private final boolean shown;
 
     ServerType(String name, String id, ServerStyle style, List<ServerFlag> flags) {
-        this(name, id, "", style, flags);
+        this(name, id, "", style, flags, false);
     }
 
     public static ServerType fromName(String name) {
@@ -76,6 +77,10 @@ public enum ServerType {
 
     public boolean isStyle(ServerStyle style) {
         return this.style.equals(style);
+    }
+
+    public boolean isArcade() {
+        return isStyle(ServerStyle.ARCADE_GAMES);
     }
 
     public boolean hasFlag(ServerFlag flag) {

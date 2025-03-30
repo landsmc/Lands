@@ -17,6 +17,7 @@ import net.server.lands.engine.profile.member.objects.arcade.stats.normal.stat.A
 import net.server.lands.engine.profile.member.type.practice.PracticeMember;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
+import net.server.lands.engine.util.list.DateUtil;
 import net.server.lands.hub.architect.Architect;
 import net.server.lands.hub.architect.type.practice.menu.PracticeModeMenu;
 import net.server.lands.hub.architect.type.practice.menu.PracticeOthersMenu;
@@ -26,6 +27,9 @@ import net.server.lands.hub.user.User;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.player.PlayerInteractAtEntityEvent;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.util.Vector;
 
@@ -36,6 +40,22 @@ public class Practice extends Architect {
 
     public Practice() {
         super(ServerType.HUB_PRACTICE);
+    }
+
+    @EventHandler
+    public void onSendDuel(PlayerInteractAtEntityEvent event) {
+        if (event.getRightClicked() instanceof Player) {
+            Player player = event.getPlayer();
+
+            User target = (User) User.of(event.getRightClicked().getUniqueId());
+
+            if (target == null) return;
+
+            ItemStack hand = player.getItemInHand();
+
+            if (hand != null && hand.isType(Material.BLAZE_ROD))
+                new PracticeModeMenu(player, target).build();
+        }
     }
 
     @Override
@@ -69,7 +89,7 @@ public class Practice extends Architect {
         sidebar.clear();
         sidebar.setTitle("§6§lPRACTICE");
 
-        sidebar.addRow("id", "§8" + getId());
+        sidebar.addRow("id", "§7" + DateUtil.getCurrentDate() + " §8" + getId());
         sidebar.blankRow();
 
         sidebar.addRow("lore_one", "§7Bem-vindo(a)!");
@@ -113,7 +133,7 @@ public class Practice extends Architect {
         player.clearInventory();
 
         inv.setItem(0, Item.of(Material.COMPASS, "§aSelecionar modo")
-                .interact(event -> new PracticeModeMenu(event.getPlayer()).build()));
+                .interact(event -> new PracticeModeMenu(event.getPlayer(), null).build()));
 
         inv.setItem(1, Item.of(Material.SKULL_ITEM, 3, "§aMeus dados")
                 .skullByBase64(profile.getSkin().getValue())
