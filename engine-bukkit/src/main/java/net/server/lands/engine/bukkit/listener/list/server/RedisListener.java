@@ -33,6 +33,7 @@ import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.tag.Tag;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import net.server.lands.engine.server.Server;
+import net.server.lands.engine.server.enums.ServerFlag;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -335,6 +336,8 @@ public class RedisListener implements Listener {
                 ProfileTagChangeMessage message = event.getRedisMessage(ProfileTagChangeMessage.class);
 
                 if (message == null) return;
+
+                if (Engine.getServerType().hasFlag(ServerFlag.NON_CHANGE_TAG)) return;
 
                 Profile profile = Engine.getProfileController().of(message.getId());
 

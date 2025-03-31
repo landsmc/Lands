@@ -23,7 +23,7 @@ public class HubCommand implements CommandInheritor {
         UUID id = profile.getId();
         String code = "hub_redirect";
 
-        if (!ConfirmationCache.has(code, id) && profile.getToggle().isConfirmHubEnabled()) {
+        if (!ConfirmationCache.has(code, id) && profile.getToggle().isConfirmHubEnabled() && !profile.getServerType().isLobby()) {
 
             profile.send("",
                     "§cDigite /" + context.getLabel() + " novamente para voltar ao lobby.",

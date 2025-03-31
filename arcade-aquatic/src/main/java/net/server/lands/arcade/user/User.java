@@ -51,7 +51,7 @@ public class User extends UserModel {
         Player player = getPlayer();
 
         if (arena != null) {
-            setSidebar(new Sidebar(player, "§6§l" + Engine.getServerType().name()));
+            setSidebar(new Sidebar(player, "§6§l" + Engine.getServerType().getName()));
 
             arena.onEnter(player);
         }
@@ -92,9 +92,10 @@ public class User extends UserModel {
         return (team != null ? team.getColor().toString() : ChatColor.AQUA.toString()) + getProfile().getNickname();
     }
 
-    public void addXp(ArcadeType type, int xp) {
+    public void addXp(int xp) {
         this.xpGain += xp;
-        member.addLevelXp(type, xp);
+
+        member.addXp(xp);
     }
 
     @Override

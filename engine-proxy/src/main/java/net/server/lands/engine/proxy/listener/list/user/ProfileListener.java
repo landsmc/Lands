@@ -19,6 +19,8 @@ import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.route.Route;
 import net.server.lands.engine.proxy.ProxyEngine;
 import net.server.lands.engine.proxy.event.list.profile.ProfileUpdateFieldEvent;
+import net.server.lands.engine.server.Server;
+import net.server.lands.engine.server.whitelist.ServerWhitelist;
 import net.server.lands.engine.util.list.Validator;
 import net.server.lands.engine.util.list.cache.CacheProvider;
 import org.apache.commons.lang3.tuple.Pair;
@@ -153,17 +155,23 @@ public class ProfileListener implements Listener {
             return;
         }
 
-//        if (!profile.isStaffer()) {
-//            data.removeCache(id);
-//
-//            event.setCancelReason(TextComponent.fromLegacyText(Constant.SERVER_TITLE +
-//                    "\n\n§cOs servidores estão em manutenção. \nTente novamente mais tarde!" +
-//                    "\n\n§cDúvidas? Consulte: §e" + Constant.SERVER_DISCORD));
-//            event.setCancelled(true);
-//
-//            event.completeIntent(engine);
-//            return;
-//        }
+        Server server = Engine.getLocalServer();
+
+        if (server != null) {
+            ServerWhitelist whitelist = server.getWhitelist();
+
+            if (whitelist.isEnabled() && !(whitelist.hasPlayer(name) || whitelist.hasGroup(profile.getGroup().getType())) && !profile.isStaffer()) {
+                data.removeCache(id);
+
+                event.setCancelReason(TextComponent.fromLegacyText(Constant.SERVER_TITLE +
+                        "\n\n§cOs servidores estão em manutenção. \nTente novamente mais tarde!" +
+                        "\n\n§cDúvidas? Consulte: §e" + Constant.SERVER_DISCORD));
+                event.setCancelled(true);
+
+                event.completeIntent(engine);
+                return;
+            }
+        }
 
         profile.proxyEvaluation(connection);
         controller.save(profile);

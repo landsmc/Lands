@@ -72,6 +72,10 @@ public class ModeSelectorMenu extends Menu {
                 "§7Desafie outros jogadores",
                 "§7com suas habilidades especiais.");
 
+        buildComponent(15, ServerType.AQUATIC,
+                "§7Enfrente outros jogadores",
+                "§7em zonas aquáticas.");
+
         show();
     }
 

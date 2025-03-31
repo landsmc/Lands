@@ -163,12 +163,13 @@ public class Party {
 
         PartyUser user = getUser(profile.getId());
 
-        this.users.remove(user);
         profile.removeParty();
 
         Engine.getPartyData().saveReconnect(profile.getId(), id);
 
         send(profile.getColoredName() + "§e desconectou e será retirado em 3 minutos.");
+
+        this.users.remove(user);
         update();
     }
 

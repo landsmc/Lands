@@ -33,8 +33,10 @@ public class MemberController extends Controller<String, Member> {
         // Ex: PracticeMember -> Server (PRACTICE) -> Practice
         for (String key : getCache().keySet()) {
 
-            if (key.toLowerCase().startsWith(server.name().toLowerCase()))
+            if (key.toLowerCase().startsWith(server.name().toLowerCase())) {
                 member = of(key + ":" + id);
+                break;
+            }
         }
 
         // Buscar no banco de dados
@@ -46,6 +48,9 @@ public class MemberController extends Controller<String, Member> {
                     break;
                 case PVP:
                     member = Engine.getPvpData().of(id);
+                    break;
+                case AQUATIC:
+                    member = Engine.getAquaticData().of(id);
                     break;
             }
 

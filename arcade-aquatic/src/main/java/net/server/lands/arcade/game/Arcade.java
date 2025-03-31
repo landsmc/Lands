@@ -1,7 +1,6 @@
 package net.server.lands.arcade.game;
 
 import com.grinderwolf.swm.plugin.SWMPlugin;
-import net.md_5.bungee.api.ChatColor;
 import net.server.lands.arcade.Aquatic;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.game.objects.ItemHandler;
@@ -28,20 +27,23 @@ import net.server.lands.engine.bukkit.api.cooldown.Cooldown;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
 import net.server.lands.engine.bukkit.api.title.TitleAnimation;
-import net.server.lands.engine.bukkit.menu.arcade.type.practice.PracticeMenu;
+import net.server.lands.engine.bukkit.menu.arcade.type.aquatic.AquaticMenu;
 import net.server.lands.engine.bukkit.service.manager.list.CooldownManager;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
 import net.server.lands.engine.profile.member.type.aquatic.AquaticMember;
 import net.server.lands.engine.profile.metadata.tag.Tag;
+import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.DateUtil;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
+import net.server.lands.engine.util.list.bukkit.ColorUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.PlayerInventory;
 
 import java.io.File;
@@ -88,7 +90,7 @@ public class Arcade extends ArcadeHandler {
 
             if (map == null) continue;
 
-            if (createArena(map, getType().getSlots().get(0), RoomType.TRAIN) == null)
+            if (createArena(map, getType().getSlot(), RoomType.TRAIN) == null)
                 return false;
 
             mapIndex = (mapIndex + 1) % mapList.size();
@@ -197,7 +199,7 @@ public class Arcade extends ArcadeHandler {
 
             final int maxPlayers = slot.getMaxPlayers();
 
-            List<TeamPreset> teams = arena.buildTeamList(ChatColor.RED, ChatColor.BLUE)
+            List<TeamPreset> teams = arena.buildTeamList()
                     .stream()
                     .map(team -> (TeamPreset) team)
                     .collect(Collectors.toList());
@@ -206,8 +208,8 @@ public class Arcade extends ArcadeHandler {
 
             teams.forEach(team -> team.setMaxPlayers(minPlayersByTeam));
 
-            arena.setMinPlayers(maxPlayers);
-            arena.setMaxPlayers(maxPlayers);
+            arena.setMinPlayers(getMinPlayers());
+            arena.setMaxPlayers(getMaxPlayers());
 
             arena.getTeams().addAll(teams);
 
@@ -223,7 +225,15 @@ public class Arcade extends ArcadeHandler {
 
     // Métodos utilitários
     public int getRespawnTime() {
-        return 5;
+        return 3;
+    }
+
+    public int getMinPlayers() {
+        return 6;
+    }
+
+    public int getMaxPlayers() {
+        return 8;
     }
 
     public boolean isAllowedToReceive(Player player) {
@@ -267,28 +277,28 @@ public class Arcade extends ArcadeHandler {
                 + (arena.isType(RoomType.CUSTOM) ? " (C)" : ""));
         sidebar.blankRow();
 
-        sidebar.addRow("mode", "Modo: §a" + arena.getModeName());
+        sidebar.addRow("mode", "Modo: §a" + getType().getName());
         sidebar.addRow("map", "Mapa: §a" + arena.getMap().getName());
         sidebar.blankRow();
 
         if (arena.isState(RoomState.PLAYING)) {
             handleTeamStyle(arena, sidebar);
 
-            sidebar.blankRow();
-
-            if (user.isPlayer()) {
-                ArcadeStats stats = member.getStats(getType());
-
-                sidebar.addRow("level", "Seu nível: " + member.getLevelId(getType()));
-                sidebar.addRow("winstreak", "Winstreak: §a" + Util.formatNumber(stats.getInt(ArcadeNormalStat.WIN_STREAK)));
-            } else {
+            if (!user.isPlayer()) {
+                sidebar.blankRow();
                 sidebar.addRow("state", user.isVanish() ? "§cMODO VANISH" : "§eMODO ESPECTADOR");
             }
-
         } else {
-            if (user.isPlayer())
+            if (user.isPlayer()) {
                 arena.handleTimer(sidebar);
-            else
+
+                sidebar.blankRow();
+
+                ArcadeStats stats = member.getStats(getType());
+
+                sidebar.addRow("level", "Seu nível: " + member.getLevelId());
+                sidebar.addRow("winstreak", "Winstreak: §a" + Util.formatNumber(stats.getInt(ArcadeNormalStat.WIN_STREAK)));
+            } else
                 sidebar.addRow("state", user.isVanish() ? "§cMODO VANISH" : "§eMODO ESPECTADOR");
 
             sidebar.blankRow();
@@ -306,6 +316,46 @@ public class Arcade extends ArcadeHandler {
     }
 
     public void handleHotbar(Player player, Arena arena) {
+        User user = (User) User.of(player.getUniqueId());
+
+        PlayerInventory inv = player.getInventory();
+
+        if (arena.isState(RoomState.PLAYING)) {
+            player.clearInventory();
+
+            if (user.isState(PlayerState.PLAYING)) {
+                Team team = user.getTeam();
+
+                BukkitUtil.sendLeatherArmor(player, team.getRgb());
+
+                inv.setItem(0, Item.of(Material.WOOD_SWORD)
+                        .flags(ItemFlag.values())
+                        .unbreakable());
+
+                inv.setItem(1, Item.of(Material.WOOL, ColorUtil.getIdByColor(team.getColor())).amount(16));
+
+            } else if (user.isState(PlayerState.DIED)) {
+                handleDeathHotbar(player.getInventory());
+            }
+
+        } else {
+            if (user.isPlayer() && arena.isPreGame()) {
+                player.clearInventory();
+
+                inv.setItem(4, Item.of(Material.EMERALD, "§aMenu do " + ServerType.AQUATIC.getName())
+                        .interact(event -> new AquaticMenu(event.getPlayer()).build()));
+
+                inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar").interact(event -> {
+                    Profile profile = Engine.getProfileController().of(event.getPlayer().getUniqueId());
+
+                    if (profile != null)
+                        profile.redirectToLobby();
+                }));
+            }
+
+            if (arena.isState(RoomState.ENDING))
+                handleDeathHotbar(player.getInventory());
+        }
     }
 
     public void spawn(Player player, Arena arena) {
@@ -348,7 +398,7 @@ public class Arcade extends ArcadeHandler {
 
     public void handleWaitingHotbar(PlayerInventory inv) {
         inv.setItem(4, Item.of(Material.EMERALD, "§aMenu do " + getType().getServer().getName())
-                .interact(event -> new PracticeMenu(event.getPlayer()).build()));
+                .interact(event -> new AquaticMenu(event.getPlayer()).build()));
     }
 
     public void handleDeathHotbar(PlayerInventory inv) {
@@ -425,7 +475,7 @@ public class Arcade extends ArcadeHandler {
 
             member.updateStats(stats);
 
-            user.addXp(getType(), xp);
+            user.addXp(xp);
 
             user.getProfile().send("§b+" + Util.formatNumber(xp) + " XP's");
         }
@@ -486,6 +536,8 @@ public class Arcade extends ArcadeHandler {
 
         user.setState(died ? PlayerState.DIED : PlayerState.RESPAWNING);
 
+        user.setLives(user.getLives() - 1);
+
         // Enviar itens
         if (hasDamager) {
             Player damagerPlayer = damager.getPlayer();
@@ -506,7 +558,7 @@ public class Arcade extends ArcadeHandler {
             if (hasDamager) {
                 int gainXp = Engine.getRandom().ints(4, 6).findFirst().orElse(4);
 
-                damager.addXp(getType(), gainXp);
+                damager.addXp(gainXp);
 
                 damager.getProfile().send("§b+" + gainXp + " XP's §7(Abate final)");
             }
@@ -527,12 +579,7 @@ public class Arcade extends ArcadeHandler {
             user.setTag(Tag.SPECTATOR.getBuilder());
         }
 
-        user.setLives(user.getLives() - 1);
-
         arena.hideAndShow(user);
-    }
-
-    public void handlePoint(Arena arena, User user, User killer, DeathStyle death) {
     }
 
     public void sendDiedMessage(Arena arena, User damager, User user, DeathStyle death) {

@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static java.util.Collections.emptyList;
+import static java.util.Collections.singletonList;
 
 @Getter
 @AllArgsConstructor
@@ -28,10 +29,10 @@ public enum ServerType {
     HUB_AQUATIC("Water Fight", "hub-aquatic", ServerStyle.NORMAL, emptyList()),
 
     /* Arcade Servers */
-    PRACTICE("Practice", "practice", "DIAMOND_SWORD", ServerStyle.ARCADE_GAMES, emptyList(), true),
+    PRACTICE("Practice", "practice", "DIAMOND_SWORD", ServerStyle.ARCADE_GAMES, singletonList(ServerFlag.NON_CHANGE_TAG), true),
     PVP("PvP", "pvp", "IRON_CHESTPLATE", ServerStyle.ARCADE_GAMES, emptyList(), true),
     BEDWARS("BedWars", "bedwars", "BED", ServerStyle.ARCADE_GAMES, emptyList(), true),
-    AQUATIC("Water Fight", "aquatic", "WATER_BUCKET", ServerStyle.ARCADE_GAMES, emptyList(), true),
+    AQUATIC("Water Fight", "aquatic", "WATER_BUCKET", ServerStyle.ARCADE_GAMES, singletonList(ServerFlag.NON_CHANGE_TAG), true),
     ;
 
     private final String name, id, icon;

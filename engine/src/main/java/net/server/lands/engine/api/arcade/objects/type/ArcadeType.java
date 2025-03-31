@@ -28,6 +28,14 @@ public enum ArcadeType {
             .name("Solo")
             .iconId("WATER_BUCKET")
             .server(ServerType.AQUATIC)
+            .slot(Slot.SOLO)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD))
+            .build()),
+    AQUATIC_DUO(ArcadeTypeBuilder.builder()
+            .name("Duplas")
+            .iconId("WATER_BUCKET")
+            .server(ServerType.AQUATIC)
+            .slot(Slot.DUO)
             .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD))
             .build()),
 

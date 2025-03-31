@@ -5,10 +5,14 @@ import lombok.RequiredArgsConstructor;
 import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.config.ServerInfo;
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.server.enums.ServerFlag;
 import net.server.lands.engine.server.enums.ServerStyle;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.server.payload.ServerPayload;
+import net.server.lands.engine.server.whitelist.ServerWhitelist;
+
+import java.util.Set;
 
 @Getter
 @RequiredArgsConstructor
@@ -17,6 +21,7 @@ public class Server {
     private final ServerType type;
 
     private final ServerPayload payload;
+    private final ServerWhitelist whitelist = new ServerWhitelist();
 
     @Override
     public boolean equals(Object serverObj) {
@@ -58,6 +63,19 @@ public class Server {
 
     public String getIdentifier() {
         return type.getId() + "-id:" + getId() + "-port:" + getPort(); // proxy-id:1-port:25565
+    }
+
+    public String getNameAndId() {
+        return type.getId() + (type.hasFlag(ServerFlag.MULTIPLE_SERVERS) ? "-" + getId() : ""); // proxy, practice-1, ...
+    }
+
+    public void setWhitelist(boolean enabled, Set<String> players, Set<GroupType> groups) {
+        whitelist.setEnabled(enabled);
+
+        whitelist.getPlayers().addAll(players);
+        whitelist.getGroups().addAll(groups);
+
+        update();
     }
 
     public ServerInfo getServerInfo() {

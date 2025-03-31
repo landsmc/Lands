@@ -11,9 +11,8 @@ import net.server.lands.engine.bukkit.service.manager.list.PermissionManager;
 import net.server.lands.engine.bukkit.user.UserModel;
 import net.server.lands.engine.controller.list.ProfileController;
 import net.server.lands.engine.profile.Profile;
-import net.server.lands.engine.profile.metadata.route.Route;
 import net.server.lands.engine.server.Server;
-import net.server.lands.engine.server.enums.ServerStyle;
+import net.server.lands.engine.server.whitelist.ServerWhitelist;
 import net.server.lands.engine.util.Util;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -66,6 +65,21 @@ public class ProfileListener implements Listener {
             if (profile == null) {
                 event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, Constant.PROFILE_LOAD_FAILED_MESSAGE);
                 return;
+            }
+
+            Server server = Engine.getLocalServer();
+
+            if (server != null) {
+                ServerWhitelist whitelist = server.getWhitelist();
+
+                if (whitelist.isEnabled() && !(whitelist.hasPlayer(name) || whitelist.hasGroup(profile.getGroup().getType())) && !profile.isStaffer()) {
+                    data.removeCache(id);
+
+                    event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, Constant.SERVER_TITLE +
+                            "\n\n§cOs servidores estão em manutenção. \nTente novamente mais tarde!" +
+                            "\n\n§cDúvidas? Consulte: §e" + Constant.SERVER_DISCORD);
+                    return;
+                }
             }
 
             controller.save(profile);

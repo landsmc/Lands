@@ -16,7 +16,6 @@ import net.server.lands.engine.api.medal.cache.MedalCacheLoader;
 import net.server.lands.engine.api.packet.PacketBuilder;
 import net.server.lands.engine.api.packet.cache.PacketCacheLoader;
 import net.server.lands.engine.api.party.Party;
-import net.server.lands.engine.api.party.objects.user.PartyUser;
 import net.server.lands.engine.api.punishment.Punishment;
 import net.server.lands.engine.api.punishment.enums.PunishmentCategory;
 import lombok.Getter;
@@ -94,12 +93,10 @@ public class Profile {
         // Alterar para a skin padrão
         SkinData skinData = metadata.getSkinData();
 
-        if (skinData.getSkin() == null || !skinData.getSkin().isValid()) {
-            Skin mainSkin = original ? getMainSkin() : Skin.random();
+        Skin mainSkin = original ? getMainSkin() : Skin.random();
 
-            if (mainSkin != null)
-                skinData.change(mainSkin);
-        }
+        if (mainSkin != null)
+            skinData.change(mainSkin);
 
         this.metadata = metadata;
     }
@@ -418,7 +415,7 @@ public class Profile {
 
 
     public String getColoredName() {
-        return getTag().getColor() + getNickname();
+        return getTag().getColor() + (getTag().isCategory(TagCategory.STAFF) ? "§o" : "") + getNickname();
     }
 
     public boolean hasTag(TagBuilder builder) {
@@ -435,9 +432,8 @@ public class Profile {
         getTagData().change(tag);
         updateMetadata(metadata);
 
-        if (!getServer().isArcade())
-            // Enviando atualização de tag
-            new ProfileTagChangeMessage(this, old, tag).submit();
+        // Enviando atualização de tag
+        new ProfileTagChangeMessage(this, old, tag).submit();
     }
 
     // Topic: Medal
@@ -901,7 +897,7 @@ public class Profile {
 
             if (profile == null || !profile.isOnline()) continue;
 
-            profile.sendGlobal("§6(AMIGOS) " + profile.getColoredName() + "§e saiu.");
+            profile.sendGlobal("§6(AMIGOS) " + getColoredName() + "§e saiu.");
         }
     }
 

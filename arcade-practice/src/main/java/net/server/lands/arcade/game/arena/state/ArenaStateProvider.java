@@ -9,6 +9,7 @@ import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.api.arcade.slime.SlimeWorldApi;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.title.TitleAnimation;
 import net.server.lands.engine.profile.Profile;
@@ -112,11 +113,19 @@ public class ArenaStateProvider {
             }
 
             case RESET: {
-                players.forEach(player -> {
-                    Profile profile = Engine.getProfileController().of(player.getUniqueId());
 
-                    if (profile != null)
-                        profile.redirectToLobby();
+                players.forEach(player -> {
+                    User user = (User) User.of(player.getUniqueId());
+
+                    if (user == null) {
+                        new ProfileCommandProcessMessage(player.getUniqueId(), "lobby", ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
+                        return;
+                    }
+
+                    if (user.getMember().getToggle().isAutoMatchEnabled())
+                        player.performCommand("playagain");
+                    else
+                        user.getProfile().redirectToLobby();
                 });
 
                 // Gerar uma cópia nova da sala

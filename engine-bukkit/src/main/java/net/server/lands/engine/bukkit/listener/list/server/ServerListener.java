@@ -3,6 +3,7 @@ package net.server.lands.engine.bukkit.listener.list.server;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.bukkit.api.option.ServerOptions;
 import net.server.lands.engine.bukkit.api.protocol.ProtocolHandler;
+import net.server.lands.engine.bukkit.event.list.player.objects.PlayerChatEvent;
 import net.server.lands.engine.bukkit.event.list.update.type.UpdateType;
 import net.server.lands.engine.bukkit.event.list.update.type.list.SyncUpdateEvent;
 import net.server.lands.engine.bukkit.menu.arcade.RecraftMenu;
@@ -66,6 +67,11 @@ public class ServerListener implements Listener {
                 event.setCancelled(true);
             }
         }
+    }
+
+    @EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
+    public void onPlayerChat(PlayerChatEvent event) {
+        System.out.println("[Chat] " + event.getSender().getName() + ": " + event.getMessage());
     }
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGH)

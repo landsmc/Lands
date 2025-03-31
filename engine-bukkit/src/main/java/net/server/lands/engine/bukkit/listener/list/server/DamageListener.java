@@ -28,11 +28,15 @@ public class DamageListener implements Listener {
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         if (event.getEntity() instanceof Player) {
             Player damager = getDamager(event), target = (Player) event.getEntity();
+
             if (damager == null || target == null) return;
 
             ItemStack hand = damager.getItemInHand();
 
-            double finalDamage = event.getDamage();
+            double damage = hand != null && ACCEPTABLE_MATERIALS.contains(hand.getType())
+                    ? Math.max(4.5, event.getDamage() - 1) // Aumentamos o dano base mínimo para 3 e reduzimos a subtração
+                    : hand != null && hand.getType() == Material.MUSHROOM_SOUP ? 2 // Aumentamos o dano para 2
+                    : event.getDamage();
 
             // Verifica se o jogador tem o efeito de Força
             PotionEffect strengthEffect = damager.getActivePotionEffects().stream()
@@ -41,30 +45,21 @@ public class DamageListener implements Listener {
                     .orElse(null);
 
             if (strengthEffect != null) {
-                int strengthLevel = strengthEffect.getAmplifier() + 1; // Nível começa do 0, então somamos 1
-                double strengthBonus = strengthLevel * 1.5; // Reduzimos o bônus padrão de 3 para 1.5 por nível
-                finalDamage += strengthBonus;
+                int strengthLevel = strengthEffect.getAmplifier() + 1;
+                double strengthBonus = strengthLevel * 1.5;
+
+                damage += strengthBonus;
             }
 
-            // Ajuste para armas aceitas
-            if (hand != null && ACCEPTABLE_MATERIALS.contains(hand.getType())) {
-                finalDamage = Math.max(4.5, finalDamage - 1);
-            } else if (hand != null && hand.getType() == Material.MUSHROOM_SOUP) {
-                finalDamage = 2;
-            }
+            damage = Math.min(damage, 10.0); // Máximo de 5 corações de dano por hit
 
-            // Definir um limite máximo de dano (ajustável)
-            finalDamage = Math.min(finalDamage, 10.0); // Máximo de 5 corações de dano por hit
-
-            // Ajuste para evitar morte instantânea
-            double currentHealth = target.getHealth() - finalDamage;
-            currentHealth = Math.max(0.5, currentHealth); // Evita que o jogador morra em 1 hit inesperado
+            double currentHealth = target.getHealth() - event.getFinalDamage();
 
             PlayerDamageTargetEvent damageTargetEvent = new PlayerDamageTargetEvent(
                     damager, target,
                     (event.getDamager() instanceof Player) ? PlayerDamageTargetEvent.DamageCause.ENTITY : PlayerDamageTargetEvent.DamageCause.PROJECTILE,
                     event.getFinalDamage(),
-                    finalDamage,
+                    damage,
                     currentHealth,
                     event.isCancelled()
             );
@@ -81,11 +76,8 @@ public class DamageListener implements Listener {
         if (event.getEntity() instanceof Player && !event.getCause().equals(EntityDamageEvent.DamageCause.ENTITY_ATTACK)) {
             Player player = (Player) event.getEntity();
 
-            double damage = event.getDamage();
-            double currentHealth = player.getHealth() - damage;
-
-            // Proteção para evitar morte instantânea
-            currentHealth = Math.max(0.5, currentHealth);
+            double damage = event.getDamage(),
+                    currentHealth = player.getHealth() - damage;
 
             PlayerDamageEvent playerDamage = new PlayerDamageEvent(
                     player,

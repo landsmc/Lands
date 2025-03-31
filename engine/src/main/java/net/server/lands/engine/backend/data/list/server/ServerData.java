@@ -90,6 +90,10 @@ public abstract class ServerData {
         return of(server -> server.getIdentifier().equalsIgnoreCase(identifier));
     }
 
+    public Server fromNameOrId(String nameOrId) {
+        return of(server -> server.getNameAndId().equalsIgnoreCase(nameOrId));
+    }
+
     public Server local() {
         return of(getPort());
     }

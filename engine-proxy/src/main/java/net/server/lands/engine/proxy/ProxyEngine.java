@@ -15,7 +15,9 @@ import net.server.lands.engine.proxy.service.filter.ProxyLogFilter;
 import net.server.lands.engine.proxy.service.redis.RedisMessenger;
 import net.server.lands.engine.proxy.service.server.ProxyServer;
 import net.server.lands.engine.proxy.service.task.UpdateTask;
+import net.server.lands.engine.server.Server;
 
+import java.util.Collections;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
@@ -47,6 +49,11 @@ public class ProxyEngine extends Plugin {
         CompletableFuture.runAsync(() -> new RedisListener(new RedisMessenger(), Constant.REDIS_CHANNELS_LIST).load());
 
         Engine.getServerData().handle(800);
+
+        Server server = Engine.getLocalServer();
+
+        if (server != null)
+            server.setWhitelist(true, Collections.emptySet(), Collections.emptySet());
 
         new ProxyCommandHandler(this).handle(Constant.SOURCE_DIR + ".engine.proxy.command.list");
         new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".engine.proxy");

@@ -5,7 +5,6 @@ import com.google.gson.JsonObject;
 import lombok.Getter;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
-import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.api.level.LevelApi;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.objects.MemberInfo;
@@ -14,7 +13,6 @@ import net.server.lands.engine.profile.member.objects.arcade.level.ArcadeLevel;
 import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.NormalStats;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
-import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.list.JsonUtil;
 
 import java.util.*;
@@ -84,6 +82,10 @@ public abstract class Member {
         return info.getLevels();
     }
 
+    public List<ArcadeLevel> getLevelsList() {
+        return new ArrayList<>(getArcadeLevels().values());
+    }
+
     public List<Map.Entry<String, ArcadeLevel>> getHighLevels() {
         return getArcadeLevels().entrySet().stream()
                 .sorted((a, b) -> Integer.compare(b.getValue().getLevel(), a.getValue().getLevel()))
@@ -95,6 +97,12 @@ public abstract class Member {
                 .sorted((a, b) -> Integer.compare(b.getValue().getLevel(), a.getValue().getLevel()))
                 .limit(limit)
                 .collect(Collectors.toList());
+    }
+
+    public ArcadeLevel getHighLevel() {
+        return getArcadeLevels().values().stream()
+                .max(Comparator.comparingInt(ArcadeLevel::getLevel))
+                .orElse(null); // Retorna null se não houver elementos
     }
 
     public ArcadeLevel getLevel(ArcadeType arcade) {
@@ -164,21 +172,7 @@ public abstract class Member {
 
     // Stats
     public Map<ArcadeType, ArcadeStats> getArcadeStats() {
-        Map<ArcadeType, ArcadeStats> map = info.getArcadeStats();
-
-        List<ArcadeType> arcadeList = ArcadeType.fromServer(ServerType.PRACTICE);
-
-        boolean updated = false;
-        for (ArcadeType arcade : ArcadeType.fromServer(ServerType.PRACTICE)) {
-            if (!map.containsKey(arcade)) {
-                map.put(arcade, !arcade.hasFlag(ArcadeFlag.NON_NORMAL_STATS) ? new NormalStats(arcade) : new ArcadeStats(arcade));
-                updated = true;
-            }
-        }
-
-        if (updated) updateInfo(info);
-
-        return map;
+        return info.getArcadeStats();
     }
 
     public List<ArcadeStats> getArcadeStatsList() {

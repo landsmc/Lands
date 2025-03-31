@@ -8,6 +8,7 @@ import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.server.lands.engine.bukkit.menu.arcade.edit.ArcadeEditSelectorMenu;
 import net.server.lands.engine.bukkit.menu.arcade.type.practice.level.PracticeLevelMenu;
 import net.server.lands.engine.bukkit.menu.arcade.type.practice.toggle.PracticeToggleMenu;
+import net.server.lands.engine.bukkit.menu.profile.stats.StatsViewMenu;
 import net.server.lands.engine.profile.member.objects.arcade.level.ArcadeLevel;
 import net.server.lands.engine.profile.member.type.practice.PracticeMember;
 import net.server.lands.engine.server.enums.ServerType;
@@ -35,7 +36,7 @@ public class PracticeMenu extends Menu {
             addErrorButton(13, "§cErro ao carregar as informações...");
         else {
 
-            add(2, 3, Item.of(Material.ANVIL, "§aEditar inventários",
+            add(2, 2, Item.of(Material.ANVIL, "§aEditar inventários",
                             "§7Customize os inventários",
                             "§7dos jogos disponíveis.",
                             "",
@@ -45,7 +46,7 @@ public class PracticeMenu extends Menu {
                         new ArcadeEditSelectorMenu(getPlayer(), ServerType.PRACTICE).build();
                     }));
 
-            add(2, 5, Item.of(Material.DIODE, "§aPreferências",
+            add(2, 4, Item.of(Material.DIODE, "§aPreferências",
                             "§7Customize as preferências",
                             "§7das suas partidas.",
                             "",
@@ -55,7 +56,17 @@ public class PracticeMenu extends Menu {
                         new PracticeToggleMenu(getPlayer(), member, this).build();
                     }));
 
-            add(2, 7, handleLevelItem());
+            add(2, 6, Item.of(Material.PAPER, "§aEstatísticas",
+                            "§7Veja o seu desempenho",
+                            "§7nas partidas.",
+                            "",
+                            "§eClique para ver mais.")
+                    .click(event -> {
+                        sound(MenuSound.PAGINATED);
+                        new StatsViewMenu(getPlayer(), getPlayer().getUniqueId(), ServerType.PRACTICE, this).build();
+                    }));
+
+            add(2, 8, handleLevelItem());
         }
 
         addCloseButton();

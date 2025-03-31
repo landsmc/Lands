@@ -101,7 +101,7 @@ public class Arena extends Room {
         user.reset();
 
         user.setState(route.getState());
-        user.setTag(!user.isPlayer() ? Tag.SPECTATOR.getBuilder() : Tag.MASKED.getBuilder());
+        user.setTag(profile.getTag());
 
         player.setHealth(player.getMaxHealth());
 
@@ -121,7 +121,7 @@ public class Arena extends Room {
                 break;
             }
 
-            send(profile.getTag().getColor() + "§k" + profile.getNickname() + "§e entrou na sala. (§b" + getUsers().size() + "§e/§b" + getMaxPlayers() + "§e)");
+            send(profile.getColoredName() + "§e entrou na sala. (§b" + getUsers().size() + "§e/§b" + getMaxPlayers() + "§e)");
         } else if (route.isState(PlayerState.SPECTATOR) || route.isState(PlayerState.VANISH)) {
 
             if (route.isState(PlayerState.VANISH))

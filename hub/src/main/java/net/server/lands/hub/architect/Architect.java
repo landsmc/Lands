@@ -7,6 +7,8 @@ import net.server.lands.engine.api.arcade.objects.room.map.location.SignedLocati
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.menu.profile.ProfileMenu;
+import net.server.lands.engine.bukkit.menu.profile.stats.StatsMenu;
+import net.server.lands.engine.bukkit.menu.profile.stats.StatsViewMenu;
 import net.server.lands.engine.profile.member.type.hub.HubMember;
 import net.server.lands.hub.Hub;
 import net.server.lands.hub.menu.collectible.CollectibleMenu;
@@ -115,12 +117,7 @@ public abstract class Architect implements Listener {
                         profile.getSkin().getValue(), profile.getSkin().getSignature());
 
                 stats.setContact(true);
-                stats.setTouch((target, action) -> {
-                    Profile clicker = Engine.getProfileController().of(target.getUniqueId());
-
-                    if (clicker != null) {
-                    }
-                });
+                stats.setTouch((target, action) -> new StatsViewMenu(target, target.getUniqueId(), server.getRealServer(), null).build());
 
                 stats.display();
             });
