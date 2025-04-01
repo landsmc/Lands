@@ -8,14 +8,21 @@ import net.server.lands.engine.api.arcade.ArcadeHandler;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.map.rollback.RollbackBlock;
+import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
+import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.BukkitEngine;
+import net.server.lands.engine.bukkit.api.block.BlockBreakerApi;
+import net.server.lands.engine.bukkit.api.block.objects.BlockBreak;
+import net.server.lands.engine.bukkit.event.list.block.BlockBreakerReturnEvent;
 import net.server.lands.engine.bukkit.event.list.player.objects.PlayerChatEvent;
 import net.server.lands.engine.bukkit.event.list.update.type.UpdateType;
 import net.server.lands.engine.bukkit.event.list.update.type.list.SyncUpdateEvent;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
+import net.server.lands.engine.util.list.bukkit.ColorUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -172,6 +179,10 @@ public class ArcadeListener implements Listener {
 
         event.setCancelled(false);
 
+        // Ao colocar lã
+        if (arcade.isAllowedToReceive(player) && block.getType() == Material.WOOL)
+            BlockBreakerApi.handleBreakEffect(player.getUniqueId(), block, 3);
+
         arena.addRollBack(block, RollbackBlock.RollbackType.PLACE_BLOCK);
     }
 
@@ -205,6 +216,45 @@ public class ArcadeListener implements Listener {
 
         event.setCancelled(false);
 
+        // Ao quebrar lãs
+        if (arcade.isAllowedToReceive(player) && block.getType() == Material.WOOL) {
+            TeamPreset team = user.getTeam();
+
+            int blockId = block.getData(), teamId = ColorUtil.getIdByColor(team.getColor());
+
+            BlockBreakerApi.remove(block.getLocation());
+
+            block.setType(Material.AIR);
+
+            // Se for a lã de outro time, não ir para o inventário
+            if (blockId != teamId) return;
+
+            int totalItems = BukkitUtil.getItemAmount(player, Material.WOOL);
+
+            if (totalItems < 16)
+                player.getInventory().addItem(Item.of(Material.WOOL, teamId));
+
+            return;
+        }
+
         arena.addRollBack(block, RollbackBlock.RollbackType.REMOVE_BLOCK);
+    }
+
+    @EventHandler
+    public void onWoolReturn(BlockBreakerReturnEvent event) {
+        BlockBreak blockBreak = event.getBlock();
+
+        if (blockBreak.hasOwner()) {
+            Player owner = blockBreak.getOwner();
+
+            User user = (User) User.of(owner.getUniqueId());
+
+            if (user != null && user.getArcade().isAllowedToReceive(owner)) {
+
+                int blockId = blockBreak.getBlockId();
+
+                owner.getInventory().addItem(Item.of(Material.WOOL, blockId));
+            }
+        }
     }
 }

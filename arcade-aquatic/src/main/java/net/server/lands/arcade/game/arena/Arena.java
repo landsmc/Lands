@@ -56,7 +56,7 @@ public class Arena extends Room {
 
     @Override
     public boolean canBeCount() {
-        return getUsers().size() >= getMaxPlayers();
+        return getUsers().size() >= getMinPlayers();
     }
 
     @Override
@@ -66,7 +66,7 @@ public class Arena extends Room {
 
     @Override
     public boolean isFullTeams() {
-        return getUsers().size() >= getMaxPlayers();
+        return getUsers().size() >= getMinPlayers();
     }
 
     public List<Location> getSpawnList() {

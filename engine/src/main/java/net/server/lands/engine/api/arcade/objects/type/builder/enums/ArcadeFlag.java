@@ -24,6 +24,7 @@ public enum ArcadeFlag {
     NOT_PULL_PARTY("Não puxar party"),
     NOT_PULL_BACK("Não voltar atrás"),
     NON_BUILD_SPAWN("Não pode construir no spawn"),
+    NON_FULL_NAME("Não mostrar nome inteiro"),
     CABIN("Cabines");
 
     private final String name;

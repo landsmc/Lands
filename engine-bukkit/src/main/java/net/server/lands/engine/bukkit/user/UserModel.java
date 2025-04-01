@@ -2,6 +2,7 @@ package net.server.lands.engine.bukkit.user;
 
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
@@ -19,6 +20,7 @@ import java.util.stream.Collectors;
 
 @Getter
 @Setter
+@ToString
 public abstract class UserModel {
 
     @Getter

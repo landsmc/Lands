@@ -29,14 +29,14 @@ public enum ArcadeType {
             .iconId("WATER_BUCKET")
             .server(ServerType.AQUATIC)
             .slot(Slot.SOLO)
-            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NON_FULL_NAME))
             .build()),
     AQUATIC_DUO(ArcadeTypeBuilder.builder()
             .name("Duplas")
             .iconId("WATER_BUCKET")
             .server(ServerType.AQUATIC)
             .slot(Slot.DUO)
-            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NON_FULL_NAME))
             .build()),
 
     /* PvP Modes */

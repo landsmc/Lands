@@ -2,6 +2,8 @@ package net.server.lands.hub.user;
 
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.profile.member.type.hub.HubMember;
 import net.server.lands.hub.Hub;
@@ -12,6 +14,7 @@ import org.bukkit.entity.Player;
 
 @Getter
 @Setter
+@ToString
 public class User extends UserModel {
 
     private final HubMember member;
@@ -32,6 +35,9 @@ public class User extends UserModel {
             setSidebar(new Sidebar(player, Constant.SERVER_TITLE));
 
             Hub.getLoader().getArchitect().join(player);
+
+            Engine.getLogger().info("User of " + player.getName() + ":");
+            Engine.getLogger().info(this::toString);
         }
     }
 }

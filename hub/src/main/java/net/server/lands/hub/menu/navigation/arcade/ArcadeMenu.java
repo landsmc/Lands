@@ -1,5 +1,6 @@
 package net.server.lands.hub.menu.navigation.arcade;
 
+import net.server.lands.engine.Constant;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
@@ -78,7 +79,7 @@ public class ArcadeMenu extends Menu {
     protected Item buildArcade(ArcadeType arcade) {
         Slot slot = arcade.getSlot();
 
-        return Item.of(arcade.getIcon(), "§a" + arcade.getFullName(),
+        return Item.of(arcade.getIcon(), "§a" + (arcade.hasFlag(ArcadeFlag.NON_FULL_NAME) ? arcade.getName() : arcade.getFullName()),
                         "§eClique para jogar.")
                 .amount(slot.ordinal())
                 .flags(ItemFlag.values())
@@ -93,7 +94,7 @@ public class ArcadeMenu extends Menu {
                         Player player = target.getPlayer();
 
                         if (player == null) {
-                            profile.send("§cO alvo não está mais no servidor.");
+                            profile.send(Constant.TARGET_NOT_FOUND);
                             return;
                         }
 

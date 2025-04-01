@@ -3,6 +3,7 @@ package net.server.lands.engine.bukkit.menu.profile.stats;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
+import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.profile.member.Member;
@@ -55,7 +56,7 @@ public class StatsViewMenu extends Menu {
     public Item getStatisticInfo(ArcadeType arcade) {
         ServerType server = arcade.getServer();
 
-        Item item = Item.of(arcade.getIcon(), "§a" + arcade.getFullName())
+        Item item = Item.of(arcade.getIcon(), "§a" + (arcade.hasFlag(ArcadeFlag.NON_FULL_NAME) ? arcade.getName() : arcade.getFullName()))
                 .flags(ItemFlag.values());
 
         if (arcade.getSlot() != Slot.NONE)
