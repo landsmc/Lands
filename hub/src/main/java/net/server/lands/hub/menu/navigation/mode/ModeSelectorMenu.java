@@ -4,9 +4,11 @@ import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.api.pix.objects.category.PixCategory;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.server.lands.engine.bukkit.menu.store.StoreMenu;
+import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
 import net.server.lands.hub.user.User;
@@ -18,6 +20,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 public class ModeSelectorMenu extends Menu {
 
@@ -42,7 +45,7 @@ public class ModeSelectorMenu extends Menu {
                     close();
                     sound(MenuSound.SUCCESS);
 
-                    getPlayer().performCommand("lobby");
+                    new ProfileCommandProcessMessage(getPlayer().getUniqueId(), "lobby", ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
                 }));
 
         add(19, Item.of(Material.SKULL_ITEM, 3, "§aSeu Manoel",
@@ -83,6 +86,8 @@ public class ModeSelectorMenu extends Menu {
         Item item = Item.of(Material.getMaterial(server.getIcon()), "§a" + server.getName())
                 .flags(ItemFlag.values());
 
+        Profile profile = user.getProfile();
+
         ServerType serverLobby = server.getServerLobby();
 
         int online = Engine.getServerData().getOnlinePlayers(server) + (serverLobby != null
@@ -117,9 +122,17 @@ public class ModeSelectorMenu extends Menu {
 
         item.click(event -> {
             close();
+
+            if (profile.hasCooldown(Constant.PLAY_COOLDOWN_KEY)) {
+                sound(MenuSound.ERROR);
+                profile.send("§cAguarde " + profile.getCooldownTime(Constant.PLAY_COOLDOWN_KEY) + " para se conectar novamente.");
+                return;
+            }
+
             sound(MenuSound.DONE);
 
-            user.getProfile().redirectTo(serverLobby != null ? serverLobby : server);
+            profile.redirectTo(serverLobby != null ? serverLobby : server);
+            profile.setCooldown(Constant.PLAY_COOLDOWN_KEY, TimeUnit.SECONDS.toMillis(3));
         });
 
         add(slot, item);

@@ -1,5 +1,6 @@
 package net.server.lands.engine.proxy.command.list;
 
+import net.server.lands.engine.Constant;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
@@ -11,6 +12,7 @@ import net.server.lands.engine.server.enums.ServerType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 public class PlayCommand implements CommandInheritor {
 
@@ -39,6 +41,13 @@ public class PlayCommand implements CommandInheritor {
             return;
         }
 
+        if (profile.hasCooldown(Constant.PLAY_COOLDOWN_KEY)) {
+            profile.send("§cAguarde " + profile.getCooldownTime(Constant.PLAY_COOLDOWN_KEY) + " para selecionar um jogo novamente.");
+            return;
+        }
+
+        profile.setCooldown(Constant.TAG_COMMAND_COOLDOWN_KEY, TimeUnit.SECONDS.toMillis(3));
+
         ServerType server = ServerType.fromName(args[0]);
 
         if (server != null) {
@@ -65,7 +74,6 @@ public class PlayCommand implements CommandInheritor {
                 profile.send("§cO modo solicitado não foi encontrado.");
             }
         }
-
     }
 
     @Completer(name = "play")

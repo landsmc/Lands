@@ -101,9 +101,6 @@ public class Chamber1v1 extends Arcade {
         ChamberUser user = (ChamberUser) userObj,
                 shooter = (ChamberUser) shooterObj;
 
-        // Diminuir vida do recebedor
-        user.setLives(user.getLives() - 1);
-
         this.updateTeamStyleAll(arena);
 
         if (user.died()) {
@@ -121,6 +118,8 @@ public class Chamber1v1 extends Arcade {
             shooterObj.getPlayer().playSound(Sound.SUCCESSFUL_HIT);
         }
 
+        // Diminuir vida do recebedor
+        user.setLives(user.getLives() - 1);
     }
 
     @EventHandler

@@ -102,6 +102,8 @@ public class Constant {
     public static final String TAG_COMMAND_COOLDOWN_KEY = "tag-cooldown";
     public static final String REPORT_COMMAND_COOLDOWN_KEY = "report-cooldown";
     public static final String NICK_CHANGE_COOLDOWN_KEY = "nick-cooldown";
+    public static final String PLAY_COOLDOWN_KEY = "play-cooldown";
+    public static final String CHAT_COOLDOWN_KEY = "chat-cooldown";
 
     /* Permission Variables */
     public static final String SKIN_ACCESS_PERMISSION = "engine.skin.access";

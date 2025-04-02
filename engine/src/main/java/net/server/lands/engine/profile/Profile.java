@@ -101,7 +101,7 @@ public class Profile {
         this.metadata = metadata;
     }
 
-    protected synchronized void save(String... fields) {
+    protected void save(String... fields) {
         for (String field : fields)
             Engine.getProfileData().update(this, field);
     }
@@ -427,13 +427,20 @@ public class Profile {
     }
 
     public void setTag(TagBuilder tag) {
+        TagData data = new TagData();
+
         TagBuilder old = getTag();
 
-        getTagData().change(tag);
+        data.setLastId(old != null ? old.getId() : "");
+        data.setId(tag.getId());
+
+        data.setChangedAt(System.currentTimeMillis());
+
+        metadata.setTagData(data);
         updateMetadata(metadata);
 
         // Enviando atualização de tag
-        new ProfileTagChangeMessage(this, old, tag).submit();
+        new ProfileTagChangeMessage(id, old, tag).submit();
     }
 
     // Topic: Medal
@@ -624,7 +631,14 @@ public class Profile {
     }
 
     public void setFake(String nickname) {
-        getFake().change(nickname);
+        Fake fake = new Fake();
+
+        fake.setLastNickname(isUsingFake() ? getFake().getNickname() : "");
+        fake.setNickname(nickname);
+
+        fake.setUpdatedAt(System.currentTimeMillis());
+
+        metadata.setFake(fake);
         updateMetadata(metadata);
     }
 

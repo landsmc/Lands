@@ -341,7 +341,7 @@ public class RedisListener implements Listener {
 
                 Profile profile = Engine.getProfileController().of(message.getId());
 
-                if (profile == null) return;
+                if (profile == null || profile.player() == null) return;
 
                 new ProfileTagChangeEvent(profile, message.getOldTag(), message.getTag()).call();
                 break;

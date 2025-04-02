@@ -53,8 +53,8 @@ public abstract class UserModel {
         return list.stream().filter(user -> user.getProfile().getNickname().equalsIgnoreCase(name)).findFirst().orElse(null);
     }
 
-    public static void remove(UUID id) {
-        list.removeIf(user -> user.getProfile().getId().equals(id));
+    public static boolean remove(UUID id) {
+        return list.removeIf(user -> user.getProfile().getId().equals(id));
     }
 
     public static boolean has(UUID id) {

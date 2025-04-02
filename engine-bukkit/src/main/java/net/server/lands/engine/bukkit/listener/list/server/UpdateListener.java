@@ -111,7 +111,11 @@ public class UpdateListener implements Listener {
     public void onProfileTagChange(ProfileTagChangeEvent event) {
         Profile profile = event.getProfile();
 
-        TagHandler.updateTag(profile, event.getTag());
+        TagBuilder tag = event.getTag();
+
+        if (tag == null) return;
+
+        TagHandler.updateTag(profile, tag);
     }
 
     @EventHandler

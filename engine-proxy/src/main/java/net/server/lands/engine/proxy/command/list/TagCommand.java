@@ -76,8 +76,7 @@ public class TagCommand implements CommandInheritor {
 
         profile.send("§aA tag " + tag.getColoredName() + "§a foi selecionada.");
 
-        if (!profile.isStaffer())
-            profile.setCooldown(Constant.TAG_COMMAND_COOLDOWN_KEY, TimeUnit.SECONDS.toMillis(5));
+        profile.setCooldown(Constant.TAG_COMMAND_COOLDOWN_KEY, TimeUnit.SECONDS.toMillis(5));
     }
 
     protected Set<TagBuilder> getTagList(Profile profile) {

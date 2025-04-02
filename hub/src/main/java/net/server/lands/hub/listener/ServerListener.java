@@ -25,6 +25,7 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -73,7 +74,7 @@ public class ServerListener implements Listener {
             user.getSidebar().updateRow("rank", "Rank: " + group.getColoredName());
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
     public void onPlayerChat(PlayerChatEvent event) {
         architect.chat(event.getSender(), event.getMessage());
     }

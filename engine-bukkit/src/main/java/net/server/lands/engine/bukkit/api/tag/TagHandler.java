@@ -27,6 +27,8 @@ public class TagHandler {
     public static void updateTag(Profile profile, TagBuilder tag) {
         Player player = profile.player();
 
+        if (player == null) return;
+
         if (tag == null)
             tag = Tag.DEFAULT.getBuilder();
 

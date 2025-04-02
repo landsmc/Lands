@@ -89,6 +89,11 @@ public class NickCommand implements CommandInheritor {
             return;
         }
 
+        if (profile.hasCooldown(Constant.NICK_CHANGE_COOLDOWN_KEY)) {
+            profile.send("§cAguarde " + profile.getCooldownTime(Constant.NICK_CHANGE_COOLDOWN_KEY) + " para trocar de nick novamente.");
+            return;
+        }
+
         /* Restaurar para o nick original */
         if (name.equalsIgnoreCase("#") || name.equalsIgnoreCase("reset")) {
             if (!profile.isUsingFake()) {
@@ -109,22 +114,15 @@ public class NickCommand implements CommandInheritor {
             while (isNotValidName(name));
         }
 
-        if (profile.hasCooldown(Constant.NICK_CHANGE_COOLDOWN_KEY)) {
-            profile.send("§cAguarde " + profile.getCooldownTime(Constant.NICK_CHANGE_COOLDOWN_KEY) + " para trocar de nick novamente.");
-            return;
-        }
-
         if (isNotValidName(name)) {
             profile.send("§cO nick informado é inválido.");
             return;
         }
 
+        profile.setCooldown(Constant.NICK_CHANGE_COOLDOWN_KEY, TimeUnit.MINUTES.toMillis(1));
         profile.setFake(name);
 
         new ProfileNickChangeMessage(profile, name, server).submit();
-
-        if (!profile.hasGroup(GroupType.CREATOR_PLUS))
-            profile.setCooldown(Constant.NICK_CHANGE_COOLDOWN_KEY, TimeUnit.SECONDS.toMillis(15));
     }
 
     @SneakyThrows

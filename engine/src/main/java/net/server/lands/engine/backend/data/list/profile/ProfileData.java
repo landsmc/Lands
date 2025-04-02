@@ -66,7 +66,7 @@ public class ProfileData implements EntityTemplate<Profile> {
     }
 
     @Override
-    public synchronized void update(Profile profile, String field) {
+    public void update(Profile profile, String field) {
         try {
             JsonObject tree = JsonUtil.jsonTree(profile);
 

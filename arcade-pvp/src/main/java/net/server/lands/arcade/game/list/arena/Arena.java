@@ -11,6 +11,7 @@ import net.server.lands.arcade.user.provider.types.ArenaUser;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.item.Item;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.hologram.type.server.HologramServer;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
@@ -161,7 +162,7 @@ public class Arena extends Arcade {
             player.getWorld().strikeLightningEffect(player.getLocation());
         }
 
-        user.addInt(DefaultStatsAssets.KILLSTREAK, 1);
+        user.getStats().setInt(DefaultStatsAssets.KILLSTREAK.id(), 0);
 
         account.send("§cVocê morreu" + (hasKiller ? " para " + killer.getProfile().getNickname() : "") + ".",
                 "§4-" + xp + " XP.");
@@ -188,6 +189,7 @@ public class Arena extends Arcade {
 
             int coins = Engine.getRandom().ints(40, 100).findFirst().orElse(40);
 
+            killer.addInt(DefaultStatsAssets.KILLS, 1);
             killer.addInt(DefaultStatsAssets.KILLSTREAK, 1);
 
             if (killer.getInt(DefaultStatsAssets.KILLSTREAK) % 5 == 0)
@@ -296,8 +298,8 @@ public class Arena extends Arcade {
             menu.setItem(5, Item.of(Material.EMERALD, "§aLoja de Kits")
                     .interact(event -> new ShopMenu(event.getPlayer()).build()));
 
-            menu.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar ao Lobby")
-                    .interact(event -> event.getPlayer().performCommand("hub")));
+            menu.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar")
+                    .interact(event -> new ProfileCommandProcessMessage(event.getPlayer().getUniqueId(), "lobby", ProfileCommandProcessMessage.CommandServerType.PROXY).submit()));
         } else {
 
             BukkitUtil.sendRecraft(player, 20);

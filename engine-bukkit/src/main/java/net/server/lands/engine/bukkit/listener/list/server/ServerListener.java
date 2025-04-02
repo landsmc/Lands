@@ -1,5 +1,6 @@
 package net.server.lands.engine.bukkit.listener.list.server;
 
+import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.bukkit.api.option.ServerOptions;
 import net.server.lands.engine.bukkit.api.protocol.ProtocolHandler;
@@ -69,8 +70,24 @@ public class ServerListener implements Listener {
         }
     }
 
-    @EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onPlayerChat(PlayerChatEvent event) {
+        Player player = event.getSender();
+
+        Profile profile = Engine.getProfileController().of(player.getUniqueId());
+
+        if (profile != null) {
+
+            if (profile.hasCooldown(Constant.CHAT_COOLDOWN_KEY)) {
+                event.setCancelled(true);
+
+                profile.send("§cAguarde " + profile.getCooldownTime(Constant.CHAT_COOLDOWN_KEY) + " para conversar novamente.");
+                return;
+            }
+
+            profile.setCooldown(Constant.CHAT_COOLDOWN_KEY, TimeUnit.SECONDS.toMillis(profile.isVip() ? 1 : 3));
+        }
+
         System.out.println("[Chat] " + event.getSender().getName() + ": " + event.getMessage());
     }
 

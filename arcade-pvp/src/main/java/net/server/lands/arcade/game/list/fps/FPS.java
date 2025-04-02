@@ -62,8 +62,8 @@ public class FPS extends Arcade {
         User user = (User) User.of(player.getUniqueId());
 
         if (user.isProtected())
-            menu.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar ao Lobby")
-                    .interact(event -> new ProfileCommandProcessMessage(player.getUniqueId(), "lobby", ProfileCommandProcessMessage.CommandServerType.PROXY).submit()));
+            menu.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar")
+                    .interact(event -> new ProfileCommandProcessMessage(event.getPlayer().getUniqueId(), "lobby", ProfileCommandProcessMessage.CommandServerType.PROXY).submit()));
         else {
 
             BukkitUtil.sendRecraft(player);
@@ -134,6 +134,8 @@ public class FPS extends Arcade {
         }
 
         user.addInt(DefaultStatsAssets.DEATHS, 1);
+        user.getStats().setInt(DefaultStatsAssets.KILLSTREAK.id(), 0);
+
         member.updateStats(user.getStats());
 
         account.send("§cVocê morreu" + (hasKiller ? " para " + killer.getProfile().getNickname() : "") + ".",
@@ -169,7 +171,7 @@ public class FPS extends Arcade {
 
             member.addCoins(coins);
 
-            member.updateStats(user.getStats());
+            member.updateStats(killer.getStats());
 
             account.send("§aVocê abateu " + player.getName() + ".",
                     "§b+" + xp + " XP",

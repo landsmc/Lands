@@ -35,9 +35,6 @@ public class User extends UserModel {
             setSidebar(new Sidebar(player, Constant.SERVER_TITLE));
 
             Hub.getLoader().getArchitect().join(player);
-
-            Engine.getLogger().info("User of " + player.getName() + ":");
-            Engine.getLogger().info(this::toString);
         }
     }
 }

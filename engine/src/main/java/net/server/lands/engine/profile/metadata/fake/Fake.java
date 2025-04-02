@@ -11,13 +11,6 @@ public class Fake {
 
     private long updatedAt = System.currentTimeMillis();
 
-    public void change(String nickname) {
-        this.lastNickname = getNickname();
-        this.nickname = nickname;
-
-        this.updatedAt = System.currentTimeMillis();
-    }
-
     public boolean isValid() {
         return nickname != null && !nickname.isEmpty();
     }

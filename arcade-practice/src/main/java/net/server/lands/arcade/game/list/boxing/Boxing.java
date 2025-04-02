@@ -38,8 +38,6 @@ public class Boxing extends Arcade {
                     + ": §7" + user.getHits()
                     + (user.hasCombo() ? " §e(" + user.getComboSequence() + " combo)" : ""));
         }
-
-        sidebar.blankRow();
     }
 
     @Override
