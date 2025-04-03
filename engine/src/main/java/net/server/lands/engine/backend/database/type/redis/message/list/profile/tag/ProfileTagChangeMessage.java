@@ -2,9 +2,8 @@ package net.server.lands.engine.backend.database.type.redis.message.list.profile
 
 import lombok.Getter;
 import lombok.ToString;
-import net.server.lands.engine.Constant;
 import net.server.lands.engine.backend.database.type.redis.message.RedisMessage;
-import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.backend.database.type.redis.message.channel.RedisChannel;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 
 import java.util.UUID;
@@ -18,7 +17,7 @@ public class ProfileTagChangeMessage extends RedisMessage {
     private final TagBuilder oldTag, tag;
 
     public ProfileTagChangeMessage(UUID id, TagBuilder oldTag, TagBuilder tag) {
-        super(Constant.REDIS_CHANNEL_PROFILE_TAG_CHANGE);
+        super(RedisChannel.PROFILE_TAG_CHANGE);
 
         this.id = id;
 

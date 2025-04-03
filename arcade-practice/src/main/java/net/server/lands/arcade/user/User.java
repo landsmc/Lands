@@ -11,7 +11,7 @@ import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
-import net.server.lands.engine.bukkit.user.UserModel;
+import net.server.lands.engine.bukkit.service.user.UserModel;
 import net.server.lands.engine.profile.member.type.practice.PracticeMember;
 import net.server.lands.engine.profile.metadata.tag.Tag;
 import org.bukkit.ChatColor;

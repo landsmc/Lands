@@ -27,7 +27,7 @@ import net.server.lands.engine.bukkit.api.cooldown.Cooldown;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
 import net.server.lands.engine.bukkit.api.title.TitleAnimation;
-import net.server.lands.engine.bukkit.menu.arcade.type.aquatic.AquaticMenu;
+import net.server.lands.engine.bukkit.service.menu.arcade.type.aquatic.AquaticMenu;
 import net.server.lands.engine.bukkit.service.manager.list.CooldownManager;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;

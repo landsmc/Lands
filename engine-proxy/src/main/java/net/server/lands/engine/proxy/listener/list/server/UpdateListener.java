@@ -5,7 +5,7 @@ import net.md_5.bungee.api.plugin.Listener;
 import net.md_5.bungee.event.EventHandler;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.profile.Profile;
-import net.server.lands.engine.proxy.event.list.update.UpdateEvent;
+import net.server.lands.engine.proxy.service.event.list.update.UpdateEvent;
 
 import java.util.concurrent.CompletableFuture;
 

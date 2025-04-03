@@ -85,14 +85,17 @@ public class ReportCommand implements CommandInheritor {
     protected void sendStaffNotify(Report report, Profile victim, ReportReason reason) {
         TextComponent message = new TextComponent("\n");
 
-        TextComponent goMessage = new TextComponent("§a§lCLIQUE PARA IR ATÉ O JOGADOR");
+        message.addExtra("§cReportado: §f" + report.getName());
+        message.addExtra("\n§6Motivo: §f" + reason.getReason());
+        message.addExtra("\n§eServidor: §f" + report.getServer().getNameAndId());
+        message.addExtra("\n§aQuem enviou: §f" + victim.getNickname());
+
+        TextComponent goMessage = new TextComponent("§b§lCLIQUE AQUI");
         goMessage.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/go " + report.getName()));
 
-        message.addExtra("   §e§lNOVA DENÚNCIA   \n\n");
-        message.addExtra("§fAcusado: §7" + report.getName());
-        message.addExtra("\n§fVítima: §7" + victim.getName());
-        message.addExtra("\n§fMotivo: §7" + reason.getReason() + "\n\n");
+        message.addExtra("\n");
         message.addExtra(goMessage);
+        message.addExtra("§e para teleportar-se.");
         message.addExtra("\n");
 
         Engine.getProfileController().send(profile -> profile.isStaffer() && profile.getToggle().isReportNotifyEnabled(), message);

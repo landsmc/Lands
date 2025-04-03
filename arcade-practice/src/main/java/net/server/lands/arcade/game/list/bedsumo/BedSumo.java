@@ -13,7 +13,7 @@ import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.block.BlockBreakerApi;
 import net.server.lands.engine.bukkit.api.block.objects.BlockBreak;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
-import net.server.lands.engine.bukkit.event.list.block.BlockBreakerReturnEvent;
+import net.server.lands.engine.bukkit.service.event.list.block.BlockBreakerReturnEvent;
 import net.server.lands.engine.event.IgnoreEvent;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import net.server.lands.engine.util.list.bukkit.ColorUtil;

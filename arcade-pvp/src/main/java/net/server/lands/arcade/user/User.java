@@ -6,7 +6,7 @@ import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
-import net.server.lands.engine.bukkit.user.UserModel;
+import net.server.lands.engine.bukkit.service.user.UserModel;
 import net.server.lands.engine.profile.member.type.pvp.PvPMember;
 import org.bukkit.entity.Player;
 

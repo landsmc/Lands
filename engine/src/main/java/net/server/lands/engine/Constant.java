@@ -1,8 +1,10 @@
 package net.server.lands.engine;
 
 import net.md_5.bungee.api.ChatColor;
+import net.server.lands.engine.backend.database.type.redis.message.channel.RedisChannel;
 import net.server.lands.engine.util.list.StringUtil;
 
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -62,30 +64,7 @@ public class Constant {
     /* Redis Channels */
     public static final String REDIS_PROFILE_BACKUP_KEY = "profile_backup:";
 
-    public static final String REDIS_CHANNEL_EXPIRATION = "__keyevent@0__:expired";
-    public static final String REDIS_CHANNEL_PROFILE_FIELD_UPDATE = "redis-profile-field-update";
-    public static final String REDIS_CHANNEL_PROFILE_ROUTE_SEND = "redis-profile-route-send";
-    public static final String REDIS_CHANNEL_PROFILE_GROUP_CHANGE = "redis-profile-group-change";
-    public static final String REDIS_CHANNEL_PROFILE_TAG_CHANGE = "redis-profile-tag-change";
-    public static final String REDIS_CHANNEL_PROFILE_NICK_CHANGE = "redis-profile-nick-change";
-    public static final String REDIS_CHANNEL_PROFILE_CLAN_MODIFY = "redis-profile-clan-modify";
-    public static final String REDIS_CHANNEL_PROFILE_CLAN_INFO = "redis-profile-clan-info";
-    public static final String REDIS_CHANNEL_PROFILE_COMMAND_PROCESS = "redis-profile-command-process";
-    public static final String REDIS_CHANNEL_SERVER_COMMAND = "redis-server-command";
-    public static final String REDIS_CHANNEL_ARCADE_ROUTE_SEARCH = "redis-arcade-route-search";
-    public static final String REDIS_CHANNEL_PROFILE_SEND_GLOBAL_MESSAGE = "redis-profile-send-global";
-    public static final String REDIS_CHANNEL_PROFILE_FRIEND_SEE_MESSAGE = "redis-profile-friend-see";
-    public static final String REDIS_CHANNEL_PROFILE_TELEPORT_REQUEST_MESSAGE = "redis-profile-teleport-request";
-    public static final String REDIS_CHANNEL_PROFILE_ARCADE_SEND_MESSAGE = "redis-profile-arcade-send";
-    public static final String REDIS_CHANNEL_ARCADE_DUEL_MESSAGE = "redis-arcade-duel";
-
-    public static final String[] REDIS_CHANNELS_LIST = new String[]{
-            REDIS_CHANNEL_EXPIRATION, REDIS_CHANNEL_PROFILE_COMMAND_PROCESS, REDIS_CHANNEL_PROFILE_ROUTE_SEND,
-            REDIS_CHANNEL_PROFILE_FIELD_UPDATE, REDIS_CHANNEL_PROFILE_GROUP_CHANGE, REDIS_CHANNEL_PROFILE_TAG_CHANGE,
-            REDIS_CHANNEL_PROFILE_CLAN_MODIFY, REDIS_CHANNEL_PROFILE_CLAN_INFO, REDIS_CHANNEL_PROFILE_NICK_CHANGE,
-            REDIS_CHANNEL_SERVER_COMMAND, REDIS_CHANNEL_ARCADE_ROUTE_SEARCH, REDIS_CHANNEL_PROFILE_SEND_GLOBAL_MESSAGE,
-            REDIS_CHANNEL_PROFILE_FRIEND_SEE_MESSAGE, REDIS_CHANNEL_PROFILE_TELEPORT_REQUEST_MESSAGE, REDIS_CHANNEL_PROFILE_ARCADE_SEND_MESSAGE,
-            REDIS_CHANNEL_ARCADE_DUEL_MESSAGE};
+    public static final List<String> REDIS_CHANNELS_LIST = RedisChannel.ids();
 
     /* Useful variables */
     public static final int ALT_LIMIT_SIZE = 3;

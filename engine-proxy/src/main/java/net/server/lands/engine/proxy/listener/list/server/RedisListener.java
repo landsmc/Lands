@@ -7,6 +7,7 @@ import net.md_5.bungee.api.plugin.Listener;
 import net.md_5.bungee.event.EventHandler;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.backend.database.type.redis.message.channel.RedisChannel;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.ProfileUpdateFieldMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.message.ProfileSendGlobalMessage;
@@ -14,8 +15,8 @@ import net.server.lands.engine.backend.database.type.redis.message.list.profile.
 import net.server.lands.engine.backend.database.type.redis.message.list.server.ServerCommandMessage;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.route.Route;
-import net.server.lands.engine.proxy.event.list.profile.ProfileUpdateFieldEvent;
-import net.server.lands.engine.proxy.event.list.redis.RedisMessageEvent;
+import net.server.lands.engine.proxy.service.event.list.profile.ProfileUpdateFieldEvent;
+import net.server.lands.engine.proxy.service.event.list.redis.RedisMessageEvent;
 import net.server.lands.engine.server.Server;
 import net.server.lands.engine.util.list.Validator;
 
@@ -29,131 +30,134 @@ public class RedisListener implements Listener {
 
     @EventHandler
     public void onRedisMessage(RedisMessageEvent event) {
-        String channel = event.getChannel();
+        RedisChannel channel = event.getChannel();
 
-        switch (channel.toLowerCase()) {
-            case Constant.REDIS_CHANNEL_EXPIRATION: {
-                String key = event.getMessage();
+        if (channel != null) {
+            switch (channel) {
+                case EXPIRATION: {
+                    String key = event.getMessage();
 
-                if (key.toLowerCase().startsWith(Constant.REDIS_PROFILE_BACKUP_KEY)) {
-                    String idFormat = key.substring(Constant.REDIS_PROFILE_BACKUP_KEY.length());
+                    if (key.toLowerCase().startsWith(Constant.REDIS_PROFILE_BACKUP_KEY)) {
+                        String idFormat = key.substring(Constant.REDIS_PROFILE_BACKUP_KEY.length());
 
-                    if (Validator.isValidUUID(idFormat)) {
-                        UUID id = UUID.fromString(idFormat);
+                        if (Validator.isValidUUID(idFormat)) {
+                            UUID id = UUID.fromString(idFormat);
 
-                        Engine.getService().runTaskAsync(() -> Engine.getProfileData().refreshData(id));
+                            Engine.getService().runTaskAsync(() -> Engine.getProfileData().refreshData(id));
+                        }
                     }
+
+                    break;
                 }
 
-                break;
-            }
+                case PROFILE_UPDATE_FIELD: {
+                    ProfileUpdateFieldMessage message = event.getRedisMessage(ProfileUpdateFieldMessage.class);
 
-            case Constant.REDIS_CHANNEL_PROFILE_FIELD_UPDATE: {
-                ProfileUpdateFieldMessage message = event.getRedisMessage(ProfileUpdateFieldMessage.class);
+                    if (message == null) {
+                        Engine.getLogger().warning("[Redis] Canal: " + channel + " - Mensagem nula.");
+                        return;
+                    }
 
-                if (message == null) {
-                    Engine.getLogger().warning("[Redis] Canal: " + channel + " - Mensagem nula.");
-                    return;
+                    try {
+                        Profile profile = message.getProfile();
+
+                        Field field = getField(Profile.class, message.getField());
+
+                        Object oldValue = field.get(profile),
+                                newValue = Engine.getGson().fromJson(message.getValue(), field.getGenericType());
+
+                        field.setAccessible(true);
+                        field.set(profile, newValue);
+
+                        new ProfileUpdateFieldEvent(profile, field, oldValue, newValue).call();
+                    } catch (Exception e) {
+                        Engine.getLogger().log(Level.SEVERE, "[Redis] Erro ao realizar atualização de perfíl.", e);
+                    }
+
+                    break;
                 }
 
-                try {
-                    Profile profile = message.getProfile();
+                case SERVER_COMMAND: {
+                    ServerCommandMessage message = event.getRedisMessage(ServerCommandMessage.class);
 
-                    Field field = getField(Profile.class, message.getField());
+                    if (message == null) return;
+                    if (!message.getServer().equals(ProfileCommandProcessMessage.CommandServerType.PROXY)) return;
 
-                    Object oldValue = field.get(profile),
-                            newValue = Engine.getGson().fromJson(message.getValue(), field.getGenericType());
+                    String command = message.getCommand().replace("/", "");
 
-                    field.setAccessible(true);
-                    field.set(profile, newValue);
-
-                    new ProfileUpdateFieldEvent(profile, field, oldValue, newValue).call();
-                } catch (Exception e) {
-                    Engine.getLogger().log(Level.SEVERE, "[Redis] Erro ao realizar atualização de perfíl.", e);
+                    ProxyServer.getInstance().getPluginManager().dispatchCommand(ProxyServer.getInstance().getConsole(), command);
+                    break;
                 }
 
-                break;
-            }
+                case PROFILE_ROUTE_SEND: {
+                    ProfileRouteSendMessage message = event.getRedisMessage(ProfileRouteSendMessage.class);
 
-            case Constant.REDIS_CHANNEL_SERVER_COMMAND: {
-                ServerCommandMessage message = event.getRedisMessage(ServerCommandMessage.class);
+                    if (message == null) {
+                        Engine.getLogger().warning("[Route-Search] Busca inválida. O conteúdo é vázio.");
+                        return;
+                    }
 
-                if (message == null) return;
-                if (!message.getServer().equals(ProfileCommandProcessMessage.CommandServerType.PROXY)) return;
+                    Route route = message.getRoute();
 
-                String command = message.getCommand().replace("/", "");
+                    if (route == null) {
+                        Engine.getLogger().warning("[Route-Search] Busca inválida. A rota é nula.");
+                        return;
+                    }
 
-                ProxyServer.getInstance().getPluginManager().dispatchCommand(ProxyServer.getInstance().getConsole(), command);
-                break;
-            }
+                    ProxiedPlayer player = ProxyServer.getInstance().getPlayer(message.getSender());
 
-            case Constant.REDIS_CHANNEL_PROFILE_ROUTE_SEND: {
-                ProfileRouteSendMessage message = event.getRedisMessage(ProfileRouteSendMessage.class);
+                    if (player == null) {
+                        Engine.getLogger().warning("[Route-Search] Busca inválida. O jogador não foi encontrado.");
+                        return;
+                    }
 
-                if (message == null) {
-                    Engine.getLogger().warning("[Route-Search] Busca inválida. O conteúdo é vázio.");
-                    return;
+                    Server server = Engine.getServerData().of(route.getServerType());
+
+                    if (server == null || server.getServerInfo() == null) {
+                        Engine.getLogger().warning("[Route-Search] Busca inválida. O servidor não foi encontrado.");
+
+                        player.sendMessage(TextComponent.fromLegacyText(String.format(Constant.SERVER_NOT_FOUND_MESSAGE, route.getServerType().getName())));
+                        return;
+                    }
+
+                    player.connect(server.getServerInfo());
+
+                    Engine.getLogger().info("[Route-Search] Busca realizada. Enviando " + player.getName() + " para " + server.getName() + " (" + server.getPort() + ")");
+                    break;
                 }
 
-                Route route = message.getRoute();
+                case PROFILE_COMMAND_PROCESS: {
+                    // Chamado quando um jogador tenta executar um comando
 
-                if (route == null) {
-                    Engine.getLogger().warning("[Route-Search] Busca inválida. A rota é nula.");
-                    return;
+                    ProfileCommandProcessMessage message = event.getRedisMessage(ProfileCommandProcessMessage.class);
+
+                    if (message == null || !message.isServer(ProfileCommandProcessMessage.CommandServerType.PROXY))
+                        return;
+
+                    ProxiedPlayer player = ProxyServer.getInstance().getPlayer(message.getSender());
+
+                    if (player == null) return;
+
+                    String command = message.getCommand().replace("/", "");
+
+                    ProxyServer.getInstance().getPluginManager().dispatchCommand(player, command);
+                    break;
                 }
 
-                ProxiedPlayer player = ProxyServer.getInstance().getPlayer(message.getSender());
+                case PROFILE_SEND_GLOBAL: {
+                    // Chamado quando é para enviar uma mensagem para o jogador
 
-                if (player == null) {
-                    Engine.getLogger().warning("[Route-Search] Busca inválida. O jogador não foi encontrado.");
-                    return;
+                    ProfileSendGlobalMessage message = event.getRedisMessage(ProfileSendGlobalMessage.class);
+
+                    if (message == null) return;
+
+                    ProxiedPlayer player = ProxyServer.getInstance().getPlayer(message.getId());
+
+                    if (player != null)
+                        player.sendMessage(TextComponent.fromLegacyText(message.getMessage()));
+
+                    break;
                 }
-
-                Server server = Engine.getServerData().of(route.getServerType());
-
-                if (server == null || server.getServerInfo() == null) {
-                    Engine.getLogger().warning("[Route-Search] Busca inválida. O servidor não foi encontrado.");
-
-                    player.sendMessage(TextComponent.fromLegacyText(String.format(Constant.SERVER_NOT_FOUND_MESSAGE, route.getServerType().getName())));
-                    return;
-                }
-
-                player.connect(server.getServerInfo());
-
-                Engine.getLogger().info("[Route-Search] Busca realizada. Enviando " + player.getName() + " para " + server.getName() + " (" + server.getPort() + ")");
-                break;
-            }
-
-            case Constant.REDIS_CHANNEL_PROFILE_COMMAND_PROCESS: {
-                // Chamado quando um jogador tenta executar um comando
-
-                ProfileCommandProcessMessage message = event.getRedisMessage(ProfileCommandProcessMessage.class);
-
-                if (message == null || !message.isServer(ProfileCommandProcessMessage.CommandServerType.PROXY)) return;
-
-                ProxiedPlayer player = ProxyServer.getInstance().getPlayer(message.getSender());
-
-                if (player == null) return;
-
-                String command = message.getCommand().replace("/", "");
-
-                ProxyServer.getInstance().getPluginManager().dispatchCommand(player, command);
-                break;
-            }
-
-            case Constant.REDIS_CHANNEL_PROFILE_SEND_GLOBAL_MESSAGE: {
-                // Chamado quando é para enviar uma mensagem para o jogador
-
-                ProfileSendGlobalMessage message = event.getRedisMessage(ProfileSendGlobalMessage.class);
-
-                if (message == null) return;
-
-                ProxiedPlayer player = ProxyServer.getInstance().getPlayer(message.getId());
-
-                if (player != null)
-                    player.sendMessage(TextComponent.fromLegacyText(message.getMessage()));
-
-                break;
             }
         }
     }

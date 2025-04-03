@@ -6,7 +6,7 @@ import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
-import net.server.lands.engine.bukkit.menu.arcade.type.aquatic.AquaticMenu;
+import net.server.lands.engine.bukkit.service.menu.arcade.type.aquatic.AquaticMenu;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;

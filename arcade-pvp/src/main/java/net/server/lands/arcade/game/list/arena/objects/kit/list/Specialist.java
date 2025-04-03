@@ -3,7 +3,7 @@ package net.server.lands.arcade.game.list.arena.objects.kit.list;
 import net.server.lands.arcade.game.list.arena.objects.kit.Kit;
 import net.server.lands.arcade.game.list.arena.objects.kit.enums.KitStyle;
 import net.server.lands.engine.api.item.Item;
-import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageTargetEvent;
+import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerDamageTargetEvent;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import org.bukkit.Location;
 import org.bukkit.Material;

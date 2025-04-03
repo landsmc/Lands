@@ -5,6 +5,7 @@ import lombok.Getter;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.report.objects.ReportReason;
 import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.server.Server;
 
 import java.util.List;
 import java.util.UUID;
@@ -42,9 +43,15 @@ public class Report {
     }
 
     public String getName() {
-        Profile profile = Engine.getProfileData().of(suspect, false);
+        Profile profile = Engine.getProfileData().of(suspect);
 
         return profile != null ? profile.getNickname() : "Não encontrado";
+    }
+
+    public Server getServer() {
+        Profile profile = Engine.getProfileData().of(suspect);
+
+        return profile != null ? profile.getServer() : null;
     }
 
     /* Review */

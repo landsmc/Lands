@@ -3,13 +3,12 @@ package net.server.lands.hub.user;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.profile.member.type.hub.HubMember;
 import net.server.lands.hub.Hub;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
-import net.server.lands.engine.bukkit.user.UserModel;
+import net.server.lands.engine.bukkit.service.user.UserModel;
 import org.bukkit.entity.Player;
 
 @Getter

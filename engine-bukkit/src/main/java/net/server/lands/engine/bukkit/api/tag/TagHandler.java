@@ -1,7 +1,7 @@
 package net.server.lands.engine.bukkit.api.tag;
 
 import net.server.lands.engine.Engine;
-import net.server.lands.engine.bukkit.user.UserModel;
+import net.server.lands.engine.bukkit.service.user.UserModel;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.tag.Tag;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;

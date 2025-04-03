@@ -16,7 +16,7 @@ import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.hologram.type.server.HologramServer;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
-import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageEvent;
+import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerDamageEvent;
 import net.server.lands.engine.event.IgnoreEvent;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.type.pvp.PvPMember;

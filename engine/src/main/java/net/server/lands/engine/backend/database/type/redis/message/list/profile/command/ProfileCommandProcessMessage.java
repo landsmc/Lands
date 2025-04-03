@@ -1,8 +1,8 @@
 package net.server.lands.engine.backend.database.type.redis.message.list.profile.command;
 
 import lombok.Getter;
-import net.server.lands.engine.Constant;
 import net.server.lands.engine.backend.database.type.redis.message.RedisMessage;
+import net.server.lands.engine.backend.database.type.redis.message.channel.RedisChannel;
 
 import java.util.UUID;
 
@@ -15,7 +15,7 @@ public class ProfileCommandProcessMessage extends RedisMessage {
     private final CommandServerType server;
 
     public ProfileCommandProcessMessage(UUID sender, String command, CommandServerType server) {
-        super(Constant.REDIS_CHANNEL_PROFILE_COMMAND_PROCESS);
+        super(RedisChannel.PROFILE_COMMAND_PROCESS);
 
         this.sender = sender;
         this.command = command;

@@ -7,7 +7,7 @@ import net.server.lands.engine.api.skin.enums.SkinCategory;
 import net.server.lands.engine.api.skin.texture.SkinTexture;
 import net.server.lands.engine.bukkit.api.protocol.ProtocolHandler;
 import net.server.lands.engine.bukkit.command.structure.BukkitCommandContext;
-import net.server.lands.engine.bukkit.menu.server.skin.SkinMenu;
+import net.server.lands.engine.bukkit.service.menu.server.skin.SkinMenu;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
 import net.server.lands.engine.profile.Profile;

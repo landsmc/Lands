@@ -7,7 +7,7 @@ import net.server.lands.engine.api.pix.objects.category.PixCategory;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
-import net.server.lands.engine.bukkit.menu.store.StoreMenu;
+import net.server.lands.engine.bukkit.service.menu.store.StoreMenu;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;

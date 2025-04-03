@@ -18,7 +18,7 @@ import net.server.lands.engine.controller.list.ProfileController;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.route.Route;
 import net.server.lands.engine.proxy.ProxyEngine;
-import net.server.lands.engine.proxy.event.list.profile.ProfileUpdateFieldEvent;
+import net.server.lands.engine.proxy.service.event.list.profile.ProfileUpdateFieldEvent;
 import net.server.lands.engine.server.Server;
 import net.server.lands.engine.server.whitelist.ServerWhitelist;
 import net.server.lands.engine.util.list.Validator;

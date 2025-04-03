@@ -25,10 +25,10 @@ import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.option.ServerOptions;
 import net.server.lands.engine.bukkit.api.protocol.ProtocolHandler;
 import net.server.lands.engine.bukkit.api.tag.TagHandler;
-import net.server.lands.engine.bukkit.event.list.profile.objects.*;
-import net.server.lands.engine.bukkit.event.list.redis.RedisMessageEvent;
-import net.server.lands.engine.bukkit.menu.profile.friend.FriendMenu;
-import net.server.lands.engine.bukkit.user.UserModel;
+import net.server.lands.engine.bukkit.service.event.list.profile.objects.*;
+import net.server.lands.engine.bukkit.service.event.list.redis.RedisMessageEvent;
+import net.server.lands.engine.bukkit.service.menu.profile.friend.FriendMenu;
+import net.server.lands.engine.bukkit.service.user.UserModel;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.tag.Tag;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
@@ -50,10 +50,8 @@ public class RedisListener implements Listener {
 
     @EventHandler
     public void onRedisMessage(RedisMessageEvent event) {
-        String channel = event.getChannel();
-
-        switch (channel.toLowerCase()) {
-            case Constant.REDIS_CHANNEL_ARCADE_ROUTE_SEARCH: {
+        switch (event.getChannel()) {
+            case ARCADE_ROUTE_SEARCH: {
                 // Chamado quando o jogador busca uma partida 'arcade'
 
                 ArcadeRouteSearchMessage message = event.getRedisMessage(ArcadeRouteSearchMessage.class);
@@ -131,7 +129,7 @@ public class RedisListener implements Listener {
                 break;
             }
 
-            case Constant.REDIS_CHANNEL_ARCADE_DUEL_MESSAGE: {
+            case ARCADE_DUEL: {
                 // Chamado quando 2 jogadores querem duelar
 
                 ArcadeDuelMessage message = event.getRedisMessage(ArcadeDuelMessage.class);
@@ -186,7 +184,7 @@ public class RedisListener implements Listener {
                 break;
             }
 
-            case Constant.REDIS_CHANNEL_PROFILE_ARCADE_SEND_MESSAGE: {
+            case PROFILE_ARCADE_SEND: {
                 // Chamado quando precisa enviar o jogador para uma arena por /go, ou /spec;
 
                 ProfileRouteArcadeSendMessage message = event.getRedisMessage(ProfileRouteArcadeSendMessage.class);
@@ -219,7 +217,7 @@ public class RedisListener implements Listener {
                 break;
             }
 
-            case Constant.REDIS_CHANNEL_PROFILE_TELEPORT_REQUEST_MESSAGE: {
+            case PROFILE_TELEPORT_REQUEST: {
                 // Chamado quando o jogador tenta teleportar até outro
 
                 ProfileTeleportRequestMessage message = event.getRedisMessage(ProfileTeleportRequestMessage.class);
@@ -242,15 +240,12 @@ public class RedisListener implements Listener {
                 break;
             }
 
-            case Constant.REDIS_CHANNEL_PROFILE_FIELD_UPDATE: {
+            case PROFILE_UPDATE_FIELD: {
                 // Chamado quando o jogador atualiza um campo da sua conta
 
                 ProfileUpdateFieldMessage message = event.getRedisMessage(ProfileUpdateFieldMessage.class);
 
-                if (message == null) {
-                    Engine.getLogger().warning("[Redis] Canal: " + channel + " - Mensagem nula.");
-                    return;
-                }
+                if (message == null) return;
 
                 try {
                     Profile profile = message.getProfile();
@@ -271,7 +266,7 @@ public class RedisListener implements Listener {
                 break;
             }
 
-            case Constant.REDIS_CHANNEL_SERVER_COMMAND: {
+            case SERVER_COMMAND: {
                 // Chamado quando o servidor tenta executar um comando
 
                 ServerCommandMessage message = event.getRedisMessage(ServerCommandMessage.class);
@@ -285,7 +280,7 @@ public class RedisListener implements Listener {
                 break;
             }
 
-            case Constant.REDIS_CHANNEL_PROFILE_NICK_CHANGE: {
+            case PROFILE_NICK_CHANGE: {
                 // Chamado quando um jogador troca de nome
 
                 ProfileNickChangeMessage message = event.getRedisMessage(ProfileNickChangeMessage.class);
@@ -330,7 +325,7 @@ public class RedisListener implements Listener {
                 break;
             }
 
-            case Constant.REDIS_CHANNEL_PROFILE_TAG_CHANGE: {
+            case PROFILE_TAG_CHANGE: {
                 // Chamado quando um jogador troca de tag
 
                 ProfileTagChangeMessage message = event.getRedisMessage(ProfileTagChangeMessage.class);
@@ -347,7 +342,7 @@ public class RedisListener implements Listener {
                 break;
             }
 
-            case Constant.REDIS_CHANNEL_PROFILE_GROUP_CHANGE: {
+            case PROFILE_GROUP_CHANGE: {
                 // Chamado quando um jogador tem um grupo alterado em sua conta
 
                 ProfileGroupChangeMessage message = event.getRedisMessage(ProfileGroupChangeMessage.class);
@@ -362,7 +357,7 @@ public class RedisListener implements Listener {
                 break;
             }
 
-            case Constant.REDIS_CHANNEL_PROFILE_COMMAND_PROCESS: {
+            case PROFILE_COMMAND_PROCESS: {
                 // Chamado quando um jogador tenta executar um comando
 
                 ProfileCommandProcessMessage message = event.getRedisMessage(ProfileCommandProcessMessage.class);
@@ -380,7 +375,7 @@ public class RedisListener implements Listener {
             }
 
             /* Mensagens do clan */
-            case Constant.REDIS_CHANNEL_PROFILE_CLAN_MODIFY: {
+            case PROFILE_CLAN_MODIFY: {
                 // Chamado sempre quando o usuário muda o seu clanId do "metadata"
 
                 ProfileClanModifyMessage message = event.getRedisMessage(ProfileClanModifyMessage.class);
@@ -395,7 +390,7 @@ public class RedisListener implements Listener {
                 break;
             }
 
-            case Constant.REDIS_CHANNEL_PROFILE_CLAN_INFO: {
+            case PROFILE_CLAN_INFO: {
                 // Chamado sempre quando o usuário requisita informações de um clan
 
                 ProfileClanInfoMessage message = event.getRedisMessage(ProfileClanInfoMessage.class);
@@ -410,7 +405,7 @@ public class RedisListener implements Listener {
                 break;
             }
 
-            case Constant.REDIS_CHANNEL_PROFILE_FRIEND_SEE_MESSAGE: {
+            case PROFILE_FRIEND_SEE: {
                 // Chamado para abrir inventário de amigos
 
                 ProfileFriendSeeMessage message = event.getRedisMessage(ProfileFriendSeeMessage.class);

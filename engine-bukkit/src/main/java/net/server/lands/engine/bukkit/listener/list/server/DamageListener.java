@@ -2,8 +2,8 @@ package net.server.lands.engine.bukkit.listener.list.server;
 
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Sets;
-import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageEvent;
-import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageTargetEvent;
+import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerDamageEvent;
+import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerDamageTargetEvent;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;

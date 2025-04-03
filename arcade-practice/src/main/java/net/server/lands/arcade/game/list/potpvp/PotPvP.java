@@ -4,7 +4,7 @@ import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.item.Item;
-import net.server.lands.engine.bukkit.event.list.player.objects.PlayerCooldownEndEvent;
+import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerCooldownEndEvent;
 import net.server.lands.engine.event.IgnoreEvent;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import org.bukkit.Material;

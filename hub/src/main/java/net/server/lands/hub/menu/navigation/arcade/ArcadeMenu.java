@@ -7,7 +7,7 @@ import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
-import net.server.lands.engine.bukkit.menu.arcade.edit.ArcadeEditMenu;
+import net.server.lands.engine.bukkit.service.menu.arcade.edit.ArcadeEditMenu;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.hub.menu.navigation.arcade.map.MapSelectorMenu;
@@ -17,7 +17,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 
 import java.util.List;
-import java.util.UUID;
 
 public class ArcadeMenu extends Menu {
 
