@@ -3,7 +3,7 @@ package net.server.lands.authentication.listener;
 import net.server.lands.authentication.user.User;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.skin.Skin;
-import net.server.lands.engine.bukkit.api.protocol.ProtocolHandler;
+import net.server.lands.engine.bukkit.util.protocol.ProtocolHandler;
 import net.server.lands.engine.profile.member.type.auth.AuthMember;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;

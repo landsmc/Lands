@@ -16,7 +16,7 @@ import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.bukkit.BukkitEngine;
-import net.server.lands.engine.bukkit.api.firework.FireworkApi;
+import net.server.lands.engine.bukkit.util.firework.FireworkApi;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.api.vanish.VanishHandler;
 import net.server.lands.engine.bukkit.service.event.list.arcade.ArcadeArenaEnterEvent;

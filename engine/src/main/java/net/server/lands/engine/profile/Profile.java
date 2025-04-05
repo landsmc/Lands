@@ -11,6 +11,7 @@ import net.server.lands.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
 import net.server.lands.engine.api.clan.metadata.tag.cache.ClanTagCacheLoader;
 import net.server.lands.engine.api.clan.metadata.tag.enums.ClanTagCategory;
 import net.server.lands.engine.api.clan.metadata.tag.enums.ClanTagStyle;
+import net.server.lands.engine.http.minecraft.MinecraftAccountService;
 import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.api.medal.cache.MedalCacheLoader;
 import net.server.lands.engine.api.packet.PacketBuilder;
@@ -124,6 +125,7 @@ public class Profile {
         return !getTag().isCategory(TagCategory.NONE);
     }
 
+    @SuppressWarnings("deprecation")
     public void proxyEvaluation(PendingConnection connection) {
         String address = connection.getAddress().getAddress().getHostAddress();
 
@@ -733,7 +735,7 @@ public class Profile {
     }
 
     public Skin getMainSkin() {
-        SkinTexture texture = Engine.getMojang().getSkinTexture(id);
+        SkinTexture texture = MinecraftAccountService.getSkinTexture(id);
 
         if (texture != null)
             return new Skin(SkinCategory.OWN, id, name, texture);

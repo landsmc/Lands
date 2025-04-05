@@ -2,7 +2,7 @@ package net.server.lands.engine.bukkit.service.manager.list;
 
 import lombok.Getter;
 import net.server.lands.engine.bukkit.api.cooldown.Cooldown;
-import net.server.lands.engine.bukkit.api.protocol.ProtocolHandler;
+import net.server.lands.engine.bukkit.util.protocol.ProtocolHandler;
 import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerCooldownEndEvent;
 import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerCooldownStartEvent;
 import org.bukkit.Bukkit;

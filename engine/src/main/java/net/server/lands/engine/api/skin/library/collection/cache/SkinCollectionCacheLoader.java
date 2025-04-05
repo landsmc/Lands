@@ -29,7 +29,7 @@ public class SkinCollectionCacheLoader {
     }
 
     private static void handle() {
-        JsonArray collectionsArray = JsonLoader.getArrayFromResource("/skins_collections.json");
+        JsonArray collectionsArray = JsonLoader.getArrayFromResource("/skins.json");
 
         if (collectionsArray == null || collectionsArray.size() == 0) return;
 

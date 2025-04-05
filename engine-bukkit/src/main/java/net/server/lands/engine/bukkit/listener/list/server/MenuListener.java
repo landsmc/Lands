@@ -7,16 +7,17 @@ import net.server.lands.engine.api.item.objects.ItemClick;
 import net.server.lands.engine.bukkit.service.event.list.update.type.UpdateType;
 import net.server.lands.engine.bukkit.service.event.list.update.type.list.AsyncUpdateEvent;
 import net.server.lands.engine.bukkit.service.manager.list.MenuManager;
+import net.server.lands.engine.bukkit.util.option.ServerOptions;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.*;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerKickEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryView;
 import org.bukkit.inventory.ItemStack;
 
@@ -53,35 +54,45 @@ public class MenuListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
+    private void removeMenu(UUID uuid) {
+        manager.remove(uuid);
+    }
+
+    @EventHandler
     public void onInventoryClose(InventoryCloseEvent event) {
-        manager.remove(event.getPlayer().getUniqueId());
+        Menu menu = manager.of(event.getPlayer().getUniqueId());
+
+        if (menu != null && !menu.isAllowClose()) {
+            menu.show();
+            return;
+        }
+
+        removeMenu(event.getPlayer().getUniqueId());
     }
 
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
-        manager.remove(event.getPlayer().getUniqueId());
+        removeMenu(event.getPlayer().getUniqueId());
     }
 
     @EventHandler
     public void onPlayerKick(PlayerKickEvent event) {
-        manager.remove(event.getPlayer().getUniqueId());
+        removeMenu(event.getPlayer().getUniqueId());
     }
 
     @EventHandler(ignoreCancelled = true)
     public void onPlayerClickItem(InventoryClickEvent event) {
-        if (event.getWhoClicked() instanceof Player) {
-            Player player = (Player) event.getWhoClicked();
+        if (event.getWhoClicked() instanceof Player player) {
 
             if (event.getClickedInventory() == null || event.getCurrentItem() == null) {
                 event.setCancelled(true);
                 return;
             }
 
-            if (manager.contains(player.getUniqueId())) {
-                org.bukkit.inventory.Inventory clicked = event.getClickedInventory();
+            Inventory inventory = event.getClickedInventory();
 
-                if (clicked.equals(player.getInventory())) {
+            if (manager.contains(player.getUniqueId())) {
+                if (inventory.equals(player.getInventory())) {
                     event.setCancelled(true);
                     return;
                 }
@@ -98,7 +109,7 @@ public class MenuListener implements Listener {
                     return;
                 }
 
-                if (event.getRawSlot() > clicked.getSize()) {
+                if (event.getRawSlot() > inventory.getSize()) {
                     event.setCancelled(false);
                     return;
                 }
@@ -138,17 +149,25 @@ public class MenuListener implements Listener {
 
     @EventHandler
     public void onDrag(InventoryDragEvent event) {
-        if (event.getWhoClicked() instanceof Player) {
-            InventoryView view = event.getView();
+        if (!(event.getWhoClicked() instanceof Player player)) return;
 
-            Player player = (Player) view.getPlayer();
+        Menu menu = manager.of(player.getUniqueId());
 
-            Menu menu = manager.of(player.getUniqueId());
-
-            if (menu == null) return;
-
-            event.setCancelled(!menu.isAllowDrag());
+        if (menu == null && !ServerOptions.CAN_DRAG_PLAYER_INVENTORY) {
+            event.setCancelled(true);
+            return;
         }
+
+        int rawSlotLimit = event.getView().getTopInventory().getSize() + event.getView().getBottomInventory().getSize();
+
+        for (int slot : event.getRawSlots()) {
+            if (slot >= rawSlotLimit) {
+                event.setCancelled(true);
+                return;
+            }
+        }
+
+        event.setCancelled(!menu.isAllowDrag());
     }
 
     @EventHandler

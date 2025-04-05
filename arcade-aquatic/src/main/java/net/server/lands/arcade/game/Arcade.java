@@ -25,9 +25,9 @@ import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.cooldown.Cooldown;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
-import net.server.lands.engine.bukkit.api.tag.TagHandler;
-import net.server.lands.engine.bukkit.api.title.TitleAnimation;
-import net.server.lands.engine.bukkit.service.menu.arcade.type.aquatic.AquaticMenu;
+import net.server.lands.engine.bukkit.util.tag.TagHandler;
+import net.server.lands.engine.bukkit.util.title.TitleAnimation;
+import net.server.lands.engine.bukkit.menu.arcade.type.aquatic.AquaticMenu;
 import net.server.lands.engine.bukkit.service.manager.list.CooldownManager;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
@@ -124,7 +124,7 @@ public class Arcade extends ArcadeHandler {
         filteredArenas = filteredArenas.stream().filter(Room::isAvailable).collect(Collectors.toList());
 
         if (route.hasMap())
-            filteredArenas = filteredArenas.stream().filter(arena -> arena.getMap().getId() == route.getMapId()).collect(Collectors.toList());
+            filteredArenas = filteredArenas.stream().filter(arena -> arena.getMap().getId() == route.getMapId()).toList();
 
         return filteredArenas.stream().findFirst().orElseGet(() -> CompletableFuture.supplyAsync(() -> createArena(route)).join());
     }

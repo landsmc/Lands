@@ -5,8 +5,11 @@ import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.geography.builder.GeographyBuilder;
 import net.server.lands.engine.util.list.cache.CacheProvider;
-import net.server.lands.engine.util.list.http.HttpRequest;
 
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
@@ -45,19 +48,26 @@ public class GeographyApi {
 
     private GeographyBuilder performRequest(String address) {
         try {
-            HttpRequest request = HttpRequest.get(String.format(API_URL, address))
-                    .readTimeout(Constant.REQUEST_READ_TIMEOUT)
-                    .connectTimeout(Constant.REQUEST_CONNECT_TIMEOUT)
-                    .userAgent(Constant.REQUEST_USER_AGENT)
-                    .acceptJson();
+            HttpClient client = Engine.getHttpClient();
 
-            int code = request.code();
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(String.format(
+                            API_URL,
+                            address
+                    )))
+                    .header("User-Agent", Constant.REQUEST_USER_AGENT)
+                    .GET()
+                    .build();
+
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+            int code = response.statusCode();
 
             if (code == 404)
                 return GeographyBuilder.builder().build();
 
             if (code == 200) {
-                JsonObject data = Engine.getParser().parse(request.reader()).getAsJsonObject();
+                JsonObject data = Engine.getGson().fromJson(response.body(), JsonObject.class);
 
                 String ip = getAsString(data, "ip"),
                         city = getAsString(data, "city"),

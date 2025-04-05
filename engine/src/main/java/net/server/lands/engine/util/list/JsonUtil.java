@@ -11,6 +11,7 @@ import org.bson.Document;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Function;
 
 public class JsonUtil {
 
@@ -32,6 +33,13 @@ public class JsonUtil {
 
     public static boolean isInt(JsonElement element) {
         return element != null && element.isJsonPrimitive() && element.getAsJsonPrimitive().isNumber() && element.getAsInt() == element.getAsDouble();
+    }
+
+    public static <T> void populateMap(JsonArray array, Map<String, T> map, Function<JsonObject, T> constructor, Function<T, String> keyExtractor) {
+        for (var element : array) {
+            T obj = constructor.apply(element.getAsJsonObject());
+            map.put(keyExtractor.apply(obj).toLowerCase(), obj);
+        }
     }
 
     public static boolean getAsBoolean(JsonObject data, String key) {

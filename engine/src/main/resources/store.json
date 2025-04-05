@@ -1,0 +1,83 @@
+{
+  "client_id": "2973084705229964",
+  "client_secret": "Qj4bbibvZyJfvY3rdNtSE28v16KQ84U2",
+
+  "categories": [
+    {
+      "name": "Ranks",
+      "id": "RANK",
+      "icon": "EMERALD : 1"
+    },
+    {
+      "name": "Tags",
+      "id": "TAG",
+      "icon": "NAME_TAG : 1"
+    }
+  ],
+
+  "plans": [
+    {
+      "name": "Aura",
+      "color": "DARK_PURPLE",
+      "category": "RANK",
+      "icon": "SKULL_ITEM:3 : 1 : skinvalue=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTQwYmM2NzFlZTgwNmExNmQ4NWI3NzI0ZWE4Y2JiNTlmODNkZDVmZDg5ZmVhYWM4MWM3NTgwN2JkOGYxNDgyZSJ9fX0=",
+      "benefits": [
+        "Clan Tag &5[AURA]",
+        "Medalha Aura &5✦",
+        "Título &d+9999 Aura",
+        "Criar clans",
+        "Skins customizadas",
+        "Acesso lotado"
+      ],
+      "products": [
+        {
+          "name": "Aura &7(Mensal)",
+          "id": "aura:month",
+          "description": "1 mês (30 dias)",
+          "price": 14.99,
+          "icon": "SKULL_ITEM:3 : 1 : skinvalue=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTQwYmM2NzFlZTgwNmExNmQ4NWI3NzI0ZWE4Y2JiNTlmODNkZDVmZDg5ZmVhYWM4MWM3NTgwN2JkOGYxNDgyZSJ9fX0=",
+          "commands": [
+            "account {player} group add aura 30d",
+            "account {player} medal add aura 30d",
+            "account {player} clantag add aura 30d"
+          ]
+        },
+        {
+          "name": "Aura &7(Trimestral)",
+          "id": "aura:quarterly",
+          "description": "3 meses (90 dias)",
+          "price": 25.99,
+          "icon": "SKULL_ITEM:3 : 3 : skinvalue=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTQwYmM2NzFlZTgwNmExNmQ4NWI3NzI0ZWE4Y2JiNTlmODNkZDVmZDg5ZmVhYWM4MWM3NTgwN2JkOGYxNDgyZSJ9fX0=",
+          "commands": [
+            "account {player} group add aura 90d",
+            "account {player} medal add aura 90d",
+            "account {player} clantag add aura 90d"
+          ]
+        },
+        {
+          "name": "Aura &7(Vitalício)",
+          "id": "aura:lifetime",
+          "description": "Acesso permanente.",
+          "price": 49.99,
+          "icon": "SKULL_ITEM:3 : 64 : skinvalue=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTQwYmM2NzFlZTgwNmExNmQ4NWI3NzI0ZWE4Y2JiNTlmODNkZDVmZDg5ZmVhYWM4MWM3NTgwN2JkOGYxNDgyZSJ9fX0=",
+          "commands": [
+            "account {player} group add aura",
+            "account {player} medal add aura",
+            "account {player} clantag add aura"
+          ]
+        }
+      ]
+    }
+  ],
+
+  "coupons": [
+    {
+      "name": "verao15",
+      "discount": 15,
+      "validity": "10/04/2025",
+      "products": [
+        "PRO"
+      ]
+    }
+  ]
+}

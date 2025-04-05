@@ -2,12 +2,13 @@ package net.server.lands.engine.bukkit.command.list;
 
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.http.minecraft.MinecraftAccountService;
 import net.server.lands.engine.api.skin.Skin;
 import net.server.lands.engine.api.skin.enums.SkinCategory;
 import net.server.lands.engine.api.skin.texture.SkinTexture;
-import net.server.lands.engine.bukkit.api.protocol.ProtocolHandler;
+import net.server.lands.engine.bukkit.util.protocol.ProtocolHandler;
 import net.server.lands.engine.bukkit.command.structure.BukkitCommandContext;
-import net.server.lands.engine.bukkit.service.menu.server.skin.SkinMenu;
+import net.server.lands.engine.bukkit.menu.server.skin.SkinMenu;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
 import net.server.lands.engine.profile.Profile;
@@ -75,14 +76,14 @@ public class SkinCommand implements CommandInheritor {
             return;
         }
 
-        UUID skinId = Engine.getMojang().getUuid(search);
+        UUID skinId = MinecraftAccountService.getPlayerId(search);
 
         if (skinId == null) {
             profile.send("§cA skin solicitada não foi encontrada.");
             return;
         }
 
-        SkinTexture texture = Engine.getMojang().getSkinTexture(skinId);
+        SkinTexture texture = MinecraftAccountService.getSkinTexture(skinId);
 
         if (texture == null) {
             profile.send("§cNão foi possível requisitar as texturas da skin solicitada.");

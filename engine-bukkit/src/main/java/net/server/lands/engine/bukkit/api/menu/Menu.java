@@ -38,7 +38,8 @@ public abstract class Menu {
     private final List<Integer> protectedSlots;
 
     // Variáveis configuráveis
-    private boolean returnable, paginated, allowClick, allowClickItemWithQuantity, allowDrag = true, allowShift = true, showTitlePage = true;
+    private boolean returnable, paginated, allowClick, allowClickItemWithQuantity,
+            allowDrag = true, allowShift = true, showTitlePage = true, allowClose = true;
 
     private int size, rows, maxItems, pageIndex, pageNumber = 1, totalPages = 1;
 

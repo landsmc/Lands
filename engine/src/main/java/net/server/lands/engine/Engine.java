@@ -1,13 +1,10 @@
 package net.server.lands.engine;
 
-import com.google.gson.GsonBuilder;
+import com.google.gson.*;
 import net.server.lands.engine.backend.data.list.api.*;
-import com.google.gson.Gson;
-import com.google.gson.JsonParser;
 import lombok.Getter;
 import lombok.Setter;
 import net.server.lands.engine.api.geography.GeographyApi;
-import net.server.lands.engine.api.mojang.MojangApi;
 import net.server.lands.engine.backend.data.list.member.list.*;
 import net.server.lands.engine.backend.data.list.profile.ProfileData;
 import net.server.lands.engine.backend.data.list.server.RouteData;
@@ -23,6 +20,7 @@ import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.service.Service;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.net.http.HttpClient;
 import java.util.Random;
 import java.util.TimeZone;
 import java.util.UUID;
@@ -82,7 +80,7 @@ public class Engine {
 
     @Getter
     @Setter
-    private static PixData pixData;
+    private static PaymentData paymentData;
 
     @Getter
     @Setter
@@ -146,9 +144,6 @@ public class Engine {
     private final static CollectibleController collectibleController = new CollectibleController();
 
     @Getter
-    private final static MojangApi mojang = new MojangApi();
-
-    @Getter
     private final static GeographyApi geography = new GeographyApi();
 
     @Getter
@@ -159,6 +154,12 @@ public class Engine {
 
     @Getter
     private final static Random random = new Random();
+
+    @Getter
+    private final static HttpClient httpClient = HttpClient.newBuilder()
+            .version(HttpClient.Version.HTTP_2)
+            .followRedirects(HttpClient.Redirect.NORMAL)
+            .build();
 
     public static void load(Logger logger, Service service, ServerData serverData) {
         TimeZone.setDefault(TimeZone.getTimeZone("GMT-3"));
@@ -182,7 +183,7 @@ public class Engine {
         setRedis(redis);
 
         // APIs
-        setPixData(new PixData(mongo));
+        setPaymentData(new PaymentData(mongo, redis));
 
         setReportData(new ReportData(redis));
         setArcadeData(new ArcadeData(redis));

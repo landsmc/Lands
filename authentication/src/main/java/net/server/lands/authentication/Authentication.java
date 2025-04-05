@@ -3,7 +3,7 @@ package net.server.lands.authentication;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.bukkit.BukkitEngine;
-import net.server.lands.engine.bukkit.api.option.ServerOptions;
+import net.server.lands.engine.bukkit.util.option.ServerOptions;
 import net.server.lands.engine.bukkit.command.structure.BukkitCommandHandler;
 import net.server.lands.engine.bukkit.listener.ListenerHandler;
 import net.server.lands.engine.server.enums.ServerType;

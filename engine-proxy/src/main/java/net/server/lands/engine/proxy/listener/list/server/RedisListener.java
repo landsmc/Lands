@@ -7,7 +7,10 @@ import net.md_5.bungee.api.plugin.Listener;
 import net.md_5.bungee.event.EventHandler;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.http.mercadopago.MercadoPagoCheckout;
+import net.server.lands.engine.api.store.payment.Payment;
 import net.server.lands.engine.backend.database.type.redis.message.channel.RedisChannel;
+import net.server.lands.engine.backend.database.type.redis.message.list.payment.PaymentGenerateMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.ProfileUpdateFieldMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.message.ProfileSendGlobalMessage;
@@ -46,6 +49,36 @@ public class RedisListener implements Listener {
                             Engine.getService().runTaskAsync(() -> Engine.getProfileData().refreshData(id));
                         }
                     }
+
+                    break;
+                }
+
+                case PAYMENT_GENERATE: {
+                    // Chamado quando vai gerar um novo pagamento
+
+                    PaymentGenerateMessage message = event.getRedisMessage(PaymentGenerateMessage.class);
+
+                    if (message == null) return;
+
+                    Payment payment = message.getPayment();
+
+                    ProxiedPlayer payer = ProxyServer.getInstance().getPlayer(payment.getPayerId());
+
+                    if (payer == null) return;
+
+                    String[] payloads = MercadoPagoCheckout.createPayment(message.getProduct(), payment.getPaidValue(), payment.getId());
+
+                    if (payloads == null) {
+                        payer.sendMessage(TextComponent.fromLegacyText("§cAconteceu um erro ao tentar gerar o seu pagamento!"));
+                        return;
+                    }
+
+                    String url = payloads[1], qrCodeBased = payloads[0];
+
+                    payment.setUrl(url);
+                    payment.setQrCode(qrCodeBased);
+
+                    Engine.getPaymentData().save(payment);
 
                     break;
                 }

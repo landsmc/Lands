@@ -5,7 +5,7 @@ import net.server.lands.hub.architect.loader.ArchitectLoader;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.bukkit.BukkitEngine;
-import net.server.lands.engine.bukkit.api.option.ServerOptions;
+import net.server.lands.engine.bukkit.util.option.ServerOptions;
 import net.server.lands.engine.bukkit.command.structure.BukkitCommandHandler;
 import net.server.lands.engine.bukkit.listener.ListenerHandler;
 import org.bukkit.Bukkit;
@@ -27,6 +27,8 @@ public class Hub extends BukkitEngine {
 
         ServerOptions.SPAWN_CREATURES = true;
         ServerOptions.DEFAULT_CHAT = false;
+
+        ServerOptions.CAN_DRAG_PLAYER_INVENTORY = false;
     }
 
     @Override

@@ -36,6 +36,10 @@ public class RedisDatabase implements DatabaseService {
                 .password("iyYgAd6TN}trgGO3")
                 .build());
     }
+    
+    public Jedis getResource() {
+        return pool.getResource();
+    }
 
     @Override
     public void handle() {
@@ -107,13 +111,13 @@ public class RedisDatabase implements DatabaseService {
     }
 
     public boolean exists(String key) {
-        try (Jedis jedis = pool.getResource()) {
+        try (Jedis jedis = getResource()) {
             return jedis.exists(key);
         }
     }
 
     public void save(String key, Object object) {
-        try (Jedis jedis = pool.getResource()) {
+        try (Jedis jedis = getResource()) {
             if (jedis.exists(key)) return;
 
             Map<String, String> fields = JsonUtil.objectToMap(object);
@@ -125,7 +129,7 @@ public class RedisDatabase implements DatabaseService {
     }
 
     public void saveDefault(String key, Object value) {
-        try (Jedis jedis = pool.getResource()) {
+        try (Jedis jedis = getResource()) {
             if (jedis.exists(key)) return;
 
             jedis.set(key, value.toString());
@@ -133,7 +137,7 @@ public class RedisDatabase implements DatabaseService {
     }
 
     public void saveDefault(String key, Object value, int expires) {
-        try (Jedis jedis = pool.getResource()) {
+        try (Jedis jedis = getResource()) {
             if (jedis.exists(key)) return;
 
             jedis.setex(key, expires, value.toString());
@@ -141,7 +145,7 @@ public class RedisDatabase implements DatabaseService {
     }
 
     public Object getDefault(String key) {
-        try (Jedis jedis = pool.getResource()) {
+        try (Jedis jedis = getResource()) {
             if (!jedis.exists(key)) return null;
 
             return jedis.get(key);
@@ -149,7 +153,7 @@ public class RedisDatabase implements DatabaseService {
     }
 
     public void update(String key, Object object) {
-        try (Jedis jedis = pool.getResource()) {
+        try (Jedis jedis = getResource()) {
             if (!jedis.exists(key)) return;
 
             Map<String, String> fields = JsonUtil.objectToMap(object);
@@ -161,7 +165,7 @@ public class RedisDatabase implements DatabaseService {
     }
 
     public void update(String key, Object object, int expireSeconds) {
-        try (Jedis jedis = pool.getResource()) {
+        try (Jedis jedis = getResource()) {
             if (!jedis.exists(key)) return;
 
             Map<String, String> fields = JsonUtil.objectToMap(object);
@@ -174,13 +178,13 @@ public class RedisDatabase implements DatabaseService {
     }
 
     public void flush() {
-        try (Jedis jedis = pool.getResource()) {
+        try (Jedis jedis = getResource()) {
             jedis.flushAll();
         }
     }
 
     public void publish(String channel, String message) {
-        try (Jedis jedis = pool.getResource()) {
+        try (Jedis jedis = getResource()) {
             jedis.publish(channel, message);
         }
     }
@@ -191,31 +195,31 @@ public class RedisDatabase implements DatabaseService {
     }
 
     public void delete(String key) {
-        try (Jedis jedis = pool.getResource()) {
+        try (Jedis jedis = getResource()) {
             jedis.del(key);
         }
     }
 
     public void cache(String key, int seconds) {
-        try (Jedis jedis = pool.getResource()) {
+        try (Jedis jedis = getResource()) {
             jedis.expire(key, seconds);
         }
     }
 
     public void persist(String key) {
-        try (Jedis jedis = pool.getResource()) {
+        try (Jedis jedis = getResource()) {
             jedis.persist(key);
         }
     }
 
     public int ttl(String key) {
-        try (Jedis jedis = pool.getResource()) {
+        try (Jedis jedis = getResource()) {
             return (int) jedis.ttl(key);
         }
     }
 
     public void delete(String key, String... fields) {
-        try (Jedis jedis = pool.getResource()) {
+        try (Jedis jedis = getResource()) {
             jedis.hdel(key, fields);
         }
     }
@@ -225,7 +229,7 @@ public class RedisDatabase implements DatabaseService {
 
         T t;
 
-        try (Jedis jedis = pool.getResource()) {
+        try (Jedis jedis = getResource()) {
             Map<String, String> fields = jedis.hgetAll(key);
 
             if (fields == null || fields.isEmpty()) return null;
@@ -241,7 +245,7 @@ public class RedisDatabase implements DatabaseService {
     public <T> List<T> loadAll(String key, Class<T> type) {
         List<T> list = new ArrayList<>();
 
-        try (Jedis jedis = pool.getResource()) {
+        try (Jedis jedis = getResource()) {
             Set<String> keys = jedis.keys(key + "*");
 
             if (keys == null || keys.isEmpty()) return list;
@@ -264,7 +268,7 @@ public class RedisDatabase implements DatabaseService {
     }
 
     public void removeAll(String key) {
-        try (Jedis jedis = pool.getResource()) {
+        try (Jedis jedis = getResource()) {
             Set<String> keys = jedis.keys(key + "*");
 
             if (keys.isEmpty()) return;
@@ -276,7 +280,7 @@ public class RedisDatabase implements DatabaseService {
     public int getNumberKeys(String key) {
         int count;
 
-        try (Jedis jedis = pool.getResource()) {
+        try (Jedis jedis = getResource()) {
             Set<String> members = jedis.smembers(key);
 
             count = members.size();

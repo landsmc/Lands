@@ -15,9 +15,7 @@ import net.server.lands.engine.proxy.service.filter.ProxyLogFilter;
 import net.server.lands.engine.proxy.service.redis.RedisMessenger;
 import net.server.lands.engine.proxy.service.server.ProxyServer;
 import net.server.lands.engine.proxy.service.task.UpdateTask;
-import net.server.lands.engine.server.Server;
 
-import java.util.Collections;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
@@ -50,15 +48,12 @@ public class ProxyEngine extends Plugin {
 
         Engine.getServerData().handle(800);
 
-        Server server = Engine.getLocalServer();
-
-        if (server != null)
-            server.setWhitelist(true, Collections.emptySet(), Collections.emptySet());
-
         new ProxyCommandHandler(this).handle(Constant.SOURCE_DIR + ".engine.proxy.command.list");
         new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".engine.proxy");
 
         getProxy().getScheduler().schedule(this, new UpdateTask(config), 0, 1, TimeUnit.SECONDS);
+
+        getProxy().getScheduler().schedule(this, () -> CompletableFuture.runAsync(() -> Engine.getPaymentData().checkPayments()), 0, 30, TimeUnit.SECONDS);
 
         getLogger().info("Proxy inicializado com sucesso.");
     }

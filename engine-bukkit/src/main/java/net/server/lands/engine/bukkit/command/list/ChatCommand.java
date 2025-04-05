@@ -1,6 +1,6 @@
 package net.server.lands.engine.bukkit.command.list;
 
-import net.server.lands.engine.bukkit.api.option.ServerOptions;
+import net.server.lands.engine.bukkit.util.option.ServerOptions;
 import net.server.lands.engine.bukkit.command.structure.BukkitCommandContext;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;

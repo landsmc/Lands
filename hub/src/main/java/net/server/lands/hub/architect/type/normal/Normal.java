@@ -2,7 +2,7 @@ package net.server.lands.hub.architect.type.normal;
 
 import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.bukkit.BukkitEngine;
-import net.server.lands.engine.bukkit.api.tag.TagHandler;
+import net.server.lands.engine.bukkit.util.tag.TagHandler;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.DateUtil;
 import net.server.lands.hub.architect.Architect;

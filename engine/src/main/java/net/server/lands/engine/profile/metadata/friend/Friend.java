@@ -5,7 +5,6 @@ import lombok.RequiredArgsConstructor;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.profile.Profile;
 
-import java.time.Instant;
 import java.util.UUID;
 
 @Getter
@@ -14,7 +13,7 @@ public class Friend {
 
     private final UUID id;
 
-    private final Instant createdAt = Instant.now();
+    private final long createdAt = System.currentTimeMillis();
 
     public String getName() {
         Profile profile = getProfile();

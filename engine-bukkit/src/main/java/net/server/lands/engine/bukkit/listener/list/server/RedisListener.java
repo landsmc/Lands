@@ -1,5 +1,7 @@
 package net.server.lands.engine.bukkit.listener.list.server;
 
+import net.md_5.bungee.api.chat.ClickEvent;
+import net.md_5.bungee.api.chat.TextComponent;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
@@ -8,8 +10,14 @@ import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.api.party.Party;
 import net.server.lands.engine.api.skin.Skin;
 import net.server.lands.engine.api.skin.library.collection.cache.SkinCollectionCacheLoader;
+import net.server.lands.engine.api.store.payment.Payment;
+import net.server.lands.engine.api.store.payment.objects.product.PaymentProduct;
+import net.server.lands.engine.api.store.renderer.QRCodeRenderer;
 import net.server.lands.engine.backend.database.type.redis.message.list.arcade.ArcadeDuelMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.arcade.ArcadeRouteSearchMessage;
+import net.server.lands.engine.backend.database.type.redis.message.list.payment.PaymentCancelledMessage;
+import net.server.lands.engine.backend.database.type.redis.message.list.payment.PaymentGeneratedMessage;
+import net.server.lands.engine.backend.database.type.redis.message.list.payment.PaymentReceivedMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.ProfileUpdateFieldMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanInfoMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanModifyMessage;
@@ -22,22 +30,27 @@ import net.server.lands.engine.backend.database.type.redis.message.list.profile.
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.teleport.ProfileTeleportRequestMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.server.ServerCommandMessage;
 import net.server.lands.engine.bukkit.BukkitEngine;
-import net.server.lands.engine.bukkit.api.option.ServerOptions;
-import net.server.lands.engine.bukkit.api.protocol.ProtocolHandler;
-import net.server.lands.engine.bukkit.api.tag.TagHandler;
+import net.server.lands.engine.bukkit.util.option.ServerOptions;
+import net.server.lands.engine.bukkit.util.protocol.ProtocolHandler;
+import net.server.lands.engine.bukkit.util.tag.TagHandler;
 import net.server.lands.engine.bukkit.service.event.list.profile.objects.*;
 import net.server.lands.engine.bukkit.service.event.list.redis.RedisMessageEvent;
-import net.server.lands.engine.bukkit.service.menu.profile.friend.FriendMenu;
+import net.server.lands.engine.bukkit.menu.profile.friend.FriendMenu;
 import net.server.lands.engine.bukkit.service.user.UserModel;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.tag.Tag;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import net.server.lands.engine.server.Server;
 import net.server.lands.engine.server.enums.ServerFlag;
+import net.server.lands.engine.util.Util;
+import net.server.lands.engine.util.list.StringUtil;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.inventory.ItemStack;
 
 import java.lang.reflect.Field;
 import java.util.List;
@@ -51,6 +64,116 @@ public class RedisListener implements Listener {
     @EventHandler
     public void onRedisMessage(RedisMessageEvent event) {
         switch (event.getChannel()) {
+            case PAYMENT_GENERATED: {
+                // Chamado quando um pagamento foi gerado
+
+                PaymentGeneratedMessage message = event.getRedisMessage(PaymentGeneratedMessage.class);
+
+                if (message == null) return;
+
+                Payment payment = Engine.getPaymentData().get(message.getId());
+
+                if (payment == null) return;
+
+                Player payer = Bukkit.getPlayer(payment.getPayerId());
+
+                if (payer == null) return;
+
+                TextComponent text = new TextComponent("\n");
+
+                text.addExtra("§a§m-------------------------------");
+                text.addExtra("\n");
+                text.addExtra(StringUtil.StringHelper.makeCenteredMessage("§b§lPAGAMENTO"));
+                text.addExtra("\n\n");
+                text.addExtra(StringUtil.StringHelper.makeCenteredMessage("§eEscaneie o §cQR Code§e em seu"));
+                text.addExtra("\n");
+                text.addExtra(StringUtil.StringHelper.makeCenteredMessage("§ecelular para realizar o §6pagamento§e!"));
+                text.addExtra("\n\n");
+
+                TextComponent paymentViaWebsite = new TextComponent("§cClique aqui para pagar via site.");
+
+                paymentViaWebsite.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, payment.getUrl()));
+
+                text.addExtra(paymentViaWebsite);
+                text.addExtra("\n\n§a§m-------------------------------");
+
+                payer.sendMessage(text);
+
+                Engine.getService().runTask(() -> {
+                    ItemStack map = QRCodeRenderer.handleQRCodeMapTo(payer, payment.getQrCode());
+
+                    payer.getInventory().remove(Material.MAP);
+
+                    if (map != null)
+                        payer.getInventory().addItem(map);
+                });
+
+                break;
+            }
+
+            case PAYMENT_RECEIVED: {
+                // Chamado quando um pagamento é concluído
+
+                PaymentReceivedMessage message = event.getRedisMessage(PaymentReceivedMessage.class);
+
+                if (message == null) return;
+
+                Payment payment = message.getPayment();
+
+                if (payment == null) return;
+
+                PaymentProduct product = payment.getProduct();
+
+                if (product == null) return;
+
+                Profile profile = Engine.getProfileController().of(payment.getPayerId());
+
+                if (profile == null) return;
+
+                Player player = profile.player();
+
+                if (player == null) return;
+
+                player.getInventory().remove(Material.MAP);
+
+                String name = Util.extractColor(product.getName());
+
+                profile.title("§a§lCOMPRA PROCESSADA!",
+                        "§fO produto §e" + name + "§f foi adquirido!");
+
+                profile.send("",
+                        "§aParabéns! A compra do produto " + name + " foi realizada com sucesso!",
+                        "§aAgradecemos a compra, e aproveite ao máximo! ;)",
+                        "");
+
+                profile.sound(Sound.LEVEL_UP);
+
+                break;
+            }
+
+            case PAYMENT_CANCELLED: {
+                // Chamado quando um pagamento é cancelado
+
+                PaymentCancelledMessage message = event.getRedisMessage(PaymentCancelledMessage.class);
+
+                if (message == null) return;
+
+                Payment payment = message.getPayment();
+
+                Profile profile = Engine.getProfileController().of(payment.getPayerId());
+
+                if (profile == null) return;
+
+                Player player = profile.player();
+
+                player.getInventory().remove(Material.MAP);
+
+                profile.send("§cO seu pedido para o produto " + payment.getProduct().getName() + " foi cancelado!");
+                profile.sound(Sound.ANVIL_BREAK);
+
+                break;
+            }
+
             case ARCADE_ROUTE_SEARCH: {
                 // Chamado quando o jogador busca uma partida 'arcade'
 

@@ -2,7 +2,7 @@ package net.server.lands.engine.bukkit.command.list.multi;
 
 import net.server.lands.engine.bukkit.api.vanish.VanishHandler;
 import net.server.lands.engine.bukkit.command.structure.BukkitCommandContext;
-import net.server.lands.engine.bukkit.service.menu.server.report.ReportsMenu;
+import net.server.lands.engine.bukkit.menu.server.report.ReportsMenu;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;

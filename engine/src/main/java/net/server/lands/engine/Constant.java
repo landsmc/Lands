@@ -39,19 +39,10 @@ public class Constant {
     public static final String SERVER_TAB_FOOTER = "\n §6Loja: §e" + SERVER_STORE + " \n§6Discord: §e" + SERVER_DISCORD + " \n";
 
     /* Server Request */
-    public static final String REQUEST_USER_AGENT = "Mozilla/5.0 (compatible; " + SERVER_NAME + "/1.0)";
+    public static final String REQUEST_USER_AGENT = SERVER_NAME.toLowerCase() + "_user_agent";
 
     public static final int REQUEST_READ_TIMEOUT = 2000;
     public static final int REQUEST_CONNECT_TIMEOUT = 5000;
-
-    /* APIs URLs */
-    public static final String SESSION_SERVER_API_URL = "https://sessionserver.mojang.com/session/minecraft/profile/%s?unsigned=false";
-
-    public static final String[] PROFILE_APIS = new String[]{
-            "https://api.mojang.com/users/profiles/minecraft/%s",
-            "https://api.minetools.eu/uuid/%s",
-            "https://api.mcuuid.com/v1/uuid/%s"
-    };
 
     /* Server Prefixes */
     public static final String STAFF_CHAT_PREFIX = "§d(STAFF) §r";

@@ -4,6 +4,9 @@
 
 */build/
 
+# Node Modules
+payment-webhook-api/node_modules/
+
 # Ignore Gradle GUI config
 gradle-app.setting
 

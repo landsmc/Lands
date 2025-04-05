@@ -7,7 +7,7 @@ import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
-import net.server.lands.engine.bukkit.api.tag.TagHandler;
+import net.server.lands.engine.bukkit.util.tag.TagHandler;
 import net.server.lands.engine.bukkit.service.user.UserModel;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.type.auth.AuthMember;

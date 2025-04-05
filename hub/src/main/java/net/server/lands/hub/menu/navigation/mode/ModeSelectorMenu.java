@@ -3,11 +3,11 @@ package net.server.lands.hub.menu.navigation.mode;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.item.Item;
-import net.server.lands.engine.api.pix.objects.category.PixCategory;
+import net.server.lands.engine.api.store.payment.objects.category.PaymentCategory;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
-import net.server.lands.engine.bukkit.service.menu.store.StoreMenu;
+import net.server.lands.engine.bukkit.menu.store.StoreMenu;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
@@ -60,7 +60,7 @@ public class ModeSelectorMenu extends Menu {
                 .skullByBase64(Constant.MANOEL_SKIN_VALUE)
                 .click(event -> {
                     sound(MenuSound.PAGINATED);
-                    new StoreMenu(getPlayer(), PixCategory.normal()).build();
+                    new StoreMenu(getPlayer(), PaymentCategory.normal()).build();
                 }));
 
         buildComponent(12, ServerType.BEDWARS,

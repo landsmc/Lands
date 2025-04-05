@@ -8,7 +8,8 @@ import net.md_5.bungee.api.plugin.Listener;
 import net.md_5.bungee.event.EventHandler;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
-import net.server.lands.engine.api.mojang.status.MojangStatus;
+import net.server.lands.engine.http.minecraft.MinecraftAccountService;
+import net.server.lands.engine.http.minecraft.objects.MinecraftStatus;
 import net.server.lands.engine.api.party.Party;
 import net.server.lands.engine.api.party.objects.reconnect.PartyReconnect;
 import net.server.lands.engine.api.punishment.enums.PunishmentCategory;
@@ -31,7 +32,6 @@ import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.*;
-import java.util.logging.Level;
 
 import static net.server.lands.engine.util.Util.formatInstant;
 
@@ -96,33 +96,22 @@ public class ProfileListener implements Listener {
             return;
         }
 
-        try {
-            MojangStatus status = Engine.getMojang().isOriginal(name);
+        MinecraftStatus status = MinecraftAccountService.getMinecraftStatus(name);
 
-            if (status.equals(MojangStatus.UNKNOWN)) {
-                event.setCancelReason(TextComponent.fromLegacyText(Constant.SERVER_TITLE + "\n\n"
-                        + "§cNão foi possível verificar a sua conexão. (Ex0001)"
-                        + "\n\n§cAinda com problemas? Consulte: §e" + Constant.SERVER_DISCORD));
-
-                event.setCancelled(true);
-                return;
-            }
-
-            connection.setOnlineMode(status.equals(MojangStatus.OK));
-
-            // Padronizando UUID para jogadores piratas baseando no nome
-            if (status.equals(MojangStatus.FAILED))
-                connection.setUniqueId(UUID.nameUUIDFromBytes(("OfflinePlayer:" + name.toUpperCase()).getBytes(StandardCharsets.UTF_8)));
-
-        } catch (Exception e) {
+        if (status == MinecraftStatus.ERROR) {
             event.setCancelReason(TextComponent.fromLegacyText(Constant.SERVER_TITLE + "\n\n"
-                    + "§cNão foi possível verificar a sua conexão. (Ex0002)"
+                    + "§cNão foi possível verificar a sua conexão. (Ex0001)"
                     + "\n\n§cAinda com problemas? Consulte: §e" + Constant.SERVER_DISCORD));
 
             event.setCancelled(true);
-
-            Engine.getLogger().log(Level.SEVERE, "Erro ao verificar estado da conta de " + name + ".", e);
+            return;
         }
+
+        connection.setOnlineMode(status == MinecraftStatus.ORIGINAL);
+
+        // Padronizando UUID para jogadores piratas baseando no nome
+        if (status == MinecraftStatus.PIRATE)
+            connection.setUniqueId(UUID.nameUUIDFromBytes(("OfflinePlayer:" + name.toUpperCase()).getBytes(StandardCharsets.UTF_8)));
 
         event.completeIntent(engine);
     }

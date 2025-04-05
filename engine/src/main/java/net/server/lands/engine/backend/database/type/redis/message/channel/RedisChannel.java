@@ -12,6 +12,13 @@ import java.util.stream.Collectors;
 public enum RedisChannel {
 
     EXPIRATION("__keyevent@0__:expired"),
+    SERVER_COMMAND,
+
+    // Profile Messages
+    PROFILE_SEND_GLOBAL,
+    PROFILE_FRIEND_SEE,
+    PROFILE_TELEPORT_REQUEST,
+    PROFILE_ARCADE_SEND,
     PROFILE_UPDATE_FIELD,
     PROFILE_ROUTE_SEND,
     PROFILE_GROUP_CHANGE,
@@ -20,13 +27,16 @@ public enum RedisChannel {
     PROFILE_CLAN_MODIFY,
     PROFILE_CLAN_INFO,
     PROFILE_COMMAND_PROCESS,
-    SERVER_COMMAND,
+
+    // Arcade Messages
+    ARCADE_DUEL,
     ARCADE_ROUTE_SEARCH,
-    PROFILE_SEND_GLOBAL,
-    PROFILE_FRIEND_SEE,
-    PROFILE_TELEPORT_REQUEST,
-    PROFILE_ARCADE_SEND,
-    ARCADE_DUEL;
+
+    // Payment Messages
+    PAYMENT_GENERATE,
+    PAYMENT_GENERATED,
+    PAYMENT_RECEIVED,
+    PAYMENT_CANCELLED;
 
     private final String id;
 
