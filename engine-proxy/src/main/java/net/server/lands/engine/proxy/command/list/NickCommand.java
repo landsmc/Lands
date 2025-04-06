@@ -2,7 +2,6 @@ package net.server.lands.engine.proxy.command.list;
 
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
-import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.http.minecraft.MinecraftAccountService;
 import net.server.lands.engine.http.minecraft.objects.MinecraftStatus;
@@ -14,6 +13,7 @@ import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
 import net.server.lands.engine.server.Server;
 import net.server.lands.engine.util.list.Validator;
+import net.server.lands.engine.util.list.cooldown.CooldownType;
 
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -91,8 +91,8 @@ public class NickCommand implements CommandInheritor {
             return;
         }
 
-        if (profile.hasCooldown(Constant.NICK_CHANGE_COOLDOWN_KEY)) {
-            profile.send("§cAguarde " + profile.getCooldownTime(Constant.NICK_CHANGE_COOLDOWN_KEY) + " para trocar de nick novamente.");
+        if (profile.hasCooldown(CooldownType.NICK_CHANGE)) {
+            profile.send("§cAguarde " + profile.getCooldownTime(CooldownType.NICK_CHANGE) + " para trocar de nick novamente.");
             return;
         }
 
@@ -121,7 +121,7 @@ public class NickCommand implements CommandInheritor {
             return;
         }
 
-        profile.setCooldown(Constant.NICK_CHANGE_COOLDOWN_KEY, TimeUnit.MINUTES.toMillis(1));
+        profile.setCooldown(CooldownType.NICK_CHANGE, TimeUnit.MINUTES.toMillis(1));
         profile.setFake(name);
 
         new ProfileNickChangeMessage(profile, name, server).submit();

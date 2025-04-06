@@ -68,13 +68,6 @@ public class Constant {
             UUID.fromString("4ee02ae2-2edd-4958-91e8-2730e1115eb1") // FlezyCodes
     ).collect(Collectors.toSet());
 
-    /* Cooldown Variables */
-    public static final String TAG_COMMAND_COOLDOWN_KEY = "tag-cooldown";
-    public static final String REPORT_COMMAND_COOLDOWN_KEY = "report-cooldown";
-    public static final String NICK_CHANGE_COOLDOWN_KEY = "nick-cooldown";
-    public static final String PLAY_COOLDOWN_KEY = "play-cooldown";
-    public static final String CHAT_COOLDOWN_KEY = "chat-cooldown";
-
     /* Permission Variables */
     public static final String SKIN_ACCESS_PERMISSION = "engine.skin.access";
     public static final String CLAN_ACCESS_PERMISSION = "engine.clan.access";

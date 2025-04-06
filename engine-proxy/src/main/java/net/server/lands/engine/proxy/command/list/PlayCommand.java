@@ -9,6 +9,7 @@ import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
 import net.server.lands.engine.server.enums.ServerStyle;
 import net.server.lands.engine.server.enums.ServerType;
+import net.server.lands.engine.util.list.cooldown.CooldownType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,12 +42,12 @@ public class PlayCommand implements CommandInheritor {
             return;
         }
 
-        if (profile.hasCooldown(Constant.PLAY_COOLDOWN_KEY)) {
-            profile.send("§cAguarde " + profile.getCooldownTime(Constant.PLAY_COOLDOWN_KEY) + " para selecionar um jogo novamente.");
+        if (profile.hasCooldown(CooldownType.PLAY_GAME)) {
+            profile.send("§cAguarde " + profile.getCooldownTime(CooldownType.PLAY_GAME) + " para selecionar um jogo novamente.");
             return;
         }
 
-        profile.setCooldown(Constant.TAG_COMMAND_COOLDOWN_KEY, TimeUnit.SECONDS.toMillis(3));
+        profile.setCooldown(CooldownType.PLAY_GAME, TimeUnit.SECONDS.toMillis(3));
 
         ServerType server = ServerType.fromName(args[0]);
 

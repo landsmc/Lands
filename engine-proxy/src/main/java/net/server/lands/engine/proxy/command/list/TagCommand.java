@@ -3,7 +3,6 @@ package net.server.lands.engine.proxy.command.list;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
-import net.server.lands.engine.Constant;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
 import net.server.lands.engine.command.annotation.Completer;
@@ -11,6 +10,7 @@ import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import net.server.lands.engine.profile.metadata.tag.cache.TagCacheLoader;
 import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
+import net.server.lands.engine.util.list.cooldown.CooldownType;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -55,8 +55,8 @@ public class TagCommand implements CommandInheritor {
             return;
         }
 
-        if (profile.hasCooldown(Constant.TAG_COMMAND_COOLDOWN_KEY)) {
-            profile.send("§cAguarde " + profile.getCooldownTime(Constant.TAG_COMMAND_COOLDOWN_KEY) + " para trocar de tag novamente.");
+        if (profile.hasCooldown(CooldownType.TAG_CHANGE)) {
+            profile.send("§cAguarde " + profile.getCooldownTime(CooldownType.TAG_CHANGE) + " para trocar de tag novamente.");
             return;
         }
 
@@ -76,7 +76,7 @@ public class TagCommand implements CommandInheritor {
 
         profile.send("§aA tag " + tag.getColoredName() + "§a foi selecionada.");
 
-        profile.setCooldown(Constant.TAG_COMMAND_COOLDOWN_KEY, TimeUnit.SECONDS.toMillis(5));
+        profile.setCooldown(CooldownType.TAG_CHANGE, TimeUnit.SECONDS.toMillis(5));
     }
 
     protected Set<TagBuilder> getTagList(Profile profile) {

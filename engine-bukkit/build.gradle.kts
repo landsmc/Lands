@@ -15,8 +15,8 @@ dependencies {
 
     compileOnly(
         files(
-            "../apis/spigot.jar",
-            "../apis/protocol.jar"
+            "${rootProject.projectDir}/apis/spigot.jar",
+            "${rootProject.projectDir}/apis/protocol.jar"
         )
     )
 }

@@ -63,6 +63,7 @@ import net.server.lands.engine.server.Server;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.TimeUtil;
+import net.server.lands.engine.util.list.cooldown.CooldownType;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.github.paperspigot.Title;
@@ -665,14 +666,26 @@ public class Profile {
         return TimeUtil.formatCooldown(getCooldown(key));
     }
 
+    public String getCooldownTime(CooldownType type) {
+        return getCooldownTime(type.getId());
+    }
+
     public void setCooldown(String key, long expiresAt) {
         getCooldowns().put(key.toLowerCase(), System.currentTimeMillis() + expiresAt);
         updateMetadata(metadata);
     }
 
+    public void setCooldown(CooldownType type, long expiresAt) {
+        setCooldown(type.getId(), expiresAt);
+    }
+
     public void removeCooldown(String key) {
         getCooldowns().remove(key.toLowerCase());
         updateMetadata(metadata);
+    }
+
+    public boolean hasCooldown(CooldownType type) {
+        return hasCooldown(type.getId());
     }
 
     public boolean hasCooldown(String key) {

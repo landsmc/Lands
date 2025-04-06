@@ -10,7 +10,7 @@ dependencies {
 
     compileOnly(
         files(
-            "../apis/spigot.jar"
+            "${rootProject.projectDir}/apis/spigot.jar"
         )
     )
 }

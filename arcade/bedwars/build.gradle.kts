@@ -8,8 +8,8 @@ dependencies {
 
     compileOnly(
         files(
-            "../apis/spigot.jar",
-            "../apis/slime.jar"
+            "${rootProject.projectDir}/apis/spigot.jar",
+            "${rootProject.projectDir}/apis/slime.jar"
         )
     )
 }

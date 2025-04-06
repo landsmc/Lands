@@ -1,47 +1,20 @@
 package net.server.lands.engine.api.skin.texture;
 
-import com.google.gson.JsonObject;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import net.server.lands.engine.Engine;
-import org.json.JSONException;
-
-import java.nio.charset.StandardCharsets;
-import java.util.Base64;
-import java.util.logging.Level;
 
 @Getter
 @AllArgsConstructor
 public class SkinTexture {
 
-    private final String value, signature;
+    private final String value;
+    private final String signature;
 
     @Override
-    public boolean equals(Object textureObj) {
-        if (this == textureObj) return true;
-        if (textureObj == null || getClass() != textureObj.getClass()) return false;
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof SkinTexture other)) return false;
 
-        SkinTexture texture = (SkinTexture) textureObj;
-
-        try {
-            String ownValue = extract(value), otherValue = extract(texture.getValue());
-
-            return ownValue.equalsIgnoreCase(otherValue);
-        } catch (Exception e) {
-            Engine.getLogger().log(Level.WARNING, "Não foi possível verificar a igualdade das skins!", e);
-            return false;
-        }
-    }
-
-    private String extract(String base64Value) throws IllegalArgumentException {
-        try {
-            String decodedJson = new String(Base64.getDecoder().decode(base64Value.trim()), StandardCharsets.UTF_8);
-
-            JsonObject json = Engine.getGson().fromJson(decodedJson, JsonObject.class);
-
-            return json.getAsJsonObject("textures").getAsJsonObject("SKIN").get("url").getAsString();
-        } catch (JSONException e) {
-            throw new IllegalArgumentException("Formato inválido de JSON no valor Base64: " + base64Value, e);
-        }
+        return value.equals(other.getValue()) && signature.equals(other.getSignature());
     }
 }

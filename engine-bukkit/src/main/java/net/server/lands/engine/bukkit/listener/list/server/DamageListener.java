@@ -26,10 +26,10 @@ public class DamageListener implements Listener {
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
-        if (event.getEntity() instanceof Player) {
-            Player damager = getDamager(event), target = (Player) event.getEntity();
+        if (event.getEntity() instanceof Player target) {
+            Player damager = getDamager(event);
 
-            if (damager == null || target == null) return;
+            if (damager == null) return;
 
             ItemStack hand = damager.getItemInHand();
 
@@ -73,8 +73,7 @@ public class DamageListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onEntityDamage(EntityDamageEvent event) {
-        if (event.getEntity() instanceof Player && !event.getCause().equals(EntityDamageEvent.DamageCause.ENTITY_ATTACK)) {
-            Player player = (Player) event.getEntity();
+        if (event.getEntity() instanceof Player player && !event.getCause().equals(EntityDamageEvent.DamageCause.ENTITY_ATTACK)) {
 
             double damage = event.getDamage(),
                     currentHealth = player.getHealth() - damage;
@@ -97,8 +96,7 @@ public class DamageListener implements Listener {
     private Player getDamager(EntityDamageByEntityEvent event) {
         if (event.getDamager() instanceof Player) {
             return (Player) event.getDamager();
-        } else if (event.getDamager() instanceof Projectile) {
-            Projectile projectile = (Projectile) event.getDamager();
+        } else if (event.getDamager() instanceof Projectile projectile) {
             if (projectile.getShooter() instanceof Player) {
                 return (Player) projectile.getShooter();
             }

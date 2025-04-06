@@ -29,11 +29,11 @@ public class PvP extends BukkitEngine {
     public void onEnable() {
         super.onEnable();
 
+        getManager().getArcade().handle(this, Constant.SOURCE_DIR + ".arcade.game.list");
+
         /* Iniciando Comandos/Eventos */
         new BukkitCommandHandler(this).handle(Constant.SOURCE_DIR + ".arcade");
         new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".arcade");
-
-        getManager().getArcade().handle(this, Constant.SOURCE_DIR + ".arcade.game.list");
 
         getLogger().info("PvP iniciado com sucesso.");
     }

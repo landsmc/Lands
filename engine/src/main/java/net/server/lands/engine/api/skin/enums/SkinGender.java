@@ -2,6 +2,7 @@ package net.server.lands.engine.api.skin.enums;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import net.md_5.bungee.api.ChatColor;
 
 import java.util.Arrays;
 
@@ -9,11 +10,12 @@ import java.util.Arrays;
 @AllArgsConstructor
 public enum SkinGender {
 
-    MALE("Masculino"),
-    FEMALE("Feminino"),
-    UNISSEX("Unissex");
+    MALE("Masculino", ChatColor.BLUE),
+    FEMALE("Feminino", ChatColor.LIGHT_PURPLE),
+    UNISSEX("Unissex", ChatColor.YELLOW);
 
     private final String name;
+    private final ChatColor color;
 
     public static SkinGender fromName(String name) {
         return Arrays.stream(values())
@@ -21,4 +23,8 @@ public enum SkinGender {
                 .findFirst()
                 .orElse(null);
     }
+
+   public String getColoredName() {
+        return color + name;
+   }
 }

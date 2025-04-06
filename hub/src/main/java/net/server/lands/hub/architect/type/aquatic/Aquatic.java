@@ -8,8 +8,6 @@ import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.util.tag.TagHandler;
 import net.server.lands.engine.bukkit.menu.arcade.type.aquatic.AquaticMenu;
 import net.server.lands.engine.profile.Profile;
-import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
-import net.server.lands.engine.profile.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
 import net.server.lands.engine.profile.member.type.aquatic.AquaticMember;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
@@ -65,25 +63,10 @@ public class Aquatic extends Architect {
         sidebar.setTitle("§6§lWATER FIGHT");
 
         sidebar.addRow("id", "§7" + DateUtil.getCurrentDate() + " §8" + getId());
-        sidebar.blankRow();
 
+        sidebar.blankRow();
         sidebar.addRow("lore_one", "§7Bem-vindo(a)!");
         sidebar.addRow("lore_two", "§7Selecione um modo!");
-        sidebar.blankRow();
-
-        List<ArcadeStats> morePlayed = member.getMorePlayedStats();
-
-        for (ArcadeStats stats : morePlayed) {
-            stats = member.getStatsWithMerge(stats.getArcade());
-
-            ArcadeType arcade = stats.getArcade();
-
-            String id = arcade.getName().toLowerCase() + "_";
-
-            sidebar.addRow(id + "_title", "§e" + arcade.getName() + ":");
-            sidebar.addRow(id + "_wins", sidebar.randomColor() + " §fWins: §a" + Util.formatNumber(stats.getInt(ArcadeNormalStat.WINS)));
-            sidebar.addRow(id + "_winstreak", sidebar.randomColor() + " §fWinstreak: §a" + Util.formatNumber(stats.getInt(ArcadeNormalStat.WIN_STREAK)));
-        }
 
         sidebar.blankRow();
         sidebar.addRow("level", "Seu nível: " + member.getLevelId());

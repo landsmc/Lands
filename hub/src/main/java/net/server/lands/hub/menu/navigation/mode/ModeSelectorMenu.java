@@ -11,6 +11,7 @@ import net.server.lands.engine.bukkit.menu.store.StoreMenu;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
+import net.server.lands.engine.util.list.cooldown.CooldownType;
 import net.server.lands.hub.user.User;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -123,16 +124,16 @@ public class ModeSelectorMenu extends Menu {
         item.click(event -> {
             close();
 
-            if (profile.hasCooldown(Constant.PLAY_COOLDOWN_KEY)) {
+            if (profile.hasCooldown(CooldownType.PLAY_GAME)) {
                 sound(MenuSound.ERROR);
-                profile.send("§cAguarde " + profile.getCooldownTime(Constant.PLAY_COOLDOWN_KEY) + " para se conectar novamente.");
+                profile.send("§cAguarde " + profile.getCooldownTime(CooldownType.PLAY_GAME) + " para se conectar novamente.");
                 return;
             }
 
             sound(MenuSound.DONE);
 
             profile.redirectTo(serverLobby != null ? serverLobby : server);
-            profile.setCooldown(Constant.PLAY_COOLDOWN_KEY, TimeUnit.SECONDS.toMillis(3));
+            profile.setCooldown(CooldownType.PLAY_GAME, TimeUnit.SECONDS.toMillis(3));
         });
 
         add(slot, item);

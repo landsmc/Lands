@@ -1,14 +1,16 @@
 rootProject.name = "Lands"
 
-include("engine")
-include("engine-proxy")
-include("engine-bukkit")
+include(
+    "engine",
+    "engine-proxy",
+    "engine-bukkit",
 
-include("hub")
-include("authentication")
+    "hub",
+    "authentication",
 
-// Arcades
-include("arcade-practice")
-include("arcade-pvp")
-include("arcade-bedwars")
-include("arcade-aquatic")
+    "arcade",
+    "arcade:aquatic",
+    "arcade:bedwars",
+    "arcade:practice",
+    "arcade:pvp"
+)

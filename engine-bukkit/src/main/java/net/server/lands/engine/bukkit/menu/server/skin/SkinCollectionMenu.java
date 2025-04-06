@@ -14,10 +14,12 @@ import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.server.lands.engine.bukkit.util.protocol.ProtocolHandler;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.util.list.DateUtil;
+import net.server.lands.engine.util.list.cooldown.CooldownType;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 public class SkinCollectionMenu extends Menu {
@@ -65,6 +67,8 @@ public class SkinCollectionMenu extends Menu {
 
                 add(slot, Item.of(Material.SKULL_ITEM, 3, (isUsing ? "§c" : "§a") + skin.getName(),
                                 "§7Coleção: " + skin.getCollection().getColoredName(),
+                                "§7Gênero: " + skin.getGender().getColoredName(),
+                                "",
                                 "§7Postado em: §f" + DateUtil.getSimpleDate(skin.getCreatedAt()),
                                 "",
                                 (isUsing ? "§cSelecionada." : "§eClique para selecionar."))
@@ -73,6 +77,13 @@ public class SkinCollectionMenu extends Menu {
 
                             if (isUsing) {
                                 sound(MenuSound.ERROR);
+                                return;
+                            }
+
+                            if (profile.hasCooldown(CooldownType.SKIN_CHANGE)) {
+                                sound(MenuSound.ERROR);
+
+                                profile.send("§cAguarde " + profile.getCooldownTime(CooldownType.SKIN_CHANGE) + " para usar outra skin novamente.");
                                 return;
                             }
 
@@ -85,11 +96,15 @@ public class SkinCollectionMenu extends Menu {
 
                             ProtocolHandler.changePlayerSkin(getPlayer(), object);
 
-                            profile.send("§aA skin " + skin.getName() + " foi selecionada.");
+                            profile.send("§aVocê selecionou a skin " + skin.getName() + " com sucesso.");
+
+                            if (!profile.isVip())
+                                profile.setCooldown(CooldownType.SKIN_CHANGE, TimeUnit.SECONDS.toMillis(5));
+
                         }));
             });
 
-            add(getTotalSlots() - 4, buildFilter());
+            add(getTotalSlots() - 3, buildFilter());
         }
 
         if (isReturnable())

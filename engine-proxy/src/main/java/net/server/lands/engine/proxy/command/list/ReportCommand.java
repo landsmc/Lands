@@ -14,6 +14,7 @@ import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
+import net.server.lands.engine.util.list.cooldown.CooldownType;
 
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -35,8 +36,8 @@ public class ReportCommand implements CommandInheritor {
             return;
         }
 
-        if (profile.hasCooldown(Constant.REPORT_COMMAND_COOLDOWN_KEY)) {
-            profile.send("§cAguarde " + profile.getCooldownTime(Constant.REPORT_COMMAND_COOLDOWN_KEY) + " para denunciar outro jogador novamente.");
+        if (profile.hasCooldown(CooldownType.REPORT_SEND)) {
+            profile.send("§cAguarde " + profile.getCooldownTime(CooldownType.REPORT_SEND) + " para denunciar novamente.");
             return;
         }
 
@@ -74,7 +75,7 @@ public class ReportCommand implements CommandInheritor {
         sendStaffNotify(report, profile, reason);
 
         if (!profile.isStaffer())
-            profile.setCooldown(Constant.REPORT_COMMAND_COOLDOWN_KEY, TimeUnit.SECONDS.toMillis(15));
+            profile.setCooldown(CooldownType.REPORT_SEND, TimeUnit.SECONDS.toMillis(15));
     }
 
     @Completer(name = "report", subCommands = {"reportar", "denunciar"})

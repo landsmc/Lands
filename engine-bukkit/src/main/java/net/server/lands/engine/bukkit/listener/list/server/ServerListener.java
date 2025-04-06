@@ -13,6 +13,7 @@ import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.server.Server;
 import net.server.lands.engine.util.Util;
+import net.server.lands.engine.util.list.cooldown.CooldownType;
 import org.bukkit.block.Sign;
 import org.bukkit.event.Listener;
 
@@ -78,14 +79,14 @@ public class ServerListener implements Listener {
 
         if (profile != null) {
 
-            if (profile.hasCooldown(Constant.CHAT_COOLDOWN_KEY)) {
+            if (profile.hasCooldown(CooldownType.CHAT)) {
                 event.setCancelled(true);
 
-                profile.send("§cAguarde " + profile.getCooldownTime(Constant.CHAT_COOLDOWN_KEY) + " para conversar novamente.");
+                profile.send("§cAguarde " + profile.getCooldownTime(CooldownType.CHAT) + " para conversar novamente.");
                 return;
             }
 
-            profile.setCooldown(Constant.CHAT_COOLDOWN_KEY, TimeUnit.SECONDS.toMillis(profile.isVip() ? 1 : 3));
+            profile.setCooldown(CooldownType.CHAT, TimeUnit.SECONDS.toMillis(profile.isVip() ? 1 : 3));
         }
 
         System.out.println("[Chat] " + event.getSender().getName() + ": " + event.getMessage());
@@ -218,10 +219,10 @@ public class ServerListener implements Listener {
 
         String command = event.getMessage().split(" ")[0];
 
-        if (profile.hasCooldown("command-cooldown")) {
+        if (profile.hasCooldown(CooldownType.COMMAND_USE)) {
             event.setCancelled(true);
 
-            profile.send("§cAguarde " + profile.getCooldownTime("command-cooldown") + " para executar comandos novamente.");
+            profile.send("§cAguarde " + profile.getCooldownTime(CooldownType.COMMAND_USE) + " para executar comandos novamente.");
             return;
         }
 
@@ -234,7 +235,7 @@ public class ServerListener implements Listener {
         }
 
         if (!profile.hasGroup(GroupType.LANDS))
-            profile.setCooldown("command-cooldown", TimeUnit.SECONDS.toMillis(3));
+            profile.setCooldown(CooldownType.COMMAND_USE, TimeUnit.SECONDS.toMillis(3));
     }
 
     @EventHandler
