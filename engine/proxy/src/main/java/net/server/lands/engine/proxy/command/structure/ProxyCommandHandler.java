@@ -41,7 +41,7 @@ public class ProxyCommandHandler implements CommandHandler {
         for (Class<?> commandClass : ClassLoader.getClassesForPackage(engine, commandDir)) {
             if (CommandInheritor.class.isAssignableFrom(commandClass)) {
                 try {
-                    CommandInheritor inheritor = (CommandInheritor) commandClass.newInstance();
+                    CommandInheritor inheritor = (CommandInheritor) commandClass.getDeclaredConstructor().newInstance();
 
                     loadInheritor(inheritor);
 

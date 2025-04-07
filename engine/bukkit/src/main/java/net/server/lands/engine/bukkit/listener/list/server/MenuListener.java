@@ -151,9 +151,7 @@ public class MenuListener implements Listener {
     public void onDrag(InventoryDragEvent event) {
         if (!(event.getWhoClicked() instanceof Player player)) return;
 
-        Menu menu = manager.of(player.getUniqueId());
-
-        if (menu == null && !ServerOptions.CAN_DRAG_PLAYER_INVENTORY) {
+        if (!ServerOptions.CAN_DRAG_PLAYER_INVENTORY) {
             event.setCancelled(true);
             return;
         }
@@ -167,7 +165,10 @@ public class MenuListener implements Listener {
             }
         }
 
-        event.setCancelled(!menu.isAllowDrag());
+        Menu menu = manager.of(player.getUniqueId());
+
+        if (menu != null)
+            event.setCancelled(!menu.isAllowDrag());
     }
 
     @EventHandler

@@ -14,8 +14,8 @@ import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.loader.ClassLoader;
+import org.bukkit.Bukkit;
 import org.bukkit.command.CommandMap;
-import org.bukkit.command.PluginCommand;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -43,7 +43,7 @@ public class BukkitCommandHandler implements CommandHandler {
     public BukkitCommandHandler(BukkitEngine engine) {
         this.engine = engine;
 
-        this.map = engine.getServer().getCommandMap();
+        this.map = Bukkit.getServer().getCommandMap();
 
         try {
             Field field = map.getClass().getDeclaredField("knownCommands");
@@ -66,7 +66,7 @@ public class BukkitCommandHandler implements CommandHandler {
         for (Class<?> commandClass : ClassLoader.getClassesForPackage(engine, commandDir)) {
             if (CommandInheritor.class.isAssignableFrom(commandClass)) {
                 try {
-                    CommandInheritor inheritor = (CommandInheritor) commandClass.newInstance();
+                    CommandInheritor inheritor = (CommandInheritor) commandClass.getDeclaredConstructor().newInstance();
 
                     loadInheritor(inheritor);
 
@@ -134,76 +134,64 @@ public class BukkitCommandHandler implements CommandHandler {
         }
     }
 
-    private void handleCommand(String label, Method method, CommandInheritor inheritor, Command command) {
-        if (label == null || method == null || inheritor == null || command == null) {
+    private void handleCommand(String label, Method method, CommandInheritor inheritor, Command annotation) {
+        if (label == null || method == null || inheritor == null || annotation == null) {
             Engine.getLogger().log(Level.SEVERE, "[CommandHandler] Argumentos inválidos ao registrar comando.");
             return;
         }
 
-        Map.Entry<Method, Object> entry = new AbstractMap.SimpleEntry<>(method, inheritor);
+        try {
+            Map.Entry<Method, Object> entry = new AbstractMap.SimpleEntry<>(method, inheritor);
 
-        commandCache.put(label.toLowerCase(), entry);
+            commandCache.put(label.toLowerCase(), entry);
 
-        String commandLabel = label.split("\\.")[0].toLowerCase();
+            String commandLabel = label.split("\\.")[0].toLowerCase();
 
-        if (map.getCommand(commandLabel) == null) {
-            BukkitCommand cmd = new BukkitCommand(engine, commandLabel, command.group());
+            org.bukkit.command.Command command = map.getCommand(commandLabel);
 
-            map.register(commandLabel, cmd);
-        } else if (map.getCommand(commandLabel) instanceof BukkitCommand) {
-            BukkitCommand bukkitCommand = (BukkitCommand) map.getCommand(commandLabel);
+            if (command == null) {
+                command = new BukkitCommand(engine, commandLabel, annotation.group());
 
-            if (bukkitCommand != null)
-                bukkitCommand.setGroup(command.group());
+                map.register(commandLabel, command);
+            }
+
+            if (!(command instanceof BukkitCommand bukkitCommand)) {
+                Engine.getLogger().warning("[CommandHandler] " + commandLabel + " não herda Bukkit Command.");
+                return;
+            }
+
+            bukkitCommand.setGroup(annotation.group());
+        } catch (Exception e) {
+            Engine.getLogger().log(Level.SEVERE, "Erro ao registrar comando '" + inheritor.getClass().getSimpleName() + "'!", e);
         }
     }
 
-    private void handleCompleter(String label, Method method , CommandInheritor inheritor) {
+    private void handleCompleter(String label, Method method, CommandInheritor inheritor) {
         String cmdLabel = label.split("\\.")[0].toLowerCase();
 
-        if (map.getCommand(cmdLabel) == null) {
-            org.bukkit.command.Command command = new BukkitCommand(engine, cmdLabel, GroupType.DEFAULT);
+        org.bukkit.command.Command command = map.getCommand(cmdLabel);
 
+        if (command == null) {
+            command = new BukkitCommand(engine, cmdLabel, GroupType.DEFAULT);
+
+            map.register(cmdLabel, command);
             knownCommands.put(cmdLabel, command);
         }
 
-        if (map.getCommand(cmdLabel) instanceof BukkitCommand) {
-            BukkitCommand command = (BukkitCommand) map.getCommand(cmdLabel);
-
-            if (command.getCompleter() == null) {
-                command.setCompleter(new BukkitCompleter());
-            }
-
-            command.getCompleter().add(label, method, inheritor);
+        if (!(command instanceof BukkitCommand bukkitCommand)) {
+            Engine.getLogger().warning("[CommandHandler] O comando '" + cmdLabel + "' não é um Bukkit Command.");
+            return;
         }
 
-        if (map.getCommand(cmdLabel) instanceof PluginCommand) {
-            try {
-                org.bukkit.command.Command command = map.getCommand(cmdLabel);
+        BukkitCompleter completer = bukkitCommand.getCompleter();
 
-                Field field = command.getClass().getDeclaredField("completer");
-                field.setAccessible(true);
-
-                if (field.get(command) == null) {
-                    BukkitCompleter completer = new BukkitCompleter();
-
-                    completer.add(label, method, inheritor);
-                    field.set(command, completer);
-                }
-
-                if (field.get(command) instanceof BukkitCompleter) {
-                    BukkitCompleter completer = (BukkitCompleter) field.get(command);
-
-                    completer.add(label, method, inheritor);
-                } else {
-                    Engine.getLogger().info("Não foi possível registrar o completer " + method.getName()
-                            + ". Um completer já está registrado para esse comando!");
-                }
-
-            } catch (Exception e) {
-                Engine.getLogger().log(Level.WARNING, "Não foi possível registrar o completador...", e);
-            }
+        if (completer == null) {
+            completer = new BukkitCompleter();
+            bukkitCommand.setCompleter(completer);
         }
+
+        completer.add(label, method, inheritor);
+
     }
 
 }

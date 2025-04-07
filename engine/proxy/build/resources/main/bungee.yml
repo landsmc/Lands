@@ -1,0 +1,4 @@
+name: engine
+author: Cássio Martim
+version: 1.0.0
+main: net.server.lands.engine.proxy.ProxyEngine

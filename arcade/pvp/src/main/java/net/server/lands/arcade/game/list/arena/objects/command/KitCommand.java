@@ -15,7 +15,6 @@ import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class KitCommand implements CommandInheritor {
 
@@ -77,7 +76,7 @@ public class KitCommand implements CommandInheritor {
 
         if (user.getArcade().getType() != ArcadeType.PVP_ARENA && user instanceof ArenaUser) return list;
 
-        List<String> names = KitController.getKitsUserHave(player, category).stream().map(Kit::getName).collect(Collectors.toList());
+        List<String> names = KitController.getKitsUserHave(player, category).stream().map(Kit::getName).toList();
 
         String[] args = context.getArgs();
 

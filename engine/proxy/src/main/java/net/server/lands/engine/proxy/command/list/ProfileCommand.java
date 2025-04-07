@@ -59,7 +59,7 @@ public class ProfileCommand implements CommandInheritor {
             return;
         }
 
-        if (sender.isPlayer() && !staff.isStaffer()) {
+        if (sender.isPlayer() && !staff.hasGroup(GroupType.MOD)) {
             sender.send("§cVocê não pode visualizar o perfíl de outros jogadores.");
             return;
         }

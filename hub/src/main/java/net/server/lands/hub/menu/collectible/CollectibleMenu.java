@@ -33,6 +33,31 @@ public class CollectibleMenu extends Menu {
                     "",
                     "§eClique para saber mais."));
 
+            add(2, 5, Item.of(Material.ENCHANTMENT_TABLE, "§aPartículas",
+                    "§7Use partículas divertidas.",
+                    "",
+                    "§eClique para saber mais."));
+
+            add(2, 7, Item.of(Material.BONE, "§aPets",
+                    "§7Use pets exclusivos.",
+                    "",
+                    "§eClique para saber mais."));
+
+            add(4, 3, Item.of(Material.BREWING_STAND_ITEM, "§aArtefatos",
+                    "§7Use artefatos exclusivos.",
+                    "",
+                    "§eClique para saber mais."));
+
+            add(4, 5, Item.of(Material.PAPER, "§aMensagem de entrada",
+                    "§7Use mensagens de entrada exclusivas.",
+                    "",
+                    "§eClique para saber mais."));
+
+            add(4, 7, Item.of(Material.NAME_TAG, "§aTítulos",
+                    "§7Use títulos exclusivos.",
+                    "",
+                    "§eClique para saber mais."));
+
         }
 
         addCloseButton();

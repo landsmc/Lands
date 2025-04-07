@@ -4,8 +4,13 @@ subprojects {
     group = "net.server.lands"
     version = "1.0.0-SNAPSHOT"
 
+    extensions.configure<JavaPluginExtension> {
+        toolchain.languageVersion.set(JavaLanguageVersion.of(17))
+    }
+
     tasks.withType<JavaCompile> {
         options.encoding = "UTF-8"
+        options.release.set(17)
     }
 
     repositories {
