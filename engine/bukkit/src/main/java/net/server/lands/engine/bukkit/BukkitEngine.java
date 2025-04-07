@@ -76,7 +76,7 @@ public class BukkitEngine extends JavaPlugin {
         TaskManager.handle(this, Constant.SOURCE_DIR + ".engine.bukkit.service.task.list");
         PacketHandler.handle();
 
-        getLogger().info("Bukkit inicializado com sucesso.");
+        getLogger().info("Engine iniciada com sucesso.");
     }
 
     @Override
@@ -85,6 +85,6 @@ public class BukkitEngine extends JavaPlugin {
 
         Engine.unload();
 
-        getLogger().info("Bukkit desligado com sucesso.");
+        getLogger().info("Engine desligada com sucesso.");
     }
 }

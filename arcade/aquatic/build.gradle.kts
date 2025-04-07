@@ -4,7 +4,7 @@ plugins {
 
 dependencies {
     implementation(project(":engine"))
-    implementation(project(":engine-bukkit"))
+    implementation(project(":engine:bukkit"))
 
     compileOnly(
         files(

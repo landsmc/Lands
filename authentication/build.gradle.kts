@@ -4,7 +4,7 @@ plugins {
 
 dependencies {
     implementation(project(":engine"))
-    implementation(project(":engine-bukkit"))
+    implementation(project(":engine:bukkit"))
 
     implementation("de.mkammerer:argon2-jvm:2.11")
 
