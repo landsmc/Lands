@@ -16,6 +16,7 @@ import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.server.lands.engine.bukkit.menu.store.coupon.CouponMenu;
 import net.server.lands.engine.bukkit.util.protocol.ProtocolHandler;
 import net.server.lands.engine.util.Util;
+import net.server.lands.engine.util.list.DateUtil;
 import net.server.lands.engine.util.list.bukkit.ColorUtil;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -67,7 +68,8 @@ public class StoreMenu extends Menu {
 
         for (PaymentCategory category : PaymentStore.getCategories()) {
 
-            boolean selected = isCategory(category);
+            boolean selected = isCategory(category) && !showRequests;
+
             if (selected) selectedSlot = slot;
 
             Item icon = category.getIcon().clone()
@@ -75,12 +77,15 @@ public class StoreMenu extends Menu {
                     .flags(ItemFlag.values())
                     .lore("", selected ? "§cVisualizando." : "§eClique para ver.")
                     .click(event -> {
-                        if (isCategory(category) && plan == null) {
+
+                        if (selected && plan == null) {
                             sound(MenuSound.ERROR);
                             return;
                         }
+
                         setCategory(category);
                         setPlan(null);
+
                         sound(MenuSound.SUCCESS);
                         build();
                     });
@@ -101,7 +106,7 @@ public class StoreMenu extends Menu {
                 }));
 
         for (int glassSlot = 9; glassSlot < 18; glassSlot++) {
-            boolean glow = (selectedSlot + 9) == glassSlot
+            boolean glow = (selectedSlot + 9) == glassSlot && !showRequests
                     || showRequests && glassSlot == 16;
 
             add(glassSlot, Item.of(Material.STAINED_GLASS_PANE, glow ? 5 : 7,
@@ -120,12 +125,24 @@ public class StoreMenu extends Menu {
 
                 page(orders, 19, (payment, slot) -> {
 
-                    ChatColor stateColor = payment.isState(PaymentState.APPROVED) ? ChatColor.GREEN
+                    ChatColor color = payment.isState(PaymentState.APPROVED) ? ChatColor.GREEN
                             : payment.isState(PaymentState.PENDING) ? ChatColor.YELLOW
                             : ChatColor.RED;
 
-                    add(slot, Item.of(Material.STAINED_CLAY, ColorUtil.getIdByColor(stateColor), stateColor + "Pedido #" + payment.getId(),
-                            ""));
+                    PaymentProduct product = payment.getProduct();
+
+                    List<String> lore = List.of(
+                            "",
+                            "§7Estado: " + color + payment.getState().getName(),
+                            "",
+                            "§7Valor total: §aR$" + Util.formatNumberWithComma(payment.getPaidValue()),
+                            "§7Data: §a" + DateUtil.getSimpleDate(payment.getCreatedAt()),
+                            "",
+                            "§7Produto:",
+                            " §b" + product.getName()
+                    );
+
+                    add(slot, Item.of(Material.WOOL, ColorUtil.getIdByColor(color), color + "Pedido #" + payment.getId(), lore));
 
                 });
             }

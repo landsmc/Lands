@@ -41,9 +41,6 @@ public class Constant {
     /* Server Request */
     public static final String REQUEST_USER_AGENT = SERVER_NAME.toLowerCase() + "_user_agent";
 
-    public static final int REQUEST_READ_TIMEOUT = 2000;
-    public static final int REQUEST_CONNECT_TIMEOUT = 5000;
-
     /* Server Prefixes */
     public static final String STAFF_CHAT_PREFIX = "§d(STAFF) §r";
     public static final String CLAN_CHAT_PREFIX = "§8(CLAN) §r";
@@ -56,6 +53,8 @@ public class Constant {
     public static final String REDIS_PROFILE_BACKUP_KEY = "profile_backup:";
 
     public static final List<String> REDIS_CHANNELS_LIST = RedisChannel.ids();
+
+    public static final String PAYMENT_QR_IMAGE_KEY = "payment_qr_image$";
 
     /* Useful variables */
     public static final int ALT_LIMIT_SIZE = 3;

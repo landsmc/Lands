@@ -88,7 +88,7 @@ public class ArcadeListener implements Listener {
 
                 List<Arena> arenas = new ArrayList<>(arcade.getArenas())
                         .stream().map(arena -> (Arena) arena)
-                        .collect(Collectors.toList());
+                        .toList();
 
                 arenas.forEach(Arena::handleTimer);
             }

@@ -281,6 +281,8 @@ public class Item extends ItemStack {
     }
 
     public static boolean exists(ItemStack stack) {
+        if (stack == null || stack.isType(Material.AIR)) return false;
+
         return itemList.stream().anyMatch(item -> item.isSimilar(stack));
     }
 

@@ -9,6 +9,9 @@ import net.server.lands.engine.Engine;
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.util.Base64;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Objects;
@@ -52,6 +55,34 @@ public class QRImage {
             return image;
         } catch (Exception e) {
             Engine.getLogger().log(Level.SEVERE, "Erro ao gerar imagem de QR Code: " + url, e);
+            return null;
+        }
+    }
+
+    public static String serialize(String url) {
+        try {
+            BufferedImage image = generate(url);
+            if (image == null) return null;
+
+            ByteArrayOutputStream output = new ByteArrayOutputStream();
+            ImageIO.write(image, "png", output);
+
+            byte[] imageBytes = output.toByteArray();
+            return Base64.getEncoder().encodeToString(imageBytes);
+        } catch (Exception e) {
+            Engine.getLogger().log(Level.SEVERE, "Erro ao serializar imagem de QR Code: " + url, e);
+            return null;
+        }
+    }
+
+    public static BufferedImage deserialize(String base64) {
+        try {
+            byte[] imageBytes = Base64.getDecoder().decode(base64);
+
+            ByteArrayInputStream input = new ByteArrayInputStream(imageBytes);
+            return ImageIO.read(input);
+        } catch (Exception e) {
+            Engine.getLogger().log(Level.SEVERE, "Erro ao desserializar imagem de QR Code", e);
             return null;
         }
     }

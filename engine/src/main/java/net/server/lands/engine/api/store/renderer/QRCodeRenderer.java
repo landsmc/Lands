@@ -16,6 +16,7 @@ import org.bukkit.map.MapView;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.logging.Level;
 
 @RequiredArgsConstructor
@@ -60,10 +61,7 @@ public class QRCodeRenderer extends MapRenderer {
 
             meta.setDisplayName("§aPagar via QR Code");
             meta.addItemFlags(ItemFlag.values());
-            meta.setLore(Arrays.asList(
-                    "§7Posicione o seu celular",
-                    "§7no QR Code."
-            ));
+            meta.setLore(Collections.singletonList("§7Posicione a tela no QR Code."));
 
             item.setDurability(view.getId());
             item.setItemMeta(meta);

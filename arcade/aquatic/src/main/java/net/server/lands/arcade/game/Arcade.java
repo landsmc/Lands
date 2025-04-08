@@ -202,7 +202,7 @@ public class Arcade extends ArcadeHandler {
             List<TeamPreset> teams = arena.buildTeamList()
                     .stream()
                     .map(team -> (TeamPreset) team)
-                    .collect(Collectors.toList());
+                    .toList();
 
             int minPlayersByTeam = maxPlayers / 2;
 
@@ -229,7 +229,7 @@ public class Arcade extends ArcadeHandler {
     }
 
     public int getMinPlayers() {
-        return 6;
+        return 2;
     }
 
     public int getMaxPlayers() {

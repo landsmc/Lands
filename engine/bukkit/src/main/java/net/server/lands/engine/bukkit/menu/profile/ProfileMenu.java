@@ -30,9 +30,8 @@ public class ProfileMenu extends Menu {
 
         add(2, 5, Item.of(Material.SKULL_ITEM, 3, "§aInformações",
                         "§7Rank: " + profile.getGroup().getColoredName(),
-                        "",
-                        "§7Primeiro login: §f" + DateUtil.getSimpleDate(profile.getCreatedAt()),
-                        "§7Último login: §f" + DateUtil.getSimpleDate(profile.getLastJoin()))
+                        "§7Primeiro login: " + DateUtil.getSimpleDate(profile.getCreatedAt()),
+                        "§7Último login: " + DateUtil.getSimpleDate(profile.getLastJoin()))
                 .skullByBase64(profile.getSkin().getValue()));
 
         add(4, 3, Item.of(Material.ITEM_FRAME, "§aSkin",

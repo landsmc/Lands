@@ -5,7 +5,7 @@
 */build/
 
 # Node Modules
-payment-webhook-api/node_modules/
+discord-client/node_modules/
 
 # Ignore Gradle GUI config
 gradle-app.setting

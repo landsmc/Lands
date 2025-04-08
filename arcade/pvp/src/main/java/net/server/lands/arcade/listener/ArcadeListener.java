@@ -5,6 +5,7 @@ import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.game.list.arena.objects.feast.Feast;
 import net.server.lands.arcade.user.User;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
+import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerChatEvent;
 import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerDamageEvent;
@@ -62,7 +63,7 @@ public class ArcadeListener implements Listener {
 
                 Arcade arcade = (Arcade) holder;
 
-                List<Arena> arenaList = arcade.getArenas().stream().map(room -> (Arena) room).collect(Collectors.toList());
+                List<Arena> arenaList = arcade.getArenas().stream().map(room -> (Arena) room).toList();
 
                 arenaList.forEach(arcade::timer);
             }
@@ -133,7 +134,17 @@ public class ArcadeListener implements Listener {
 
         User user = (User) User.of(player.getUniqueId());
 
-        if (user == null || user.isProtected()) {
+        if (user == null) {
+            event.setCancelled(true);
+            return;
+        }
+
+        if (user.getArcade().getType() == ArcadeType.PVP_LAVA) {
+            event.setCancelled(false);
+            return;
+        }
+
+        if (user.isProtected()) {
             event.setCancelled(true);
             return;
         }

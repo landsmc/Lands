@@ -13,6 +13,7 @@ import net.server.lands.engine.api.skin.library.collection.cache.SkinCollectionC
 import net.server.lands.engine.api.store.payment.Payment;
 import net.server.lands.engine.api.store.payment.objects.product.PaymentProduct;
 import net.server.lands.engine.api.store.renderer.QRCodeRenderer;
+import net.server.lands.engine.api.store.renderer.QRImage;
 import net.server.lands.engine.backend.database.type.redis.message.list.arcade.ArcadeDuelMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.arcade.ArcadeRouteSearchMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.payment.PaymentCancelledMessage;
@@ -51,10 +52,12 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
+import redis.clients.jedis.Jedis;
 
 import java.lang.reflect.Field;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
 
 import static net.server.lands.engine.util.list.ReflectionUtil.getField;
@@ -81,13 +84,13 @@ public class RedisListener implements Listener {
 
                 TextComponent text = new TextComponent("\n");
 
-                text.addExtra("§a§m-------------------------------");
+                text.addExtra("§6§m-----------------------------------------");
                 text.addExtra("\n");
                 text.addExtra(StringUtil.StringHelper.makeCenteredMessage("§b§lPAGAMENTO"));
                 text.addExtra("\n\n");
-                text.addExtra(StringUtil.StringHelper.makeCenteredMessage("§eEscaneie o §cQR Code§e em seu"));
+                text.addExtra(StringUtil.StringHelper.makeCenteredMessage("§eEscaneie o §cQR Code§e em sua"));
                 text.addExtra("\n");
-                text.addExtra(StringUtil.StringHelper.makeCenteredMessage("§ecelular para realizar o §6pagamento§e!"));
+                text.addExtra(StringUtil.StringHelper.makeCenteredMessage("§etela para realizar o §6pagamento§e!"));
                 text.addExtra("\n\n");
 
                 TextComponent paymentViaWebsite = new TextComponent("§cClique aqui para pagar via site.");
@@ -95,18 +98,41 @@ public class RedisListener implements Listener {
                 paymentViaWebsite.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, payment.getUrl()));
 
                 text.addExtra(paymentViaWebsite);
-                text.addExtra("\n\n§a§m-------------------------------");
+                text.addExtra("\n\n§6§m-----------------------------------------");
 
                 payer.sendMessage(text);
 
-                Engine.getService().runTask(() -> {
-                    ItemStack map = QRCodeRenderer.handleQRCodeMapTo(payer, payment.getQrCode());
+                try (Jedis jedis = Engine.getRedis().getResource()) {
+                    String key = Constant.PAYMENT_QR_IMAGE_KEY + payer.getUniqueId().toString();
 
-                    payer.getInventory().remove(Material.MAP);
+                    if (!jedis.exists(key)) {
+                        payer.sendMessage("§cNão foi possível gerar o seu QR Code de pagamento!");
+                        return;
+                    }
 
-                    if (map != null)
-                        payer.getInventory().addItem(map);
-                });
+                    String base64 = jedis.get(key);
+
+                    CompletableFuture
+                            .supplyAsync(() -> QRImage.deserialize(base64))
+                            .thenAccept(image -> {
+
+                                if (image == null) {
+                                    Engine.getLogger().warning("QR image retornou null para player " + payer.getName());
+                                    return;
+                                }
+
+                                Engine.getService().runTask(() -> {
+                                    ItemStack map = QRCodeRenderer.handleQRCodeMapTo(payer, image);
+
+                                    payer.getInventory().remove(Material.MAP);
+
+                                    if (map != null)
+                                        payer.getInventory().addItem(map);
+                                });
+
+                            });
+
+                }
 
                 break;
             }

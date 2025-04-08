@@ -4,6 +4,7 @@ import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.user.User;
 import net.server.lands.engine.api.arcade.objects.death.DeathStyle;
+import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerDamageEvent;
@@ -27,7 +28,7 @@ public class DiedListener implements Listener {
 
         User user = (User) User.of(player.getUniqueId());
 
-        if (user == null || !user.isPlayer() || !user.isPlayer()) return;
+        if (user == null || !user.isState(PlayerState.PLAYING)) return;
 
         Arena arena = user.getArena();
 

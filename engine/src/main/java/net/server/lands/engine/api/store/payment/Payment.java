@@ -22,7 +22,7 @@ import java.util.concurrent.TimeUnit;
 public class Payment {
 
     @Builder.Default
-    private final String id = StringUtil.generateNumberCode(13);
+    private final String id = StringUtil.generateExclusiveCode(6);
 
     private final UUID payerId;
     private final String productId;

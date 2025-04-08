@@ -7,6 +7,7 @@ import net.md_5.bungee.api.plugin.Listener;
 import net.md_5.bungee.event.EventHandler;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.store.renderer.QRImage;
 import net.server.lands.engine.http.mercadopago.MercadoPagoCheckout;
 import net.server.lands.engine.api.store.payment.Payment;
 import net.server.lands.engine.backend.database.type.redis.message.channel.RedisChannel;
@@ -22,9 +23,11 @@ import net.server.lands.engine.proxy.service.event.list.profile.ProfileUpdateFie
 import net.server.lands.engine.proxy.service.event.list.redis.RedisMessageEvent;
 import net.server.lands.engine.server.Server;
 import net.server.lands.engine.util.list.Validator;
+import redis.clients.jedis.Jedis;
 
 import java.lang.reflect.Field;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
 
 import static net.server.lands.engine.util.list.ReflectionUtil.getField;
@@ -77,6 +80,16 @@ public class RedisListener implements Listener {
 
                     payment.setUrl(url);
                     payment.setQrCode(qrCodeBased);
+
+                    CompletableFuture
+                            .supplyAsync(() -> QRImage.serialize(qrCodeBased))
+                            .thenAccept(image -> {
+                                if (image != null) {
+                                    try (Jedis jedis = Engine.getRedis().getResource()) {
+                                        jedis.setex(Constant.PAYMENT_QR_IMAGE_KEY + payer.getUniqueId().toString(), 5, image);
+                                    }
+                                }
+                            });
 
                     Engine.getPaymentData().save(payment);
 

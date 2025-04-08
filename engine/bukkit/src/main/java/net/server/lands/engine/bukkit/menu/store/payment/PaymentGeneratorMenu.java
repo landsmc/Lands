@@ -85,6 +85,6 @@ public class PaymentGeneratorMenu extends Menu {
                 }
             }
 
-        }.runTaskTimer(BukkitEngine.getInstance(), 0L, 6L);
+        }.runTaskTimer(BukkitEngine.getInstance(), 0L, 8L);
     }
 }
