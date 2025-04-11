@@ -23,7 +23,7 @@ public class PlayerDamageEvent extends EventHandler implements Cancellable {
     private boolean cancelled;
 
     public boolean died() {
-        return currentHealth <= 0.1;
+        return currentHealth <= 0.5;
     }
 
     public boolean isCause(EntityDamageEvent.DamageCause cause) {

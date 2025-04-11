@@ -3,16 +3,15 @@ rootProject.name = "Lands"
 include(
     "authentication",
 
-    "arcade",
-    "arcade:aquatic",
-    "arcade:bedwars",
-    "arcade:practice",
-    "arcade:pvp",
+    "minigame",
+    "minigame:aquatic",
+    "minigame:bedwars",
+    "minigame:practice",
+    "minigame:pvp",
 
     "engine",
     "engine:proxy",
     "engine:bukkit",
 
-    "hub",
-    "hub:normal",
+    "hub"
 )

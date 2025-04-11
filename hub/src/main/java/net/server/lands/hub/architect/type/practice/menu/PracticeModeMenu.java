@@ -1,18 +1,20 @@
 package net.server.lands.hub.architect.type.practice.menu;
 
+import net.server.lands.engine.Constant;
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
+import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.server.enums.ServerType;
+import net.server.lands.engine.util.Util;
 import net.server.lands.hub.menu.navigation.arcade.ArcadeMenu;
-import net.server.lands.hub.menu.navigation.mode.ModeSelectorMenu;
 import net.server.lands.hub.user.User;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class PracticeModeMenu extends Menu {
@@ -29,37 +31,90 @@ public class PracticeModeMenu extends Menu {
     public void build() {
         clear();
 
+        User user = (User) User.of(getPlayer().getUniqueId());
+
         List<ArcadeType> arcadeList = ArcadeType.fromServer(ServerType.PRACTICE, false);
 
         if (arcadeList.isEmpty())
             addErrorButton("§cNão há modos...");
         else {
 
-            page(arcadeList, 10, (arcade, slot) -> {
+            page(arcadeList, 10, (arcade, slot) -> add(slot, buildArcadeItem(arcade, slot)));
 
-                List<String> lore = new ArrayList<>(arcade.getLore());
+            add(4, 5, Item.of(Material.SKULL_ITEM, 3, "§aPartida aleatória",
+                            "§7Não se decidiu?",
+                            "§7Busque uma partida aleatória.",
+                            "",
+                            "§eClique para ir.")
+                    .skullByBase64("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjRkN2NjNGRjYTk4NmE1M2YxZDZiNTJhYWYzNzZkYzZhY2M3M2I4YjI4N2Y0MmRjOGZlZjU4MDhiYjVkNzYifX19")
+                    .click(event -> {
 
-                lore.addAll(Arrays.asList(
-                        "",
-                        "§eClique para jogar."
-                ));
+                        Profile profile = user.getProfile();
 
-                add(slot, Item.of(arcade.getIcon(), "§a" + arcade.getName(), lore)
-                        .click(event -> {
-                            sound(MenuSound.PAGINATED);
-                            new ArcadeMenu(getPlayer(), arcade, target, this).build();
-                        }));
-            });
+                        ArcadeType arcade = arcadeList.stream()
+                                .filter(a -> Engine.getArcadeData().fromType(a) != null)
+                                .findAny()
+                                .orElse(null);
+
+                        if (arcade == null) {
+                            sound(MenuSound.ERROR);
+                            profile.send("§cNão foi possível encontrar uma partida aleatória.");
+                            return;
+                        }
+
+                        close();
+                        sound(MenuSound.DONE);
+
+                        // Se tiver duelo, enviar convite
+                        if (target != null) {
+                            Player player = target.getPlayer();
+
+                            if (player == null) {
+                                profile.send(Constant.TARGET_NOT_FOUND);
+                                return;
+                            }
+
+                            getPlayer().performCommand(String.format("duel %s %s",
+                                    player.getName(),
+                                    arcade.name().toLowerCase()));
+                        } else
+                            profile.redirectTo(arcade);
+                    }));
         }
 
-        if (target == null || target.getPlayer() == null)
-            add(getTotalSlots() - 5, Item.of(Material.ARROW, "§aVoltar para modos",
-                            "§eClique para voltar.")
-                    .click(event -> {
-                        sound(MenuSound.PAGINATED);
-                        new ModeSelectorMenu(getPlayer()).build();
-                    }));
-
         show();
+    }
+
+    private Item buildArcadeItem(ArcadeType arcade, int slot) {
+        int onlinePlayers = Engine.getArcadeData().getTotalPlayers(arcade);
+
+        List<String> lore = new ArrayList<>(arcade.getLore());
+
+        lore.add("");
+        lore.add("§e" + Util.formatNumber(onlinePlayers) + " jogando.");
+
+        return Item.of(arcade.getIcon(), "§a" + arcade.getName(), lore)
+                .amount(onlinePlayers)
+                .click(event -> {
+                    sound(MenuSound.PAGINATED);
+                    new ArcadeMenu(getPlayer(), arcade, target, this).build();
+                })
+                .updater(view -> {
+                    Item content = getContents().get(slot);
+
+                    if (content != null) {
+                        List<String> contentLore = content.getItemMeta().getLore();
+
+                        if (contentLore != null && !contentLore.isEmpty()) {
+                            int online = Engine.getArcadeData().getTotalPlayers(arcade);
+
+                            content.setAmount(online);
+                            contentLore.set(contentLore.size() - 1, "§e" + Util.formatNumber(online) + " jogando.");
+
+                            view.setItem(slot, content);
+                            getPlayer().updateInventory();
+                        }
+                    }
+                });
     }
 }

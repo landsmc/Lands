@@ -2,6 +2,7 @@ package net.server.lands.engine.profile.metadata.group;
 
 import lombok.Builder;
 import lombok.Getter;
+import net.md_5.bungee.api.ChatColor;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.profile.Profile;
@@ -39,6 +40,10 @@ public class Group {
         Profile profile = Engine.getProfileData().of(author, false);
 
         return profile != null ? profile.getName() : "...";
+    }
+
+    public ChatColor getColor() {
+        return getType().getColor();
     }
 
     public String getColoredName() {

@@ -1,0 +1,41 @@
+package net.server.lands.arcade;
+
+import net.server.lands.engine.Constant;
+import net.server.lands.engine.Engine;
+import net.server.lands.engine.bukkit.BukkitEngine;
+import net.server.lands.engine.bukkit.command.structure.BukkitCommandHandler;
+import net.server.lands.engine.bukkit.listener.ListenerHandler;
+import net.server.lands.engine.server.enums.ServerType;
+
+public class BedWars extends BukkitEngine {
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+
+        getLogger().info("Iniciando...");
+
+        saveDefaultConfig();
+
+        Engine.setServerType(ServerType.BEDWARS);
+    }
+
+    @Override
+    public void onEnable() {
+        super.onEnable();
+
+        getManager().getArcade().handle(this, Constant.SOURCE_DIR + ".arcade.game.list");
+
+        new BukkitCommandHandler(this).handle(Constant.SOURCE_DIR + ".arcade.command");
+        new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".arcade");
+
+        getLogger().info("Plugin iniciado com sucesso!");
+    }
+
+    @Override
+    public void onDisable() {
+        super.onDisable();
+
+        getLogger().info("Plugin desligado com sucesso!");
+    }
+}

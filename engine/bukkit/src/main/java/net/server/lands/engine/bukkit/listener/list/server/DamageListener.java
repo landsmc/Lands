@@ -28,17 +28,15 @@ public class DamageListener implements Listener {
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         if (event.getEntity() instanceof Player target) {
             Player damager = getDamager(event);
-
             if (damager == null) return;
 
             ItemStack hand = damager.getItemInHand();
-
-            double damage = hand != null && ACCEPTABLE_MATERIALS.contains(hand.getType())
-                    ? Math.max(4.5, event.getDamage() - 1) // Aumentamos o dano base mínimo para 3 e reduzimos a subtração
-                    : hand != null && hand.getType() == Material.MUSHROOM_SOUP ? 2 // Aumentamos o dano para 2
+            double baseDamage = hand != null && ACCEPTABLE_MATERIALS.contains(hand.getType())
+                    ? Math.max(4.5, event.getDamage() - 1)
+                    : hand != null && hand.getType() == Material.MUSHROOM_SOUP ? 2
                     : event.getDamage();
 
-            // Verifica se o jogador tem o efeito de Força
+            // Bônus de força
             PotionEffect strengthEffect = damager.getActivePotionEffects().stream()
                     .filter(potion -> potion.getType() == PotionEffectType.INCREASE_DAMAGE)
                     .findFirst()
@@ -46,23 +44,25 @@ public class DamageListener implements Listener {
 
             if (strengthEffect != null) {
                 int strengthLevel = strengthEffect.getAmplifier() + 1;
-                double strengthBonus = strengthLevel * 1.5;
-
-                damage += strengthBonus;
+                baseDamage += strengthLevel * 1.5;
             }
 
-            damage = Math.min(damage, 10.0); // Máximo de 5 corações de dano por hit
+            baseDamage = Math.min(baseDamage, 10.0);
 
-            double currentHealth = target.getHealth() - event.getFinalDamage();
+            double finalDamage = event.getFinalDamage();
+            double currentHealth = Math.max(0, target.getHealth() - finalDamage);
 
             PlayerDamageTargetEvent damageTargetEvent = new PlayerDamageTargetEvent(
                     damager, target,
                     (event.getDamager() instanceof Player) ? PlayerDamageTargetEvent.DamageCause.ENTITY : PlayerDamageTargetEvent.DamageCause.PROJECTILE,
-                    event.getFinalDamage(),
-                    damage,
+                    finalDamage,
+                    baseDamage,
                     currentHealth,
                     event.isCancelled()
             );
+
+            if (damageTargetEvent.died())
+                damageTargetEvent.setCancelled(true);
 
             damageTargetEvent.call();
 

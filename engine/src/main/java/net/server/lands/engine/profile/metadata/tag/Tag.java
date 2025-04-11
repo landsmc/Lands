@@ -46,6 +46,7 @@ public enum Tag {
     TRIAL(TagBuilder.staff("Trial", "§5§lTRIAL §r§5", "D", GroupType.TRIAL, ChatColor.DARK_PURPLE, new ArrayList<>())),
     MOD(TagBuilder.staff("Mod", "§5§lMOD §r§5", "C", GroupType.MOD, ChatColor.DARK_PURPLE, new ArrayList<>())),
     MOD_PLUS(TagBuilder.staff("Mod+", "§5§lMOD§5+ §r§5", "B", GroupType.MOD_PLUS, ChatColor.DARK_PURPLE, new ArrayList<>())),
+    DONO(TagBuilder.staff("Dono", "§4§lDONO §r§4", "A", GroupType.ADMIN, ChatColor.DARK_RED, new ArrayList<>())),
     ADMIN(TagBuilder.staff("Admin", "§4§lADMIN §r§4", "A", GroupType.ADMIN, ChatColor.DARK_RED, new ArrayList<>()));
 
     private final TagBuilder builder;
