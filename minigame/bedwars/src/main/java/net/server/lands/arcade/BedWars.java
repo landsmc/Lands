@@ -1,5 +1,6 @@
 package net.server.lands.arcade;
 
+import de.tr7zw.changeme.nbtapi.NBT;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.bukkit.BukkitEngine;
@@ -23,6 +24,13 @@ public class BedWars extends BukkitEngine {
     @Override
     public void onEnable() {
         super.onEnable();
+
+        if (!NBT.preloadApi()) {
+            getLogger().warning("NBT-API wasn't initialized properly, disabling the plugin");
+
+            getPluginLoader().disablePlugin(this);
+            return;
+        }
 
         getManager().getArcade().handle(this, Constant.SOURCE_DIR + ".arcade.game.list");
 

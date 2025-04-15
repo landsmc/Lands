@@ -14,9 +14,9 @@ dependencies {
 
     compileOnly(
         files(
-            "${rootProject.projectDir}/apis/spigot.jar",
-            "${rootProject.projectDir}/apis/bungee.jar",
-            "${rootProject.projectDir}/apis/slime.jar",
+            "${rootProject.projectDir}/libs/spigot.jar",
+            "${rootProject.projectDir}/libs/bungee.jar",
+            "${rootProject.projectDir}/libs/slime.jar",
         )
     )
 }

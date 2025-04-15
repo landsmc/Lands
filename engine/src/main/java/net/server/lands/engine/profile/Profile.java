@@ -128,6 +128,8 @@ public class Profile {
 
     @SuppressWarnings("deprecation")
     public void proxyEvaluation(PendingConnection connection) {
+        String name = connection.getName();
+
         String address = connection.getAddress().getAddress().getHostAddress();
 
         /* Atualizar dados da conta, se necessário */
@@ -141,7 +143,7 @@ public class Profile {
             setAddress(address);
 
         // Verificando se o nome não é similar, e alterando
-        if (!Objects.equals(getNickname(), name))
+        if (!this.name.equalsIgnoreCase(name))
             setName(name);
 
         // Verificando se o grupo é inválido, e removendo o mesmo

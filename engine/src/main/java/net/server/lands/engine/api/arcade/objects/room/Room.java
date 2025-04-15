@@ -186,7 +186,7 @@ public abstract class Room {
 
     public List<SignedLocation> getLocationsByName(String key) {
         return map.getLocations().stream()
-                .filter(location -> location.getName().startsWith(key))
+                .filter(location -> location.name().startsWith(key))
                 .collect(Collectors.toList());
     }
 
@@ -197,7 +197,7 @@ public abstract class Room {
     public List<Location> getLocations(Predicate<SignedLocation> predicate) {
         return getLocations().stream()
                 .filter(predicate)
-                .map(location -> location.getSynthetic().of(getWorld()))
+                .map(location -> location.synthetic().of(getWorld()))
                 .collect(Collectors.toList());
     }
 
@@ -220,7 +220,7 @@ public abstract class Room {
 
         SignedLocation signed = map.getLocation(key.toLowerCase());
 
-        return signed.getSynthetic().of(getWorld());
+        return signed.synthetic().of(getWorld());
     }
 
     public SyntheticLocation getSynthetic(String name) {
@@ -228,7 +228,7 @@ public abstract class Room {
 
         SignedLocation signed = map.getLocation(name.toLowerCase());
 
-        return signed.getSynthetic();
+        return signed.synthetic();
     }
 
     // Team

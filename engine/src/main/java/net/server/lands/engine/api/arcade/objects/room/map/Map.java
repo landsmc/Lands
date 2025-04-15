@@ -46,20 +46,20 @@ public class Map {
     }
 
     public SignedLocation getLocation(String name) {
-        return locations.stream().filter(signed -> signed.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
+        return locations.stream().filter(signed -> signed.name().equalsIgnoreCase(name)).findFirst().orElse(null);
     }
 
     public Location getLocation(World world, String name) {
         if (!hasLocation(name)) return null;
 
         return locations.stream()
-                .filter(signed -> signed.getName().equalsIgnoreCase(name))
-                .map(signed -> signed.getSynthetic().of(world))
+                .filter(signed -> signed.name().equalsIgnoreCase(name))
+                .map(signed -> signed.synthetic().of(world))
                 .findFirst()
                 .orElse(null);
     }
 
     public boolean hasLocation(String name) {
-        return locations.stream().anyMatch(signed -> signed.getName().equalsIgnoreCase(name));
+        return locations.stream().anyMatch(signed -> signed.name().equalsIgnoreCase(name));
     }
 }

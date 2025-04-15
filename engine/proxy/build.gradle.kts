@@ -10,7 +10,7 @@ dependencies {
 
     compileOnly(
         files(
-            "${rootProject.projectDir}/apis/bungee.jar"
+            "${rootProject.projectDir}/libs/bungee.jar"
         )
     )
 }

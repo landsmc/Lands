@@ -151,15 +151,15 @@ public abstract class Architect implements Listener {
 
     public Location getLocation(String name) {
         return locations.stream()
-                .filter(location -> location.getName().equalsIgnoreCase(name))
-                .map(location -> location.getSynthetic().of(Bukkit.getWorlds().get(0)))
+                .filter(location -> location.name().equalsIgnoreCase(name))
+                .map(location -> location.synthetic().of(Bukkit.getWorlds().get(0)))
                 .findFirst()
                 .orElse(null);
     }
 
     public List<SignedLocation> getLocationsByName(String name) {
         return locations.stream()
-                .filter(location -> location.getName().startsWith(name))
+                .filter(location -> location.name().startsWith(name))
                 .collect(Collectors.toList());
     }
 

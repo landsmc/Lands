@@ -2,14 +2,22 @@ plugins {
     id("java")
 }
 
+repositories {
+    maven("https://repo.codemc.io/repository/maven-public/") {
+        name = "CodeMC"
+    }
+}
+
 dependencies {
     implementation(project(":engine"))
     implementation(project(":engine:bukkit"))
 
+    implementation("de.tr7zw:item-nbt-api:2.13.2")
+
     compileOnly(
         files(
-            "${rootProject.projectDir}/apis/spigot.jar",
-            "${rootProject.projectDir}/apis/slime.jar"
+            "${rootProject.projectDir}/libs/spigot.jar",
+            "${rootProject.projectDir}/libs/slime.jar"
         )
     )
 }

@@ -134,7 +134,7 @@ public abstract class ArcadeHandler implements Listener {
                         pos_2 = map.getLocation("map_limit_pos2");
 
                 if (pos_1 != null && pos_2 != null)
-                    map.setArea(new Cuboid(pos_1.getSynthetic(), pos_2.getSynthetic()));
+                    map.setArea(new Cuboid(pos_1.synthetic(), pos_2.synthetic()));
 
                 if (json.has("normal")) {
                     boolean normal = json.get("normal").getAsBoolean();

@@ -135,6 +135,10 @@ public class Engine {
     private static AquaticData aquaticData;
 
     @Getter
+    @Setter
+    private static BedData bedData;
+
+    @Getter
     private final static ProfileController profileController = new ProfileController();
 
     @Getter
@@ -204,6 +208,7 @@ public class Engine {
         setPvpData(new PvPData(mongo, redis));
         setAuthData(new AuthData(mongo, redis));
         setAquaticData(new AquaticData(mongo, redis));
+        setBedData(new BedData(mongo, redis));
     }
 
     public static void unload() {
