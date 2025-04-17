@@ -52,13 +52,21 @@ public class BlockBreakerApi {
         handleBreakEffect(null, block, duration);
     }
 
+    public static void handleBreakEffect(Block block, int duration, boolean colored) {
+        handleBreakEffect(null, block, duration, colored);
+    }
+
     public static void handleBreakEffect(UUID ownerId, Block block, int duration) {
+        handleBreakEffect(ownerId, block, duration, false);
+    }
+
+    public static void handleBreakEffect(UUID ownerId, Block block, int duration, boolean colored) {
         Location blockLocation = block.getLocation();
 
         BlockPosition blockPos = new BlockPosition(blockLocation.getBlockX(), blockLocation.getBlockY(), blockLocation.getBlockZ());
         int entityId = blockPos.hashCode();
 
-        BlockBreak blockBreak = new BlockBreak(blockLocation, blockPos, block.getData(), entityId, duration);
+        BlockBreak blockBreak = new BlockBreak(blockLocation, blockPos, block.getData(), entityId, duration, colored);
 
         if (ownerId != null)
             blockBreak.setOwnerId(ownerId);

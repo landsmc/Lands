@@ -3,6 +3,7 @@ package net.server.lands.engine.bukkit.util.breaker.objects;
 import com.comphenix.protocol.PacketType;
 import com.comphenix.protocol.events.PacketContainer;
 import com.comphenix.protocol.wrappers.BlockPosition;
+import com.comphenix.protocol.wrappers.WrappedBlockData;
 import lombok.Getter;
 import lombok.Setter;
 import net.server.lands.engine.Engine;
@@ -32,6 +33,8 @@ public class BlockBreak {
     private int currentStage = 0;
     private long lastUpdateTime;
 
+    private boolean colored = false;
+
     public BlockBreak(Location blockLocation, BlockPosition blockPosition, int blockId, int entityId, int durationInSeconds) {
         this.blockLocation = blockLocation;
         this.blockPosition = blockPosition;
@@ -41,6 +44,12 @@ public class BlockBreak {
 
         this.tickInterval = (durationInSeconds * 20L) / totalStages;
         this.lastUpdateTime = System.currentTimeMillis();
+    }
+
+    public BlockBreak(Location blockLocation, BlockPosition blockPosition, int blockId, int entityId, int durationInSeconds, boolean colored) {
+        this(blockLocation, blockPosition, blockId, entityId, durationInSeconds);
+
+        this.colored = colored;
     }
 
     public Player getOwner() {
@@ -63,10 +72,39 @@ public class BlockBreak {
             }
 
             sendBreakPacket(currentStage);
+
+            if (colored) {
+                byte[] colorData = {14, 11, 5, 4, 9}; // red, blue, lime, yellow, cyan
+                int index = currentStage % colorData.length;
+
+                sendBlockColorChange(blockId, colorData[index]);
+            }
+
             currentStage++;
             lastUpdateTime = now;
         }
         return false;
+    }
+
+    private void sendBlockColorChange(int blockId, byte data) {
+        try {
+            PacketContainer packet = BukkitEngine.getManager().getProtocol().createPacket(PacketType.Play.Server.BLOCK_CHANGE);
+            packet.getBlockPositionModifier().write(0, new BlockPosition(blockLocation.getBlockX(), blockLocation.getBlockY(), blockLocation.getBlockZ()));
+
+            // Criar o WrappedBlockData a partir do id e data
+            WrappedBlockData blockData = WrappedBlockData.fromHandle((blockId << 4) | (data & 0xF));
+            packet.getBlockData().write(0, blockData);
+
+            Bukkit.getOnlinePlayers().forEach(player -> {
+                try {
+                    BukkitEngine.getManager().getProtocol().sendServerPacket(player, packet);
+                } catch (Exception e) {
+                    Engine.getLogger().log(Level.WARNING, "Não foi possível enviar o pacote de mudança de bloco...", e);
+                }
+            });
+        } catch (Exception e) {
+            Engine.getLogger().log(Level.WARNING, "Erro ao criar pacote de mudança de bloco.", e);
+        }
     }
 
     private void sendBreakPacket(int stage) {

@@ -6,14 +6,17 @@ import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.api.level.LevelApi;
 import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
+import net.server.lands.engine.bukkit.service.event.list.update.type.UpdateType;
+import net.server.lands.engine.bukkit.service.event.list.update.type.list.AsyncUpdateEvent;
+import net.server.lands.engine.bukkit.service.user.UserModel;
 import net.server.lands.engine.bukkit.util.tag.TagHandler;
 import net.server.lands.engine.bukkit.menu.profile.ProfileMenu;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.type.practice.PracticeMember;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
-import net.server.lands.engine.util.list.DateUtil;
 import net.server.lands.hub.architect.Architect;
+import net.server.lands.hub.architect.type.practice.collectible.PracticeCollectible;
 import net.server.lands.hub.architect.type.practice.leaderboard.LevelLeaderboard;
 import net.server.lands.hub.architect.type.practice.menu.PracticeModeMenu;
 import net.server.lands.hub.menu.collectible.CollectibleMenu;
@@ -49,6 +52,22 @@ public class Practice extends Architect {
 
             if (hand != null && hand.isType(Material.BLAZE_ROD))
                 new PracticeModeMenu(player, target).build();
+        }
+    }
+
+    @EventHandler
+    public void onUpdateGame(AsyncUpdateEvent event) {
+        if (event.isType(UpdateType.SECOND)) {
+
+            for (UserModel user : User.getList()) {
+
+                if (user == null) continue;
+
+                Sidebar sidebar = user.getSidebar();
+
+                if (sidebar != null)
+                    sidebar.updateRow("in_game", "Em jogo: §e" + Engine.getServerData().getOnlinePlayers(ServerType.PRACTICE));
+            }
         }
     }
 
@@ -93,10 +112,10 @@ public class Practice extends Architect {
         sidebar.clear();
         sidebar.setTitle("§6§lPRACTICE");
 
-        sidebar.addRow("id", "§7" + DateUtil.getCurrentDate() + " §8" + getId());
-        sidebar.blankRow();
-
         sidebar.addRow("base_1", "§0§7§m----------------");
+
+        sidebar.addRow("rank", "Rank: " + profile.getGroup().getColoredName());
+        sidebar.blankRow();
 
         sidebar.addRow("level", "Seu nível: " + LevelApi.getDefaultLevelColor(member.getInfoLevel()));
         sidebar.addRow("progress", "Progresso: §7" + Util.percentage(member.getInfoLevelXp(), member.getMinXpLevel()) + "%");
@@ -136,12 +155,15 @@ public class Practice extends Architect {
         inv.setItem(4, Item.of(Material.CHEST, "§aColecionáveis")
                 .interact(event -> new CollectibleMenu(event.getPlayer()).build()));
 
+        PracticeCollectible random = PracticeCollectible.random();
+
+        inv.setItem(5, random.getItem());
+
         inv.setItem(7, Item.of(Material.INK_SACK, user.isVisiblePlayers() ? 10 : 8,
                 "§fJogadores: " + (user.isVisiblePlayers() ? "§aVisíveis" : "§cInvisíveis")));
 
         inv.setItem(8, Item.of(Material.NAME_TAG, "§aCriar evento")
-                .interact(event -> {
-                }));
+                .interact(event -> {}));
 
         player.updateInventory();
     }

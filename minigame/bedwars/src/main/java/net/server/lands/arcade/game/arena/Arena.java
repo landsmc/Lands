@@ -17,4 +17,6 @@ public class Arena extends Room {
     public Arcade getArcade() {
         return (Arcade) super.getArcade();
     }
+
+
 }

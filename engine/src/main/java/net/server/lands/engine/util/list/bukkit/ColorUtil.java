@@ -21,25 +21,16 @@ public class ColorUtil {
     }
 
     public static String getColorName(ChatColor color) {
-        switch (color) {
-            case RED:
-                return "Vermelho";
-            case BLUE:
-                return "Azul";
-            case GREEN:
-                return "Verde";
-            case YELLOW:
-                return "Amarelo";
-            case LIGHT_PURPLE:
-                return "Rosa";
-            case WHITE:
-                return "Branco";
-            case GOLD:
-                return "Laranja";
-            case DARK_PURPLE:
-                return "Roxo";
-            default:
-                return "Desconhecida";
-        }
+        return switch (color) {
+            case RED -> "Vermelho";
+            case BLUE -> "Azul";
+            case GREEN -> "Verde";
+            case YELLOW -> "Amarelo";
+            case LIGHT_PURPLE -> "Rosa";
+            case WHITE -> "Branco";
+            case GOLD -> "Laranja";
+            case DARK_PURPLE -> "Roxo";
+            default -> "Desconhecida";
+        };
     }
 }

@@ -2,6 +2,7 @@ package net.server.lands.engine.api.arcade.objects.room.enums;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import org.bukkit.Material;
 
 import java.util.Arrays;
 
@@ -23,5 +24,13 @@ public enum Slot {
                 .filter(slot -> slot.name().equalsIgnoreCase(name) || slot.getName().equalsIgnoreCase(name))
                 .findFirst()
                 .orElse(null);
+    }
+
+    public Material getIcon() {
+        return switch (this) {
+            case NONE, TRIO, QUARTET -> Material.AIR;
+            case SOLO -> Material.IRON_SWORD;
+            case DUO -> Material.GOLD_SWORD;
+        };
     }
 }
