@@ -2,6 +2,7 @@ package net.server.lands.arcade.game;
 
 import net.server.lands.arcade.BedWars;
 import net.server.lands.arcade.game.arena.Arena;
+import net.server.lands.arcade.user.User;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
@@ -21,6 +22,8 @@ public abstract class Arcade extends ArcadeHandler {
 
         this.mapsFile = new File(BedWars.getInstance().getDataFolder().getAbsolutePath(), "/maps");
     }
+
+    public abstract void handleSidebar(User user);
 
     @Override
     public boolean handle() {
