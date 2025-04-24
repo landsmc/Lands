@@ -1,0 +1,63 @@
+package net.server.lands.engine.profile.member.type.bedwars.objects.metadata.objects.collectible.objects.list.bed.list;
+
+import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.collectible.rarity.CollectibleRarity;
+import net.server.lands.engine.api.collectible.type.hat.HatList;
+import net.server.lands.engine.api.item.Item;
+import net.server.lands.engine.profile.member.type.bedwars.objects.metadata.objects.collectible.objects.list.bed.BedDestroyCollectible;
+import net.server.lands.engine.profile.metadata.group.type.GroupType;
+import org.bukkit.*;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.Bat;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class Ghost extends BedDestroyCollectible {
+
+    private final Map<Bat, ArmorStand> ghostMap;
+
+    public Ghost() {
+        super(CollectibleRarity.MYTHICAL, "Fantasmas",
+                Item.of(Material.SKULL_ITEM, 3).skullByBase64(HatList.FANTASMA.getCosmetic().getValue()),
+                1729792699944L);
+
+        setLore("§7Solte fantasmas assustadores!");
+        setRanks(GroupType.BETA);
+
+        this.ghostMap = new HashMap<>();
+    }
+
+    @Override
+    public void execute(Location location) {
+        World world = location.getWorld();
+
+        for (int i = 0; i < 6; ++i) {
+            Bat bat = world.spawn(location.clone().add(0, 0.5, 0), Bat.class);
+
+            ArmorStand ghost = bat.getWorld().spawn(bat.getLocation(), ArmorStand.class);
+
+            ghost.setHelmet(getIcon());
+
+            ghost.setSmall(true);
+            ghost.setGravity(false);
+            ghost.setVisible(false);
+
+            bat.setPassenger(ghost);
+            bat.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, Integer.MAX_VALUE, 1));
+
+            this.ghostMap.put(bat, ghost);
+        }
+
+        Engine.getService().runTask(() -> {
+            ghostMap.forEach((bat, stand) -> {
+                bat.remove();
+                stand.remove();
+            });
+
+            ghostMap.clear();
+        }, 20 * 3);
+    }
+}

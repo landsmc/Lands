@@ -13,6 +13,7 @@ import net.server.lands.engine.profile.member.objects.arcade.level.ArcadeLevel;
 import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.NormalStats;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
+import net.server.lands.engine.profile.member.objects.elo.Elo;
 import net.server.lands.engine.util.list.JsonUtil;
 
 import java.util.*;
@@ -165,6 +166,10 @@ public abstract class Member {
         return level.id(getProfile().isUsingFake() ? 0 : level.getLevel()) + " §7(" + getLevelToShow().getName() + ")";
     }
 
+    public String getNextLevelId() {
+        return LevelApi.getDefaultLevelColor(getInfoLevel() + 1);
+    }
+
     public void updateLevel(ArcadeType arcade, ArcadeLevel level) {
         getArcadeLevels().put(arcade.getNameNonSlot(), level);
         updateInfo(info);
@@ -309,6 +314,60 @@ public abstract class Member {
     public void removeCoins(int coins) {
         if (coins > 0 && getCoins() >= coins)
             setCoins(getCoins() - coins);
+    }
+
+    /* --------------------------------
+     Métodos relacionados a Elo
+  -------------------------------- */
+    public void checkEloProgress() {
+        // Implementar lógica de progresso de Elo
+    }
+
+    public Elo getElo() {
+        return info.getElo();
+    }
+
+    public Elo getNextElo() {
+        return getElo() != Elo.IMMORTAL ? Elo.values()[getElo().ordinal() + 1] : null;
+    }
+
+    public void setEloXp(int eloXp) {
+        if (eloXp >= 0) {
+            info.setEloXp(eloXp);
+            updateInfo(info);
+        }
+    }
+
+    public int getEloXp() {
+        return info.getEloXp();
+    }
+
+    public void checkElo(int xp) {
+        Elo elo = getElo();
+
+        if (elo.isHighest()) return;
+
+        Elo next = getNextElo();
+
+        if (getEloXp() + xp >= next.getMinXp()) {
+            getProfile().sendGlobal("§eVocê acabou de subir de patente! A sua patente nova é " + next.getFullName() + "§e!");
+
+            info.setElo(next);
+            updateInfo(info);
+        }
+    }
+
+    public void addEloXp(int xp) {
+        if (xp > 0) {
+            setEloXp(getEloXp() + xp);
+            checkElo(xp);
+        }
+    }
+
+    public void removeEloXp(int xp) {
+        if (xp > 0 && getEloXp() >= xp) {
+            setEloXp(getEloXp() - xp);
+        }
     }
 
     // Level

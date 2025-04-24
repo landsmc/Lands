@@ -1,6 +1,7 @@
 package net.server.lands.engine.backend.data.list.api;
 
 import lombok.RequiredArgsConstructor;
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
 import net.server.lands.engine.api.arcade.objects.payload.ArcadePayload;
 import net.server.lands.engine.api.arcade.objects.payload.room.RoomPayload;
@@ -21,7 +22,7 @@ public class ArcadeData {
     private final String ARCADE_PAYLOAD_KEY = "arcade_payload:";
 
     public void save(ArcadeHandler arcade) {
-        redis.save(ARCADE_PAYLOAD_KEY + arcade.getType().id(), new ArcadePayload(arcade));
+        redis.save(ARCADE_PAYLOAD_KEY + arcade.getType().id(), new ArcadePayload(arcade, Engine.getServerId()));
     }
 
     public void remove(ArcadeType arcade) {
@@ -31,6 +32,10 @@ public class ArcadeData {
     public void clear(ServerType server) {
         list(payload -> payload.getType().getServer().equals(server))
                 .forEach(payload -> remove(payload.getType()));
+    }
+
+    public ArcadePayload of(ArcadeType arcade, int serverId) {
+        return list(payload -> payload.getType().equals(arcade) && payload.getServerId() == serverId).stream().findFirst().orElse(null);
     }
 
     public ArcadePayload fromType(ArcadeType arcade) {

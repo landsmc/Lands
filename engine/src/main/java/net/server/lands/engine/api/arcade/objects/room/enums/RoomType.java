@@ -8,7 +8,7 @@ import lombok.Getter;
 public enum RoomType {
 
     CUSTOM("Customizada"),
-    TRAIN("Treino"),
+    CASUAL("Treino"),
     COMPETITIVE("Competitivo");
 
     private final String name;

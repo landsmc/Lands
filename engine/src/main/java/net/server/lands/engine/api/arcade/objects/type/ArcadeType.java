@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.assets.ArcadeAssets;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.type.builder.ArcadeTypeBuilder;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
@@ -22,6 +23,72 @@ import static java.util.Collections.singletonList;
 public enum ArcadeType {
 
     NONE(ArcadeTypeBuilder.builder().build()),
+
+    /* BedWars Modes */
+    BEDWARS_SOLO(ArcadeTypeBuilder.builder()
+            .server(ServerType.BEDWARS)
+            .name("Solo")
+            .iconId("BED")
+            .slot(Slot.SOLO)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
+            .types(asList(RoomType.CASUAL, RoomType.COMPETITIVE))
+            .build()),
+    BEDWARS_DUO(ArcadeTypeBuilder.builder()
+            .server(ServerType.BEDWARS)
+            .name("Duplas")
+            .iconId("BED")
+            .slot(Slot.DUO)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
+            .types(asList(RoomType.CASUAL, RoomType.COMPETITIVE))
+            .build()),
+    BEDWARS_TRIO(ArcadeTypeBuilder.builder()
+            .server(ServerType.BEDWARS)
+            .name("Trios")
+            .iconId("BED")
+            .slot(Slot.TRIO)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
+            .types(asList(RoomType.CASUAL, RoomType.COMPETITIVE))
+            .build()),
+    BEDWARS_QUARTET(ArcadeTypeBuilder.builder()
+            .server(ServerType.BEDWARS)
+            .name("Quartetos")
+            .iconId("BED")
+            .slot(Slot.QUARTET)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
+            .types(asList(RoomType.CASUAL, RoomType.COMPETITIVE))
+            .build()),
+    BEDWARS_VERSUS_SOLO(ArcadeTypeBuilder.builder()
+            .server(ServerType.BEDWARS)
+            .name("1v1")
+            .iconId("BED")
+            .slot(Slot.SOLO)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
+            .types(singletonList(RoomType.CASUAL))
+            .build()),
+    BEDWARS_VERSUS_DUO(ArcadeTypeBuilder.builder()
+            .server(ServerType.BEDWARS)
+            .name("2v2")
+            .iconId("BED")
+            .slot(Slot.DUO)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
+            .types(singletonList(RoomType.CASUAL))
+            .build()),
+    BEDWARS_VERSUS_TRIO(ArcadeTypeBuilder.builder()
+            .server(ServerType.BEDWARS)
+            .name("3v3")
+            .iconId("BED")
+            .slot(Slot.TRIO)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
+            .types(singletonList(RoomType.CASUAL))
+            .build()),
+    BEDWARS_VERSUS_QUARTET(ArcadeTypeBuilder.builder()
+            .server(ServerType.BEDWARS)
+            .name("4v4")
+            .iconId("BED")
+            .slot(Slot.QUARTET)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
+            .types(singletonList(RoomType.CASUAL))
+            .build()),
 
     /* Aquatic Modes */
     AQUATIC_SOLO(ArcadeTypeBuilder.builder()

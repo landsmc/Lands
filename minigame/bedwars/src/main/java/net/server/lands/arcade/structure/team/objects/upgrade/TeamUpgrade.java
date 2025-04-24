@@ -1,0 +1,25 @@
+package net.server.lands.arcade.structure.team.objects.upgrade;
+
+import lombok.Getter;
+import lombok.Setter;
+import net.server.lands.arcade.structure.team.objects.upgrade.structure.armor.ArmorProtection;
+import net.server.lands.arcade.structure.team.objects.upgrade.structure.haste.Haste;
+import net.server.lands.arcade.structure.team.objects.upgrade.structure.sword.Sword;
+import net.server.lands.arcade.structure.team.objects.upgrade.structure.trap.Trap;
+
+import java.util.LinkedList;
+import java.util.Queue;
+
+@Getter
+@Setter
+public class TeamUpgrade {
+
+    private Haste haste;
+    private Sword sword;
+
+    private ArmorProtection armor;
+
+    private boolean autoRegeneration = false;
+
+    private final Queue<Trap> traps = new LinkedList<>();
+}

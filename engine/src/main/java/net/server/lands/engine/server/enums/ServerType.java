@@ -31,7 +31,7 @@ public enum ServerType {
     /* Arcade Servers */
     PRACTICE("Practice", "practice", "DIAMOND_SWORD", ServerStyle.ARCADE_GAMES, singletonList(ServerFlag.NON_CHANGE_TAG), true),
     PVP("PvP", "pvp", "IRON_CHESTPLATE", ServerStyle.ARCADE_GAMES, emptyList(), true),
-    BEDWARS("BedWars", "bedwars", "BED", ServerStyle.ARCADE_GAMES, emptyList(), true),
+    BEDWARS("BedWars", "bedwars", "BED", ServerStyle.ARCADE_GAMES, singletonList(ServerFlag.MULTIPLE_SERVERS), true),
     AQUATIC("Water Fight", "aquatic", "WATER_BUCKET", ServerStyle.ARCADE_GAMES, singletonList(ServerFlag.NON_CHANGE_TAG), true),
     ;
 

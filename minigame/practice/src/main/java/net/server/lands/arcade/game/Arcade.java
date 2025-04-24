@@ -100,7 +100,7 @@ public abstract class Arcade extends ArcadeHandler {
 
             if (map == null) continue;
 
-            if (createArena(map, getType().getSlots().get(0), RoomType.TRAIN) == null)
+            if (createArena(map, getType().getSlots().get(0), RoomType.CASUAL) == null)
                 return false;
 
             mapIndex = (mapIndex + 1) % mapList.size();

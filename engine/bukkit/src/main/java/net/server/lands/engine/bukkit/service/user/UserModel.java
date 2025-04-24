@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
 public abstract class UserModel {
 
     @Getter
-    private static final Set<UserModel> list = new HashSet<>();
+    private static final Map<UUID, UserModel> map = Collections.synchronizedMap(new HashMap<>());
 
     private Profile profile;
     private Sidebar sidebar;
@@ -40,29 +40,33 @@ public abstract class UserModel {
         this.tag = profile.getTag();
         this.state = state;
 
-        list.add(this);
+        map.put(id, this);
     }
 
     public abstract void handle();
 
     public static UserModel of(UUID id) {
-        return list.stream().filter(user -> user.getProfile().getId().equals(id)).findFirst().orElse(null);
+        return map.get(id);
     }
 
     public static UserModel of(String name) {
-        return list.stream().filter(user -> user.getProfile().getNickname().equalsIgnoreCase(name)).findFirst().orElse(null);
+        return list(user -> user.getProfile().getNickname().equalsIgnoreCase(name)).stream().findFirst().orElse(null);
     }
 
     public static boolean remove(UUID id) {
-        return list.removeIf(user -> user.getProfile().getId().equals(id));
+        return map.remove(id) != null;
     }
 
     public static boolean has(UUID id) {
-        return list.stream().anyMatch(user -> user.getProfile().getId().equals(id));
+        return map.containsKey(id);
+    }
+
+    public static List<UserModel> getList() {
+        return map.values().stream().filter(Objects::nonNull).collect(Collectors.toList());
     }
 
     public static List<UserModel> list(Predicate<UserModel> filter) {
-        return list.stream().filter(filter).collect(Collectors.toList());
+        return getList().stream().filter(filter).collect(Collectors.toList());
     }
 
     public Player getPlayer() {

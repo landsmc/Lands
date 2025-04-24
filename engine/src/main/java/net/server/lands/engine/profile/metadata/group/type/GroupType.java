@@ -50,6 +50,10 @@ public enum GroupType {
         return color + name;
     }
 
+    public String getBoldColorName() {
+        return color + ChatColor.BOLD.toString() + name;
+    }
+
     public GroupType bellow() {
         return ordinal() > DEFAULT.ordinal() ? values()[ordinal() - 1] : DEFAULT;
     }

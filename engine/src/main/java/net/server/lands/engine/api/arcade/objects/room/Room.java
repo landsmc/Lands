@@ -6,6 +6,7 @@ import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
+import net.server.lands.engine.api.arcade.objects.room.custom.RoomCustom;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
@@ -62,8 +63,10 @@ public abstract class Room {
 
     private final java.util.Map<String, Object> properties = new HashMap<>();
 
+    private RoomCustom custom;
     private Team winner;
-    private int time, minPlayers, maxPlayers;
+
+    private int time, fullTime, minPlayers, maxPlayers;
 
     private boolean loaded = false, reserved = false;
 
@@ -77,7 +80,7 @@ public abstract class Room {
         this.slot = slot;
 
         this.state = RoomState.WAITING;
-        this.type = RoomType.TRAIN;
+        this.type = RoomType.CASUAL;
 
         this.maxPlayers = slot.getMaxPlayers();
     }
@@ -167,12 +170,43 @@ public abstract class Room {
         return players.size() >= maxPlayers;
     }
 
+    public boolean isCustom() {
+        return type.equals(RoomType.CUSTOM);
+    }
+
     public boolean isSlot(Slot slot) {
         return this.slot == slot;
     }
 
     public String getTimeFormat() {
         return TimeUtil.time(time);
+    }
+
+    public boolean isPlayer(UUID id) {
+        return players.stream().anyMatch(player -> player.getUniqueId().equals(id));
+    }
+
+    /* Location Configuration */
+    public void loadConfigurations() {
+
+        // Buscando customização
+        if (hasProperty("custom")) {
+            UUID author = UUID.fromString((String) getProperty("author"));
+
+            String mapListJson = (String) getProperty("mapList");
+
+            List<Map> mapList = Arrays.asList(Engine.getGson().fromJson(mapListJson, Map[].class));
+
+            int teamSize = (int) (hasProperty("team_size") ? getProperty("team_size") : slot.getMaxPlayers() / 2);
+
+            this.custom = new RoomCustom(author, mapList, teamSize);
+
+            /* Configurando jogadores mínimos e máximos */
+            teams.forEach(team -> team.setMaxPlayers(teamSize));
+
+            setMinPlayers(teamSize * teams.size());
+            setMaxPlayers(teamSize * teams.size());
+        }
     }
 
     /* Location */

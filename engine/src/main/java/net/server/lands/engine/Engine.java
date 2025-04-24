@@ -112,6 +112,10 @@ public class Engine {
 
     @Getter
     @Setter
+    private static ReconnectData reconnectData;
+
+    @Getter
+    @Setter
     private static HubData hubData;
 
     @Getter
@@ -193,6 +197,7 @@ public class Engine {
         setArcadeData(new ArcadeData(redis));
         setPunishmentData(new PunishmentData(mongo));
         setClanData(new ClanData(mongo, redis));
+        setReconnectData(new ReconnectData(redis));
 
         setPartyData(new PartyData(redis));
         setRouteData(new RouteData(redis));

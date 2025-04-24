@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.server.lands.engine.api.arcade.objects.room.Room;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.room.map.Map;
 
@@ -13,6 +14,8 @@ public class RoomPayload {
 
     private final String id;
     private final Slot slot;
+
+    private final RoomType type;
 
     private final Map map;
 
@@ -27,6 +30,7 @@ public class RoomPayload {
         this.state = room.getState();
 
         this.map = room.getMap();
+        this.type = room.getType();
 
         this.currentPlayers = room.getPlayers().size();
 

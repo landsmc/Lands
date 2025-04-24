@@ -1,26 +1,430 @@
 package net.server.lands.arcade.game.arena;
 
+import com.google.gson.JsonObject;
+import lombok.Getter;
+import net.md_5.bungee.api.ChatColor;
 import net.server.lands.arcade.game.Arcade;
-import net.server.lands.arcade.game.arena.state.ArenaStateExecutor;
+import net.server.lands.arcade.game.arena.context.ArenaContext;
+import net.server.lands.arcade.game.arena.context.objects.event.Event;
+import net.server.lands.arcade.game.arena.context.objects.event.phase.EventPhase;
+import net.server.lands.arcade.game.arena.context.objects.top.Top;
+import net.server.lands.arcade.game.arena.context.objects.top.enums.TopCategory;
+import net.server.lands.arcade.game.arena.context.objects.top.enums.TopType;
+import net.server.lands.arcade.game.arena.context.objects.top.user.TopUser;
+import net.server.lands.arcade.game.arena.context.phase.ArenaPhaseExecutor;
+import net.server.lands.arcade.menu.shop.ShopMenu;
+import net.server.lands.arcade.menu.upgrade.UpgradeMenu;
+import net.server.lands.arcade.structure.generator.objects.level.GeneratorLevel;
+import net.server.lands.arcade.structure.generator.objects.type.forge.ForgeGenerator;
+import net.server.lands.arcade.structure.generator.objects.type.ore.OreGenerator;
+import net.server.lands.arcade.structure.generator.objects.type.ore.list.DiamondGenerator;
+import net.server.lands.arcade.structure.generator.objects.type.ore.list.EmeraldGenerator;
+import net.server.lands.arcade.structure.team.Team;
+import net.server.lands.arcade.structure.team.objects.forge.Forge;
 import net.server.lands.arcade.user.User;
-import net.server.lands.engine.api.arcade.ArcadeHandler;
+import net.server.lands.arcade.user.context.UserContext;
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.Room;
+import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.room.map.Map;
-import net.server.lands.engine.bukkit.service.user.UserModel;
+import net.server.lands.engine.api.arcade.objects.room.map.area.Cuboid;
+import net.server.lands.engine.api.arcade.objects.room.map.location.SyntheticLocation;
+import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPresetType;
+import net.server.lands.engine.api.arcade.slime.SlimeWorldApi;
+import net.server.lands.engine.api.reconnect.Reconnect;
+import net.server.lands.engine.bukkit.api.hologram.type.server.HologramServer;
+import net.server.lands.engine.bukkit.api.npc.list.client.NpcClient;
+import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
+import net.server.lands.engine.bukkit.util.firework.FireworkApi;
+import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.profile.member.type.bedwars.BedMember;
+import net.server.lands.engine.profile.member.type.bedwars.objects.enums.BedOre;
+import net.server.lands.engine.profile.member.type.bedwars.objects.enums.BedShop;
+import net.server.lands.engine.profile.member.type.bedwars.objects.enums.BedSkin;
+import net.server.lands.engine.profile.member.type.bedwars.objects.metadata.objects.collectible.objects.list.seller.SellerCollectible;
+import net.server.lands.engine.profile.member.type.bedwars.objects.metadata.objects.collectible.objects.list.seller.list.Default;
+import net.server.lands.engine.profile.member.type.bedwars.objects.metadata.objects.collectible.objects.list.seller.list.Mirror;
+import net.server.lands.engine.profile.member.type.bedwars.objects.metadata.objects.collectible.objects.list.seller.list.Random;
+import net.server.lands.engine.profile.member.type.bedwars.objects.metadata.objects.collectible.objects.type.BedCollectibleType;
+import net.server.lands.engine.profile.member.type.bedwars.objects.metadata.objects.profile.ProfileType;
+import net.server.lands.engine.profile.metadata.tag.Tag;
+import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
+import net.server.lands.engine.util.list.TimeUtil;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.Sound;
+import org.bukkit.entity.Player;
 
-import java.util.List;
+import java.util.*;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
+@Getter
 public class Arena extends Room {
 
-    public Arena(int id, ArcadeHandler arcade, Map map, Slot slot, RoomType type) {
+    private final ArenaContext context;
+
+    public Arena(int id, Arcade arcade, Map map, Slot slot, RoomType type) {
         super(id, arcade, map, slot, type);
+
+        this.context = new ArenaContext();
+    }
+
+    public void unload() {
+        getUsers().forEach(user -> user.getProfile().redirectToLobby());
+
+        if (getPlayers().isEmpty()) {
+            Arcade arcade = getArcade();
+
+            SlimeWorldApi.unloadWorld(getWorld(), () -> arcade.removeArena(this));
+        }
+    }
+
+    public void reload(Player author) {
+        Arcade arcade = getArcade();
+
+        Arena arena = arcade.createArena(getMap(), getSlot(), getType());
+
+        arena.setCustom(getCustom());
+
+        Engine.getService().runTask(() -> {
+            if (arena.getWorld() != null) {
+                send("§b" + author.getName() + "§e reiniciou a sala.");
+
+                getUsers().forEach(user -> {
+                    user.setArena(arena);
+
+                    arena.onEnter(user.getPlayer());
+                });
+
+                if (getPlayers().isEmpty())
+                    SlimeWorldApi.unloadWorld(getWorld(), () -> arcade.removeArena(this));
+            }
+        }, 10L);
     }
 
     @Override
+    public void onEnter(Player player) {
+        User user = (User) User.of(player.getUniqueId());
+
+        UserContext context = user.getContext();
+
+        Arcade arcade = user.getArcade();
+
+        Profile profile = user.getProfile();
+
+        user.setTag(!user.isPlayer() ? Tag.SPECTATOR.getBuilder() : profile.getTag());
+
+        getPlayers().add(player);
+
+        user.reset();
+
+        player.refresh();
+        player.getEnderChest().clear();
+
+        Location spawn = getLocation("spawn");
+
+        user.setTeam(null);
+
+        if (user.isPlayer()) {
+            /* Lidar com reconexão */
+            if (context.hasReconnect()) {
+                Reconnect reconnect = context.getReconnect();
+
+                Team team = getTeamList().stream()
+                        .filter(search -> search.getCodeId().equalsIgnoreCase(reconnect.getTeamId()))
+                        .findFirst()
+                        .orElse(null);
+
+                if (team != null) {
+                    team.setBedExpiresAt(-1L);
+
+                    user.setTeam(team);
+
+                    Tag tag = Tag.fromColor(team.getColor().name());
+
+                    if (tag == null || !team.hasBed())
+                        tag = Tag.SPECTATOR;
+
+                    team.getMembers().add(player.getUniqueId());
+
+                    player.teleport(team.getSpawn().clone().add(0, 20, 0));
+
+                    if (team.hasBed())
+                        user.setState(PlayerState.RESPAWNING);
+                    else {
+                        user.setState(PlayerState.DIED);
+
+                        player.sendMessage("§cO seu time foi eliminado.");
+
+                        profile.title("§c§lVOCÊ MORREU!", "§eO seu time foi eliminado!");
+                    }
+
+                    user.setTag(tag.getBuilder());
+
+                    handleEntities(user);
+                }
+
+                Engine.getReconnectData().delete(player.getUniqueId());
+            } else {
+                user.setState(PlayerState.PLAYING);
+
+                player.teleport(spawn);
+            }
+
+            TagBuilder tag = user.getTag();
+
+            if (context.hasReconnect())
+                getUsers().forEach(this::updateSidebarTeams);
+
+            if (!user.isState(PlayerState.DIED))
+                send(tag.getColor() + profile.getNickname()
+                        + (!context.hasReconnect()
+                        ? "§e entrou na sala. (§b" + getTotalPlayers() + "§e/§b" + getMaxPlayers() + "§e)"
+                        : "§e reconectou."));
+
+        } else {
+
+            player.teleport(spawn);
+        }
+
+        hideAndShow(user);
+
+        arcade.load(user);
+
+        profile.setArcadeRoute(this, "", user.getState());
+    }
+
+    @Override
+    public void onQuit(Player player) {
+        User user = (User) User.of(player.getUniqueId());
+
+        if (user.isPlayer() && !user.isState(PlayerState.DIED)) {
+            Team team = user.getTeam();
+
+            if (team != null) {
+                team.getMembers().remove(player.getUniqueId());
+
+                if (isState(RoomState.PLAYING)) {
+                    Engine.getService().runTask(() -> {
+                        boolean hasReconnect = Engine.getReconnectData().of(player.getUniqueId()) != null;
+
+                        send(team.getColor() + player.getName() + "§e desconectou." +
+                                (hasReconnect ? " Quebre a cama dele para evitar que renasça." : ""));
+
+                        // Tem reconexão/cama, e os membros ficaram vazios, adicionar expiração para a cama
+                        if (team.getMembers().isEmpty() && team.hasBed()) {
+                            if (hasReconnect) {
+                                team.setBedExpiresAt(System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(1));
+                            } else {
+                                team.destructBed();
+
+                                getArcade().handleDefeatStats(user);
+                            }
+
+                            getUsers().forEach(this::updateSidebarTeams);
+                        }
+                    }, 3L);
+                }
+            }
+        }
+
+        getPlayers().remove(player);
+    }
+
+    public void handlePulse() {
+        if (isState(RoomState.WAITING) && canBeCount())
+            setState(RoomState.STARTING);
+
+        if (isState(RoomState.STARTING)) {
+            // Pode contabilizar
+            if (canBeCount()) {
+                if (isFull() && getTime() > 10)
+                    setTime(10);
+
+                setTime(getTime() - 1);
+
+                final int time = getTime();
+
+                if (time == 10) {
+                    title("§c§l" + getTime(), "§csegundos!");
+
+                    sound(Sound.CLICK);
+                }
+
+                if (time <= 5 && time >= 1) {
+                    send("§eA partida inicia em §c" + time + "§e segundo" + (time > 1 ? "s" : "") + "!");
+                    title((time <= 3 ? "§a" : "§c") + time, "§ePrepare-se!");
+
+                    sound(Sound.CLICK);
+                }
+
+                if (time <= 0)
+                    setState(RoomState.PLAYING);
+            } else if (!isCustom())
+                setState(RoomState.WAITING);
+        }
+
+        if (isState(RoomState.PLAYING)) {
+            setFullTime(getFullTime() + 1);
+
+            /* Verificar camas */
+            checkTeamBeds();
+
+            if (getTotalPlayers() > 1) {
+                /* Atualizar geradores */
+                updateGenerators();
+
+                /* Gerenciando eventos */
+                Event event = getEvent();
+
+                if (context.isCounterEnabled()) {
+                    if (event != null) {
+                        int eventTime = event.getTime();
+
+                        if (eventTime > 0)
+                            event.setTime(eventTime - 1);
+
+                        if (eventTime == 0) {
+                            event.handle(this);
+
+                            updateEventSidebar(event);
+                        } else
+                            updateEventSidebar(event);
+                    }
+                }
+
+                /* Verificando estado dos jogadores */
+                for (Player player : getPlayers()) {
+                    User user = (User) User.of(player.getUniqueId());
+
+                    if (user == null || !user.isPlayer() || !user.isState(PlayerState.RESPAWNING) || user.getRespawnTime() < 0)
+                        continue;
+
+                    Profile account = user.getProfile();
+
+                    Arcade arcade = user.getArena().getArcade();
+
+                    int time = user.getRespawnTime();
+
+                    user.setRespawnTime(time - 1);
+
+                    if (time >= 1 && time <= 5) {
+                        account.title("§c§lVOCÊ MORREU!", "§eRenascendo em §c" + time + "§e segundo" + (time > 1 ? "s" : "") + "!");
+
+                        account.send("§c" + time + "...");
+                        account.sound(Sound.WOOD_CLICK);
+                    }
+
+                    if (time == 0) {
+                        final PlayerState state = user.getState();
+
+                        if (!state.equals(PlayerState.PLAYING))
+                            account.sound(Sound.LEVEL_UP);
+
+                        user.setState(PlayerState.PLAYING);
+
+                        if (user.isState(PlayerState.PLAYING))
+                            arcade.handleHotbar(user);
+
+                        hideAndShow(user);
+
+                        Location spawn = user.getTeam().getSpawn();
+
+                        if (spawn != null)
+                            player.teleport(spawn);
+
+                        account.title("", "§aRenasceu!");
+                    }
+                }
+            } else {
+                send("§4§lAVISO: §cNão há jogadores suficientes para continuar a partida!");
+
+                Team winner = getTeamList().stream().filter(team -> !team.getPlayers().isEmpty()).findFirst().orElse(null);
+
+                setWinner(winner);
+                setState(RoomState.ENDING);
+            }
+        }
+
+        if (isState(RoomState.ENDING)) {
+            setTime(getTime() - 1);
+
+            if (getTime() <= 0 || getPlayers().isEmpty())
+                setState(RoomState.RESET);
+
+            if (hasWinner())
+                getWinner().getPlayers().forEach(player -> Engine.getService().runTask(() -> FireworkApi.random(player.getLocation())));
+        }
+
+        getAllUsers().forEach(user -> updateSidebarTime(user.getSidebar()));
+    }
+
+    protected void updateEventSidebar(Event event) {
+        EventPhase phase = event.getPhase();
+
+        // Atualizar na scoreboard
+        getAllUsers().forEach(user -> {
+            Sidebar sidebar = user.getSidebar();
+
+            if (sidebar != null)
+                sidebar.updateRow("event", " " + phase.getName() + " em §a" + TimeUtil.time(event.getTime()));
+        });
+    }
+
+    public void chat(ChatType type, User user, String message) {
+        Profile account = user.getProfile();
+
+        BedMember member = user.getMember();
+
+        String rank = (member.isProfile(ProfileType.RANKED) ? member.getElo().getChat() : member.getLevelId()) + " ";
+
+        Team team = user.getTeam();
+
+        String prefix = !user.isState(PlayerState.PLAYING) ? "§7[MORTO] " : "";
+
+        if (Objects.requireNonNull(type) == ChatType.TEAM) {
+            List<User> usersToSend = !user.isState(PlayerState.DIED)
+                    ? getTeamUsers(team)
+                    : getAllUsers().stream().filter(search -> !search.isState(PlayerState.PLAYING)).toList();
+
+            usersToSend.forEach(teamMember -> {
+                Player player = teamMember.getPlayer();
+
+                if (player != null) {
+                    player.sendMessage((!user.isState(PlayerState.DIED) ? team.getBrackets() + " " : "")
+                            + prefix + rank + account.getTag().getByPrefix(teamMember.getProfile().getTagPrefix())
+                            + account.getNickname() + ": §f" + message);
+                }
+            });
+
+        } else {
+            List<User> usersToSend = !user.isState(PlayerState.DIED)
+                    ? getUsers()
+                    : getAllUsers().stream().filter(search -> !search.isState(PlayerState.PLAYING)).toList();
+
+            usersToSend.forEach(target -> {
+                Player player = target.getPlayer();
+
+                if (player != null)
+                    player.sendMessage(
+                            (!isSlot(Slot.SOLO) ? "§6[G] " : "") +
+                                    (team != null && isState(RoomState.PLAYING) ?
+                                            (!user.isState(PlayerState.DIED) ? team.getBrackets() + " " : "") : "")
+                                    + prefix + rank + account.getTag().getByPrefix(target.getProfile().getTagPrefix())
+                                    + account.getNickname() + ": §f" + message
+                    );
+            });
+        }
+    }
+
+    public enum ChatType {
+        TEAM, GLOBAL
+    }
+
     public Arcade getArcade() {
         return (Arcade) super.getArcade();
     }
@@ -30,18 +434,473 @@ public class Arena extends Room {
         if (isState(state)) return;
 
         super.setState(state);
-        ArenaStateExecutor.handle(this, state);
+        ArenaPhaseExecutor.execute(this, state);
     }
 
     @Override
     public boolean canBeCount() {
-        return getPlayers().size() >= getMinPlayers();
+        return context.isCounterEnabled() && getTotalPlayers() >= getMinPlayers();
+    }
+
+    public boolean isProtectedArea(Location center) {
+        // Verificando se está tentando na região dos geradores
+        for (OreGenerator generator : getGenerators()) {
+            Location location = generator.getLocation();
+
+            if (location != null && center.getWorld().getName().equalsIgnoreCase(location.getWorld().getName()) && center.distance(location) <= 3)
+                return true;
+        }
+
+        // Verificando se está tentando no spawn de algum time
+        JsonObject area = getMap().getConfig().get("area_protection").getAsJsonObject();
+
+        int frontAndBack = area.get("frontAndBack").getAsInt(),
+                up = area.get("up").getAsInt(),
+                side = area.get("side").getAsInt();
+
+        for (Team team : getTeamList()) {
+            Location base = team.getSpawn();
+
+            SyntheticLocation synthetic = getSynthetic(team.getTypeName().toLowerCase() + "_spawn");
+
+            boolean axisX = synthetic != null && synthetic.isAxisX();
+
+            if (Cuboid.isProtectedArea(base, center, frontAndBack, up, side, axisX))
+                return true;
+        }
+
+        return false;
+    }
+
+    public void handleEntities(User user) {
+        Player player = user.getPlayer();
+
+        BedMember member = user.getMember();
+
+        Profile account = user.getProfile();
+
+        Team userTeam = user.getTeam();
+
+        /* Iniciando NPCs das outras ilhas */
+        for (Team team : getTeamList()) {
+            if (team.equals(userTeam)) continue;
+
+            BedSkin skin = BedSkin.of(team.getName());
+
+            handleTeamNpc(player, team, skin.getValue(), skin.getSignature());
+        }
+
+        /* Iniciando NPCs da ilha do jogador */
+        String value, signature;
+
+        SellerCollectible seller = (SellerCollectible) member.getActiveCollectible(BedCollectibleType.SELLER_SKIN);
+
+        if (seller != null && seller.isNotEqual(Default.class)) {
+            if (!seller.isNotEqual(Random.class)) {
+                seller = (SellerCollectible) member.getRandomCollectible(BedCollectibleType.SELLER_SKIN);
+
+                if (seller == null)
+                    seller = (SellerCollectible) member.getCollectible(BedCollectibleType.SELLER_SKIN, "Default");
+            }
+
+            value = seller.isNotEqual(Mirror.class) ? seller.getValue() : account.getSkin().getValue();
+            signature = seller.isNotEqual(Mirror.class) ? seller.getSignature() : account.getSkin().getSignature();
+        } else {
+            BedSkin bedSkin = BedSkin.of(userTeam.getName());
+
+            value = bedSkin.getValue();
+            signature = bedSkin.getSignature();
+        }
+
+        handleTeamNpc(player, userTeam, value, signature);
+    }
+
+    protected void handleTeamNpc(Player player, Team team, String value, String signature) {
+        Location shopLocation = getLocation("npc_shop_" + team.getTypeName().toLowerCase());
+
+        if (shopLocation != null) {
+            NpcClient shop = getArcade().getManager().getNpc().spawnClient(player, shopLocation, value, signature);
+
+            shop.setTouch((target, action) -> {
+                if (ableToInteract(target))
+                    new ShopMenu(target, BedShop.FAVORITE).build();
+            });
+
+            shop.display();
+        }
+
+        Location upgradeLocation = getLocation("npc_upgrade_" + team.getTypeName().toLowerCase());
+
+        if (upgradeLocation != null) {
+            NpcClient upgrade = getArcade().getManager().getNpc().spawnClient(player, upgradeLocation, value, signature);
+
+            upgrade.setTouch((target, action) -> {
+                if (ableToInteract(target))
+                    new UpgradeMenu(target).build();
+            });
+
+            upgrade.display();
+        }
+    }
+
+    protected boolean ableToInteract(Player player) {
+        User user = (User) User.of(player.getUniqueId());
+
+        return user != null && user.isPlayer() && user.isState(PlayerState.PLAYING);
+    }
+
+    public Event getEvent() {
+        return context.getEvent();
+    }
+
+    public List<Team> getTeamList() {
+        return getTeams().stream().map(team -> (Team) team).collect(Collectors.toList());
+    }
+
+    @Override
+    public Team buildTeam(TeamPresetType preset) {
+        Location location = getLocation(preset.name().toLowerCase() + "_spawn");
+
+        if (location == null)
+            location = getLocation(preset.getName().toLowerCase() + "_spawn");
+
+        return new Team(preset, this, location, getSlot().getMaxPlayers() / 2);
+    }
+
+    public List<Team> buildTeams() {
+        return Arrays.stream(TeamPresetType.values())
+                .sorted(Comparator.comparingInt(Enum::ordinal))
+                .map(this::buildTeam)
+                .collect(Collectors.toList());
+    }
+
+    public List<Team> buildTeams(ChatColor... colors) {
+        List<Team> teamList = buildTeams();
+
+        if (colors == null || colors.length == 0)
+            return teamList;
+
+        Set<ChatColor> colorSet = new HashSet<>(Arrays.asList(colors));
+
+        return teamList.stream()
+                .filter(team -> colorSet.contains(team.getColor()))
+                .collect(Collectors.toList());
+    }
+
+    public Team getTeam(Location bedLocation) {
+        return getTeamList().stream().filter(team -> team.isYourBed(bedLocation)).findFirst().orElse(null);
+    }
+
+    public List<Team> getAliveTeams() {
+        return getTeamList().stream().filter(team -> !team.isDead()).collect(Collectors.toList());
+    }
+
+    public List<User> getAllUsers() {
+        return User.getList().stream().filter(user -> isPlayer(user.getProfile().getId()))
+                .map(user -> (User) user).collect(Collectors.toList());
     }
 
     public List<User> getUsers() {
-        return UserModel.getList().stream()
-                .map(model -> (User) model)
-                .filter(user -> user != null && getPlayers().stream().anyMatch(player -> user.getProfile().getId().equals(player.getUniqueId()) && user.isPlayer()))
+        return User.getList().stream()
+                .filter(user -> user != null && user.isPlayer() && isPlayer(user.getProfile().getId()))
+                .map(user -> (User) user)
                 .collect(Collectors.toList());
+    }
+
+    public List<User> getAliveUsers() {
+        return getUsers().stream().filter(user -> user.isState(PlayerState.PLAYING)).collect(Collectors.toList());
+    }
+
+    public List<User> getAliveUsers(Team team) {
+        return getAliveUsers().stream().filter(user -> user.getTeam() != null && user.getTeam().equals(team)).collect(Collectors.toList());
+    }
+
+    public List<User> getTeamUsers(Team team) {
+        return getAliveUsers().stream().filter(user -> user.getTeam().equals(team)).collect(Collectors.toList());
+    }
+
+    @Override
+    public int getTotalPlayers() {
+        return getUsers().size();
+    }
+
+    public boolean hasTeamsWithBed() {
+        return getTeamList().stream().anyMatch(Team::hasBed);
+    }
+
+    /**
+     * Filtrar visibilidade dos jogadores conforme o estado atual.
+     *
+     * @param user Usuário a ser filtrado
+     */
+    public void hideAndShow(User user) {
+        Player mainPlayer = user.getProfile().player();
+
+        // 1º passo: Escondendo todos os jogadores
+        for (Player target : Bukkit.getOnlinePlayers()) {
+            if (target == null || target.equals(mainPlayer)) continue;
+
+            target.hidePlayer(mainPlayer);
+            mainPlayer.hidePlayer(target);
+        }
+
+        // 2º passo: Realizar filtragem e ver para quem mostrar o "mainPlayer"
+        for (Player targetPlayer : getPlayers()) {
+            if (targetPlayer == null || mainPlayer.equals(targetPlayer))
+                continue;
+
+            User target = (User) User.of(targetPlayer.getUniqueId());
+
+            if (target == null || !target.getArena().equals(user.getArena())) continue;
+
+            if (user.isVanish()) {
+                mainPlayer.showPlayer(targetPlayer);
+
+                if (target.isVanish())
+                    targetPlayer.showPlayer(mainPlayer);
+            }
+
+            if (user.isSpectator() && !target.isVanish()) {
+                mainPlayer.showPlayer(targetPlayer);
+
+                if (target.isSpectator())
+                    targetPlayer.showPlayer(mainPlayer);
+            }
+
+            if (user.isPlayer()) {
+                if (isState(RoomState.ENDING) && target.isPlayer()) {
+                    mainPlayer.showPlayer(targetPlayer);
+                    targetPlayer.showPlayer(mainPlayer);
+                }
+
+                if (target.isPlayer() && !target.isState(PlayerState.PLAYING) && !user.isState(PlayerState.PLAYING))
+                    mainPlayer.showPlayer(targetPlayer);
+
+                if (target.isPlayer() && target.isState(PlayerState.PLAYING))
+                    mainPlayer.showPlayer(targetPlayer);
+
+                if (user.isState(PlayerState.PLAYING))
+                    targetPlayer.showPlayer(mainPlayer);
+            }
+        }
+    }
+
+    public void renderSidebarTeams(User user) {
+        Sidebar sidebar = user.getSidebar();
+
+        Team userTeam = user.getTeam();
+
+        for (Team team : getTeamList()) {
+
+            sidebar.addRow(team.getCodeId(), team.getDisplay() + ": "
+                    + team.getBedName(getAliveUsers(team).size())
+                    + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
+                    ? " §7(VOCÊ)" : ""));
+        }
+    }
+
+    public void updateSidebarTeams(User user) {
+        Sidebar sidebar = user.getSidebar();
+
+        Team userTeam = user.getTeam();
+
+        for (Team team : getTeamList()) {
+
+            sidebar.updateRow(team.getCodeId(), team.getDisplay() + ": "
+                    + team.getBedName(getAliveUsers(team).size())
+                    + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
+                    ? " §7(VOCÊ)" : ""));
+        }
+    }
+
+    public void renderSidebarTime(Sidebar sidebar) {
+        String prefix = isState(RoomState.STARTING)
+                ? "Inicia em §a"
+                : isState(RoomState.ENDING)
+                ? "§cFim de jogo!"
+                : "§7Aguardando...";
+
+        String suffix = isState(RoomState.STARTING)
+                ? TimeUtil.formatTime(getTime())
+                : "";
+
+        sidebar.addRow("time", prefix + suffix);
+        sidebar.blankRow();
+    }
+
+    public void updateSidebarTime(Sidebar sidebar) {
+        String prefix = isState(RoomState.STARTING)
+                ? "Inicia em §a"
+                : isState(RoomState.ENDING)
+                ? "§cFim de jogo!"
+                : "§7Aguardando...";
+
+        String suffix = isState(RoomState.STARTING)
+                ? TimeUtil.formatTime(getTime())
+                : "";
+
+        sidebar.updateRow("time", prefix + suffix);
+        sidebar.updateRow("players", "Jogadores: §a" + getTotalPlayers() + "/" + getMaxPlayers());
+    }
+
+    public Top getTop(TopType type) {
+        return context.getTop(type);
+    }
+
+    public boolean inTop(User user) {
+        return context.getTops().stream().anyMatch(top -> top.inTop(user.getProfile().getId()));
+    }
+
+    public void verifyTop(TopType type, UUID id, int value) {
+        Top top = getTop(type);
+
+        if (top != null)
+            top.setTop(id, value);
+    }
+
+    public TopUser getTopUser(TopType type, UUID id) {
+        Top top = getTop(type);
+
+        if (top == null) {
+            Engine.getLogger().warning("O top " + type.name() + " é nulo.");
+            return null;
+        }
+
+        return top.getUser(id);
+    }
+
+    public TopUser getTopUser(TopType type, TopCategory category) {
+        Top top = getTop(type);
+
+        if (top == null) {
+            Engine.getLogger().warning("O top " + type.name() + " é nulo.");
+            return null;
+        }
+
+        return top.getUser(category);
+    }
+
+    public boolean isFinalKill(User user) {
+        Team team = user.getTeam();
+
+        return !team.hasBed() && getAliveUsers(team).size() <= 1;
+    }
+
+    /* Lidando com o sistema de geradores */
+    public List<OreGenerator> getGenerators() {
+        return context.getGenerators();
+    }
+
+    public void spawnGenerators() {
+        // Geradores de Diamante / Esmeralda global
+        getLocationsByName("ore_generator_" + BedOre.DIAMOND.name().toLowerCase())
+                .forEach(signed -> getGenerators().add(new DiamondGenerator(getTotalGenerators(BedOre.DIAMOND) + 1, this)));
+
+        getLocationsByName("ore_generator_" + BedOre.EMERALD.name().toLowerCase())
+                .forEach(signed -> getGenerators().add(new EmeraldGenerator(getTotalGenerators(BedOre.EMERALD) + 1, this)));
+
+        // Geradores de Ferro / Ouro para os times
+        for (Team team : getTeamList()) {
+            if (team == null) continue;
+
+            Forge forge = team.getForge();
+
+            if (forge != null)
+                forge.spawn();
+        }
+    }
+
+    public void checkTeamBeds() {
+        for (Team team : getTeamList()) {
+            if (team.hasExpired()) {
+                Engine.getService().runTask(() -> {
+                    team.destructBed();
+
+                    Reconnect reconnect = Engine.getReconnectData().of(id(), team.getCodeId());
+
+                    if (reconnect != null)
+                        Engine.getReconnectData().delete(reconnect.getSender());
+
+                    getUsers().forEach(this::updateSidebarTeams);
+                });
+
+                send("§cO time " + team.getColoredName() + "§c foi eliminado.");
+            }
+        }
+    }
+
+    public void updateGenerators() {
+        // Geradores dos times
+        for (Team team : getTeamList()) {
+            if (team == null) continue;
+
+            Forge forge = team.getForge();
+
+            for (ForgeGenerator generator : forge.getGenerators()) {
+                if (generator != null && generator.hasPendentUpdate()) {
+                    generator.resetTime();
+
+                    Engine.getService().runTask(generator::spawn);
+                }
+            }
+        }
+
+        // Geradores globais
+        for (OreGenerator generator : getGenerators()) {
+            HologramServer hologram = generator.getHologram();
+
+            if (hologram == null) continue;
+
+            generator.setTime(generator.getTime() - 1);
+
+            int time = generator.getTime();
+
+            if (time <= 0) {
+                Engine.getService().runTask(generator::spawn);
+
+                generator.setTime(generator.getUpdateTime());
+            }
+
+            int lastRow = hologram.getRows().size() - 2;
+
+            if (time <= 0)
+                time = 1;
+
+            hologram.setText(0, "§eNível §c" + generator.getLevel().getTag());
+            hologram.setText(lastRow, "§eGera em §c" + time + "§e segundo" + (time > 1 ? "s" : ""));
+        }
+    }
+
+    public void upgradeGenerators(BedOre ore, int updateTime) {
+        for (OreGenerator generator : getGenerators(ore)) {
+            GeneratorLevel next = GeneratorLevel.values()[generator.getLevel().ordinal() + 1];
+
+            generator.setLevel(next);
+
+            generator.setUpdateTime(updateTime);
+            generator.setTime(updateTime);
+        }
+    }
+
+    public GeneratorLevel getGeneratorsLevel(BedOre ore) {
+        OreGenerator generator = getGenerators(ore).stream().findFirst().orElse(null);
+
+        return generator != null ? generator.getLevel() : GeneratorLevel.NONE;
+    }
+
+    public List<OreGenerator> getGenerators(BedOre ore) {
+        return getGenerators().stream().filter(generator -> generator.getOre().equals(ore)).collect(Collectors.toList());
+    }
+
+    public OreGenerator getGenerator(BedOre ore, int id) {
+        return getGenerators(ore).stream().filter(generator -> generator.getId() == id).findFirst().orElse(null);
+    }
+
+    public int getTotalGenerators() {
+        return getGenerators().size();
+    }
+
+    public int getTotalGenerators(BedOre ore) {
+        return getGenerators(ore).size();
     }
 }

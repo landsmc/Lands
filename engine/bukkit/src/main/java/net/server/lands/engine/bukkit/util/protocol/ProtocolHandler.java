@@ -15,6 +15,7 @@ import net.server.lands.engine.api.skin.Skin;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.npc.list.client.NpcClient;
 import net.minecraft.server.v1_8_R3.*;
+import net.server.lands.engine.bukkit.service.user.UserModel;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -26,6 +27,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.scoreboard.NameTagVisibility;
 import org.bukkit.scoreboard.Scoreboard;
 
 import java.lang.reflect.Field;
@@ -371,41 +373,41 @@ public class ProtocolHandler {
         }
     }
 
-//    public static void hidePlayerName(Player player, Player receiver) {
-//        if (player.equals(receiver)) return;
-//
-//        UserModel user = UserModel.of(player.getUniqueId());
-//
-//        if (user == null) return;
-//
-//        String order = "tag:" + user.getTag().getOrder() + ":" + player.getEntityId();
-//
-//        org.bukkit.scoreboard.Team team = getTagTeam(receiver, order);
-//
-//        if (team != null && !team.getNameTagVisibility().equals(NameTagVisibility.NEVER)) {
-//            team.setNameTagVisibility(NameTagVisibility.NEVER);
-//
-//            receiver.setScoreboard(team.getScoreboard());
-//        }
-//    }
-//
-//    public static void showPlayerName(Player player, Player receiver) {
-//        if (player.equals(receiver)) return;
-//
-//        UserModel user = UserModel.of(player.getUniqueId());
-//
-//        if (user == null) return;
-//
-//        String order = "tag:" + user.getTag().getOrder() + ":" + player.getEntityId();
-//
-//        org.bukkit.scoreboard.Team team = getTagTeam(receiver, order);
-//
-//        if (team != null && team.getNameTagVisibility().equals(NameTagVisibility.NEVER)) {
-//            team.setNameTagVisibility(NameTagVisibility.ALWAYS);
-//
-//            receiver.setScoreboard(team.getScoreboard());
-//        }
-//    }
+    public static void hidePlayerName(Player player, Player receiver) {
+        if (player.equals(receiver)) return;
+
+        UserModel user = UserModel.of(player.getUniqueId());
+
+        if (user == null) return;
+
+        String order = "tag:" + user.getTag().getOrder() + ":" + player.getEntityId();
+
+        org.bukkit.scoreboard.Team team = getTagTeam(receiver, order);
+
+        if (team != null && !team.getNameTagVisibility().equals(NameTagVisibility.NEVER)) {
+            team.setNameTagVisibility(NameTagVisibility.NEVER);
+
+            receiver.setScoreboard(team.getScoreboard());
+        }
+    }
+
+    public static void showPlayerName(Player player, Player receiver) {
+        if (player.equals(receiver)) return;
+
+        UserModel user = UserModel.of(player.getUniqueId());
+
+        if (user == null) return;
+
+        String order = "tag:" + user.getTag().getOrder() + ":" + player.getEntityId();
+
+        org.bukkit.scoreboard.Team team = getTagTeam(receiver, order);
+
+        if (team != null && team.getNameTagVisibility().equals(NameTagVisibility.NEVER)) {
+            team.setNameTagVisibility(NameTagVisibility.ALWAYS);
+
+            receiver.setScoreboard(team.getScoreboard());
+        }
+    }
 
     public static org.bukkit.scoreboard.Team getTagTeam(Player player, String order) {
         Scoreboard scoreboard = player.getScoreboard();

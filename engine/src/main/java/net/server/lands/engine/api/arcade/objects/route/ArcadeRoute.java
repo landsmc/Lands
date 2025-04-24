@@ -27,13 +27,19 @@ public class ArcadeRoute {
     private final PlayerState state = PlayerState.PLAYING;
 
     @Builder.Default
-    private final RoomType type = RoomType.TRAIN;
+    private final RoomType type = RoomType.CASUAL;
 
     @Builder.Default
     private final List<UUID> companions = new ArrayList<>();
 
     @Builder.Default
     private final String arenaId = "";
+
+    @Builder.Default
+    private final int serverId = 0;
+
+    @Builder.Default
+    private final String teamId = "";
 
     @Builder.Default
     private int mapId = -1;

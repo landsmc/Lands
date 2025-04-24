@@ -12,6 +12,7 @@ dependencies {
     compileOnly("com.google.zxing:javase:3.5.1")
 
     compileOnly("redis.clients:jedis:5.1.2")
+    compileOnly("xyz.xenondevs:particle:1.8.4")
 
     compileOnly(
         files(

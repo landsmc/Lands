@@ -2,6 +2,7 @@ package net.server.lands.engine.api.arcade.objects.type.builder;
 
 import lombok.Builder;
 import lombok.Getter;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.server.enums.ServerType;
@@ -29,6 +30,9 @@ public class ArcadeTypeBuilder {
 
     @Builder.Default
     private final List<String> lore = new ArrayList<>();
+
+    @Builder.Default
+    private final List<RoomType> types = new ArrayList<>();
 
     @Builder.Default
     private final List<ArcadeFlag> flags = new ArrayList<>();

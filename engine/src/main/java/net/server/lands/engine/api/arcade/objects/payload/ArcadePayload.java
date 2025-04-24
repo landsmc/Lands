@@ -6,6 +6,7 @@ import net.server.lands.engine.api.arcade.ArcadeHandler;
 import net.server.lands.engine.api.arcade.objects.payload.room.RoomPayload;
 import net.server.lands.engine.api.arcade.objects.room.Room;
 import net.server.lands.engine.api.arcade.objects.room.map.Map;
+import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 
 import java.util.ArrayList;
@@ -19,14 +20,16 @@ import java.util.stream.Collectors;
 public class ArcadePayload {
 
     private final ArcadeType type;
+    private final int serverId;
 
     private final List<RoomPayload> payloads = new CopyOnWriteArrayList<>();
     private final List<Map> maps = new ArrayList<>();
 
     private final long createdAt = System.currentTimeMillis();
 
-    public ArcadePayload(ArcadeHandler arcade) {
+    public ArcadePayload(ArcadeHandler arcade, int serverId) {
         this.type = arcade.getType();
+        this.serverId = serverId;
 
         this.maps.addAll(arcade.getMaps());
 
@@ -62,6 +65,11 @@ public class ArcadePayload {
                 .filter(payload -> payload.getId().equalsIgnoreCase(id))
                 .findFirst()
                 .orElse(null);
+    }
+
+    public RoomPayload getPayload(ArcadeRoute route) {
+        return getPayloads(room -> room.getId().equalsIgnoreCase(route.getArenaId()) && room.getMap().getId() == route.getMapId())
+                .stream().findFirst().orElse(null);
     }
 
     public int getCurrentPlayers() {

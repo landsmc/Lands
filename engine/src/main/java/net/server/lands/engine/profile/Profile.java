@@ -175,6 +175,10 @@ public class Profile {
         Engine.getService().send(id, message);
     }
 
+    public void send(List<String> message) {
+        message.forEach(this::send);
+    }
+
     public void send(BaseComponent... message) {
         Engine.getService().send(id, message);
     }
@@ -515,6 +519,26 @@ public class Profile {
                 .serverType(local.getType())
                 .serverPort(local.getPort())
                 .arcade(getArcadeRouteFromArena(arena, state))
+                .updatedAt(System.currentTimeMillis())
+                .build());
+    }
+
+    public void setArcadeRoute(Room arena, String teamId, PlayerState state) {
+        Server server = Engine.getLocalServer();
+
+        setRoute(Route.builder()
+                .serverType(server.getType())
+                .serverPort(server.getPort())
+                .arcade(ArcadeRoute.builder()
+                        .arcade(arena.getArcade().getType())
+                        .arenaId(arena.id())
+                        .mapId(arena.getMap().getId())
+                        .type(arena.getType())
+                        .slot(arena.getSlot())
+                        .serverId(server.getId())
+                        .teamId(teamId)
+                        .state(state)
+                        .build())
                 .updatedAt(System.currentTimeMillis())
                 .build());
     }

@@ -42,17 +42,13 @@ public class MemberController extends Controller<String, Member> {
         // Buscar no banco de dados
         if (member == null) {
 
-            switch (server) {
-                case PRACTICE:
-                    member = Engine.getPracticeData().of(id);
-                    break;
-                case PVP:
-                    member = Engine.getPvpData().of(id);
-                    break;
-                case AQUATIC:
-                    member = Engine.getAquaticData().of(id);
-                    break;
-            }
+            member = switch (server) {
+                case PRACTICE -> Engine.getPracticeData().of(id);
+                case PVP -> Engine.getPvpData().of(id);
+                case AQUATIC -> Engine.getAquaticData().of(id);
+                case BEDWARS -> Engine.getBedData().of(id);
+                default -> null;
+            };
 
         }
 
