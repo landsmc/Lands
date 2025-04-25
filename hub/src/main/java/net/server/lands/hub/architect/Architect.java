@@ -6,6 +6,7 @@ import net.server.lands.engine.Constant;
 import net.server.lands.engine.api.arcade.objects.room.map.location.SignedLocation;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.item.Item;
+import net.server.lands.engine.bukkit.menu.arcade.type.bedwars.stats.BedWarsStatsMenu;
 import net.server.lands.engine.bukkit.menu.profile.ProfileMenu;
 import net.server.lands.engine.bukkit.menu.profile.stats.StatsViewMenu;
 import net.server.lands.engine.profile.member.type.hub.HubMember;
@@ -116,7 +117,12 @@ public abstract class Architect implements Listener {
                         profile.getSkin().getValue(), profile.getSkin().getSignature());
 
                 stats.setContact(true);
-                stats.setTouch((target, action) -> new StatsViewMenu(target, target.getUniqueId(), server.getRealServer(), null).build());
+                stats.setTouch((target, action) -> {
+                    if (server == ServerType.HUB_BEDWARS)
+                        new BedWarsStatsMenu(target, null).build();
+                    else
+                        new StatsViewMenu(target, target.getUniqueId(), server.getRealServer(), null).build();
+                });
 
                 stats.display();
             });

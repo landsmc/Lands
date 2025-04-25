@@ -110,7 +110,7 @@ public class Practice extends Architect {
         Sidebar sidebar = user.getSidebar();
 
         sidebar.clear();
-        sidebar.setTitle("§6§lPRACTICE");
+        sidebar.setTitle("§b§lPRACTICE");
 
         sidebar.addRow("base_1", "§0§7§m----------------");
 

@@ -39,7 +39,7 @@ public class User extends UserModel {
         if (player != null) {
             Profile profile = getProfile();
 
-            Sidebar sidebar = new Sidebar(player, "§6§lAUTH");
+            Sidebar sidebar = new Sidebar(player, "§b§lAUTH");
 
             sidebar.clear();
             sidebar.blankRow();

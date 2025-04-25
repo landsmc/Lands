@@ -70,9 +70,9 @@ public abstract class Arcade extends ArcadeHandler {
 
     public Arcade(ArcadeType type, String mapSource, Integer minRooms, Integer maxRooms) {
         super(type, mapSource, minRooms, maxRooms);
-        
+
         this.mapsDirectory = new File(BedWars.getInstance().getDataFolder().getAbsolutePath(), "/maps");
-        
+
         this.manager = BukkitEngine.getManager();
     }
 
@@ -288,7 +288,7 @@ public abstract class Arcade extends ArcadeHandler {
                 .filter(arena -> arena instanceof Arena && arena.getSlot().equals(route.getSlot()))
                 .map(arena -> (Arena) arena);
 
-        List<Arena> filteredArenas = arenas.collect(Collectors.toList());
+        List<Arena> filteredArenas = arenas.toList();
 
         if (route.hasPreRequired() && !route.getArenaId().isEmpty())
             return filteredArenas.stream()
@@ -296,10 +296,13 @@ public abstract class Arcade extends ArcadeHandler {
                     .findFirst()
                     .orElse(null);
 
-        filteredArenas = filteredArenas.stream().filter(Room::isAvailable).collect(Collectors.toList());
+        filteredArenas = filteredArenas.stream().filter(Room::isAvailable).toList();
 
         if (route.hasMap())
-            filteredArenas = filteredArenas.stream().filter(arena -> arena.getMap().getId() == route.getMapId()).collect(Collectors.toList());
+            filteredArenas = filteredArenas.stream().filter(arena -> arena.getMap().getId() == route.getMapId()).toList();
+
+        if (route.getType() != null)
+            filteredArenas = filteredArenas.stream().filter(arena -> arena.getType() == route.getType()).toList();
 
         return filteredArenas.stream().findFirst().orElseGet(() -> CompletableFuture.supplyAsync(() -> createArena(route)).join());
     }
@@ -317,7 +320,7 @@ public abstract class Arcade extends ArcadeHandler {
         sidebar.clear();
         sidebar.setTitle((arena.isType(RoomType.CASUAL) ? "§6" : arena.isCustom() ? "§b" : "§5") + "§lBED WARS");
 
-        sidebar.addRow("date", "§7" + DateUtil.getCurrentDate() + " §8" + arena.getId()
+        sidebar.addRow("date", "§7" + DateUtil.getCurrentDate() + " §8" + arena.id()
                 + (arena.isCustom() ? " (C)" : ""));
 
         sidebar.blankRow();

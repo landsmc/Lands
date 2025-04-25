@@ -52,7 +52,7 @@ public class User extends UserModel {
     public void handle() {
         Player player = getProfile().player();
 
-        setSidebar(new Sidebar(player, "§6§lBED WARS"));
+        setSidebar(new Sidebar(player, "§b§lBED WARS"));
 
         if (arena != null)
             arena.onEnter(player);

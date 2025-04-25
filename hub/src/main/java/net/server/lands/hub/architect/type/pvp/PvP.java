@@ -72,7 +72,7 @@ public class PvP extends Architect {
         Sidebar sidebar = user.getSidebar();
 
         sidebar.clear();
-        sidebar.setTitle("§6§lPVP");
+        sidebar.setTitle("§b§lPVP");
 
         sidebar.addRow("id", "§7" + DateUtil.getCurrentDate() + " §8" + getId());
         sidebar.blankRow();

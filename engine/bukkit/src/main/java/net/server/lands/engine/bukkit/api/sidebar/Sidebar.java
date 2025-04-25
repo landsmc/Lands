@@ -86,7 +86,7 @@ public class Sidebar {
         this.showing = true;
 
         if (isAnimated())
-            this.animation = new Scroller(ChatColor.stripColor(title).toUpperCase(), "§6§l", "§f§l", "§e§l");
+            this.animation = new Scroller(ChatColor.stripColor(title).toUpperCase(), "§b§l", "§f§l", "§e§l");
 
         BukkitEngine.getManager().getSidebar().save(this);
     }

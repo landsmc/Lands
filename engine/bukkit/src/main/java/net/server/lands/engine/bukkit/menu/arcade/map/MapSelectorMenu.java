@@ -1,35 +1,38 @@
-package net.server.lands.hub.menu.navigation.arcade.map;
+package net.server.lands.engine.bukkit.menu.arcade.map;
 
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.payload.ArcadePayload;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.room.map.Map;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
+import net.server.lands.engine.bukkit.service.user.UserModel;
 import net.server.lands.engine.profile.Profile;
-import net.server.lands.hub.user.User;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 
 import java.util.List;
-import java.util.UUID;
 
 public class MapSelectorMenu extends Menu {
 
-    private final User user, target;
+    private final UserModel user, target;
 
     private final ArcadeType arcade;
 
-    public MapSelectorMenu(Player player, ArcadeType arcade, User target, Menu last) {
+    private final RoomType type;
+
+    public MapSelectorMenu(Player player, ArcadeType arcade, RoomType type, UserModel target, Menu last) {
         super(player, "Mapas - " + arcade.getFullName(), last, 5, 21);
 
-        this.user = (User) User.of(player.getUniqueId());
+        this.user = UserModel.of(player.getUniqueId());
         this.target = target;
 
         this.arcade = arcade;
+        this.type = type;
     }
 
     @Override
@@ -69,8 +72,9 @@ public class MapSelectorMenu extends Menu {
                                         arcade.name().toLowerCase(),
                                         map.getId()));
 
-                            } else
-                                profile.redirectTo(arcade, map);
+                            } else {
+                                profile.redirectTo(arcade, type, map);
+                            }
                         })));
         }
 

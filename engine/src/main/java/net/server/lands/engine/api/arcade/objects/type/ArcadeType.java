@@ -480,6 +480,10 @@ public enum ArcadeType {
                 .collect(Collectors.toList());
     }
 
+    public List<RoomType> getTypes() {
+        return builder.getTypes();
+    }
+
     public List<String> getLore() {
         return builder.getLore();
     }

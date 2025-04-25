@@ -32,7 +32,7 @@ public class User extends UserModel {
         Player player = getProfile().player();
 
         if (arena != null) {
-            setSidebar(new Sidebar(player, "§6§l" + arena.getArcade().getName().toUpperCase()));
+            setSidebar(new Sidebar(player, "§b§l" + arena.getArcade().getName().toUpperCase()));
 
             arena.onEnter(player);
         }

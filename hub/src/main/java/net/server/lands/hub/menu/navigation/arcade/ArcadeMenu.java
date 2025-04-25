@@ -1,6 +1,7 @@
 package net.server.lands.hub.menu.navigation.arcade;
 
 import net.server.lands.engine.Constant;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
@@ -10,7 +11,7 @@ import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.server.lands.engine.bukkit.menu.arcade.edit.ArcadeEditMenu;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
-import net.server.lands.hub.menu.navigation.arcade.map.MapSelectorMenu;
+import net.server.lands.engine.bukkit.menu.arcade.map.MapSelectorMenu;
 import net.server.lands.hub.user.User;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -122,7 +123,7 @@ public class ArcadeMenu extends Menu {
                     }
 
                     sound(MenuSound.PAGINATED);
-                    new MapSelectorMenu(getPlayer(), arcade, target, this).build();
+                    new MapSelectorMenu(getPlayer(), arcade, RoomType.CASUAL, target, this).build();
                 });
     }
 }

@@ -2,6 +2,7 @@ package net.server.lands.engine.profile;
 
 import net.server.lands.engine.api.arcade.objects.room.Room;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
@@ -637,6 +638,10 @@ public class Profile {
     }
 
     public void redirectTo(ArcadeType arcade, net.server.lands.engine.api.arcade.objects.room.map.Map map) {
+        redirectTo(arcade, RoomType.CASUAL, map);
+    }
+
+    public void redirectTo(ArcadeType arcade, RoomType type, net.server.lands.engine.api.arcade.objects.room.map.Map map) {
         // Se o jogo puxar jogadores de party, e ele tiver party e não for o líder, não liberar
         if (!arcade.hasFlag(ArcadeFlag.NOT_PULL_PARTY) && hasParty() && !getParty().isChief(id)) {
             send("§cApenas o líder da party pode procurar partidas.");
@@ -646,6 +651,7 @@ public class Profile {
         new ArcadeRouteSearchMessage(id, ArcadeRoute.builder()
                 .arcade(arcade)
                 .slot(arcade.getSlot())
+                .type(type)
                 .mapId(map.getId())
                 .build()).submit();
     }

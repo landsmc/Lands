@@ -80,7 +80,7 @@ public class UserProvider {
             User newUser = constructor.newInstance(member, arena, state, route);
 
             newUser.setArena(arena);
-            newUser.setSidebar(new Sidebar(newUser.getPlayer(), "§6§l" + Engine.getServerType().name()));
+            newUser.setSidebar(new Sidebar(newUser.getPlayer(), "§b§l" + Engine.getServerType().name()));
 
             return newUser;
         } catch (NoSuchMethodException e) {

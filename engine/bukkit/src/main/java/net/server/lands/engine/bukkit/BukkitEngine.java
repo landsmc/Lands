@@ -1,6 +1,7 @@
 package net.server.lands.engine.bukkit;
 
 import net.server.lands.engine.bukkit.service.packet.PacketHandler;
+import net.server.lands.engine.util.list.WorldUtil;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import lombok.Getter;
 import net.server.lands.engine.Constant;
@@ -63,6 +64,8 @@ public class BukkitEngine extends JavaPlugin {
     @Override
     public void onEnable() {
         manager = new Manager();
+
+        Bukkit.getWorlds().forEach(WorldUtil::setup);
 
         Engine.getServerData().handle(Bukkit.getMaxPlayers());
 

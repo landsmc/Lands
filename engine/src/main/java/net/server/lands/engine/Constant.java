@@ -20,7 +20,7 @@ public class Constant {
     public static final String HEART_SYMBOL = "❤";
     public static final String SQUARE_SYMBOL = "▪";
 
-    public static final ChatColor SERVER_COLOR = ChatColor.GOLD;
+    public static final ChatColor SERVER_COLOR = ChatColor.AQUA;
 
     public static final String SOURCE_DIR = System.getProperty("source_dir", "net.server.lands");
 
@@ -36,7 +36,7 @@ public class Constant {
     public static final String SERVER_DISCORD = System.getProperty("server_discord", "dc." + SERVER_NAME.toLowerCase() + "mc.com");
 
     public static final String SERVER_TAB_HEADER = "\n " + SERVER_TITLE + " \n §e" + SERVER_WEBSITE + " \n";
-    public static final String SERVER_TAB_FOOTER = "\n §6Loja: §e" + SERVER_STORE + " \n§6Discord: §e" + SERVER_DISCORD + " \n";
+    public static final String SERVER_TAB_FOOTER = "\n §bLoja: §e" + SERVER_STORE + " \n§bDiscord: §e" + SERVER_DISCORD + " \n";
 
     /* Server Request */
     public static final String REQUEST_USER_AGENT = SERVER_NAME.toLowerCase() + "_user_agent";
