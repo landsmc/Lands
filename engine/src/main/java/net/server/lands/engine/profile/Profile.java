@@ -625,6 +625,10 @@ public class Profile {
     }
 
     public void redirectTo(ArcadeType arcade) {
+        redirectTo(arcade, RoomType.CASUAL);
+    }
+
+    public void redirectTo(ArcadeType arcade, RoomType type) {
         // Se o jogo puxar jogadores de party, e ele tiver party e não for o líder, não liberar
         if (!arcade.hasFlag(ArcadeFlag.NOT_PULL_PARTY) && hasParty() && !getParty().isChief(id)) {
             send("§cApenas o líder da party pode procurar partidas.");
@@ -634,6 +638,7 @@ public class Profile {
         new ArcadeRouteSearchMessage(id, ArcadeRoute.builder()
                 .arcade(arcade)
                 .slot(arcade.getSlot())
+                .type(type)
                 .build()).submit();
     }
 

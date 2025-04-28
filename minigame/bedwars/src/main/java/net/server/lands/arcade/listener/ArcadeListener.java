@@ -50,7 +50,6 @@ import org.github.paperspigot.Title;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class ArcadeListener implements Listener {
 
@@ -350,7 +349,10 @@ public class ArcadeListener implements Listener {
 
         Engine.getService().runTask(() -> arena.getUsers().forEach(arena::updateSidebarTeams), 2L);
 
-        bedTeam.getPlayers().forEach(target -> target.sendTitle(new Title("§c§lCAMA DESTRUÍDA", "§7Você não vai mais renascer!", 0, 40, 90)));
+        bedTeam.getPlayers().forEach(target -> target.sendTitle(new Title(
+                bedTeam.getColor() + "§lCAMA DESTRUÍDA",
+                "§7Você não vai mais renascer!",
+                0, 40, 90)));
 
         arena.sound(Sound.ENDERDRAGON_GROWL, 13, 1);
     }

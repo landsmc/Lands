@@ -102,8 +102,7 @@ public class BlockBreak {
                     Engine.getLogger().log(Level.WARNING, "Não foi possível enviar o pacote de mudança de bloco...", e);
                 }
             });
-        } catch (Exception e) {
-            Engine.getLogger().log(Level.WARNING, "Erro ao criar pacote de mudança de bloco.", e);
+        } catch (Exception ignored) {
         }
     }
 

@@ -27,6 +27,7 @@ import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.arcade.slime.SlimeWorldApi;
 import net.server.lands.engine.api.item.Item;
+import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.hologram.type.server.HologramServer;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
@@ -226,7 +227,7 @@ public abstract class Arcade extends ArcadeHandler {
 
                     arena.getTeams().addAll(teamList);
 
-                    arena.setMinPlayers(minPlayers);
+                    arena.setMinPlayers(1);
                     arena.setMaxPlayers(maxPlayers);
 
                     handleEntities(arena);
@@ -434,7 +435,7 @@ public abstract class Arcade extends ArcadeHandler {
                 }
 
                 inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar ao lobby")
-                        .interact(event -> event.getPlayer().performCommand("lobby")));
+                        .interact(event -> new ProfileCommandProcessMessage(event.getPlayer().getUniqueId(), "lobby", ProfileCommandProcessMessage.CommandServerType.PROXY).submit()));
 
             } else if (arena.isState(RoomState.ENDING))
                 sendDeathHotbar(player, arena);
@@ -452,7 +453,7 @@ public abstract class Arcade extends ArcadeHandler {
                 .interact(event -> new PlayAgainMenu(event.getPlayer()).build()));
 
         inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar ao lobby")
-                .interact(event -> event.getPlayer().performCommand("lobby")));
+                .interact(event -> new ProfileCommandProcessMessage(event.getPlayer().getUniqueId(), "lobby", ProfileCommandProcessMessage.CommandServerType.PROXY).submit()));
     }
 
     public void handleDeath(Arena arena, User user, User killer, DeathCause cause) {

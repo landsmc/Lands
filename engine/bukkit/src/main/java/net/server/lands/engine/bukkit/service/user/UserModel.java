@@ -116,4 +116,8 @@ public abstract class UserModel {
     public boolean isSpectator() {
         return isState(PlayerState.SPECTATOR);
     }
+
+    public boolean isParcialPlayer() {
+        return isPlayer() || isState(PlayerState.RESPAWNING);
+    }
 }

@@ -362,7 +362,8 @@ public class BedWars extends Architect {
                     onlinePlayers += Engine.getArcadeData().getCurrentPlayers(arcade);
                 }
 
-                hologram.setText(1, "§e" + onlinePlayers + " jogando.");
+                if (!hologram.getRows().isEmpty() && hologram.getRows().size() >= 2)
+                    hologram.setText(1, "§e" + onlinePlayers + " jogando.");
             }
         }
     }

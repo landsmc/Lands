@@ -1,4 +1,4 @@
-package net.server.lands.arcade.game.arena.context.phase;
+package net.server.lands.arcade.game.arena.context.state;
 
 import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.chat.ClickEvent;
@@ -46,7 +46,7 @@ import java.util.stream.Collectors;
 
 import static net.server.lands.engine.util.list.StringUtil.StringHelper.makeCenteredMessage;
 
-public class ArenaPhaseExecutor {
+public class ArenaStateProvider {
 
     public static void execute(Arena arena, RoomState phase) {
         List<User> users = arena.getUsers()
@@ -204,8 +204,6 @@ public class ArenaPhaseExecutor {
                                 if (onlinePlayer == winnerPlayer || winner.getPlayers().stream().noneMatch(search -> search.getUniqueId().equals(onlinePlayer.getUniqueId())))
                                     continue;
 
-                                System.out.println("Escondeu " + onlinePlayer.getName() + " de " + winnerPlayer.getName());
-
                                 winnerPlayer.hidePlayer(onlinePlayer);
                             }
                         }
@@ -225,14 +223,16 @@ public class ArenaPhaseExecutor {
                         player.performCommand("playagain");
                 });
 
-                SlimeWorldApi.unloadWorld(arena.getWorld(), () -> arcade.removeArena(arena));
-
+                // Gerar uma cópia nova da sala
                 Engine.getService().runTask(() -> {
-                    SlimeWorldApi.unloadWorld(arena.getWorld(), () -> {
-                        arcade.removeArena(arena);
-                        arcade.copyArena(arena);
-                    });
-                }, 30);
+                    if (arena.getPlayers().isEmpty()) {
+                        SlimeWorldApi.unloadWorld(arena.getWorld(), () -> {
+                            arcade.getArenas().remove(arena);
+
+                            arcade.copyArena(arena);
+                        });
+                    }
+                }, 25L);
 
                 break;
             }

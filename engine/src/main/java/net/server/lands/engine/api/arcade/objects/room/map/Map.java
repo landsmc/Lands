@@ -25,7 +25,7 @@ public class Map {
     private final ArcadeType arcade;
 
     private final transient File source;
-    private final transient JsonObject config;
+    private transient JsonObject config;
 
     private final transient int buildLimit;
 
@@ -34,6 +34,18 @@ public class Map {
     private boolean normal = true;
 
     private final transient List<SignedLocation> locations = new ArrayList<>();
+
+    public Map(int id, String name, ArcadeType arcade, File source, JsonObject config, int buildLimit) {
+        this.id = id;
+
+        this.name = name;
+        this.arcade = arcade;
+
+        this.source = source;
+        this.config = config;
+
+        this.buildLimit = buildLimit;
+    }
 
     @Override
     public boolean equals(Object mapObj) {

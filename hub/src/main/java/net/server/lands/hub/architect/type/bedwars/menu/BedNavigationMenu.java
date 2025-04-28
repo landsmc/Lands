@@ -65,7 +65,7 @@ public class BedNavigationMenu extends Menu {
                         close();
                         sound(MenuSound.DONE);
 
-                        profile.redirectTo(arcade);
+                        profile.redirectTo(arcade, type);
                     }));
 
             /* Adicionar seletor de mapas */

@@ -11,7 +11,7 @@ import net.server.lands.arcade.game.arena.context.objects.top.Top;
 import net.server.lands.arcade.game.arena.context.objects.top.enums.TopCategory;
 import net.server.lands.arcade.game.arena.context.objects.top.enums.TopType;
 import net.server.lands.arcade.game.arena.context.objects.top.user.TopUser;
-import net.server.lands.arcade.game.arena.context.phase.ArenaPhaseExecutor;
+import net.server.lands.arcade.game.arena.context.state.ArenaStateProvider;
 import net.server.lands.arcade.menu.shop.ShopMenu;
 import net.server.lands.arcade.menu.upgrade.UpgradeMenu;
 import net.server.lands.arcade.structure.generator.objects.level.GeneratorLevel;
@@ -274,7 +274,7 @@ public class Arena extends Room {
             /* Verificar camas */
             checkTeamBeds();
 
-            if (getTotalPlayers() > 1) {
+            if (getTotalPlayers() >= 1) {
                 /* Atualizar geradores */
                 updateGenerators();
 
@@ -434,7 +434,7 @@ public class Arena extends Room {
         if (isState(state)) return;
 
         super.setState(state);
-        ArenaPhaseExecutor.execute(this, state);
+        ArenaStateProvider.execute(this, state);
     }
 
     @Override
@@ -602,7 +602,7 @@ public class Arena extends Room {
 
     public List<User> getUsers() {
         return User.getList().stream()
-                .filter(user -> user != null && user.isPlayer() && isPlayer(user.getProfile().getId()))
+                .filter(user -> user != null && user.isParcialPlayer() && isPlayer(user.getProfile().getId()))
                 .map(user -> (User) user)
                 .collect(Collectors.toList());
     }

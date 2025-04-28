@@ -1,6 +1,7 @@
 package net.server.lands.engine.bukkit;
 
 import net.server.lands.engine.bukkit.service.packet.PacketHandler;
+import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.util.list.WorldUtil;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import lombok.Getter;
@@ -84,6 +85,8 @@ public class BukkitEngine extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        Engine.getProfileController().list().forEach(Profile::redirectToLobby);
+
         TaskManager.unload();
 
         Engine.unload();

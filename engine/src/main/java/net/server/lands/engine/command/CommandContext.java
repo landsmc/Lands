@@ -49,6 +49,15 @@ public abstract class CommandContext {
         return message.toString();
     }
 
+    public boolean hasFlag(String[] args, String flag) {
+        for (String arg : args) {
+            if (arg.equalsIgnoreCase(flag)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public Profile getProfile() {
         return getProfile(sender.getId());
     }

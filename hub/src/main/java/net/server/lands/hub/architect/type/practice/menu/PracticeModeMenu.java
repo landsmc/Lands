@@ -39,13 +39,15 @@ public class PracticeModeMenu extends Menu {
 
         User user = (User) User.of(getPlayer().getUniqueId());
 
-        List<ArcadeType> arcadeList = ArcadeType.fromServer(ServerType.PRACTICE, false);
+        List<ArcadeType> arcadeList = ArcadeType.fromServer(ServerType.PRACTICE, false)
+                .stream()
+                .filter(arcade -> arcade.getSlot().equals(slot))
+                .sorted(Comparator.comparing(ArcadeType::getName))
+                .toList();
 
         if (arcadeList.isEmpty())
             addErrorButton("§cNão há modos...");
         else {
-            arcadeList = arcadeList.stream().sorted(Comparator.comparing(arcade -> arcade.getSlot().equals(slot))).toList();
-
             int column;
             for (column = 1; column < 10; column++) {
                 add(2, column, Item.of(Material.STAINED_GLASS_PANE, 7, "§7"));
@@ -66,24 +68,20 @@ public class PracticeModeMenu extends Menu {
 
             add(1, 4, Item.of(Material.NAME_TAG, "§aEventos"));
 
-            if (arcadeList.isEmpty())
-                addErrorButton(31, "§cNão há modos disponíveis para " + slot.getName() + ".");
-            else {
-                add(1, 6, buildRandomMatch(user, arcadeList));
+            add(1, 6, buildRandomMatch(user, arcadeList));
 
-                add(getTotalSlots() - 5, Item.of(Material.ANVIL, "§aEditar inventários",
-                                "§7Deseja editar o seu",
-                                "§7inventário?",
-                                "",
-                                "§eClique para editar.")
-                        .click(event -> {
-                            sound(MenuSound.PAGINATED);
-                            new ArcadeEditSelectorMenu(getPlayer(), ServerType.PRACTICE).build();
-                        }));
+            add(getTotalSlots() - 5, Item.of(Material.ANVIL, "§aEditar inventários",
+                            "§7Deseja editar o seu",
+                            "§7inventário?",
+                            "",
+                            "§eClique para editar.")
+                    .click(event -> {
+                        sound(MenuSound.PAGINATED);
+                        new ArcadeEditSelectorMenu(getPlayer(), ServerType.PRACTICE).build();
+                    }));
 
-                // Adicionando modos de jogo
-                page(arcadeList, 19, (arcade, slot) -> add(slot, buildArcadeItem(user, arcade, slot)));
-            }
+            // Adicionando modos de jogo
+            page(arcadeList, 19, (arcade, slot) -> add(slot, buildArcadeItem(user, arcade, slot)));
         }
 
         show();
@@ -178,8 +176,11 @@ public class PracticeModeMenu extends Menu {
                         getPlayer().performCommand(String.format("duel %s %s",
                                 player.getName(),
                                 arcade.name().toLowerCase()));
-                    } else
+                    } else {
+                        System.out.println("Enviando requisição para arcade -> " + arcade.name());
+
                         profile.redirectTo(arcade);
+                    }
                 })
                 .updater(view -> {
                     Item content = getContents().get(slot);

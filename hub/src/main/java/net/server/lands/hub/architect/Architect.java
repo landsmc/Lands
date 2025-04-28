@@ -224,10 +224,27 @@ public abstract class Architect implements Listener {
 
         HologramServer hologram = BukkitEngine.getManager().getHologram().spawnServer(name.toLowerCase(), location);
 
-        hologram.setText(Arrays.asList(
+        hologram.setText(List.of(
                 "§6§l" + name.toUpperCase(),
-                "§e" + Util.formatNumber(0) + " jogando."
+                "§e0 jogando."
         ));
+
+        return npc;
+    }
+
+    public NpcServer handleNpc(String name, Location location, Touch touch, String value, String signature) {
+        return handleNpc(name, location, touch, List.of(), value, signature);
+    }
+
+    public NpcServer handleNpc(String name, Location location, Touch touch, List<String> texts, String value, String signature) {
+        NpcServer npc = BukkitEngine.getManager().getNpc().spawnServer(location, value, signature);
+
+        npc.setTouch(touch);
+        npc.display();
+
+        HologramServer hologram = BukkitEngine.getManager().getHologram().spawnServer(name.toLowerCase(), location);
+
+        hologram.setText(texts);
 
         return npc;
     }
