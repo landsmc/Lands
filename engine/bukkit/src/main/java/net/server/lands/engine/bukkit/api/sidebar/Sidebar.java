@@ -32,7 +32,7 @@ public class Sidebar {
 
     private int rowIndex, rowCount;
     @Setter
-    private boolean showing, isAnimated = true;
+    private boolean showing, isAnimated = false;
 
     public Sidebar(Player owner, String title) {
         this.owner = owner;
@@ -84,9 +84,7 @@ public class Sidebar {
         objective.setDisplaySlot(DisplaySlot.SIDEBAR);
 
         this.showing = true;
-
-        if (isAnimated())
-            this.animation = new Scroller(ChatColor.stripColor(title).toUpperCase(), "§b§l", "§f§l", "§e§l");
+        this.animation = new Scroller(ChatColor.stripColor(title).toUpperCase(), "§b§l", "§f§l", "§e§l");
 
         BukkitEngine.getManager().getSidebar().save(this);
     }

@@ -4,6 +4,8 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.clan.Clan;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.cooldown.Cooldown;
+import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
+import net.server.lands.engine.bukkit.service.manager.list.SidebarManager;
 import net.server.lands.engine.bukkit.util.protocol.ProtocolHandler;
 import net.server.lands.engine.bukkit.util.tag.TagHandler;
 import net.server.lands.engine.bukkit.service.event.list.clan.ClanTagChangeEvent;
@@ -29,11 +31,23 @@ import java.util.UUID;
 
 public class UpdateListener implements Listener {
 
+    private final SidebarManager sidebarManager = BukkitEngine.getManager().getSidebar();
     private final CooldownManager cooldownManager = BukkitEngine.getManager().getCooldown();
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onAsyncUpdate(AsyncUpdateEvent event) {
         if (event.isType(UpdateType.TICK)) {
+
+            // Sidebar
+            if (event.getTicks() % 2 == 0) {
+
+                for (Sidebar sidebar : sidebarManager.list()) {
+                    if (sidebar == null || sidebar.getOwner() == null || !sidebar.isAnimated()) continue;
+
+                    sidebar.setTitle(sidebar.getAnimation().next());
+                }
+            }
+
             /* Cooldown */
             for (UUID uuid : cooldownManager.getCooldownMap().keySet()) {
                 Player player = Bukkit.getPlayer(uuid);

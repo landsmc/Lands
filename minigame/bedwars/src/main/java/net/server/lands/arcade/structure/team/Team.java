@@ -3,6 +3,7 @@ package net.server.lands.arcade.structure.team;
 import com.google.gson.JsonObject;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.structure.team.objects.forge.Forge;
 import net.server.lands.arcade.structure.team.objects.upgrade.TeamUpgrade;
@@ -30,6 +31,7 @@ import java.util.concurrent.TimeUnit;
 
 @Getter
 @Setter
+@ToString
 public class Team extends TeamPreset {
 
     private final Forge forge;

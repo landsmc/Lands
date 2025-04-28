@@ -35,9 +35,11 @@ import net.server.lands.engine.api.arcade.objects.room.map.location.SyntheticLoc
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPresetType;
 import net.server.lands.engine.api.arcade.slime.SlimeWorldApi;
 import net.server.lands.engine.api.reconnect.Reconnect;
+import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.hologram.type.server.HologramServer;
 import net.server.lands.engine.bukkit.api.npc.list.client.NpcClient;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
+import net.server.lands.engine.bukkit.service.event.list.arcade.ArcadeArenaEnterEvent;
 import net.server.lands.engine.bukkit.util.firework.FireworkApi;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.type.bedwars.BedMember;
@@ -196,6 +198,10 @@ public class Arena extends Room {
         arcade.load(user);
 
         profile.setArcadeRoute(this, "", user.getState());
+
+        BukkitEngine.getManager().getCooldown().resetCooldown(player);
+
+        new ArcadeArenaEnterEvent(this, player, user.getRoute()).call();
     }
 
     @Override
@@ -301,7 +307,7 @@ public class Arena extends Room {
                 for (Player player : getPlayers()) {
                     User user = (User) User.of(player.getUniqueId());
 
-                    if (user == null || !user.isPlayer() || !user.isState(PlayerState.RESPAWNING) || user.getRespawnTime() < 0)
+                    if (user == null || !user.isState(PlayerState.RESPAWNING) || user.getRespawnTime() < 0)
                         continue;
 
                     Profile account = user.getProfile();

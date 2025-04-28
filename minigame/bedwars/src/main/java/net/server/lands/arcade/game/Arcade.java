@@ -319,7 +319,7 @@ public abstract class Arcade extends ArcadeHandler {
         Sidebar sidebar = user.getSidebar();
 
         sidebar.clear();
-        sidebar.setTitle((arena.isType(RoomType.CASUAL) ? "§6" : arena.isCustom() ? "§b" : "§5") + "§lBED WARS");
+        sidebar.setTitle((arena.isType(RoomType.CASUAL) ? "§b" : arena.isCustom() ? "§c" : "§5") + "§lBED WARS");
 
         sidebar.addRow("date", "§7" + DateUtil.getCurrentDate() + " §8" + arena.id()
                 + (arena.isCustom() ? " (C)" : ""));

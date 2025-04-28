@@ -76,7 +76,7 @@ public class BedWarsStatsMenu extends Menu {
         for (RoomType type : RoomType.values()) {
             if (type.equals(RoomType.CUSTOM)) continue;
 
-            filterLore.add((this.type.equals(type) ? "§a" + Constant.ARROW_ALT_SYMBOL + " " : "§7") + type.getName());
+            filterLore.add((this.type.equals(type) ? "§a> " : "§7") + type.getName());
         }
 
         filterLore.addAll(Arrays.asList(

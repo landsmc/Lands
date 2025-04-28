@@ -24,6 +24,7 @@ import net.server.lands.engine.profile.member.type.bedwars.objects.metadata.obje
 import net.server.lands.engine.profile.member.type.bedwars.objects.metadata.objects.collectible.objects.type.BedCollectibleType;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import net.server.lands.engine.util.list.bukkit.ColorUtil;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
@@ -349,10 +350,16 @@ public class ArcadeListener implements Listener {
 
         Engine.getService().runTask(() -> arena.getUsers().forEach(arena::updateSidebarTeams), 2L);
 
-        bedTeam.getPlayers().forEach(target -> target.sendTitle(new Title(
-                bedTeam.getColor() + "§lCAMA DESTRUÍDA",
-                "§7Você não vai mais renascer!",
-                0, 40, 90)));
+        System.out.println(bedTeam.getMembers());
+
+        bedTeam.getPlayers().forEach(target -> {
+            System.out.println("Tentando enviar para " + target.getName());
+
+            target.sendTitle(new Title(
+                    bedTeam.getColor() + "§lCAMA DESTRUÍDA",
+                    "§7Você não vai mais renascer!",
+                    0, 40, 90));
+        });
 
         arena.sound(Sound.ENDERDRAGON_GROWL, 13, 1);
     }

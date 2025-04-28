@@ -73,7 +73,7 @@ public class User extends UserModel {
         Player player = getPlayer();
 
         switch (state) {
-            case RESPAWNING: {
+            case RESPAWNING -> {
                 player.clearInventory();
                 player.clearPotionEffects();
 
@@ -86,11 +86,10 @@ public class User extends UserModel {
 
                 player.playSound(Sound.BLAZE_DEATH);
 
-                this.respawnTime = 5;
-                break;
+                setRespawnTime(5);
             }
 
-            case DIED: {
+            case DIED -> {
                 player.clearPotionEffects();
 
                 player.setHealth(player.getMaxHealth());
@@ -100,17 +99,15 @@ public class User extends UserModel {
                         new PotionEffect(PotionEffectType.INVISIBILITY, Integer.MAX_VALUE, 3));
 
                 player.playSound(Sound.BLAZE_DEATH);
-                break;
             }
 
-            default: {
+            default -> {
                 context.setProtectionTime(System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(1) + TimeUnit.MILLISECONDS.toMillis(5));
 
                 player.clearPotionEffects();
 
                 player.setHealth(player.getMaxHealth());
                 player.setFlying(false);
-                break;
             }
         }
     }

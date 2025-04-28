@@ -31,7 +31,11 @@ public class User extends UserModel {
         Player player = getProfile().player();
 
         if (player != null) {
-            setSidebar(new Sidebar(player, Constant.SERVER_TITLE));
+            Sidebar sidebar = new Sidebar(player, Constant.SERVER_TITLE);
+
+            sidebar.setAnimated(true);
+
+            setSidebar(sidebar);
 
             Hub.getLoader().getArchitect().join(player);
         }

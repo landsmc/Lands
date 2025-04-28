@@ -85,7 +85,7 @@ public class ArenaStateProvider {
                         Team userTeam = user.getTeam();
 
                         if (userTeam == null) {
-                            Tag tag = Tag.fromColor(team.getColor().name());
+                            team.getMembers().add(user.getPlayer().getUniqueId());
 
                             user.setTeam(team);
                             break;
@@ -300,7 +300,7 @@ public class ArenaStateProvider {
         List<String> messageList = new ArrayList<>(List.of(
                 "",
                 separatorBar,
-                makeCenteredMessage((arena.isType(RoomType.CASUAL) ? "§6" : "§5") + "§l "
+                makeCenteredMessage((arena.isType(RoomType.CASUAL) ? "§b" : "§5") + "§l "
                         + arcade.getServer().getName().toUpperCase() + " " + arcade.getName().toUpperCase()),
                 makeCenteredMessage("§eVencedor: " + winner.getColor() + "Time " + winner.getName()),
                 ""
