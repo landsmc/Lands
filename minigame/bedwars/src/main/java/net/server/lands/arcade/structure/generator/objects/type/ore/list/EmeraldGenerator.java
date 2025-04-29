@@ -9,7 +9,7 @@ public class EmeraldGenerator extends OreGenerator {
     public EmeraldGenerator(int id, Arena arena) {
         super(id, arena, BedOre.EMERALD, 60);
 
-        setMaxStackSize(2);
+        setMaxDrops(2);
     }
 
     @Override

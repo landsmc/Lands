@@ -4,13 +4,20 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.clan.Clan;
 import net.server.lands.engine.backend.data.list.api.RedirectData;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanInfoMessage;
+import net.server.lands.engine.bukkit.service.event.list.clan.ClanTagChangeEvent;
+import net.server.lands.engine.bukkit.service.event.list.profile.objects.ProfileClanModifyEvent;
+import net.server.lands.engine.bukkit.service.event.list.profile.objects.ProfileGroupChangeEvent;
+import net.server.lands.engine.bukkit.service.event.list.profile.objects.ProfileTagChangeEvent;
+import net.server.lands.engine.bukkit.service.manager.list.PermissionManager;
 import net.server.lands.engine.bukkit.util.option.ServerOptions;
 import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerChatEvent;
 import net.server.lands.engine.bukkit.service.event.list.profile.objects.ProfileClanInfoEvent;
 import net.server.lands.engine.bukkit.menu.server.clan.ClanMenu;
 import net.server.lands.engine.bukkit.menu.server.clan.objects.member.ClanUsersMenu;
 import net.server.lands.engine.bukkit.menu.server.clan.objects.tag.ClanTagMenu;
+import net.server.lands.engine.bukkit.util.tag.TagHandler;
 import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -91,5 +98,56 @@ public class ApiListener implements Listener {
                 player.sendMessage("§cNão foi possível encontrar o seu alvo.");
             }
         }
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void onProfileGroupChange(ProfileGroupChangeEvent event) {
+        Profile profile = event.getProfile();
+
+        Player player = Bukkit.getPlayer(profile.getId());
+
+        // Troca de cargo superior, necessária atualização
+        if (event.isRefresh()) {
+            TagBuilder mainTag = profile.getMainTag();
+
+            profile.setTag(mainTag);
+
+            TagHandler.updateTag(profile, mainTag);
+        }
+
+        if (player != null)
+            PermissionManager.loadPermissions(player);
+    }
+
+    @EventHandler
+    public void onProfileClanModify(ProfileClanModifyEvent event) {
+        Profile profile = event.getProfile();
+
+        if (ServerOptions.CHANGE_SKIN_AND_TAG_IN_FAKE)
+            new ProfileTagChangeEvent(profile, profile.getOldTag(), profile.getTag()).call();
+    }
+
+    @EventHandler
+    public void onProfileTagChange(ProfileTagChangeEvent event) {
+        Profile profile = event.getProfile();
+
+        TagBuilder tag = event.getTag();
+
+        if (tag == null) return;
+
+        if (ServerOptions.CHANGE_SKIN_AND_TAG_IN_FAKE)
+            TagHandler.updateTag(profile, tag);
+    }
+
+    @EventHandler
+    public void onClanTagChange(ClanTagChangeEvent event) {
+        Clan clan = event.getClan();
+
+        clan.getUsers().keySet().forEach(id -> {
+            Profile profile = Engine.getProfileController().of(id);
+
+            if (profile != null)
+                new ProfileTagChangeEvent(profile, profile.getOldTag(), profile.getTag()).call();
+        });
     }
 }

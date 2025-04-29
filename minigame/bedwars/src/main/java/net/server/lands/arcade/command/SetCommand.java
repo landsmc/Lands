@@ -78,6 +78,7 @@ public class SetCommand implements CommandInheritor {
         boolean removeYawPitch = context.hasFlag(args, "-s");
 
         JsonObject loc = new JsonObject();
+
         loc.addProperty("name", id);
         loc.addProperty("x", location.getX());
         loc.addProperty("y", location.getY());

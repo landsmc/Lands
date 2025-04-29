@@ -28,10 +28,7 @@ import net.server.lands.engine.profile.member.objects.elo.Elo;
 import net.server.lands.engine.profile.member.type.bedwars.BedMember;
 import net.server.lands.engine.profile.metadata.tag.Tag;
 import net.server.lands.engine.util.Util;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.Sound;
+import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.HumanEntity;
@@ -158,9 +155,11 @@ public class ArenaStateProvider {
                     });
 
                 arena.send("",
-                        "§4§lAVISO: §cAliar-se com outros jogadores é proibido e resulta em punição!",
+                        "§4§lIMPORTANTE",
+                        " §4§l* §cA aliança entre times é proibida e resultará em punição.",
                         "");
-                arena.sound(Sound.LEVEL_UP);
+
+                arena.sound(Sound.NOTE_PLING);
 
                 arena.getAllUsers().forEach(arena::hideAndShow);
 
@@ -256,6 +255,11 @@ public class ArenaStateProvider {
 
         final int blocksPerTick = 100;
         final AtomicInteger blockIndex = new AtomicInteger(0);
+        final World world = spawn.getWorld();
+
+        final boolean originalTileDrops = Boolean.parseBoolean(world.getGameRuleValue("doTileDrops"));
+
+        world.setGameRuleValue("doTileDrops", "false");
 
         new BukkitRunnable() {
             @Override
@@ -263,6 +267,7 @@ public class ArenaStateProvider {
                 int startIndex = blockIndex.getAndAdd(blocksPerTick);
                 if (startIndex >= blockList.size()) {
                     cancel();
+                    world.setGameRuleValue("doTileDrops", Boolean.toString(originalTileDrops));
                     return;
                 }
 
@@ -274,12 +279,11 @@ public class ArenaStateProvider {
                             .stream().filter(entity -> entity instanceof Item)
                             .forEach(Entity::remove);
 
-                    block.setType(Material.AIR);
+                    block.setType(Material.AIR, false);
                 }
             }
         }.runTaskTimer(BedWars.getInstance(), 0, 1);
     }
-
     protected static void handleEndMessage(User user, Arena arena) {
         String separatorBar = "§a--------------------------------------";
 

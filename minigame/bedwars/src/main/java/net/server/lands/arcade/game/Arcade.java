@@ -569,8 +569,6 @@ public abstract class Arcade extends ArcadeHandler {
             handleHotbar(user);
         }
 
-        player.playSound(Sound.BLAZE_DEATH);
-
         sendDeathMessage(arena, user, killer, cause);
 
         /* Alterar Visibilidade */
@@ -594,7 +592,7 @@ public abstract class Arcade extends ArcadeHandler {
         if (hasKiller) {
             Profile account = killer.getProfile();
 
-            account.sound(Sound.SUCCESSFUL_HIT);
+            account.sound(Sound.NOTE_PLING, 2, 2);
         }
 
         Profile account = user.getProfile();
@@ -687,16 +685,16 @@ public abstract class Arcade extends ArcadeHandler {
     }
 
     public void handleEntities(Arena arena) {
+
+        String subTitle = "§7Clique para ver mais.";
+
         for (Team team : arena.getTeamList()) {
             Location shopNpcLocation = arena.getLocation("npc_shop_" + team.getTypeName().toLowerCase());
 
             if (shopNpcLocation != null) {
                 HologramServer hologram = manager.getHologram().spawnServer("npc_shop_" + team.getTypeName().toLowerCase(), shopNpcLocation);
 
-                hologram.setText(Arrays.asList(
-                        team.getColor() + "§lLOJA",
-                        "§7Clique para comprar!"
-                ));
+                hologram.setText(List.of(team.getColor() + ChatColor.BOLD.toString() + "LOJA", subTitle));
             }
 
             Location upgradeNpcLocation = arena.getLocation("npc_upgrade_" + team.getTypeName().toLowerCase());
@@ -704,10 +702,7 @@ public abstract class Arcade extends ArcadeHandler {
             if (upgradeNpcLocation != null) {
                 HologramServer hologram = manager.getHologram().spawnServer("npc_upgrade_" + team.getTypeName().toLowerCase(), upgradeNpcLocation);
 
-                hologram.setText(Arrays.asList(
-                        team.getColor() + "§lMELHORIAS",
-                        "§7Clique para ver!"
-                ));
+                hologram.setText(List.of(team.getColor() + ChatColor.BOLD.toString() + "MELHORIAS", subTitle));
             }
         }
     }

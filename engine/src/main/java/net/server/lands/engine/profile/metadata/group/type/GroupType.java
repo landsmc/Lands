@@ -22,17 +22,20 @@ public enum GroupType {
     BETA("Beta", ChatColor.DARK_BLUE, new ArrayList<>()),
 
     /* Special Groups */
-    CREATOR("Creator", ChatColor.AQUA, new ArrayList<>()),
+    TIKTOK("Tiktok", ChatColor.AQUA, new ArrayList<>()),
+    STREAM("Stream", ChatColor.AQUA, new ArrayList<>()),
+    YOUTUBER("YouTuber", ChatColor.AQUA, new ArrayList<>()),
 
     /* Staff Groups */
     HELPER("Helper", ChatColor.BLUE, new ArrayList<>()),
-    CREATOR_PLUS("Creator+", ChatColor.DARK_AQUA, new ArrayList<>()),
+    PRIME("Prime", ChatColor.DARK_AQUA, new ArrayList<>()),
     STUDIO("Studio", ChatColor.DARK_AQUA, new ArrayList<>()),
     BUILDER("Builder", ChatColor.DARK_AQUA, new ArrayList<>()),
     TRIAL("Trial", ChatColor.DARK_PURPLE, new ArrayList<>()),
     MOD("Mod", ChatColor.DARK_PURPLE, new ArrayList<>()),
     MOD_PLUS("Mod+", ChatColor.DARK_PURPLE, new ArrayList<>()),
-    ADMIN("Admin", ChatColor.DARK_RED, Collections.singletonList("*"));
+    ADMIN("Admin", ChatColor.DARK_RED, Collections.singletonList("*")),
+    CEO("CEO", ChatColor.DARK_RED, Collections.singletonList("*"));
 
     private final String name;
     private final ChatColor color;

@@ -14,7 +14,7 @@ import org.bukkit.entity.Player;
 
 public class ModeratorCommands implements CommandInheritor {
 
-    @Command(name = "reports", aliases = {"reportlist"}, group = GroupType.CREATOR_PLUS)
+    @Command(name = "reports", aliases = {"reportlist"}, group = GroupType.PRIME)
     public void reports(BukkitCommandContext context) {
         new ReportsMenu(context.getPlayer()).build();
     }
@@ -151,7 +151,7 @@ public class ModeratorCommands implements CommandInheritor {
                 player.getName(), posX, posY, posZ));
     }
 
-    @Command(name = "vanish", aliases = {"admin", "v"}, group = GroupType.CREATOR_PLUS)
+    @Command(name = "vanish", aliases = {"admin", "v"}, group = GroupType.PRIME)
     public void vanish(BukkitCommandContext context) {
         VanishHandler.handle(context.getPlayer());
     }

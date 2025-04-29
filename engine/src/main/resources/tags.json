@@ -2,12 +2,14 @@
   {
     "name": "Goat",
     "prefix": "&e&lGOAT &r&e",
+    "order": "W",
     "color": "YELLOW",
     "createdAt": "17/01/2025"
   },
   {
     "name": "Férias",
     "prefix": "&a&lFERIAS &r&a",
+    "order": "V",
     "color": "GREEN",
     "aliases": [
       "ferias",
@@ -18,19 +20,31 @@
   {
     "name": "Natal",
     "prefix": "&c&lNATAL &r&c",
+    "order": "U",
     "color": "RED",
     "createdAt": "25/12/2024"
   },
   {
     "name": "Pascoa",
     "prefix": "&6&lPASCOA &6",
+    "order": "T",
     "color": "GOLD",
-    "aliases": ["easter"],
+    "aliases": [
+      "easter"
+    ],
     "createdAt": "03/03/2025"
+  },
+  {
+    "name": "2024",
+    "prefix": "§3§l2024 §r§3",
+    "order": "S",
+    "color": "DARK_AQUA",
+    "created": "01/01/2024"
   },
   {
     "name": "2025",
     "prefix": "§3§l2025 §r§3",
+    "order": "R",
     "color": "DARK_AQUA",
     "created": "01/01/2025"
   }

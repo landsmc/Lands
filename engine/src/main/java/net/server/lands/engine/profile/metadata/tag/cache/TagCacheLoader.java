@@ -8,6 +8,7 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.profile.metadata.tag.Tag;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
+import net.server.lands.engine.profile.metadata.tag.builder.enums.TagCategory;
 import net.server.lands.engine.util.list.JsonLoader;
 import net.server.lands.engine.util.list.TimeUtil;
 
@@ -87,6 +88,13 @@ public class TagCacheLoader {
                 .filter(tag)
                 .findFirst()
                 .orElse(null);
+    }
+
+    public static List<TagBuilder> getOrderedTags() {
+        return builders.stream()
+                .filter(tag -> !tag.getCategory().equals(TagCategory.COLORED))
+                .sorted(Comparator.comparing(TagBuilder::getOrder, String.CASE_INSENSITIVE_ORDER).reversed())
+                .toList();
     }
 
     public static void addBuilder(TagBuilder... builderList) {

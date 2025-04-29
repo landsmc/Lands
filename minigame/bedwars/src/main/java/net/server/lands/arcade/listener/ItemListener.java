@@ -112,7 +112,7 @@ public class ItemListener implements Listener {
                     player.setFallDistance(-1.0F);
                     player.setVelocity(vector);
 
-                    player.playSound(Sound.NOTE_PIANO);
+                    playSlimeSounds(player);
 
 //                    setCooldown(player, SLINGSHOT_COOLDOWN, 5);
                     break;
@@ -190,6 +190,26 @@ public class ItemListener implements Listener {
                 }
             }
         }
+    }
+
+    public void playSlimeSounds(Player player) {
+        float[] pitches = {1.0f, 2.0f, 3.0f, 4.0f};
+
+        new BukkitRunnable() {
+            int index = 0;
+
+            @Override
+            public void run() {
+                if (index >= pitches.length) {
+                    cancel();
+                    return;
+                }
+
+                float pitch = pitches[index];
+                player.playSound(player.getLocation(), Sound.SLIME_WALK, 1.5f, pitch);
+                index++;
+            }
+        }.runTaskTimer(BedWars.getInstance(), 0L, 3L);
     }
 
     @SuppressWarnings("unchecked")

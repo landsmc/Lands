@@ -107,18 +107,22 @@ public class Cuboid {
         return withinFront && withinSide && withinY;
     }
 
-    public static int getDroppedItemsCount(Location location, Material itemToCompare, double xRadius, double yRadius, double zRadius) {
-        Objects.requireNonNull(location, "Location cannot be null");
-        World world = location.getWorld();
+    public static int countDroppedItems(Location center, Material material, int xRadius, int yRadius, int zRadius) {
+        World world = center.getWorld();
         if (world == null) return 0;
 
-        return world.getNearbyEntities(location, xRadius, yRadius, zRadius).stream()
-                .filter(entity -> entity instanceof Item)
-                .map(entity -> (Item) entity)
-                .map(Item::getItemStack)
-                .filter(stack -> stack.isType(itemToCompare))
-                .mapToInt(ItemStack::getAmount)
-                .sum();
+        int count = 0;
+        for (Entity entity : world.getNearbyEntities(center, xRadius, yRadius, zRadius)) {
+            if (!(entity instanceof Item item)) continue;
+
+            ItemStack stack = item.getItemStack();
+
+            if (stack != null && stack.getType() == material) {
+                count += stack.getAmount();
+            }
+        }
+
+        return count;
     }
 
     public static Set<Block> getBlocksFromCenter(Location location, int sides, int height, int heightBelow) {

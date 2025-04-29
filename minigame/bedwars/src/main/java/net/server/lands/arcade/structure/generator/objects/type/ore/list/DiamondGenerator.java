@@ -9,7 +9,7 @@ public class DiamondGenerator extends OreGenerator {
     public DiamondGenerator(int id, Arena arena) {
         super(id, arena, BedOre.DIAMOND, 30);
 
-        setMaxStackSize(4);
+        setMaxDrops(4);
     }
 
     @Override

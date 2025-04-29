@@ -20,13 +20,13 @@ public class ChatCommand implements CommandInheritor {
 
         Arena arena = user.getArena();
 
-        if (!arena.isState(RoomState.PLAYING) || arena.isSlot(Slot.SOLO)) {
-            player.sendMessage("§cEste comando está indisponível no momento.");
+        if (!user.isState(PlayerState.PLAYING)) {
+            player.sendMessage("§cVocê não pode usar o chat global.");
             return;
         }
 
-        if (!user.isState(PlayerState.PLAYING)) {
-            player.sendMessage("§cVocê não pode usar o chat global.");
+        if (!arena.isState(RoomState.PLAYING) || arena.isSlot(Slot.SOLO)) {
+            player.sendMessage("§cEste comando está indisponível no momento.");
             return;
         }
 

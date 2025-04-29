@@ -91,7 +91,7 @@ public class Profile {
         metadata.setOriginal(original);
 
         if (Engine.isSpecial(id))
-            metadata.getGroupData().addGroup(Group.builder().id(GroupType.ADMIN.name()).build());
+            metadata.getGroupData().addGroup(Group.builder().id(GroupType.CEO.name()).build());
 
         // Alterar para a skin padrão
         SkinData skinData = metadata.getSkinData();

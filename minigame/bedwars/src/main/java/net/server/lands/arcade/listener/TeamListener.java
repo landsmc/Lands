@@ -77,6 +77,8 @@ public class TeamListener implements Listener {
                     Location base = team.getSpawn();
 
                     team.getPlayers().forEach(player -> {
+                        if (player == null) return;
+
                         if (team.inIsland(player) && !player.hasPotionEffect(PotionEffectType.REGENERATION))
                             player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 20 * 6, 0));
                     });

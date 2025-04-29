@@ -80,10 +80,9 @@ public class TagCommand implements CommandInheritor {
     }
 
     protected Set<TagBuilder> getTagList(Profile profile) {
-        return TagCacheLoader.getBuilders()
+        return TagCacheLoader.getOrderedTags()
                 .stream()
                 .filter(tag -> tag.has(profile))
-                .sorted(Comparator.comparingInt(tag -> tag.getCategory().ordinal()))
                 .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 

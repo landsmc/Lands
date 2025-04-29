@@ -1,9 +1,11 @@
 package net.server.lands.arcade.listener;
 
+import net.server.lands.arcade.BedWars;
 import net.server.lands.arcade.event.PlayerBedBreakEvent;
 import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.game.arena.context.objects.top.enums.TopType;
+import net.server.lands.arcade.structure.generator.objects.type.ore.OreGenerator;
 import net.server.lands.arcade.structure.team.Team;
 import net.server.lands.arcade.user.User;
 import net.server.lands.engine.Engine;
@@ -369,6 +371,8 @@ public class ArcadeListener implements Listener {
             return;
         }
 
+        Arena arena = user.getArena();
+
         Item item = event.getItem();
 
         ItemStack stack = item.getItemStack();
@@ -380,6 +384,17 @@ public class ArcadeListener implements Listener {
             if (meta != null && meta.hasDisplayName()) {
                 meta.setDisplayName(null);
                 stack.setItemMeta(meta);
+            }
+
+            if (item.hasMetadata("id")) {
+                String id = item.getMetadata("id").get(0).asString();
+
+                OreGenerator generator = arena.getGenerator(id);
+
+                if (generator != null)
+                    generator.setDrops(generator.getDrops() - 1);
+
+                item.removeMetadata("id", BedWars.getInstance());
             }
 
             return;

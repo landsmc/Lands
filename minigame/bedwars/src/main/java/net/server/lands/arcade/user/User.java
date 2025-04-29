@@ -90,7 +90,7 @@ public class User extends UserModel {
                 player.addPotionEffects(new PotionEffect(PotionEffectType.BLINDNESS, 45, 3),
                         new PotionEffect(PotionEffectType.INVISIBILITY, Integer.MAX_VALUE, 3));
 
-                player.playSound(Sound.BLAZE_DEATH);
+                player.playSound(Sound.ZOMBIE_UNFECT, 2, 2);
 
                 setRespawnTime(5);
             }
@@ -104,7 +104,7 @@ public class User extends UserModel {
                 player.addPotionEffects(new PotionEffect(PotionEffectType.BLINDNESS, 45, 3),
                         new PotionEffect(PotionEffectType.INVISIBILITY, Integer.MAX_VALUE, 3));
 
-                player.playSound(Sound.BLAZE_DEATH);
+                player.playSound(Sound.ZOMBIE_UNFECT, 2, 2);
             }
 
             default -> {

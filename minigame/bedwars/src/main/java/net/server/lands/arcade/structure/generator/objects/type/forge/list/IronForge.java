@@ -18,7 +18,7 @@ public class IronForge extends ForgeGenerator {
     public IronForge(Arena arena, Team team) {
         super(BedOre.IRON, arena, team, TimeUnit.SECONDS.toMillis(1) + TimeUnit.MILLISECONDS.toMillis(500));
 
-        setMaxStackSize(48);
+        setMaxDrops(48);
     }
 
     @Override

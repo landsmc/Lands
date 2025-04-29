@@ -8,10 +8,13 @@ import net.server.lands.engine.bukkit.command.structure.BukkitCommandHandler;
 import net.server.lands.engine.bukkit.listener.ListenerHandler;
 import net.server.lands.engine.bukkit.util.option.ServerOptions;
 import net.server.lands.engine.profile.member.type.bedwars.objects.metadata.objects.collectible.objects.BedCollectibleController;
+import net.server.lands.engine.server.Server;
 import net.server.lands.engine.server.enums.ServerType;
 import org.bukkit.Material;
 
 import java.util.Arrays;
+import java.util.List;
+import java.util.Set;
 
 public class BedWars extends BukkitEngine {
 
@@ -36,7 +39,7 @@ public class BedWars extends BukkitEngine {
         ServerOptions.CHANGE_SKIN_AND_TAG_IN_FAKE = false;
 
         ServerOptions.BLOCK_INTERACTION_ENABLED = true;
-        ServerOptions.NON_INTERACTIVE_BLOCKS = Arrays.asList(Material.BED, Material.BED_BLOCK);
+        ServerOptions.NON_INTERACTIVE_BLOCKS = List.of(Material.BED, Material.BED_BLOCK);
 
         ServerOptions.SPAWN_CREATURES = true;
 
@@ -46,6 +49,10 @@ public class BedWars extends BukkitEngine {
     @Override
     public void onEnable() {
         super.onEnable();
+
+        Server local = Engine.getLocalServer();
+
+        local.setWhitelist(true, Set.of(), Set.of());
 
         /* Iniciando jogos */
         getManager().getArcade().handle(this, Constant.SOURCE_DIR + ".arcade.game.list");

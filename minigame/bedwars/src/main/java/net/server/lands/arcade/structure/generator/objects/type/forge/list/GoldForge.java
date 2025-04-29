@@ -13,7 +13,7 @@ public class GoldForge extends ForgeGenerator {
     public GoldForge(Arena arena, Team team) {
         super(BedOre.GOLD, arena, team, TimeUnit.SECONDS.toMillis(5));
 
-        setMaxStackSize(16);
+        setMaxDrops(16);
     }
 
     @Override

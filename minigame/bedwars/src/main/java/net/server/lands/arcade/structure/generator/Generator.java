@@ -1,7 +1,9 @@
 package net.server.lands.arcade.structure.generator;
 
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.Setter;
+import net.server.lands.arcade.BedWars;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.structure.generator.objects.level.GeneratorLevel;
 import net.server.lands.engine.api.arcade.objects.room.map.area.Cuboid;
@@ -12,38 +14,35 @@ import org.bukkit.World;
 import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.util.Vector;
 
 @Getter
 @Setter
+@RequiredArgsConstructor
 public abstract class Generator {
+
+    private final String code = StringUtil.generateExclusiveCode(8);
 
     private final BedOre ore;
     private final Location location;
 
-    private GeneratorLevel level;
+    private GeneratorLevel level = GeneratorLevel.NONE;
 
-    private int maxStackSize;
-
-    public Generator(BedOre ore, Location location) {
-        this.ore = ore;
-        this.location = location;
-
-        this.level = GeneratorLevel.NONE;
-
-        this.maxStackSize = -1;
-    }
+    private int drops = 0, maxDrops = -1;
 
     public abstract boolean hasPendentUpdate();
+
+    public boolean isFull() {
+        return drops >= getMaxDrops();
+    }
 
     public ItemStack getDrop() {
         return new ItemStack(getOre().getMaterial());
     }
 
     public void drop(Arena arena, Location... centers) {
-        int currentDroppedItems = Cuboid.getDroppedItemsCount(getLocation(), getOre().getMaterial(), 2, 1, 2);
-
-        if (currentDroppedItems >= getMaxStackSize()) return;
+        if (isFull()) return;
 
         for (Location center : centers) {
             World world = center.getWorld();
@@ -64,8 +63,12 @@ public abstract class Generator {
 
             Item item = world.dropItem(center, stack);
 
+            item.setMetadata("id", new FixedMetadataValue(BedWars.getInstance(), code));
+
             item.teleport(center);
             item.setVelocity(new Vector(0, 0, 0));
+
+            drops++;
         }
     }
 }

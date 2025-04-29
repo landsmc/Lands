@@ -812,6 +812,10 @@ public class Arena extends Room {
         return context.getGenerators();
     }
 
+    public OreGenerator getGenerator(String code) {
+        return getGenerators().stream().filter(generator -> generator.getCode().equalsIgnoreCase(code)).findFirst().orElse(null);
+    }
+
     public void spawnGenerators() {
         // Geradores de Diamante / Esmeralda global
         getLocationsByName("ore_generator_" + BedOre.DIAMOND.name().toLowerCase())
@@ -861,7 +865,7 @@ public class Arena extends Room {
                 if (generator != null && generator.hasPendentUpdate()) {
                     generator.resetTime();
 
-                    Engine.getService().runTask(generator::spawn);
+                    generator.spawn();
                 }
             }
         }
@@ -872,24 +876,28 @@ public class Arena extends Room {
 
             if (hologram == null) continue;
 
-            generator.setTime(generator.getTime() - 1);
-
             int time = generator.getTime();
 
+            updateOreHologram(hologram, generator, time);
+
             if (time <= 0) {
-                Engine.getService().runTask(generator::spawn);
+                generator.spawn();
 
                 generator.setTime(generator.getUpdateTime());
-            }
 
-            int lastRow = hologram.getRows().size() - 2;
-
-            if (time <= 0)
-                time = 1;
-
-            hologram.setText(0, "§eNível §c" + generator.getLevel().getTag());
-            hologram.setText(lastRow, "§eGera em §c" + time + "§e segundo" + (time > 1 ? "s" : ""));
+                updateOreHologram(hologram, generator, generator.getTime());
+            } else if (!generator.isFull())
+                generator.setTime(generator.getTime() - 1);
         }
+    }
+
+    protected void updateOreHologram(HologramServer hologram, OreGenerator generator, int time) {
+        int lastRow = hologram.getRows().size() - 2;
+
+        hologram.setText(0, "§eNível §c" + generator.getLevel().getTag());
+        hologram.setText(lastRow, !generator.isFull()
+                ? "§eGera em §c" + (time == 0 ? 1 : time) + "§e segundo" + (time > 1 ? "s" : "")
+                : "§cCheio");
     }
 
     public void upgradeGenerators(BedOre ore, int updateTime) {

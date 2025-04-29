@@ -13,7 +13,7 @@ public class EmeraldForge extends ForgeGenerator {
     public EmeraldForge(Arena arena, Team team) {
         super(BedOre.EMERALD, arena, team, TimeUnit.SECONDS.toMillis(15));
 
-        setMaxStackSize(4);
+        setMaxDrops(4);
     }
 
     @Override
