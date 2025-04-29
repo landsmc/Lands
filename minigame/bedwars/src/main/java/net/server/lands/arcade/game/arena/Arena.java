@@ -39,6 +39,7 @@ import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.hologram.type.server.HologramServer;
 import net.server.lands.engine.bukkit.api.npc.list.client.NpcClient;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
+import net.server.lands.engine.bukkit.api.vanish.VanishHandler;
 import net.server.lands.engine.bukkit.service.event.list.arcade.ArcadeArenaEnterEvent;
 import net.server.lands.engine.bukkit.util.firework.FireworkApi;
 import net.server.lands.engine.profile.Profile;
@@ -59,6 +60,9 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.bukkit.scoreboard.DisplaySlot;
+import org.bukkit.scoreboard.Objective;
+import org.bukkit.scoreboard.Scoreboard;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -146,7 +150,7 @@ public class Arena extends Room {
 
                     user.setTeam(team);
 
-                    Tag tag = Tag.fromColor(team.getColor().name());
+                    Tag tag = Tag.getColored(team.getColor());
 
                     if (tag == null || !team.hasBed())
                         tag = Tag.SPECTATOR;
@@ -189,6 +193,8 @@ public class Arena extends Room {
                         : "§e reconectou."));
 
         } else {
+            if (user.getRoute().isState(PlayerState.VANISH))
+                VanishHandler.force(player);
 
             player.teleport(spawn);
         }
@@ -310,7 +316,7 @@ public class Arena extends Room {
                     if (user == null || !user.isState(PlayerState.RESPAWNING) || user.getRespawnTime() < 0)
                         continue;
 
-                    Profile account = user.getProfile();
+                    Profile profile = user.getProfile();
 
                     Arcade arcade = user.getArena().getArcade();
 
@@ -319,17 +325,17 @@ public class Arena extends Room {
                     user.setRespawnTime(time - 1);
 
                     if (time >= 1 && time <= 5) {
-                        account.title("§c§lVOCÊ MORREU!", "§eRenascendo em §c" + time + "§e segundo" + (time > 1 ? "s" : "") + "!");
+                        profile.title("§c§lVOCÊ MORREU!", "§eRenascendo em §c" + time + "§e segundo" + (time > 1 ? "s" : "") + "!");
 
-                        account.send("§c" + time + "...");
-                        account.sound(Sound.WOOD_CLICK);
+                        profile.send("§c" + time + "...");
+                        profile.sound(Sound.WOOD_CLICK);
                     }
 
                     if (time == 0) {
                         final PlayerState state = user.getState();
 
                         if (!state.equals(PlayerState.PLAYING))
-                            account.sound(Sound.LEVEL_UP);
+                            profile.sound(Sound.LEVEL_UP);
 
                         user.setState(PlayerState.PLAYING);
 
@@ -343,7 +349,7 @@ public class Arena extends Room {
                         if (spawn != null)
                             player.teleport(spawn);
 
-                        account.title("", "§aRenasceu!");
+                        profile.title("", "§aRenasceu!");
                     }
                 }
             } else {
@@ -377,7 +383,7 @@ public class Arena extends Room {
             Sidebar sidebar = user.getSidebar();
 
             if (sidebar != null)
-                sidebar.updateRow("event", " " + phase.getName() + " em §a" + TimeUtil.time(event.getTime()));
+                sidebar.updateRow("event", phase.getName() + " em §a" + TimeUtil.time(event.getTime()));
         });
     }
 
@@ -634,59 +640,68 @@ public class Arena extends Room {
         return getTeamList().stream().anyMatch(Team::hasBed);
     }
 
-    /**
-     * Filtrar visibilidade dos jogadores conforme o estado atual.
-     *
-     * @param user Usuário a ser filtrado
-     */
     public void hideAndShow(User user) {
-        Player mainPlayer = user.getProfile().player();
+        Player player = user.getPlayer();
 
-        // 1º passo: Escondendo todos os jogadores
+        // Primeiro, esconda todos os jogadores
         for (Player target : Bukkit.getOnlinePlayers()) {
-            if (target == null || target.equals(mainPlayer)) continue;
+            if (target == null || target.equals(player)) continue;
 
-            target.hidePlayer(mainPlayer);
-            mainPlayer.hidePlayer(target);
+            player.hidePlayer(target);
+            target.hidePlayer(player);
         }
 
-        // 2º passo: Realizar filtragem e ver para quem mostrar o "mainPlayer"
-        for (Player targetPlayer : getPlayers()) {
-            if (targetPlayer == null || mainPlayer.equals(targetPlayer))
-                continue;
+        // Agora, aplique a lógica personalizada para mostrar os jogadores corretamente
+        for (Player target : getPlayers()) {
+            if (target == null || target.equals(player)) continue;
 
-            User target = (User) User.of(targetPlayer.getUniqueId());
+            User other = (User) User.of(target.getUniqueId());
 
-            if (target == null || !target.getArena().equals(user.getArena())) continue;
-
+            // Se o jogador estiver no vanish
             if (user.isVanish()) {
-                mainPlayer.showPlayer(targetPlayer);
+                player.showPlayer(target);
 
-                if (target.isVanish())
-                    targetPlayer.showPlayer(mainPlayer);
+                if (other.isVanish())
+                    target.showPlayer(player);
             }
 
-            if (user.isSpectator() && !target.isVanish()) {
-                mainPlayer.showPlayer(targetPlayer);
+            if (user.isSpectator() && !other.isVanish()) {
+                player.showPlayer(target);
 
-                if (target.isSpectator())
-                    targetPlayer.showPlayer(mainPlayer);
+                if (other.isSpectator())
+                    target.showPlayer(player);
             }
 
-            if (user.isPlayer()) {
-                if (isState(RoomState.ENDING) && target.isPlayer()) {
-                    mainPlayer.showPlayer(targetPlayer);
-                    targetPlayer.showPlayer(mainPlayer);
+            if (user.isState(PlayerState.RESPAWNING)) {
+
+                if (other.isState(PlayerState.PLAYING) || other.isState(PlayerState.RESPAWNING))
+                    player.showPlayer(target);
+
+                if (other.isVanish() || other.isSpectator() || other.isState(PlayerState.RESPAWNING))
+                    target.showPlayer(player);
+            }
+
+            if (user.isState(PlayerState.DIED)) {
+
+                if (other.isState(PlayerState.PLAYING) || other.isState(PlayerState.DIED))
+                    player.showPlayer(target);
+
+                if (other.isVanish() || other.isSpectator() || other.isState(PlayerState.DIED))
+                    target.showPlayer(player);
+            }
+
+            if (user.isState(PlayerState.PLAYING)) {
+                if (isState(RoomState.ENDING) && other.isState(PlayerState.PLAYING)) {
+                    player.showPlayer(target);
+                    target.showPlayer(player);
                 }
 
-                if (target.isPlayer() && !target.isState(PlayerState.PLAYING) && !user.isState(PlayerState.PLAYING))
-                    mainPlayer.showPlayer(targetPlayer);
-
-                if (target.isPlayer() && target.isState(PlayerState.PLAYING))
-                    mainPlayer.showPlayer(targetPlayer);
-
-                if (user.isState(PlayerState.PLAYING))
-                    targetPlayer.showPlayer(mainPlayer);
+                if (other.isVanish() || other.isSpectator())
+                    target.showPlayer(player);
+                else if (other.isState(PlayerState.PLAYING)) {
+                    player.showPlayer(target);
+                    target.showPlayer(player);
+                }
             }
         }
     }
@@ -698,7 +713,7 @@ public class Arena extends Room {
 
         for (Team team : getTeamList()) {
 
-            sidebar.addRow(team.getCodeId(), team.getDisplay() + ": "
+            sidebar.addRow(team.getCodeId(), team.getColoredId() + "§f " + team.getName() + ": "
                     + team.getBedName(getAliveUsers(team).size())
                     + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
                     ? " §7(VOCÊ)" : ""));
@@ -712,7 +727,7 @@ public class Arena extends Room {
 
         for (Team team : getTeamList()) {
 
-            sidebar.updateRow(team.getCodeId(), team.getDisplay() + ": "
+            sidebar.updateRow(team.getCodeId(), team.getColoredId() + "§f " + team.getName() + ": "
                     + team.getBedName(getAliveUsers(team).size())
                     + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
                     ? " §7(VOCÊ)" : ""));

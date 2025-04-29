@@ -37,8 +37,7 @@ public class Quartet extends Arcade {
             Event event = arena.getEvent();
 
             if (event != null && event.isNotPhase(EventPhase.SUDDEN_DEATH)) {
-                sidebar.addRow("next_event", "§ePróximo evento:");
-                sidebar.addRow("event", " " + event.getPhase().getName() + " em §a" + TimeUtil.time(event.getTime()));
+                sidebar.addRow("event", event.getPhase().getName() + " em §a" + TimeUtil.time(event.getTime()));
 
                 sidebar.blankRow();
             }

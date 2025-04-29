@@ -88,7 +88,7 @@ public class TeamSelectorMenu extends Menu {
 
                         user.setTeam(team);
 
-                        Tag tag = Tag.fromColor(team.getColor().name());
+                        Tag tag = Tag.getColored(team.getColor());
 
                         user.setTag(tag.getBuilder());
 

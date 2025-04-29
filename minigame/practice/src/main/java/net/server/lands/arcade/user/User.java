@@ -29,9 +29,6 @@ public class User extends UserModel {
 
     private final PracticeMember member;
 
-    private Arena arena;
-    private TeamPreset team;
-
     private ArcadeRoute route;
 
     // Statistic
@@ -41,7 +38,8 @@ public class User extends UserModel {
         super(member.getId(), state);
 
         this.member = member;
-        this.arena = arena;
+
+        setArena(arena);
 
         this.route = route;
     }
@@ -50,10 +48,10 @@ public class User extends UserModel {
     public void handle() {
         Player player = getPlayer();
 
-        if (arena != null) {
+        if (getArena() != null) {
             setSidebar(new Sidebar(player, "§b§l" + Engine.getServerType().name()));
 
-            arena.onEnter(player);
+            getArena().onEnter(player);
         }
     }
 
@@ -62,22 +60,22 @@ public class User extends UserModel {
         kills = 0;
     }
 
+    public Arena getArena() {
+        return (Arena) super.getArena();
+    }
+
     public Arcade getArcade() {
-        return arena.getArcade();
+        return getArena().getArcade();
     }
 
     public boolean isProtected() {
         if (!isState(PlayerState.PLAYING)) return true;
 
-        return !arena.isState(RoomState.PLAYING);
-    }
-
-    public boolean hasTeam() {
-        return team != null;
+        return !getArena().isState(RoomState.PLAYING);
     }
 
     public String getColoredName() {
-        return (team != null ? team.getColor().toString() : ChatColor.AQUA.toString()) + getProfile().getNickname();
+        return (hasTeam() ? getTeam().getColor().toString() : ChatColor.AQUA.toString()) + getProfile().getNickname();
     }
 
     @Override

@@ -220,7 +220,7 @@ public class PartyCommand implements CommandInheritor {
         Profile profile = context.getProfile();
 
         if (!profile.hasParty()) {
-            profile.setParty(NOT_IN_PARTY);
+            profile.send(NOT_IN_PARTY);
             return;
         }
 

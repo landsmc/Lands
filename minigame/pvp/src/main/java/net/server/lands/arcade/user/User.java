@@ -16,30 +16,33 @@ public class User extends UserModel {
 
     private final PvPMember member;
 
-    private Arena arena;
-
     private boolean isProtected = true, launcher = false;
 
     public User(PvPMember member, Arena arena) {
         super(member.getId(), PlayerState.PLAYING);
 
         this.member = member;
-        this.arena = arena;
+
+        setArena(arena);
+    }
+
+    public Arena getArena() {
+        return (Arena) super.getArena();
     }
 
     @Override
     public void handle() {
         Player player = getProfile().player();
 
-        if (arena != null) {
-            setSidebar(new Sidebar(player, "§b§l" + arena.getArcade().getName().toUpperCase()));
+        if (getArena() != null) {
+            setSidebar(new Sidebar(player, "§b§l" + getArena().getArcade().getName().toUpperCase()));
 
-            arena.onEnter(player);
+            getArena().onEnter(player);
         }
     }
 
     public Arcade getArcade() {
-        return arena.getArcade();
+        return getArena().getArcade();
     }
 
 }

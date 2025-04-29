@@ -302,7 +302,7 @@ public class ShopMenu extends Menu {
 
                     build();
 
-                    getPlayer().sendMessage("§eO item §6" + item.getName() + "§e foi adquirido.");
+                    getPlayer().sendMessage("§eVocê comprou §a" + item.getName() + "§e.");
                 });
     }
 

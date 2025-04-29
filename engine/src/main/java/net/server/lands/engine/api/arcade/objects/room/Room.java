@@ -151,11 +151,13 @@ public abstract class Room {
     }
 
     public void sound(Sound sound) {
-        players.forEach(player -> player.playSound(sound));
+        if (sound != null)
+            players.forEach(player -> player.playSound(sound));
     }
 
     public void sound(Sound sound, float volume, float pitch) {
-        players.forEach(player -> player.playSound(sound, volume, pitch));
+        if (sound != null)
+            players.forEach(player -> player.playSound(sound, volume, pitch));
     }
 
     public void title(String title, String subTitle) {

@@ -57,7 +57,6 @@ import java.time.Instant;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static net.server.lands.engine.util.list.bukkit.BukkitUtil.getItemAmount;
@@ -331,8 +330,7 @@ public abstract class Arcade extends ArcadeHandler {
             Event event = arena.getEvent();
 
             if (event != null && event.isNotPhase(EventPhase.SUDDEN_DEATH)) {
-                sidebar.addRow("next_event", "§ePróximo evento:");
-                sidebar.addRow("event", " " + event.getPhase().getName() + " em §a" + TimeUtil.time(event.getTime()));
+                sidebar.addRow("event", event.getPhase().getName() + " em §a" + TimeUtil.time(event.getTime()));
 
                 sidebar.blankRow();
             }
@@ -551,11 +549,15 @@ public abstract class Arcade extends ArcadeHandler {
                         "§f§lTIME ELIMINADO §f» §cO " + team.getColor() + "Time " + team.getName() + "§c foi eliminado.",
                         "");
 
+                arena.sound(Sound.EXPLODE);
+
                 arena.getUsers().forEach(target -> CompletableFuture.runAsync(() -> arena.updateSidebarTeams(target)));
             }
 
             if (arena.getAliveUsers().size() == 1) {
                 arena.setWinner(arena.getTeamList().stream().filter(search -> !search.equals(team)).findFirst().orElse(null));
+
+                handleHotbar(user);
 
                 arena.setState(RoomState.ENDING);
                 return;

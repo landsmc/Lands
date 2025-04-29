@@ -18,7 +18,7 @@ public class Constant {
     public static final String STAR_SYMBOL = "✦";
     public static final String CHECK_SYMBOL = "✔";
     public static final String HEART_SYMBOL = "❤";
-    public static final String SQUARE_SYMBOL = "▪";
+    public static final String SQUARE_SYMBOL = "■";
 
     public static final ChatColor SERVER_COLOR = ChatColor.AQUA;
 

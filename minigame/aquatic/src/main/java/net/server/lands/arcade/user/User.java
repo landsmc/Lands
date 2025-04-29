@@ -28,9 +28,6 @@ public class User extends UserModel {
 
     private final AquaticMember member;
 
-    private Arena arena;
-    private TeamPreset team;
-
     private ArcadeRoute route;
 
     private Item lastItem = null;
@@ -41,18 +38,23 @@ public class User extends UserModel {
 
         this.member = member;
 
-        this.arena = arena;
         this.route = route;
+
+        setArena(arena);
+    }
+
+    public Arena getArena() {
+        return (Arena) super.getArena();
     }
 
     @Override
     public void handle() {
         Player player = getPlayer();
 
-        if (arena != null) {
+        if (getArena() != null) {
             setSidebar(new Sidebar(player, "§6§l" + Engine.getServerType().getName().toUpperCase()));
 
-            arena.onEnter(player);
+            getArena().onEnter(player);
         }
     }
 
@@ -70,25 +72,21 @@ public class User extends UserModel {
     }
 
     public Arcade getArcade() {
-        return arena.getArcade();
+        return getArena().getArcade();
     }
 
     public boolean isProtected() {
         if (!isState(PlayerState.PLAYING)) return true;
 
-        return !arena.isState(RoomState.PLAYING);
+        return !getArena().isState(RoomState.PLAYING);
     }
 
     public boolean hasLastItem() {
         return lastItem != null;
     }
 
-    public boolean hasTeam() {
-        return team != null;
-    }
-
     public String getColoredName() {
-        return (team != null ? team.getColor().toString() : ChatColor.AQUA.toString()) + getProfile().getNickname();
+        return (hasTeam() ? getTeam().getColor().toString() : ChatColor.AQUA.toString()) + getProfile().getNickname();
     }
 
     public void addXp(int xp) {

@@ -350,16 +350,10 @@ public class ArcadeListener implements Listener {
 
         Engine.getService().runTask(() -> arena.getUsers().forEach(arena::updateSidebarTeams), 2L);
 
-        System.out.println(bedTeam.getMembers());
-
-        bedTeam.getPlayers().forEach(target -> {
-            System.out.println("Tentando enviar para " + target.getName());
-
-            target.sendTitle(new Title(
-                    bedTeam.getColor() + "§lCAMA DESTRUÍDA",
-                    "§7Você não vai mais renascer!",
-                    0, 40, 90));
-        });
+        bedTeam.getPlayers().forEach(target -> target.sendTitle(new Title(
+                bedTeam.getColor() + "§lCAMA DESTRUÍDA",
+                "§7Você não vai mais renascer!",
+                0, 40, 90)));
 
         arena.sound(Sound.ENDERDRAGON_GROWL, 13, 1);
     }

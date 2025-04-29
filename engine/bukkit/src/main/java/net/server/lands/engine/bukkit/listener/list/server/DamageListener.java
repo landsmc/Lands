@@ -62,7 +62,7 @@ public class DamageListener implements Listener {
             );
 
             if (damageTargetEvent.died())
-                damageTargetEvent.setCancelled(true);
+                damageTargetEvent.setDamage(0);
 
             damageTargetEvent.call();
 

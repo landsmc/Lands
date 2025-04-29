@@ -3,17 +3,21 @@ package net.server.lands.engine.bukkit.listener.list.server;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.Room;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
-import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.bukkit.service.event.list.arcade.ArcadeArenaEnterEvent;
+import net.server.lands.engine.bukkit.service.event.list.profile.objects.ProfileNickChangeEvent;
 import net.server.lands.engine.bukkit.service.user.UserModel;
+import net.server.lands.engine.bukkit.util.tag.TagHandler;
 import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.profile.metadata.tag.Tag;
 import net.server.lands.engine.server.enums.ServerType;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -36,20 +40,22 @@ public class ArcadeListener implements Listener {
                 // Caso a rota tenha companheiros, enviar eles para a arena
                 ServerType server = route.getArcade().getServer();
 
-                Slot slot = route.getSlot();
-
                 // Pegar somente o necessário
-                int minCompanions = slot.getMaxPlayers() - 1;
+                int minCompanions = route.getMaxPlayers() - 1;
 
-                List<UUID> companions = route.getCompanions();
+                List<UUID> companions = new ArrayList<>(route.getCompanions());
 
-                if (companions.size() >= minCompanions)
-                    companions = companions.subList(0, minCompanions);
+                int maxCompanions = route.getMaxPlayers() - 1;
+
+                if (companions.size() > maxCompanions) {
+                    companions = companions.subList(0, maxCompanions);
+                }
+
 
                 for (UUID id : companions) {
                     Profile profile = Engine.getProfileData().of(id);
 
-                    if (profile == null || !profile.isOnline()) continue;
+                    if (profile == null) continue;
 
                     // Não está no servidor, enviar para lá
                     if (!profile.inServer(server))
@@ -76,5 +82,27 @@ public class ArcadeListener implements Listener {
         if (arena.hasReserve(player.getUniqueId()))
             arena.removeReserve(player.getUniqueId());
 
+    }
+
+    @EventHandler
+    public void onProfileNickChange(ProfileNickChangeEvent event) {
+        Profile profile = event.getProfile();
+
+        UserModel user = UserModel.of(profile.getId());
+
+        if (user != null && user.hasTeam() && user.hasArena()) {
+
+            Room arena = user.getArena();
+
+            if (arena.isState(RoomState.PLAYING)) {
+                Tag tag = Tag.getColored(user.getTeam().getColor());
+
+                if (tag != null) {
+                    user.setTag(tag.getBuilder());
+
+                    TagHandler.updateTag(profile, tag.getBuilder());
+                }
+            }
+        }
     }
 }

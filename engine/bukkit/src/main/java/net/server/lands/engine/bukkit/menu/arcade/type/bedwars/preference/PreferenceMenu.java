@@ -119,12 +119,12 @@ public class PreferenceMenu extends Menu {
                                 : member.getNextElo() != null ? member.getNextElo().getMinXp() : member.getElo().getMinXp();
 
                 if (sidebar != null) {
-                    sidebar.updateRow("rank", next.equals(ProfileType.RANKED) ? "Rank: " + member.getElo().getFullName()
-                            : "Seu nível: " + member.getLevelId());
+                    sidebar.updateRow("rank", member.isProfile(ProfileType.RANKED) ? "Rank: " + member.getElo().getFullName()
+                            : "Nível: " + member.getLevelId());
 
-                    sidebar.updateRow("progress", " §8[" + Util.createProgressBar(
-                            ChatColor.GREEN, ChatColor.GRAY, Constant.SQUARE_SYMBOL, xp, minXp, 10, false) + "]"
-                            + " §7(" + Util.formatNumberWithLetter(xp) + "/" + Util.formatNumberWithLetter(minXp) + ")");
+                    sidebar.updateRow("progress", "Progresso: §b" + Util.formatNumberWithLetter(xp) + "§7/§a" + Util.formatNumberWithLetter(minXp));
+                    sidebar.updateRow("progress_bar", " §8[" + Util.createProgressBar(
+                            ChatColor.GREEN, ChatColor.GRAY, Constant.SQUARE_SYMBOL, xp, minXp, 10, false) + "§8]");
                 }
 
                 // Atualizar holograma

@@ -33,12 +33,12 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import java.time.Instant;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -51,7 +51,7 @@ public class ArenaStateProvider {
     public static void execute(Arena arena, RoomState phase) {
         List<User> users = arena.getUsers()
                 .stream().filter(user -> !VanishHandler.has(user.getPlayer()))
-                .collect(Collectors.toList());
+                .toList();
 
         Arcade arcade = arena.getArcade();
 
@@ -104,11 +104,10 @@ public class ArenaStateProvider {
                     if (base != null)
                         player.teleport(base);
 
-                    Tag tag = Tag.fromColor(team.getColor().name());
+                    Tag tag = Tag.getColored(team.getColor());
 
-                    if (tag != null) {
+                    if (tag != null)
                         user.setTag(tag.getBuilder());
-                    }
 
                     user.setMatches();
 
@@ -247,42 +246,35 @@ public class ArenaStateProvider {
     protected static void handleDestroyColiseum(Arena arena) {
         Location spawn = arena.getLocation("spawn");
 
-        Instant now = Instant.now();
-
         Objects.requireNonNull(spawn, "O spawn da arena \"" + arena.getId() + "\" não foi encontrado.");
 
-        // Dividir em partes para processar em chunks
-        List<Block> blockList = Cuboid.getBlocksFromCenter(spawn, 25, 30, 5)
+        final List<Block> blockList = Cuboid.getBlocksFromCenter(spawn, 35, 35, 7)
                 .stream()
-                .filter(block -> block != null && !block.isEmpty()).distinct().toList();
+                .filter(block -> block != null && !block.isEmpty())
+                .distinct()
+                .toList();
 
-        int chunkSize = 100; // Número de blocos processados por execução
+        final int blocksPerTick = 100;
+        final AtomicInteger blockIndex = new AtomicInteger(0);
 
-        AtomicInteger currentIndex = new AtomicInteger(0);
-
-        // Início da tarefa escalonada
         new BukkitRunnable() {
             @Override
             public void run() {
-                int startIndex = currentIndex.getAndAdd(chunkSize);
+                int startIndex = blockIndex.getAndAdd(blocksPerTick);
                 if (startIndex >= blockList.size()) {
-                    cancel(); // Cancelar a tarefa quando terminar
+                    cancel();
                     return;
                 }
 
-                int endIndex = Math.min(startIndex + chunkSize, blockList.size());
+                int endIndex = Math.min(startIndex + blocksPerTick, blockList.size());
                 for (int i = startIndex; i < endIndex; i++) {
                     Block block = blockList.get(i);
 
-                    // Remover entidades próximas ao bloco
-                    block.getWorld().getNearbyEntities(block.getLocation(), 2, 0, 2)
-                            .stream()
-                            .filter(entity -> entity instanceof Item)
-                            .forEach(org.bukkit.entity.Entity::remove);
+                    block.getWorld().getNearbyEntities(block.getLocation(), 5, 1, 5)
+                            .stream().filter(entity -> entity instanceof Item)
+                            .forEach(Entity::remove);
 
-                    // Remover o bloco
                     block.setType(Material.AIR);
-                    block.getState().update(true);
                 }
             }
         }.runTaskTimer(BedWars.getInstance(), 0, 1);

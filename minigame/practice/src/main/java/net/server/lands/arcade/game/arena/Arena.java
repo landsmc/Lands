@@ -100,6 +100,8 @@ public class Arena extends Room {
             user.setArena(this);
         }
 
+        player.setWalkSpeed(0.2f);
+
         getPlayers().add(player);
 
         user.reset();

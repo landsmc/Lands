@@ -555,7 +555,7 @@ public class Profile {
 
             // É o líder da party
             if (party.isChief(id))
-                companions.addAll(party.getPossibleReserves(arena.getSlot()));
+                companions.addAll(party.getPossibleReserves(arena));
         }
 
         return ArcadeRoute.builder()
@@ -564,6 +564,7 @@ public class Profile {
                 .state(state)
                 .companions(companions)
                 .mapId(arena.getMap().getId())
+                .maxPlayers(arena.getMaxPlayers())
                 .arenaId(arena.id())
                 .build();
     }

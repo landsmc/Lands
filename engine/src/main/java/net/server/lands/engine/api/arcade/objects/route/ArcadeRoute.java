@@ -42,6 +42,9 @@ public class ArcadeRoute {
     private final String teamId = "";
 
     @Builder.Default
+    private final int maxPlayers = -1;
+
+    @Builder.Default
     private int mapId = -1;
 
     @Override

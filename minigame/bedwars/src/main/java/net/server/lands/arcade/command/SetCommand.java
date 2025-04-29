@@ -29,6 +29,7 @@ public class SetCommand implements CommandInheritor {
     @Command(name = "set", group = GroupType.MOD_PLUS)
     public void set(BukkitCommandContext context) {
         Player player = context.getPlayer();
+
         User user = (User) User.of(player.getUniqueId());
         String[] args = context.getArgs();
 
@@ -44,7 +45,7 @@ public class SetCommand implements CommandInheritor {
 
         Arena arena = user.getArena();
 
-        if (!arena.isState(RoomState.WAITING)) {
+        if (!arena.isState(RoomState.WAITING) && !user.getProfile().hasGroup(GroupType.ADMIN)) {
             player.sendMessage("§cA partida precisa estar em modo de espera.");
             return;
         }

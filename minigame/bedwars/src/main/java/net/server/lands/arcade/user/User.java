@@ -31,9 +31,6 @@ public class User extends UserModel {
     private final BedMember member;
     private UserContext context;
 
-    private Arena arena;
-    private Team team;
-
     private ArcadeRoute route;
     private int respawnTime;
 
@@ -41,11 +38,16 @@ public class User extends UserModel {
         super(member.getId(), route.getState());
 
         this.member = member;
-        this.arena = arena;
 
         this.route = route;
 
         this.context = new UserContext();
+
+        setArena(arena);
+    }
+
+    public Arena getArena() {
+        return (Arena) super.getArena();
     }
 
     @Override
@@ -54,8 +56,8 @@ public class User extends UserModel {
 
         setSidebar(new Sidebar(player, "§b§lBED WARS"));
 
-        if (arena != null)
-            arena.onEnter(player);
+        if (getArena() != null)
+            getArena().onEnter(player);
     }
 
     public void reset() {
@@ -63,7 +65,11 @@ public class User extends UserModel {
     }
 
     public Arcade getArcade() {
-        return arena.getArcade();
+        return getArena().getArcade();
+    }
+
+    public Team getTeam() {
+        return (Team) super.getTeam();
     }
 
     @Override
@@ -117,7 +123,7 @@ public class User extends UserModel {
 
         if (context.getProtectionTime() > -1L && context.getProtectionTime() > System.currentTimeMillis()) return true;
 
-        return !arena.isState(RoomState.PLAYING);
+        return !getArena().isState(RoomState.PLAYING);
     }
 
     public boolean isImmuneTraps() {
@@ -152,7 +158,7 @@ public class User extends UserModel {
     public void setKills() {
         context.setKills(getKills() + 1);
 
-        BedStats stats = member.getStats(getArcade().getType(), arena.getType());
+        BedStats stats = member.getStats(getArcade().getType(), getArena().getType());
 
         if (stats != null) {
             stats.setKills();
@@ -164,7 +170,7 @@ public class User extends UserModel {
     public void setDeaths() {
         context.setDeaths(getDeaths() + 1);
 
-        BedStats stats = member.getStats(getArcade().getType(), arena.getType());
+        BedStats stats = member.getStats(getArcade().getType(), getArena().getType());
 
         if (stats != null) {
             stats.setDeaths();
@@ -174,7 +180,7 @@ public class User extends UserModel {
     }
 
     public void setMatches() {
-        BedStats stats = member.getStats(getArcade().getType(), arena.getType());
+        BedStats stats = member.getStats(getArcade().getType(), getArena().getType());
 
         if (stats != null) {
             stats.setMatches();
@@ -186,7 +192,7 @@ public class User extends UserModel {
     public void setFinalKill() {
         context.setFinalKill(getFinalKill() + 1);
 
-        BedStats stats = member.getStats(getArcade().getType(), arena.getType());
+        BedStats stats = member.getStats(getArcade().getType(), getArena().getType());
 
         if (stats != null) {
             stats.setFinalKill();
@@ -198,7 +204,7 @@ public class User extends UserModel {
     public void setBedDestruction() {
         context.setBedDestruction(getBedDestruction() + 1);
 
-        BedStats stats = member.getStats(getArcade().getType(), arena.getType());
+        BedStats stats = member.getStats(getArcade().getType(), getArena().getType());
 
         if (stats != null) {
             stats.setBedDestruction();

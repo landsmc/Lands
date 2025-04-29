@@ -53,7 +53,7 @@ public class PlayAgainCommand implements CommandInheritor {
             }
 
             // É o líder da party
-            companions.addAll(party.getPossibleReserves(type.getSlot()));
+            companions.addAll(party.getPossibleReserves(currentArena));
         }
 
         ArcadeRoute route = ArcadeRoute.builder()
@@ -63,7 +63,7 @@ public class PlayAgainCommand implements CommandInheritor {
                 .companions(companions)
                 .build();
 
-        List<Arena> arenaList = arcade.getArenas().stream().map(room -> (Arena) room).collect(Collectors.toList());
+        List<Arena> arenaList = arcade.getArenas().stream().map(room -> (Arena) room).toList();
 
         Arena arena = arenaList.stream()
                 .filter(room -> room.isAvailable() && !room.equals(user.getArena()))

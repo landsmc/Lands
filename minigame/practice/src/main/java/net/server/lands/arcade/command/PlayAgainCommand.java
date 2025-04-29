@@ -53,7 +53,7 @@ public class PlayAgainCommand implements CommandInheritor {
             }
 
             // É o líder da party
-            companions.addAll(party.getPossibleReserves(type.getSlot()));
+            companions.addAll(party.getPossibleReserves(currentArena));
         }
 
         ArcadeRoute route = ArcadeRoute.builder()

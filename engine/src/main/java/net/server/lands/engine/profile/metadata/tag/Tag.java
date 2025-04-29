@@ -58,6 +58,13 @@ public enum Tag {
                 .orElse(null);
     }
 
+    public static Tag getColored(ChatColor color) {
+        return Arrays.stream(values())
+                .filter(tag -> tag.getCategory().equals(TagCategory.COLORED) && tag.getColor().equals(color))
+                .findFirst()
+                .orElse(null);
+    }
+
     public String getName() {
         return builder.getName();
     }

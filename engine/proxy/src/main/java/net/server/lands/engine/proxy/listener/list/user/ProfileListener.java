@@ -186,9 +186,9 @@ public class ProfileListener implements Listener {
             if (reconnect != null && !reconnect.hasExpired() && reconnect.getParty() != null) {
                 Party party = reconnect.getParty();
 
-                Engine.getPartyData().removeReconnect(player.getUniqueId());
-
                 party.reconnect(profile);
+
+                Engine.getPartyData().removeReconnect(player.getUniqueId());
             }
 
             player.setTabHeader(TextComponent.fromLegacyText(Constant.SERVER_TAB_HEADER),

@@ -4,7 +4,9 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.arcade.objects.room.Room;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
+import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.service.user.combat.Combat;
 import net.server.lands.engine.profile.Profile;
@@ -31,6 +33,9 @@ public abstract class UserModel {
 
     private TagBuilder tag;
     private Combat combat = new Combat();
+
+    private Room arena;
+    private TeamPreset team;
 
     private PlayerState state;
 
@@ -83,6 +88,14 @@ public abstract class UserModel {
 
     public boolean inCombat() {
         return combat != null && combat.isValid();
+    }
+
+    public boolean hasTeam() {
+        return team != null;
+    }
+
+    public boolean hasArena() {
+        return arena != null;
     }
 
     public void setCombat(Player target) {

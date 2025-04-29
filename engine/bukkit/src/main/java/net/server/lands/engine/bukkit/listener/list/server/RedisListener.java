@@ -251,7 +251,7 @@ public class RedisListener implements Listener {
                     if (party.isChief(profile.getId())) {
                         // Adicionar reservas
 
-                        List<UUID> reserves = party.getPossibleReserves(arena.getSlot());
+                        List<UUID> reserves = party.getPossibleReserves(arena);
 
                         for (UUID id : reserves) {
                             arena.addReserve(id);
@@ -471,6 +471,8 @@ public class RedisListener implements Listener {
                         : "§aO seu apelido foi alterado para '" + name + "'.");
 
                 Engine.getLogger().info("[Nick-Change] " + profile.getName() + " trocou o nome para " + name + ".");
+
+                new ProfileNickChangeEvent(profile, profile.getFake().getLastNickname(), name).call();
                 break;
             }
 

@@ -2,8 +2,7 @@ package net.server.lands.engine.api.party;
 
 import lombok.Getter;
 import net.server.lands.engine.Engine;
-import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
-import net.server.lands.engine.api.party.objects.reconnect.PartyReconnect;
+import net.server.lands.engine.api.arcade.objects.room.Room;
 import net.server.lands.engine.api.party.objects.type.PartyType;
 import net.server.lands.engine.api.party.objects.user.PartyUser;
 import net.server.lands.engine.profile.Profile;
@@ -13,7 +12,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
 
 @Getter
@@ -25,7 +23,6 @@ public class Party {
     private PartyType type;
 
     private final List<PartyUser> users;
-    private final List<PartyReconnect> reconnects;
 
     private int slots;
 
@@ -41,7 +38,6 @@ public class Party {
         this.slots = slots;
 
         this.users = new ArrayList<>(Collections.singletonList(new PartyUser(chief.getId())));
-        this.reconnects = new CopyOnWriteArrayList<>();
 
         chief.setParty(id);
 
@@ -103,10 +99,10 @@ public class Party {
         return users.size() >= slots;
     }
 
-    public List<UUID> getPossibleReserves(Slot slot) {
+    public List<UUID> getPossibleReserves(Room arena) {
         List<UUID> reserves = new ArrayList<>();
 
-        int maxPlayers = slot.getMaxPlayers() - 1; // Ex: SOLO (Max Players: 2 - 1 = 1)
+        int maxPlayers = arena.getMaxPlayers() - 1; // Ex: SOLO (Max Players: 2 - 1 = 1)
 
         List<PartyUser> users = getUsersExceptChief();
 
@@ -116,7 +112,7 @@ public class Party {
 
             reserves.addAll(users.stream()
                     .map(PartyUser::getId)
-                    .collect(Collectors.toList()));
+                    .toList());
         }
 
         return reserves;
@@ -133,14 +129,6 @@ public class Party {
     }
 
     // Reconnect
-    public boolean hasReconnect(UUID id) {
-        return getReconnect(id) != null;
-    }
-
-    public PartyReconnect getReconnect(UUID id) {
-        return reconnects.stream().filter(reconnect -> reconnect.getId().equals(id)).findFirst().orElse(null);
-    }
-
     public void reconnect(Profile profile) {
         if (isFull())
             setSlots(slots + 1);
