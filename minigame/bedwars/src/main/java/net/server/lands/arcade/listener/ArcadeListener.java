@@ -5,6 +5,7 @@ import net.server.lands.arcade.event.PlayerBedBreakEvent;
 import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.game.arena.context.objects.top.enums.TopType;
+import net.server.lands.arcade.structure.generator.objects.type.forge.ForgeGenerator;
 import net.server.lands.arcade.structure.generator.objects.type.ore.OreGenerator;
 import net.server.lands.arcade.structure.team.Team;
 import net.server.lands.arcade.user.User;
@@ -37,6 +38,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockPhysicsEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.ItemSpawnEvent;
 import org.bukkit.event.inventory.InventoryAction;
@@ -75,8 +77,6 @@ public class ArcadeListener implements Listener {
 
                 List<Arena> arenaList = arcade.getArenas().stream().map(room -> (Arena) room).toList();
 
-//                arcade.checkAndGenerateArenas();
-
                 arenaList.forEach(Arena::handlePulse);
             }
         }
@@ -104,7 +104,9 @@ public class ArcadeListener implements Listener {
             }
 
             if (clicked.getType().equals(Material.CHEST) && !team.inIsland(clicked.getLocation())) {
-                Team chestTeam = arena.getTeamList().stream().filter(search -> search.inIsland(clicked.getLocation()))
+                Team chestTeam = arena.getTeamList()
+                        .stream()
+                        .filter(search -> search.inIsland(clicked.getLocation()))
                         .findFirst().orElse(null);
 
                 if (chestTeam != null && !chestTeam.isDead()) {
@@ -366,12 +368,14 @@ public class ArcadeListener implements Listener {
 
         User user = (User) User.of(player.getUniqueId());
 
-        if (user == null || !user.isPlayer() || !user.isState(PlayerState.PLAYING) || !user.getArena().isState(RoomState.PLAYING)) {
+        if (user == null || !user.isPlayer() || !user.getArena().isState(RoomState.PLAYING)) {
             event.setCancelled(true);
             return;
         }
 
         Arena arena = user.getArena();
+
+        Team team = user.getTeam();
 
         Item item = event.getItem();
 
@@ -389,10 +393,16 @@ public class ArcadeListener implements Listener {
             if (item.hasMetadata("id")) {
                 String id = item.getMetadata("id").get(0).asString();
 
-                OreGenerator generator = arena.getGenerator(id);
+                ForgeGenerator forge = team.getForge(id);
 
-                if (generator != null)
-                    generator.setDrops(generator.getDrops() - 1);
+                if (forge != null) {
+                    forge.setDrops(forge.getDrops() - 1);
+                } else {
+                    OreGenerator generator = arena.getGenerator(id);
+
+                    if (generator != null)
+                        generator.setDrops(generator.getDrops() - 1);
+                }
 
                 item.removeMetadata("id", BedWars.getInstance());
             }
@@ -408,8 +418,6 @@ public class ArcadeListener implements Listener {
         }
 
         if (stack.isType(Material.WOOL) || stack.isType(Material.STAINED_CLAY)) {
-            Team team = user.getTeam();
-
             int hexColor = ColorUtil.getIdByColor(team.getColor());
 
             if (stack.getDurability() != hexColor)

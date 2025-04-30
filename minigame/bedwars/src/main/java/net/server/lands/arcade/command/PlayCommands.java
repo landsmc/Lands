@@ -75,6 +75,7 @@ public class PlayCommands implements CommandInheritor {
         ArcadeRoute route = ArcadeRoute.builder()
                 .arcade(type)
                 .slot(type.getSlot())
+                .type(currentArena.getType())
                 .state(PlayerState.PLAYING)
                 .companions(companions)
                 .build();
@@ -82,7 +83,7 @@ public class PlayCommands implements CommandInheritor {
         List<Arena> arenaList = arcade.getArenas().stream().map(room -> (Arena) room).toList();
 
         Arena arena = arenaList.stream()
-                .filter(room -> room.isAvailable() && !room.equals(user.getArena()))
+                .filter(room -> room.isAvailable() && !room.equals(user.getArena()) && room.getType().equals(currentArena.getType()))
                 .findFirst()
                 .orElse(null);
 
@@ -99,6 +100,8 @@ public class PlayCommands implements CommandInheritor {
 
                         if (finalArena.isLoaded()) {
                             cancel();
+
+                            user.setSuperState(PlayerState.PLAYING);
 
                             user.setRoute(ArcadeRoute.builder()
                                     .arcade(type)
@@ -117,6 +120,8 @@ public class PlayCommands implements CommandInheritor {
                 return;
             }
         }
+
+        user.setSuperState(PlayerState.PLAYING);
 
         user.setRoute(ArcadeRoute.builder()
                 .arcade(type)

@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 import net.server.lands.arcade.game.arena.Arena;
+import net.server.lands.arcade.structure.generator.objects.type.forge.ForgeGenerator;
 import net.server.lands.arcade.structure.team.objects.forge.Forge;
 import net.server.lands.arcade.structure.team.objects.upgrade.TeamUpgrade;
 import net.server.lands.arcade.structure.team.objects.upgrade.structure.armor.ArmorProtection;
@@ -74,6 +75,10 @@ public class Team extends TeamPreset {
     @Override
     public String getBedName(int aliveUsers) {
         return hasBed() ? (bedExpiresAt > -1L ? "§e" : "§a") + "✓" : aliveUsers > 0 ? "§a" + aliveUsers : "§c✘";
+    }
+
+    public ForgeGenerator getForge(String id) {
+        return forge.getGenerators().stream().filter(generator -> generator.getCode().equalsIgnoreCase(id)).findFirst().orElse(null);
     }
 
     public List<User> getAliveUsers() {

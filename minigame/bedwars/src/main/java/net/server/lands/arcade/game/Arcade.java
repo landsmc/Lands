@@ -226,7 +226,7 @@ public abstract class Arcade extends ArcadeHandler {
 
                     arena.getTeams().addAll(teamList);
 
-                    arena.setMinPlayers(1);
+                    arena.setMinPlayers(minPlayers);
                     arena.setMaxPlayers(maxPlayers);
 
                     handleEntities(arena);
@@ -304,7 +304,9 @@ public abstract class Arcade extends ArcadeHandler {
         if (route.getType() != null)
             filteredArenas = filteredArenas.stream().filter(arena -> arena.getType() == route.getType()).toList();
 
-        return filteredArenas.stream().findFirst().orElseGet(() -> CompletableFuture.supplyAsync(() -> createArena(route)).join());
+        return filteredArenas.stream()
+                .max(Comparator.comparingInt(Arena::getTotalPlayers))
+                .orElseGet(() -> CompletableFuture.supplyAsync(() -> createArena(route)).join());
     }
 
     public void load(User user) {
@@ -555,9 +557,13 @@ public abstract class Arcade extends ArcadeHandler {
             }
 
             if (arena.getAliveUsers().size() == 1) {
-                arena.setWinner(arena.getTeamList().stream().filter(search -> !search.equals(team)).findFirst().orElse(null));
-
                 handleHotbar(user);
+
+                Team winner = hasKiller
+                        ? killer.getTeam()
+                        : arena.getAliveTeams().stream().findFirst().orElse(null);
+
+                arena.setWinner(winner);
 
                 arena.setState(RoomState.ENDING);
                 return;
@@ -675,8 +681,6 @@ public abstract class Arcade extends ArcadeHandler {
         Arena arena = user.getArena();
 
         BedStats stats = member.getStats(arena.getArcade().getType(), arena.getType());
-
-        int lostXp = Engine.getRandom().ints(30, 45).findFirst().orElse(25);
 
         stats.setDefeats();
         stats.setWinStreak(0);

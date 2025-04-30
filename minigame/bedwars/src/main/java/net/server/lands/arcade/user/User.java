@@ -72,6 +72,10 @@ public class User extends UserModel {
         return (Team) super.getTeam();
     }
 
+    public void setSuperState(PlayerState state) {
+        super.setState(state);
+    }
+
     @Override
     public void setState(PlayerState state) {
         super.setState(state);

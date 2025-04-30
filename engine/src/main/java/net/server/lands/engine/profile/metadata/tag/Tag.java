@@ -6,6 +6,7 @@ import net.md_5.bungee.api.ChatColor;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import net.server.lands.engine.profile.metadata.tag.builder.enums.TagCategory;
+import net.server.lands.engine.util.list.bukkit.ColorUtil;
 
 import java.util.*;
 import java.util.stream.Stream;
@@ -53,8 +54,10 @@ public enum Tag {
     private final TagBuilder builder;
 
     public static Tag getColored(ChatColor color) {
+        String colorName = ColorUtil.getColorName(color);
+
         return Arrays.stream(values())
-                .filter(tag -> tag.getCategory().equals(TagCategory.COLORED) && tag.getColor().equals(color))
+                .filter(tag -> tag.getCategory().equals(TagCategory.COLORED) && tag.getName().equalsIgnoreCase(colorName))
                 .findFirst()
                 .orElse(null);
     }

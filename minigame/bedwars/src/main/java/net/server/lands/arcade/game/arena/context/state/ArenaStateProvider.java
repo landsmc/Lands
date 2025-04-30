@@ -22,6 +22,7 @@ import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.arcade.slime.SlimeWorldApi;
 import net.server.lands.engine.bukkit.api.vanish.VanishHandler;
 import net.server.lands.engine.bukkit.service.user.UserModel;
+import net.server.lands.engine.bukkit.util.player.PlayerUtil;
 import net.server.lands.engine.bukkit.util.title.TitleAnimation;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.objects.elo.Elo;
@@ -46,7 +47,7 @@ import static net.server.lands.engine.util.list.StringUtil.StringHelper.makeCent
 public class ArenaStateProvider {
 
     public static void execute(Arena arena, RoomState phase) {
-        List<User> users = arena.getUsers()
+        List<User> users = arena.getAllUsers()
                 .stream().filter(user -> !VanishHandler.has(user.getPlayer()))
                 .toList();
 
@@ -60,7 +61,7 @@ public class ArenaStateProvider {
                 break;
             }
             case STARTING: {
-                arena.setTime(5);
+                arena.setTime(30);
 
                 users.forEach(arcade::handleSidebar);
                 break;
@@ -163,21 +164,29 @@ public class ArenaStateProvider {
 
                 arena.getAllUsers().forEach(arena::hideAndShow);
 
+                List<Player> playedPlayers = arena.getAliveUsers().stream().map(UserModel::getPlayer).toList();
+
+                PlayerUtil.handleLifeBar(playedPlayers);
+
                 Engine.getLogger().info("[" + arcade.getName() + "/" + arena.getId() + "/" + arena.getMap().getName() + "]" +
                         " A partida foi iniciada com " + arena.getTotalPlayers() + " jogadores!");
 
                 break;
             }
             case ENDING: {
-                arena.setTime(15);
+                arena.setTime(10);
 
                 arcade.updateStatisticalData((Team) arena.getWinner(),
                         arena.getLosers().stream().map(team -> (Team) team).collect(Collectors.toList()));
 
                 users.forEach(user -> {
+                    Player player = user.getPlayer();
+
                     CompletableFuture.runAsync(() -> arcade.load(user));
 
                     handleEndMessage(user, arena);
+
+                    PlayerUtil.removeLifeBar(player);
                 });
 
                 if (arena.hasWinner()) {
@@ -186,26 +195,22 @@ public class ArenaStateProvider {
                     List<TeamPreset> losers = arena.getLosers().stream().map(team -> (TeamPreset) team).collect(Collectors.toList());
 
                     // Enviar títulos (Vitória / Derrota)
-                    sendEndGameTitles(winner, losers, winner.getColor()
-                            + (arena.isSlot(Slot.SOLO) ? winner.getPlayers().stream().map(HumanEntity::getName).findFirst().orElse(winner.getName()) : winner.getName())
-                            + "§e venceu!");
+                    sendEndGameTitles(winner, losers, "");
 
                     // Criar mensagem de vitória
                     String winnerName = winner.getColor()
                             + (arena.isSlot(Slot.SOLO) ? winner.getPlayers().stream().map(HumanEntity::getName).findFirst().orElse(winner.getName()) : winner.getName());
 
-                    Engine.getService().runTask(() -> {
-                        for (Player winnerPlayer : winner.getPlayers()) {
-                            if (winnerPlayer == null) continue;
+                    for (Player winnerPlayer : winner.getPlayers()) {
+                        if (winnerPlayer == null) continue;
 
-                            for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
-                                if (onlinePlayer == winnerPlayer || winner.getPlayers().stream().noneMatch(search -> search.getUniqueId().equals(onlinePlayer.getUniqueId())))
-                                    continue;
+                        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+                            if (onlinePlayer == winnerPlayer || winner.getPlayers().stream().noneMatch(search -> search.getUniqueId().equals(onlinePlayer.getUniqueId())))
+                                continue;
 
-                                winnerPlayer.hidePlayer(onlinePlayer);
-                            }
+                            winnerPlayer.hidePlayer(onlinePlayer);
                         }
-                    });
+                    }
 
                     arena.send(winnerName + "§e venceu a partida.");
                 }
@@ -247,17 +252,27 @@ public class ArenaStateProvider {
 
         Objects.requireNonNull(spawn, "O spawn da arena \"" + arena.getId() + "\" não foi encontrado.");
 
-        final List<Block> blockList = Cuboid.getBlocksFromCenter(spawn, 35, 35, 7)
-                .stream()
-                .filter(block -> block != null && !block.isEmpty())
-                .distinct()
-                .toList();
+        final World world = spawn.getWorld();
+        final boolean originalTileDrops = Boolean.parseBoolean(world.getGameRuleValue("doTileDrops"));
 
+        Bukkit.getScheduler().runTaskAsynchronously(BedWars.getInstance(), () -> {
+            // Coleta e filtragem de blocos feita em paralelo
+            List<Block> blockList = Cuboid.getBlocksFromCenter(spawn, 35, 55, 10)
+                    .stream()
+                    .filter(block -> block != null && !block.isEmpty())
+                    .distinct()
+                    .toList();
+
+            // Destruição feita na thread principal
+            Bukkit.getScheduler().runTask(BedWars.getInstance(), () -> {
+                destroyBlocksSafely(world, blockList, originalTileDrops);
+            });
+        });
+    }
+
+    private static void destroyBlocksSafely(World world, List<Block> blockList, boolean originalTileDrops) {
         final int blocksPerTick = 100;
         final AtomicInteger blockIndex = new AtomicInteger(0);
-        final World world = spawn.getWorld();
-
-        final boolean originalTileDrops = Boolean.parseBoolean(world.getGameRuleValue("doTileDrops"));
 
         world.setGameRuleValue("doTileDrops", "false");
 
@@ -284,6 +299,7 @@ public class ArenaStateProvider {
             }
         }.runTaskTimer(BedWars.getInstance(), 0, 1);
     }
+
     protected static void handleEndMessage(User user, Arena arena) {
         String separatorBar = "§a--------------------------------------";
 
@@ -346,7 +362,10 @@ public class ArenaStateProvider {
 
         account.send(playAgainText);
 
-        winner.getPlayers().forEach(player -> TitleAnimation.sendWinFrame(player, ""));
+        winner.getPlayers().forEach(player -> {
+            if (player != null)
+                TitleAnimation.sendWinFrame(player, "");
+        });
 
         // Estatísticas gerais
         BedMember member = user.getMember();

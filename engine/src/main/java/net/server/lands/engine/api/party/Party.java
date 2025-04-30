@@ -130,6 +130,8 @@ public class Party {
 
     // Reconnect
     public void reconnect(Profile profile) {
+        if (isUser(profile.getId())) return;
+
         if (isFull())
             setSlots(slots + 1);
 

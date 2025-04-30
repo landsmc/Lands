@@ -71,7 +71,7 @@ public class DamageListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onPlayerDamageTarget(PlayerDamageTargetEvent event) {
         Player target = event.getTarget(), damager = event.getDamager();
 

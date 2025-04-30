@@ -196,6 +196,11 @@ public class ServerListener implements Listener {
     }
 
     @EventHandler
+    public void onBlockPhysics(BlockPhysicsEvent event) {
+        event.setCancelled(!ServerOptions.BLOCK_PHYSICS);
+    }
+
+    @EventHandler
     public void blockIgnite(BlockIgniteEvent event) {
         event.setCancelled(!ServerOptions.BLOCK_IGNITE);
     }

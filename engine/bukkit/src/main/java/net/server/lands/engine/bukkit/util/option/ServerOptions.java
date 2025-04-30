@@ -32,6 +32,7 @@ public class ServerOptions {
     public static boolean BLOCK_BREAK = false;
     public static boolean BLOCK_IGNITE = false;
     public static boolean BLOCK_EXPLODE = false;
+    public static boolean BLOCK_PHYSICS = false;
 
     public static boolean ITEM_DAMAGE = true;
     public static boolean BUCKET_ENABLED = false;

@@ -122,6 +122,9 @@ public class Arena extends Room {
 
         Profile profile = user.getProfile();
 
+        user.setArena(this);
+        user.setTeam(null);
+
         user.setTag(!user.isPlayer() ? Tag.SPECTATOR.getBuilder() : profile.getTag());
 
         getPlayers().add(player);
@@ -132,8 +135,6 @@ public class Arena extends Room {
         player.getEnderChest().clear();
 
         Location spawn = getLocation("spawn");
-
-        user.setTeam(null);
 
         if (user.isPlayer()) {
             /* Lidar com reconexão */
@@ -202,6 +203,8 @@ public class Arena extends Room {
         hideAndShow(user);
 
         arcade.load(user);
+
+        profile.title("");
 
         profile.setArcadeRoute(this, "", user.getState());
 
@@ -286,7 +289,7 @@ public class Arena extends Room {
             /* Verificar camas */
             checkTeamBeds();
 
-            if (getTotalPlayers() >= 1) {
+            if (getTotalPlayers() > 1) {
                 /* Atualizar geradores */
                 updateGenerators();
 
@@ -313,8 +316,7 @@ public class Arena extends Room {
                 for (Player player : getPlayers()) {
                     User user = (User) User.of(player.getUniqueId());
 
-                    if (user == null || !user.isState(PlayerState.RESPAWNING) || user.getRespawnTime() < 0)
-                        continue;
+                    if (user == null || user.getState() != PlayerState.RESPAWNING) continue;
 
                     Profile profile = user.getProfile();
 
@@ -322,34 +324,28 @@ public class Arena extends Room {
 
                     int time = user.getRespawnTime();
 
+                    if (time <= 0) {
+                        user.setState(PlayerState.PLAYING);
+
+                        profile.sound(Sound.LEVEL_UP);
+                        profile.title("", "§aRenasceu!");
+
+                        arcade.handleHotbar(user);
+                        hideAndShow(user);
+
+                        Location spawn = user.getTeam().getSpawn();
+                        if (spawn != null) player.teleport(spawn);
+
+                        continue;
+                    }
+
                     user.setRespawnTime(time - 1);
 
-                    if (time >= 1 && time <= 5) {
+                    if (time <= 5) {
                         profile.title("§c§lVOCÊ MORREU!", "§eRenascendo em §c" + time + "§e segundo" + (time > 1 ? "s" : "") + "!");
 
                         profile.send("§c" + time + "...");
                         profile.sound(Sound.WOOD_CLICK);
-                    }
-
-                    if (time == 0) {
-                        final PlayerState state = user.getState();
-
-                        if (!state.equals(PlayerState.PLAYING))
-                            profile.sound(Sound.LEVEL_UP);
-
-                        user.setState(PlayerState.PLAYING);
-
-                        if (user.isState(PlayerState.PLAYING))
-                            arcade.handleHotbar(user);
-
-                        hideAndShow(user);
-
-                        Location spawn = user.getTeam().getSpawn();
-
-                        if (spawn != null)
-                            player.teleport(spawn);
-
-                        profile.title("", "§aRenasceu!");
                     }
                 }
             } else {
@@ -656,6 +652,8 @@ public class Arena extends Room {
             if (target == null || target.equals(player)) continue;
 
             User other = (User) User.of(target.getUniqueId());
+
+            if (!other.hasArena() || !other.getArena().equals(this)) continue;
 
             // Se o jogador estiver no vanish
             if (user.isVanish()) {

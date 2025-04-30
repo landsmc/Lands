@@ -24,7 +24,7 @@ public class DamageListener implements Listener {
             Material.STONE_PICKAXE, Material.IRON_PICKAXE, Material.GOLD_PICKAXE, Material.DIAMOND_PICKAXE,
             Material.WOOD_SPADE, Material.STONE_SPADE, Material.IRON_SPADE, Material.GOLD_SPADE, Material.DIAMOND_SPADE);
 
-    @EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
+    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         if (event.getEntity() instanceof Player target) {
             Player damager = getDamager(event);
@@ -52,6 +52,7 @@ public class DamageListener implements Listener {
             double finalDamage = event.getFinalDamage();
             double currentHealth = Math.max(0, target.getHealth() - finalDamage);
 
+            // Criação do evento personalizado
             PlayerDamageTargetEvent damageTargetEvent = new PlayerDamageTargetEvent(
                     damager, target,
                     (event.getDamager() instanceof Player) ? PlayerDamageTargetEvent.DamageCause.ENTITY : PlayerDamageTargetEvent.DamageCause.PROJECTILE,
@@ -61,13 +62,20 @@ public class DamageListener implements Listener {
                     event.isCancelled()
             );
 
-            if (damageTargetEvent.died())
-                damageTargetEvent.setDamage(0);
+            double damage = damageTargetEvent.died() ? 0 : damageTargetEvent.getDamage();
+
+            damageTargetEvent.setDamage(damage);
 
             damageTargetEvent.call();
 
-            event.setCancelled(damageTargetEvent.isCancelled());
-            event.setDamage(damageTargetEvent.getDamage());
+            // Verificando a morte para garantir que o dano não acabe matando
+            if (damageTargetEvent.died()) {
+                event.setCancelled(true);
+                event.setDamage(0); // Evita a morte padrão
+            } else {
+                event.setCancelled(damageTargetEvent.isCancelled());
+                event.setDamage(damageTargetEvent.getDamage());
+            }
         }
     }
 
