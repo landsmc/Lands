@@ -1,6 +1,5 @@
 package net.server.lands.arcade;
 
-import net.server.lands.arcade.packet.SoundPacket;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.bukkit.BukkitEngine;
@@ -12,7 +11,6 @@ import net.server.lands.engine.server.Server;
 import net.server.lands.engine.server.enums.ServerType;
 import org.bukkit.Material;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 
@@ -62,9 +60,6 @@ public class BedWars extends BukkitEngine {
         /* Iniciando comandos & eventos */
         new BukkitCommandHandler(this).handle(Constant.SOURCE_DIR + ".arcade.command");
         new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".arcade.listener");
-
-        // Packets
-        getManager().getProtocol().addPacketListener(new SoundPacket(this));
 
         getLogger().info("BedWars iniciado com sucesso.");
     }

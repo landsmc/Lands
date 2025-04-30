@@ -158,7 +158,7 @@ public abstract class Architect implements Listener {
     public Location getLocation(String name) {
         return locations.stream()
                 .filter(location -> location.name().equalsIgnoreCase(name))
-                .map(location -> location.synthetic().of(Bukkit.getWorlds().get(0)))
+                .map(location -> location.synthetic().of(getWorld()))
                 .findFirst()
                 .orElse(null);
     }

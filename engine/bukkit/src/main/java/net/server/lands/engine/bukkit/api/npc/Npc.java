@@ -49,7 +49,7 @@ public class Npc {
     private final Set<Player> viewers = new HashSet<>();
 
     private int entityId, batEntityId;
-    private boolean spawned, contact;
+    private boolean spawned, contact, soundOnClick = false;
 
     public Npc(@NonNull Location location) {
         this.npcId = npcCount++;

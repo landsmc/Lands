@@ -20,6 +20,7 @@ import net.server.lands.engine.api.arcade.objects.room.map.area.Cuboid;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.arcade.slime.SlimeWorldApi;
+import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.vanish.VanishHandler;
 import net.server.lands.engine.bukkit.service.user.UserModel;
 import net.server.lands.engine.bukkit.util.player.PlayerUtil;
@@ -114,6 +115,8 @@ public class ArenaStateProvider {
                     arena.handleEntities(user);
 
                     user.getProfile().setArcadeRoute(arena, team.getCodeId(), user.getState());
+
+                    BukkitEngine.getManager().getHologram().removeClients(player);
                 });
 
                 arena.getAllUsers().stream().filter(UserModel::isVanish).forEach(user -> {
@@ -207,8 +210,6 @@ public class ArenaStateProvider {
                             winnerPlayer.hidePlayer(onlinePlayer);
                         }
                     }
-
-                    arena.send(winnerName + "§e venceu a partida.");
                 }
 
                 arena.sound(Sound.ENDERDRAGON_GROWL, 13, 1);

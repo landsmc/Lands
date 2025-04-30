@@ -89,11 +89,13 @@ public class ArcadeListener implements Listener {
 
         UserModel user = UserModel.of(profile.getId());
 
-        if (user != null && user.hasTeam() && user.hasArena()) {
+        if (user != null && user.hasArena()) {
 
             Room arena = user.getArena();
 
-            if (arena.isState(RoomState.PLAYING)) {
+            if (arena.isState(RoomState.WAITING)) {
+                TagHandler.updateTag(profile, profile.getTag());
+            } else if (user.hasTeam()) {
                 Tag tag = Tag.getColored(user.getTeam().getColor());
 
                 if (tag != null) {

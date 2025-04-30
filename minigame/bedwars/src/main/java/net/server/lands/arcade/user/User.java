@@ -8,6 +8,7 @@ import net.server.lands.arcade.structure.team.Team;
 import net.server.lands.arcade.user.context.UserContext;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.service.user.UserModel;
@@ -139,6 +140,11 @@ public class User extends UserModel {
     }
 
     public void setXpGain(int xpGain) {
+        if (getArena().isType(RoomType.CASUAL))
+            member.addInfoLevelXp(xpGain);
+        else
+            member.addEloXp(xpGain);
+
         context.setXpGain(getXpGain() + xpGain);
     }
 

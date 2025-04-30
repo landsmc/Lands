@@ -19,6 +19,8 @@ import net.server.lands.arcade.structure.generator.objects.type.forge.ForgeGener
 import net.server.lands.arcade.structure.generator.objects.type.ore.OreGenerator;
 import net.server.lands.arcade.structure.generator.objects.type.ore.list.DiamondGenerator;
 import net.server.lands.arcade.structure.generator.objects.type.ore.list.EmeraldGenerator;
+import net.server.lands.arcade.structure.leaderboard.BedLevelLeaderboard;
+import net.server.lands.arcade.structure.leaderboard.BedWinstreakLeaderboard;
 import net.server.lands.arcade.structure.team.Team;
 import net.server.lands.arcade.structure.team.objects.forge.Forge;
 import net.server.lands.arcade.user.User;
@@ -65,6 +67,7 @@ import org.bukkit.scoreboard.Objective;
 import org.bukkit.scoreboard.Scoreboard;
 
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -110,6 +113,21 @@ public class Arena extends Room {
                     SlimeWorldApi.unloadWorld(getWorld(), () -> arcade.removeArena(this));
             }
         }, 10L);
+    }
+
+    public void handleLeaderboards(Player player) {
+        CompletableFuture.runAsync(() -> {
+            Location winStreakLocation = getLocation("leaderboard_winstreak"),
+                    levelLocation = getLocation("leaderboard_level");
+
+            if (winStreakLocation != null)
+                new BedWinstreakLeaderboard(getArcade().getType(), player, winStreakLocation
+                        .clone().add(0, 2.5, 0)).handle();
+
+            if (levelLocation != null)
+                new BedLevelLeaderboard(player, levelLocation
+                        .clone().add(0, 2.5, 0)).handle();
+        });
     }
 
     @Override
@@ -196,7 +214,7 @@ public class Arena extends Room {
 
             if (!user.isState(PlayerState.DIED))
                 send(tag.getColor() + profile.getNickname()
-                        + (!context.hasReconnect()
+                     + (!context.hasReconnect()
                         ? "§e entrou na sala. (§b" + getTotalPlayers() + "§e/§b" + getMaxPlayers() + "§e)"
                         : "§e reconectou."));
 
@@ -219,6 +237,8 @@ public class Arena extends Room {
 
         BukkitEngine.getManager().getCooldown().resetCooldown(player);
 
+        handleLeaderboards(player);
+
         new ArcadeArenaEnterEvent(this, player, user.getRoute()).call();
     }
 
@@ -237,7 +257,7 @@ public class Arena extends Room {
                         boolean hasReconnect = Engine.getReconnectData().of(player.getUniqueId()) != null;
 
                         send(team.getColor() + player.getName() + "§e desconectou." +
-                                (hasReconnect ? " Quebre a cama dele para evitar que renasça." : ""));
+                             (hasReconnect ? " Quebre a cama dele para evitar que renasça." : ""));
 
                         // Tem reconexão/cama, e os membros ficaram vazios, adicionar expiração para a cama
                         if (team.getMembers().isEmpty() && team.hasBed()) {
@@ -255,6 +275,8 @@ public class Arena extends Room {
                 }
             }
         }
+
+        BukkitEngine.getManager().getHologram().removeClients(player);
 
         getPlayers().remove(player);
     }
@@ -418,8 +440,8 @@ public class Arena extends Room {
 
                 if (player != null) {
                     player.sendMessage((!user.isState(PlayerState.DIED) ? team.getBrackets() + " " : "")
-                            + prefix + rank + account.getTag().getByPrefix(teamMember.getProfile().getTagPrefix())
-                            + account.getNickname() + ": §f" + message);
+                                       + prefix + rank + account.getTag().getByPrefix(teamMember.getProfile().getTagPrefix())
+                                       + account.getNickname() + ": §f" + message);
                 }
             });
 
@@ -434,10 +456,10 @@ public class Arena extends Room {
                 if (player != null)
                     player.sendMessage(
                             (!isSlot(Slot.SOLO) ? "§6[G] " : "") +
-                                    (team != null && isState(RoomState.PLAYING) ?
-                                            (!user.isState(PlayerState.DIED) ? team.getBrackets() + " " : "") : "")
-                                    + prefix + rank + account.getTag().getByPrefix(target.getProfile().getTagPrefix())
-                                    + account.getNickname() + ": §f" + message
+                            (team != null && isState(RoomState.PLAYING) ?
+                                    (!user.isState(PlayerState.DIED) ? team.getBrackets() + " " : "") : "")
+                            + prefix + rank + account.getTag().getByPrefix(target.getProfile().getTagPrefix())
+                            + account.getNickname() + ": §f" + message
                     );
             });
         }
@@ -726,8 +748,8 @@ public class Arena extends Room {
         for (Team team : getTeamList()) {
 
             sidebar.addRow(team.getCodeId(), team.getColoredId() + "§f " + team.getName() + ": "
-                    + team.getBedName(getAliveUsers(team).size())
-                    + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
+                                             + team.getBedName(getAliveUsers(team).size())
+                                             + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
                     ? " §7(VOCÊ)" : ""));
         }
     }
@@ -740,8 +762,8 @@ public class Arena extends Room {
         for (Team team : getTeamList()) {
 
             sidebar.updateRow(team.getCodeId(), team.getColoredId() + "§f " + team.getName() + ": "
-                    + team.getBedName(getAliveUsers(team).size())
-                    + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
+                                                + team.getBedName(getAliveUsers(team).size())
+                                                + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
                     ? " §7(VOCÊ)" : ""));
         }
     }
@@ -773,7 +795,7 @@ public class Arena extends Room {
                 : "";
 
         sidebar.updateRow("time", prefix + suffix);
-        sidebar.updateRow("players", "Jogadores: §a" + getTotalPlayers() + "/" + getMaxPlayers());
+        sidebar.updateRow("players", "Players: §a" + getTotalPlayers() + "/" + getMaxPlayers());
     }
 
     public Top getTop(TopType type) {

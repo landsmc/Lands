@@ -35,6 +35,7 @@ public class GroupData {
 
     public Group getGroup() {
         return groups.stream()
+                .filter(group -> group.getType() != null)
                 .max(Comparator.comparingInt(group -> group.getType().ordinal()))
                 .orElse(null);
     }

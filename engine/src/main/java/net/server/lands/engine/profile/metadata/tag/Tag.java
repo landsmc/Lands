@@ -32,13 +32,14 @@ public enum Tag {
     /* Vip Tags */
     PRO(TagBuilder.vip("Pro", "§6§lPRO §r§6", "Y", GroupType.PRO, ChatColor.GOLD, new ArrayList<>(), -1)),
     LANDS(TagBuilder.vip("Lands", "§d§lLANDS §r§d", "X", GroupType.LANDS, ChatColor.LIGHT_PURPLE, new ArrayList<>(), -1)),
-    AURA(TagBuilder.vip("Aura", "§5§lAURA §r§5", "Q", GroupType.AURA, ChatColor.DARK_PURPLE, new ArrayList<>(), -1)),
-    BETA(TagBuilder.vip("Beta", "§1§lBETA §r§1", "P", GroupType.BETA, ChatColor.DARK_BLUE, new ArrayList<>(), -1)),
+
+    AURA(TagBuilder.exclusive("Aura", "§5§lAURA §r§5", "Q", GroupType.AURA, ChatColor.DARK_PURPLE, new ArrayList<>())),
+    BETA(TagBuilder.exclusive("Beta", "§1§lBETA §r§1", "P", GroupType.BETA, ChatColor.DARK_BLUE, new ArrayList<>())),
 
     /* Special Tags */
-    TIKTOK(TagBuilder.vip("Tiktok", "§b§lTIKTOK §r§b", "O", GroupType.TIKTOK, ChatColor.AQUA, new ArrayList<>(), -1)),
-    STREAM(TagBuilder.vip("Stream", "§b§lSTREAM §r§b", "N", GroupType.STREAM, ChatColor.AQUA, new ArrayList<>(), -1)),
-    YOUTUBER(TagBuilder.vip("YouTuber", "§b§lYT §r§b", "M", GroupType.YOUTUBER, ChatColor.AQUA, new ArrayList<>(), -1)),
+    TIKTOK(TagBuilder.exclusive("Tiktok", "§b§lTIKTOK §r§b", "O", GroupType.TIKTOK, ChatColor.AQUA, new ArrayList<>())),
+    STREAM(TagBuilder.exclusive("Stream", "§b§lSTREAM §r§b", "N", GroupType.STREAM, ChatColor.AQUA, new ArrayList<>())),
+    YOUTUBER(TagBuilder.exclusive("YouTuber", "§b§lYT §r§b", "M", GroupType.YOUTUBER, ChatColor.AQUA, new ArrayList<>())),
 
     /* Staff Tags */
     HELPER(TagBuilder.staff("Helper", "§9§lHELPER §r§9", "L", GroupType.HELPER, ChatColor.BLUE, new ArrayList<>())),

@@ -195,6 +195,7 @@ public class TagBuilder {
 
         if (category.equals(TagCategory.COLORED)) return false;
         if (category.equals(TagCategory.EXCLUSIVE) && !profile.hasGroup(GroupType.ADMIN)) return false;
+        if (category.equals(TagCategory.STAFF) && !profile.hasGroup(GroupType.ADMIN) && !profile.hasOnlyGroup(getGroup())) return false;
 
         return profile.hasGroup(getGroup());
     }

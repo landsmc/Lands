@@ -80,6 +80,14 @@ public class ModeSelectorMenu extends Menu {
                 "§7Enfrente outros jogadores",
                 "§7em zonas aquáticas.");
 
+        add(16, Item.of(Material.DIAMOND_PICKAXE, "§aRankUP Medieval",
+                        "",
+                        "§7Upe o seu Rank",
+                        "§7e torne-se o melhor.",
+                        "",
+                        "§cEm breve.")
+                .click(event -> sound(MenuSound.ERROR)));
+
         show();
     }
 

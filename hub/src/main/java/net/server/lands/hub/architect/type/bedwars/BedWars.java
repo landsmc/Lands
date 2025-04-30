@@ -25,12 +25,11 @@ import net.server.lands.engine.profile.member.type.bedwars.objects.metadata.obje
 import net.server.lands.engine.profile.member.type.bedwars.objects.metadata.objects.profile.ProfileType;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
-import net.server.lands.engine.util.list.DateUtil;
 import net.server.lands.engine.util.list.StringUtil;
 import net.server.lands.hub.Hub;
 import net.server.lands.hub.architect.Architect;
 import net.server.lands.hub.architect.type.bedwars.leaderboard.*;
-import net.server.lands.hub.architect.type.bedwars.menu.BedNavigationMenu;
+import net.server.lands.hub.architect.type.bedwars.menu.BedNormalNavigationMenu;
 import net.server.lands.hub.architect.type.bedwars.menu.BedVersusMenu;
 import net.server.lands.hub.user.User;
 import org.bukkit.Location;
@@ -196,7 +195,7 @@ public class BedWars extends Architect {
         NpcServer npc = BukkitEngine.getManager().getNpc().spawnServer(location, value, signature);
 
         npc.setContact(true);
-        npc.setTouch((player, action) -> new BedNavigationMenu(player, arcade, null).build());
+        npc.setTouch((player, action) -> new BedNormalNavigationMenu(player, arcade, null).build());
 
         npc.display();
 

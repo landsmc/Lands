@@ -3,7 +3,6 @@ package net.server.lands.arcade.structure.generator;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
-import net.server.lands.arcade.BedWars;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.structure.generator.objects.level.GeneratorLevel;
 import net.server.lands.engine.api.arcade.objects.room.map.area.Cuboid;
@@ -14,7 +13,6 @@ import org.bukkit.World;
 import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.util.Vector;
 
 @Getter
@@ -64,8 +62,6 @@ public abstract class Generator {
             String fullDisplayName = oreName + "-" + uniqueId + "-" + code;
 
             meta.setDisplayName(fullDisplayName);
-            stack.setItemMeta(meta);
-
             stack.setItemMeta(meta);
 
             Item item = world.dropItem(center, stack);

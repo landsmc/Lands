@@ -5,7 +5,9 @@ import net.server.lands.engine.bukkit.command.structure.BukkitCommandContext;
 import net.server.lands.engine.bukkit.menu.server.report.ReportsMenu;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
+import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
+import net.server.lands.engine.profile.metadata.toggle.Toggle;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -14,12 +16,28 @@ import org.bukkit.entity.Player;
 
 public class ModeratorCommands implements CommandInheritor {
 
+    @Command(name = "build", group = GroupType.BUILDER)
+    public void builder(BukkitCommandContext context) {
+        Profile profile = context.getProfile();
+
+        Toggle toggle = profile.getToggle();
+
+        toggle.setBuildEnabled(!toggle.isBuildEnabled());
+        profile.updateToggle(toggle);
+
+        profile.send(
+                toggle.isBuildEnabled()
+                        ? "§aO modo de construção foi ativado."
+                        : "§cO modo de construção foi desativado."
+        );
+    }
+
     @Command(name = "reports", aliases = {"reportlist"}, group = GroupType.PRIME)
     public void reports(BukkitCommandContext context) {
         new ReportsMenu(context.getPlayer()).build();
     }
 
-    @Command(name = "gamemode", aliases = {"gm"}, group = GroupType.TRIAL)
+    @Command(name = "gamemode", aliases = {"gm"}, group = GroupType.PRIME)
     public void gameMode(BukkitCommandContext context) {
         Player player = context.getPlayer();
 

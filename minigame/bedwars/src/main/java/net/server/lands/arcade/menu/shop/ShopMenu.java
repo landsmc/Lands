@@ -65,12 +65,16 @@ public class ShopMenu extends Menu {
             addErrorButton("§cNão foi possível recolher os dados...");
         else {
 
+            // Adicionar vidros abaixo dos ícones de lojas
+            for (int i = 9; i < 18; i++)
+                add(i, Item.of(Material.STAINED_GLASS_PANE, 7, "§8↑ Categorias", "§8↓ Itens"));
+
             // Adicionar ícones de lojas no topo
-            int shopSlot = 0;
+            int shopSlot = 1;
             for (BedShop shop : BedShop.values()) {
                 boolean activeIcon = this.shop.equals(shop);
 
-                add(shopSlot, Item.fromStack(shop.getIcon())
+                add(1, shopSlot, Item.fromStack(shop.getIcon())
                         .name((activeIcon ? "§c" : "§a") + shop.getName())
                         .lore(activeIcon ? "§cVisualizando." : "§eClique para ver!")
                         .click(event -> {
@@ -86,12 +90,11 @@ public class ShopMenu extends Menu {
                             build();
                         }));
 
+                if (activeIcon)
+                    add(2, shopSlot, Item.of(Material.STAINED_GLASS_PANE, 5, "§8↑ Categorias", "§8↓ Itens"));
+
                 shopSlot++;
             }
-
-            // Adicionar vidros abaixo dos ícones de lojas
-            for (int i = 9; i < 18; i++)
-                add(i, Item.of(Material.STAINED_GLASS_PANE, 7, "§8↑ Categorias", "§8↓ Itens"));
 
             // Renderizando itens da loja
             handleItemList();

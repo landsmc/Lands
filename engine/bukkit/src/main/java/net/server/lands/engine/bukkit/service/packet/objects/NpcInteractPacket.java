@@ -50,7 +50,8 @@ public class NpcInteractPacket extends PacketAdapter {
 
                         if (touch == null) return;
 
-                        player.playSound(Sound.ORB_PICKUP, 2f, 1.5f);
+                        if (npc.isSoundOnClick())
+                            player.playSound(Sound.ORB_PICKUP, 2f, 1.5f);
 
                         Engine.getService().runTask(() -> touch.handle(player,
                                 action.equals(EntityUseAction.ATTACK) ? TouchType.LEFT : TouchType.RIGHT));

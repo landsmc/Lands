@@ -326,6 +326,13 @@ public class ArcadeListener implements Listener {
         BedMember member = user.getMember();
 
         user.setBedDestruction();
+
+        int xp = 200;
+
+        user.setXpGain(200);
+
+        player.sendMessage("§b+" + xp + " XP §7(Cama Quebrada)");
+
         arena.getArcade().updateSidebar(user);
 
         arena.verifyTop(TopType.BED_DESTRUCTION, player.getUniqueId(), user.getBedDestruction());
@@ -351,6 +358,8 @@ public class ArcadeListener implements Listener {
         }
 
         Engine.getService().runTask(() -> arena.getUsers().forEach(arena::updateSidebarTeams), 2L);
+
+        bedTeam.destructBed();
 
         bedTeam.getPlayers().forEach(target -> target.sendTitle(new Title(
                 bedTeam.getColor() + "§lCAMA DESTRUÍDA",

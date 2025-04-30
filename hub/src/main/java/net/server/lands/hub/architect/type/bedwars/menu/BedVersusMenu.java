@@ -55,7 +55,7 @@ public class BedVersusMenu extends Menu {
                             close();
                             sound(MenuSound.PAGINATED);
 
-                            new BedNavigationMenu(getPlayer(), arcade, this).build();
+                            new BedNormalNavigationMenu(getPlayer(), arcade, this).build();
                         }));
 
                 slot += 2;

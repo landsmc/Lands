@@ -41,7 +41,7 @@ public class TeamSelectorMenu extends Menu {
             final int finalSlot = slot;
             add(slot, Item.of(Material.WOOL, ColorUtil.getIdByColor(team.getColor()), team.getColoredName(),
                             "",
-                            "§7Jogadores: §a" + team.getMembers().size() + "/" + team.getMaxPlayers(),
+                            "§7Players: §a" + team.getMembers().size() + "/" + team.getMaxPlayers(),
                             "",
                             inTeam ? "§cSelecionado." : !isFull ? "§eClique para entrar." : "§cCheio.")
                     .updater(view -> {
@@ -52,7 +52,7 @@ public class TeamSelectorMenu extends Menu {
                         if (item != null) {
                             item.lore(
                                     "",
-                                    "§7Jogadores: §a" + team.getMembers().size() + "/" + team.getMaxPlayers(),
+                                    "§7Players: §a" + team.getMembers().size() + "/" + team.getMaxPlayers(),
                                     "",
                                     inTeam ? "§cSelecionado." : !isFull ? "§eClique para entrar." : "§cCheio."
                             );
@@ -107,7 +107,7 @@ public class TeamSelectorMenu extends Menu {
         int specSlot = slot;
         add(specSlot, Item.of(Material.COMPASS, "§aEspectador",
                         "",
-                        "§7Jogadores: §a" + (int) arena.getAllUsers().stream().filter(UserModel::isVanish).count(),
+                        "§7Players: §a" + (int) arena.getAllUsers().stream().filter(UserModel::isVanish).count(),
                         "",
                         "§eClique para entrar.")
                 .updater(view -> {
@@ -117,7 +117,7 @@ public class TeamSelectorMenu extends Menu {
 
                     if (item != null) {
                         item.lore("",
-                                "§7Jogadores: §a" + (int) arena.getAllUsers().stream().filter(UserModel::isVanish).count(),
+                                "§7Players: §a" + (int) arena.getAllUsers().stream().filter(UserModel::isVanish).count(),
                                 "",
                                 "§eClique para entrar.");
 

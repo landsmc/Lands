@@ -348,7 +348,8 @@ public abstract class Arcade extends ArcadeHandler {
             sidebar.blankRow();
             arena.renderSidebarTime(sidebar);
 
-            sidebar.addRow("players", "Jogadores: §a" + arena.getTotalPlayers() + "/" + arena.getMaxPlayers());
+            sidebar.addRow("players", "Players: §a" + arena.getTotalPlayers() + "/" + arena.getMaxPlayers());
+            sidebar.addRow("winstreak", "Winstreak: §7" + Util.formatNumber(user.getMember().getTotalWinstreak(getType())));
         }
 
         sidebar.blankRow();
@@ -521,12 +522,7 @@ public abstract class Arcade extends ArcadeHandler {
             if (finalKill) {
                 BedMember member = killer.getMember();
 
-                int xp = Engine.getRandom().ints(7, 15).findFirst().orElse(7) * 2;
-
-                if (arena.isType(RoomType.CASUAL))
-                    member.addInfoLevelXp(xp);
-                else
-                    member.addEloXp(xp);
+                int xp = 100;
 
                 killer.setXpGain(xp);
                 killer.setFinalKill();
@@ -534,6 +530,13 @@ public abstract class Arcade extends ArcadeHandler {
                 arena.verifyTop(TopType.FINAL_KILL, killer.getProfile().getId(), context.getFinalKill());
 
                 account.send("§b+" + xp + " XP §7(Kill Final)");
+            } else {
+
+                int xp = 20;
+
+                killer.setXpGain(xp);
+
+                account.send("§b+" + xp + " XP's");
             }
 
             updateSidebar(killer);
@@ -633,20 +636,15 @@ public abstract class Arcade extends ArcadeHandler {
 
                 BedStats stats = member.getStats(arena.getArcade().getType(), arena.getType());
 
-                int gainXp = Engine.getRandom().ints(40, 140).findFirst().orElse(35);
+                int gainXp = 350;
 
                 stats.setWins();
                 stats.setWinStreak();
 
-                if (arena.isType(RoomType.COMPETITIVE))
-                    member.addEloXp(gainXp);
-                else
-                    member.addInfoLevelXp(gainXp);
-
                 member.updateStats(stats);
 
                 user.setXpGain(user.getXpGain() + gainXp);
-                user.getProfile().send("§b+" + gainXp + " XP");
+                user.getProfile().send("§b+" + gainXp + " XP §7(Ganhador)");
             }
         }
 

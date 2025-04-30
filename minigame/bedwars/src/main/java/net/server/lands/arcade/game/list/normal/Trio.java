@@ -58,7 +58,8 @@ public class Trio extends Arcade {
             sidebar.blankRow();
             arena.renderSidebarTime(sidebar);
 
-            sidebar.addRow("players", "Jogadores: §a" + arena.getTotalPlayers() + "/" + arena.getMaxPlayers());
+            sidebar.addRow("players", "Players: §a" + arena.getTotalPlayers() + "/" + arena.getMaxPlayers());
+            sidebar.addRow("winstreak", "Winstreak: §7" + Util.formatNumber(user.getMember().getTotalWinstreak(getType())));
         }
 
         sidebar.blankRow();
