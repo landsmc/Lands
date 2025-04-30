@@ -109,6 +109,7 @@ public class PlayCommands implements CommandInheritor {
                                     .arenaId(finalArena.id())
                                     .mapId(finalArena.getMap().getId())
                                     .companions(companions)
+                                    .maxPlayers(finalArena.getMaxPlayers())
                                     .state(PlayerState.PLAYING)
                                     .build());
 
@@ -129,6 +130,7 @@ public class PlayCommands implements CommandInheritor {
                 .arenaId(arena.id())
                 .mapId(arena.getMap().getId())
                 .companions(companions)
+                .maxPlayers(arena.getMaxPlayers())
                 .state(PlayerState.PLAYING)
                 .build());
 

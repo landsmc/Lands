@@ -122,7 +122,14 @@ public class Arena extends Room {
 
         Profile profile = user.getProfile();
 
-        user.setArena(this);
+        Arena arena = user.getArena();
+
+        if (arena != null && !arena.equals(this)) {
+            arena.onQuit(player);
+
+            user.setArena(this);
+        }
+
         user.setTeam(null);
 
         user.setTag(!user.isPlayer() ? Tag.SPECTATOR.getBuilder() : profile.getTag());
@@ -199,6 +206,8 @@ public class Arena extends Room {
 
             player.teleport(spawn);
         }
+
+        System.out.println("[Arena - " + id() + "] " + player.getName() + " entrou na sala.");
 
         hideAndShow(user);
 
@@ -285,6 +294,11 @@ public class Arena extends Room {
 
         if (isState(RoomState.PLAYING)) {
             setFullTime(getFullTime() + 1);
+
+            if (getPlayers().isEmpty()) {
+                setState(RoomState.RESET);
+                return;
+            }
 
             /* Verificar camas */
             checkTeamBeds();
@@ -836,16 +850,14 @@ public class Arena extends Room {
     public void checkTeamBeds() {
         for (Team team : getTeamList()) {
             if (team.hasExpired()) {
-                Engine.getService().runTask(() -> {
-                    team.destructBed();
+                team.destructBed();
 
-                    Reconnect reconnect = Engine.getReconnectData().of(id(), team.getCodeId());
+                Reconnect reconnect = Engine.getReconnectData().of(id(), team.getCodeId());
 
-                    if (reconnect != null)
-                        Engine.getReconnectData().delete(reconnect.getSender());
+                if (reconnect != null)
+                    Engine.getReconnectData().delete(reconnect.getSender());
 
-                    getUsers().forEach(this::updateSidebarTeams);
-                });
+                getUsers().forEach(this::updateSidebarTeams);
 
                 send("§cO time " + team.getColoredName() + "§c foi eliminado.");
             }

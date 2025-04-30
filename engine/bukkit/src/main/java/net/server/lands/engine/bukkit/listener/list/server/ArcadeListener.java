@@ -45,12 +45,11 @@ public class ArcadeListener implements Listener {
 
                 List<UUID> companions = new ArrayList<>(route.getCompanions());
 
-                int maxCompanions = route.getMaxPlayers() - 1;
+                int maxCompanions = Math.max(0, route.getMaxPlayers() - 1);
 
                 if (companions.size() > maxCompanions) {
                     companions = companions.subList(0, maxCompanions);
                 }
-
 
                 for (UUID id : companions) {
                     Profile profile = Engine.getProfileData().of(id);

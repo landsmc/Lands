@@ -27,7 +27,6 @@ import net.server.lands.engine.profile.member.type.bedwars.objects.metadata.obje
 import net.server.lands.engine.profile.member.type.bedwars.objects.metadata.objects.collectible.objects.type.BedCollectibleType;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import net.server.lands.engine.util.list.bukkit.ColorUtil;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
@@ -38,7 +37,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.event.block.BlockPhysicsEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.ItemSpawnEvent;
 import org.bukkit.event.inventory.InventoryAction;
@@ -386,25 +384,25 @@ public class ArcadeListener implements Listener {
             ItemMeta meta = stack.getItemMeta();
 
             if (meta != null && meta.hasDisplayName()) {
-                meta.setDisplayName(null);
-                stack.setItemMeta(meta);
-            }
+                String displayName = meta.getDisplayName();
 
-            if (item.hasMetadata("id")) {
-                String id = item.getMetadata("id").get(0).asString();
+                String[] parts = displayName.split("-");
 
-                ForgeGenerator forge = team.getForge(id);
+                if (parts.length >= 3) {
+                    String id = parts[2];
 
-                if (forge != null) {
-                    forge.setDrops(forge.getDrops() - 1);
-                } else {
-                    OreGenerator generator = arena.getGenerator(id);
-
-                    if (generator != null)
-                        generator.setDrops(generator.getDrops() - 1);
+                    ForgeGenerator forge = team.getForge(id);
+                    if (forge != null) {
+                        forge.setDrops(forge.getDrops() - 1);
+                    } else {
+                        OreGenerator generator = arena.getGenerator(id);
+                        if (generator != null)
+                            generator.setDrops(generator.getDrops() - 1);
+                    }
                 }
 
-                item.removeMetadata("id", BedWars.getInstance());
+                meta.setDisplayName(null); // limpa o displayName depois
+                stack.setItemMeta(meta);
             }
 
             return;

@@ -58,12 +58,17 @@ public abstract class Generator {
 
             ItemMeta meta = stack.getItemMeta();
 
-            meta.setDisplayName(getOre().name().toLowerCase() + "-" + StringUtil.generateExclusiveCode(6));
+            String oreName = getOre().name().toLowerCase();
+
+            String uniqueId = StringUtil.generateExclusiveCode(6);
+            String fullDisplayName = oreName + "-" + uniqueId + "-" + code;
+
+            meta.setDisplayName(fullDisplayName);
+            stack.setItemMeta(meta);
+
             stack.setItemMeta(meta);
 
             Item item = world.dropItem(center, stack);
-
-            item.setMetadata("id", new FixedMetadataValue(BedWars.getInstance(), code));
 
             item.teleport(center);
             item.setVelocity(new Vector(0, 0, 0));

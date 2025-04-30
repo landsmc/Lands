@@ -21,7 +21,10 @@ import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPresetTyp
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
+import org.bukkit.material.Bed;
 
 import java.util.List;
 import java.util.Map;
@@ -99,8 +102,25 @@ public class Team extends TeamPreset {
     }
 
     public void destructBed() {
-        if (hasBed())
-            getBedLocation().getBlock().setType(Material.AIR);
+        if (!hasBed()) return;
+
+        Block bedBlock = getBedLocation().getBlock();
+        Material type = bedBlock.getType();
+
+        if (type != Material.BED_BLOCK) return;
+
+        Bed bed = (Bed) bedBlock.getState().getData();
+
+        BlockFace facing = bed.getFacing();
+        boolean isHead = bed.isHeadOfBed();
+
+        Block otherPart = isHead
+                ? bedBlock.getRelative(facing.getOppositeFace())
+                : bedBlock.getRelative(facing);
+
+        // Remove as duas partes
+        bedBlock.setType(Material.AIR);
+        otherPart.setType(Material.AIR);
 
         setBedExpiresAt(-1L);
     }

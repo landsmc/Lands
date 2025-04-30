@@ -133,12 +133,8 @@ public class ArenaStateProvider {
                 // Remover times mortos
                 Engine.getService().runTask(() -> {
                     for (Team team : arena.getTeamList()) {
-                        if (team.getAliveUsers().isEmpty()) {
-                            Location bed = team.getBedLocation();
-
-                            if (bed != null)
-                                bed.getBlock().setType(Material.AIR);
-                        }
+                        if (team.getAliveUsers().isEmpty())
+                            team.destructBed();
                     }
 
                     arena.getAllUsers().forEach(arena::updateSidebarTeams);
