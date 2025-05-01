@@ -50,6 +50,7 @@ import java.io.File;
 import java.text.DecimalFormat;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -136,7 +137,9 @@ public abstract class Arcade extends ArcadeHandler {
         if (route.hasMap())
             filteredArenas = filteredArenas.stream().filter(arena -> arena.getMap().getId() == route.getMapId()).collect(Collectors.toList());
 
-        return filteredArenas.stream().findFirst().orElseGet(() -> CompletableFuture.supplyAsync(() -> createArena(route)).join());
+        return filteredArenas.stream()
+                .max(Comparator.comparingInt(Arena::getTotalPlayers))
+                .orElseGet(() -> CompletableFuture.supplyAsync(() -> createArena(route)).join());
     }
 
     @Override

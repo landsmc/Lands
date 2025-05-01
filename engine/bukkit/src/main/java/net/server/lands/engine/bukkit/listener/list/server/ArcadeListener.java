@@ -41,8 +41,6 @@ public class ArcadeListener implements Listener {
                 ServerType server = route.getArcade().getServer();
 
                 // Pegar somente o necessário
-                int minCompanions = route.getMaxPlayers() - 1;
-
                 List<UUID> companions = new ArrayList<>(route.getCompanions());
 
                 int maxCompanions = Math.max(0, route.getMaxPlayers() - 1);
@@ -70,6 +68,8 @@ public class ArcadeListener implements Listener {
 
                         if (model != null)
                             model.setOnlyState(PlayerState.PLAYING);
+
+                        System.out.println("[Arena Enter] Enviando " + target.getName() + " para " + arena.id() + "...");
 
                         arena.onEnter(target);
                     }

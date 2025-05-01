@@ -5,6 +5,7 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
 import net.server.lands.engine.api.arcade.objects.payload.ArcadePayload;
 import net.server.lands.engine.api.arcade.objects.payload.room.RoomPayload;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.backend.database.type.redis.RedisDatabase;
@@ -51,13 +52,17 @@ public class ArcadeData {
     }
 
     public int getCurrentPlayers(ArcadeType... arcades) {
+        return getCurrentPlayers(RoomType.CASUAL, arcades);
+    }
+
+    public int getCurrentPlayers(RoomType type, ArcadeType... arcades) {
         int currentPlayers = 0;
 
         for (ArcadeType arcade : arcades) {
             ArcadePayload payload = fromType(arcade);
 
             if (payload != null)
-                currentPlayers += payload.getCurrentPlayers();
+                currentPlayers += payload.getCurrentPlayers(type);
         }
 
         return currentPlayers;
@@ -70,6 +75,17 @@ public class ArcadeData {
 
         for (ArcadePayload payload : payloads)
             totalPlayers += payload.getCurrentPlayers();
+
+        return totalPlayers;
+    }
+
+    public int getTotalPlayers(ArcadeType arcade, RoomType type) {
+        int totalPlayers = 0;
+
+        List<ArcadePayload> payloads = getPayloads(arcade);
+
+        for (ArcadePayload payload : payloads)
+            totalPlayers += payload.getCurrentPlayers(type);
 
         return totalPlayers;
     }

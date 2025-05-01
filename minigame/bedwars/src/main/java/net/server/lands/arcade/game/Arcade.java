@@ -206,23 +206,46 @@ public abstract class Arcade extends ArcadeHandler {
         SlimeWorldApi.cloneWorldFromTemplate(SWMPlugin.getInstance(),
                 template,
                 world, () -> {
-                    List<Team> teamList = arcade.name().contains("VERSUS")
+
+                    boolean versus = arcade.name().contains("VERSUS"),
+                            competitive = arena.isType(RoomType.COMPETITIVE);
+
+                    List<Team> teamList = versus
                             ? arena.buildTeams(ChatColor.RED, ChatColor.BLUE)
-                            : (slot.equals(Slot.TRIO) || slot.equals(Slot.QUARTET)
+                            : (slot.equals(Slot.TRIO) || slot.equals(Slot.QUARTET) || competitive
                             ? arena.buildTeams(ChatColor.RED, ChatColor.BLUE, ChatColor.GREEN, ChatColor.YELLOW)
                             : arena.buildTeams());
 
                     teamList.forEach(team -> team.setMaxPlayers(slot.ordinal()));
 
-                    // Mat: Ordinal Slot => 1 (Verifica se é numero par) -> Se for, 8 * (1 + 1) = 2 / 2 -> 1, 8 * 1 = 8, MAX PLAYERS = 8, etc...
-                    int minPlayers = !arcade.name().contains("VERSUS")
-                            ? slot.equals(Slot.SOLO) ? 4 : slot.equals(Slot.DUO) ? 8 : slot.equals(Slot.TRIO) ? 6 : 12
-                            : slot.getMaxPlayers();
+                    int minPlayers;
+                    if (competitive) {
+                        int playersPercent = (int) Math.ceil(teamList.size() * 0.8); // 80%
 
-                    // Solo / Quartet = 8 players, Duo = 16 players, Trio = 12 players
-                    int maxPlayers = !arcade.name().contains("VERSUS")
-                            ? slot.equals(Slot.DUO) ? 16 : slot.equals(Slot.TRIO) ? 12 : slot.equals(Slot.QUARTET) ? 16 : 8
-                            : slot.getMaxPlayers();
+                        minPlayers = playersPercent * (slot.getMaxPlayers() / 2);
+                    } else if (!versus) {
+                        minPlayers = switch (slot) {
+                            case SOLO -> 4;
+                            case DUO -> 8;
+                            case TRIO -> 6;
+                            default -> 12;
+                        };
+                    } else {
+                        minPlayers = slot.getMaxPlayers();
+                    }
+
+                    int maxPlayers;
+                    if (competitive) {
+                        maxPlayers = slot.getMaxPlayers() * 2;
+                    } else if (!versus) {
+                        maxPlayers = switch (slot) {
+                            case DUO, QUARTET -> 16;
+                            case TRIO -> 12;
+                            default -> 8;
+                        };
+                    } else {
+                        maxPlayers = slot.getMaxPlayers();
+                    }
 
                     arena.getTeams().addAll(teamList);
 
@@ -236,49 +259,8 @@ public abstract class Arcade extends ArcadeHandler {
                     getArenas().add(arena);
 
                     Engine.getLogger().info("[" + getName() + "/" + id + "] Arena iniciada com sucesso. " +
-                            "(Tempo médio: " + Util.formatInstant(now) + ")");
+                                            "(Tempo médio: " + Util.formatInstant(now) + ")");
                 });
-    }
-
-    public void checkAndGenerateArenas() {
-        int totalArenas = getArenas().size();
-        int occupiedArenas = (int) getArenas().stream().filter(room -> !room.isAvailable()).count();
-
-        if (occupiedArenas >= (totalArenas / 2)) {
-            final int NUM_ARENAS_TO_GENERATE = 6;
-
-            final int CASUAL_ROOMS = 3; // Quantidade fixa de salas CASUAL
-            final int COMPETITIVE_ROOMS = 3; // Quantidade fixa de salas COMPETITIVO
-
-            List<RoomType> availableTypes = new ArrayList<>();
-
-            // Adiciona as salas de CASUAL
-            for (int i = 0; i < CASUAL_ROOMS; i++)
-                availableTypes.add(RoomType.CASUAL);
-
-            // Adiciona as salas de COMPETITIVO
-            for (int i = 0; i < COMPETITIVE_ROOMS; i++)
-                availableTypes.add(RoomType.COMPETITIVE);
-
-            Collections.shuffle(availableTypes); // Embaralha a lista para distribuição aleatória
-
-            Engine.getLogger().info("[" + getName() + "] Gerando +" + NUM_ARENAS_TO_GENERATE + " arenas...");
-
-            int loaded = 0;
-            for (RoomType type : availableTypes) {
-                Map randomMap = getRandomMap();
-
-                if (randomMap != null) {
-                    createArena(randomMap, randomMap.getArcade().getSlots().get(0), type);
-                    loaded++;
-                }
-            }
-
-            if (loaded > 0)
-                Engine.getLogger().info("[" + getName() + "] " + loaded + " arenas foram geradas.");
-            else
-                Engine.getLogger().warning("[" + getName() + "] Não foi possível gerar novas arenas!");
-        }
     }
 
     @Override
@@ -292,7 +274,9 @@ public abstract class Arcade extends ArcadeHandler {
 
         if (route.hasPreRequired() && !route.getArenaId().isEmpty())
             return filteredArenas.stream()
-                    .filter(arena -> arena.isArcade(getType()) && arena.id().equalsIgnoreCase(route.getArenaId()) && arena.getMap().getId() == route.getMapId())
+                    .filter(arena -> arena.isArcade(getType())
+                                     && arena.id().equalsIgnoreCase(route.getArenaId())
+                                     && arena.getMap().getId() == route.getMapId())
                     .findFirst()
                     .orElse(null);
 
@@ -323,7 +307,7 @@ public abstract class Arcade extends ArcadeHandler {
         sidebar.setTitle((arena.isType(RoomType.CASUAL) ? "§b" : arena.isCustom() ? "§c" : "§5") + "§lBED WARS");
 
         sidebar.addRow("date", "§7" + DateUtil.getCurrentDate() + " §8" + arena.id()
-                + (arena.isCustom() ? " (C)" : ""));
+                               + (arena.isCustom() ? " (C)" : ""));
 
         sidebar.blankRow();
 
@@ -613,9 +597,9 @@ public abstract class Arcade extends ArcadeHandler {
                 voidByOtherMessage = voidByOtherMessages.get(Engine.getRandom().nextInt(voidByOtherMessages.size()));
 
         arena.send(user.getTeam().getColor() + account.getNickname() + " §7" +
-                (!cause.equals(DeathCause.VOID) ? (hasKiller ? normalMessage + " " + killer.getTeam().getColor() + killer.getProfile().getNickname() : "morreu")
-                        : (hasKiller ? voidByOtherMessage + " " + killer.getTeam().getColor() + killer.getProfile().getNickname() : voidMessage))
-                + "§7." + (hasKiller && finalKill ? " §f§lKILL FINAL!" : "")
+                   (!cause.equals(DeathCause.VOID) ? (hasKiller ? normalMessage + " " + killer.getTeam().getColor() + killer.getProfile().getNickname() : "morreu")
+                           : (hasKiller ? voidByOtherMessage + " " + killer.getTeam().getColor() + killer.getProfile().getNickname() : voidMessage))
+                   + "§7." + (hasKiller && finalKill ? " §f§lKILL FINAL!" : "")
         );
     }
 

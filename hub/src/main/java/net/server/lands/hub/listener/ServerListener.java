@@ -1,6 +1,7 @@
 package net.server.lands.hub.listener;
 
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.group.ProfileGroupChangeMessage;
 import net.server.lands.engine.api.item.Item;
@@ -47,7 +48,7 @@ public class ServerListener implements Listener {
                     HologramServer hologram = BukkitEngine.getManager().getHologram().getServer(arcade.id());
 
                     if (hologram != null) {
-                        int onlinePlayers = Engine.getArcadeData().getTotalPlayers(arcade);
+                        int onlinePlayers = Engine.getArcadeData().getTotalPlayers(arcade, RoomType.CASUAL);
 
                         hologram.setText(hologram.getRows().size() - 1, "§e" + Util.formatNumber(onlinePlayers) + " jogando.");
                     }

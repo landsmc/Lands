@@ -5,6 +5,8 @@ import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.arcade.objects.payload.ArcadePayload;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.room.map.location.SignedLocation;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.item.Item;
@@ -29,6 +31,7 @@ import net.server.lands.engine.util.list.StringUtil;
 import net.server.lands.hub.Hub;
 import net.server.lands.hub.architect.Architect;
 import net.server.lands.hub.architect.type.bedwars.leaderboard.*;
+import net.server.lands.hub.architect.type.bedwars.menu.BedCompetitiveMenu;
 import net.server.lands.hub.architect.type.bedwars.menu.BedNormalNavigationMenu;
 import net.server.lands.hub.architect.type.bedwars.menu.BedVersusMenu;
 import net.server.lands.hub.user.User;
@@ -150,7 +153,9 @@ public class BedWars extends Architect {
 
     @Override
     public void handleEntities() {
-        List<Location> list = getLocationsByKey("npc_stats", "npc_manoel", "npc_solo", "npc_duo", "npc_trio", "npc_quartet", "npc_versus");
+        List<Location> list = getLocationsByKey(
+                "npc_stats", "npc_manoel", "npc_solo", "npc_duo",
+                "npc_trio", "npc_quartet", "npc_competitive", "npc_versus");
 
         for (SignedLocation signed : getLocationsByName("emerald")) {
             Location emerald = signed.synthetic().of(getWorld());
@@ -179,8 +184,16 @@ public class BedWars extends Architect {
                 "ewogICJ0aW1lc3RhbXAiIDogMTc0NTk0OTc3MTAwMywKICAicHJvZmlsZUlkIiA6ICI2ZDcwZjM0OGFjODA0MWM5YjY4ZDA4MWUwMTUyNzVjNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJ0ZXN0YWx0MSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9mNTI0NTYyODZhNzY4OGQzOTQwZDFjMTg1YzE2MGExMDAwOWU2M2M5N2NkMTc2YWE3YmEwNjYwNmVlYzU2N2JlIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
                 "eLWLDz45zV78eCwPlBkxh0tzwJlWvx7dIGGRwhznWn+WtAmf4d5gveTwcWx/I6t0pfm/qtqLAhD3NqwFhyt9CXTP0LVUcjU7ZIk6FgQzCeiskiqTJlv+q8OLOJ2dsnJvgqc3KIEqkY7gqAakKmM7f6WQCwkm3hXyMnW9XMFkREZiPPwufqCKrs4+OetQu6M7MGW0oACr/+DNrrUmGVwPPL+uLotbJDle9v8rEnxrOGsXpO9m/0+NZmDYXpBykPMzJ93wy+4KruJsBpnOMpUBB/cjaFsZqgmvXPOzst1wsH2NC+fPc06IBjRxdnk9VRIlJ3xFJlWF3+ayjNfz17aUSVbw2YRJC/o1PQL4fInxXB6qPX14ScWMT6PBKToBHuFPzrvvRZ/gXckkCNcDQrGN9rl606VEBvPszj4GYQmoyI4aQTKcQ2KqcfMguqKtvI6aoDQvUbvkcLjMza3svqGSLKYe/niKEu6zl+nP0HCLdIWxz/0AAjCVX7Ux2HO4Jd7YmlPgfDgIMHctGApeS1gzU6szIIG6TuztNaG50UoBmvlMUlsov/X5/UnAaeXdQebihM7TZzpGJ/vE4cAqVrQUQ3UYy7j7daybju4CpeoVDf5Y61lUQPjI/PYkJHeCald0cB9WlZkFPrF3Sxj5nutJZ/fMmVzEGn7gPBGBv2QBQNc=");
 
+        // NPC Competitivo
+        NpcServer competitive = handleNpc("Competitivo", list.get(6),
+                "ewogICJ0aW1lc3RhbXAiIDogMTU5MjM5ODIxNDY3MCwKICAicHJvZmlsZUlkIiA6ICI5YjBkNDI0OGI5NmQ0YTg0OWZlYjg0NzA4N2QxNmIxYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJCZWRXYXJzIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzFmYTEyNWI1N2ExYWVjMDViN2NlYmI3NWYzMWU5YzhjMTUzYjRlNzZjZGZjNjE0MDJjNzIyYjE4ODZlNmU2ZjIiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+                "P02a5v0gqfDY8dX823NxY0Xhf4WrOZv+UALS2GYYczKTD7QkzVjAnRP2Bjl0laIedfwg3Yy6SuPWRaMI9VelEbtwjSevyDNoEOI2pFmaUWdmPiv0oxzCJhvWi8Jv1Q0DnN1tK/eIhVUsUrtvL9WKStYkcDIc09I1AdTCgWvS9jZMYPphvvc0vH3DalOs54nAsK/+bHWN158TYUiq8oqerGXnYUFkD1x24wul9o2kLsf90BbpDgC8gVs+YS5jWsca7CiQiUP9glo9KhjI0CB5Ori4FnbjOmsR3Ftxqsn+PGqYi5X8LL5S6XOqWlkAGQHGO0su2LXMWqQD8CwHwPtE/EzbtKBNV3NAbmklbyFZBX/O92AxOaj0j38qYj4tYwTcQfvvUtaKu/31NiWjcYBqZQdymcFJxj44lpwgMQj+SQHAGhagdoOhFvB1p9MnUEo53f0Xnsqq3ZRHVVTPtrgjZW/ixke+P6La2UeKBq9r7jhci1mS1bN4reiGS+cpaRPyVUZwBg5QSQDbktRE2Ac8NPkUI8EVSIh18VC5hzANL8HGjopgFvJx8pfxl791tzuc5eCwn8Z4DpnUWrksrEIYPYv3ukxxJGqbMAojmBfZjLV3km+FlEJ4HBbCmoPbiQcVm73iTZj+8CxvxsEWOCSRBxh66j7ZkflMtCR3AmAFpeg=");
+
+        competitive.setContact(true);
+        competitive.setTouch((target, action) -> new BedCompetitiveMenu(target).build());
+
         // NPC de Versus
-        NpcServer versus = handleNpc("1V1/2V2/3V3/4V4", list.get(6),
+        NpcServer versus = handleNpc("1V1/2V2/3V3/4V4", list.get(7),
                 "ewogICJ0aW1lc3RhbXAiIDogMTc0NTk0OTgxNDI4MiwKICAicHJvZmlsZUlkIiA6ICJmNzM0MmExODMxZDA0ZDA5ODc4Y2ViOTVmOTUxYTllMSIsCiAgInByb2ZpbGVOYW1lIiA6ICJOb3RNMWtzIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2Y0MDdkNGE2NDkwNTFlZTU1ZTU2ZjMzMTFkNzgzNjZlMThiY2E0NGI5M2JhNmFkMzdiZWNmMTk1Nzc3N2RkNzMiCiAgICB9CiAgfQp9",
                 "srQr6R4fJTDxr8tci0+5lzKL9bKb5kK3bc/KjQf4s1vObOoRWD4a5qMonsM+wHoeKXzwomzZcW88h1pDWZpZT+2Nhymf1jvyV9BSh1KW61ZoWt1CfMVJQU+dplcVeeV+tlWu+8WyM8S2qAPSiNMVqK4dR5GeUawIihj15jxB0AjywBkdKlrd3IwpzW/gd43/O1vuAHgM40cG1casTH7oAkS9cNLnraySzwM9Z2TQBhw4kEtYt+sfpOIEeir3tHMrasV5ZoJC4yunZZ2Ay2uBnvHN5At7SL5po9QtUc7ZQUyCFKOMRK0H9sH7ULy/iUpIO9xYIib9Qb/xuBXwNkZV/lsShWtQSPSQSI+nQwQcA5httytytfa/Cxvt4PdiMM0RZ/HKhQNeBbHnz0cQYCTu5QPYmdzCHuhJIRHbWoxvtWfl2pFbhMDve3YIIX0xAXr/hmLNddk0p3zb00Ip9N7HQ29xCBoogBtDcLh4V39ERyzrAWzHdn5Uh0k1KpYUxIdkCFF+1zKdu4qz+S0vz0jU5EGxJ/AzlRUB+EhuxSH1TuEVkl3rhN8XiARkk2sPFTWV6unhgkB4sd5JG9215nplcWQBJdsw3E0NYr7HaAqiTV8Nbe/xNUB9X08Cgb7CZoy+5oQJG8Fv+VfV+V176VB3S8ciNI+rxDcTrJ4a4OuJ4As=");
 
@@ -235,7 +248,7 @@ public class BedWars extends Architect {
             details.setText(Arrays.asList(
                     member.isProfile(ProfileType.NORMAL) ? "Seu nível: " + member.getLevelId() : "Seu rank: " + member.getElo().getFullName(),
                     "§f[" + Util.createProgressBar(ChatColor.GREEN, ChatColor.DARK_GRAY, Constant.SQUARE_SYMBOL, xp, minXp, 10) + "§f] " +
-                            "§7(" + Util.formatNumberWithLetter(xp) + "/" + Util.formatNumberWithLetter(minXp) + ")",
+                    "§7(" + Util.formatNumberWithLetter(xp) + "/" + Util.formatNumberWithLetter(minXp) + ")",
                     "",
                     "Vitórias: §a" + Util.formatNumber(member.getTotalWins()),
                     "Kills: §a" + Util.formatNumber(member.getTotalKills()),
@@ -335,7 +348,7 @@ public class BedWars extends Architect {
 
         Engine.getProfileController().list().forEach(target -> {
             TextComponent text = new TextComponent((member.isProfile(ProfileType.NORMAL) ? member.getLevelId() : elo.getChat())
-                    + " " + profile.getTag().getByPrefix(target.getTagPrefix()) + profile.getNickname() + ": ");
+                                                   + " " + profile.getTag().getByPrefix(target.getTagPrefix()) + profile.getNickname() + ": ");
 
             text.addExtra(profile.isAllowColoredChat() ? "§f" + Util.color(message) : "§7" + message);
 
@@ -356,17 +369,34 @@ public class BedWars extends Architect {
         }
 
         if (event.isType(UpdateType.SECOND)) {
-            HologramServer hologram = BukkitEngine.getManager().getHologram().getServer("1V1/2V2/3V3/4V4");
 
-            if (hologram != null) {
+            HologramServer competitive = BukkitEngine.getManager().getHologram().getServer("Competitivo");
+
+            if (competitive != null) {
                 int onlinePlayers = 0;
 
-                for (ArcadeType arcade : ArcadeType.list(arcade -> arcade.getServer().equals(ServerType.BEDWARS) && arcade.name().contains("VERSUS"))) {
+                List<ArcadePayload> payloads = Engine.getArcadeData()
+                        .list(payload -> payload.getType().getServer() == ServerType.BEDWARS);
+
+                for (ArcadePayload payload : payloads)
+                    onlinePlayers += payload.getCurrentPlayers(RoomType.COMPETITIVE);
+
+                if (!competitive.getRows().isEmpty() && competitive.getRows().size() >= 2)
+                    competitive.setText(1, "§e" + onlinePlayers + " jogando.");
+            }
+
+            HologramServer versus = BukkitEngine.getManager().getHologram().getServer("1V1/2V2/3V3/4V4");
+
+            if (versus != null) {
+                int onlinePlayers = 0;
+
+                for (ArcadeType arcade : ArcadeType.list(arcade ->
+                        arcade.getServer().equals(ServerType.BEDWARS) && arcade.name().contains("VERSUS"))) {
                     onlinePlayers += Engine.getArcadeData().getCurrentPlayers(arcade);
                 }
 
-                if (!hologram.getRows().isEmpty() && hologram.getRows().size() >= 2)
-                    hologram.setText(1, "§e" + onlinePlayers + " jogando.");
+                if (!versus.getRows().isEmpty() && versus.getRows().size() >= 2)
+                    versus.setText(1, "§e" + onlinePlayers + " jogando.");
             }
         }
     }

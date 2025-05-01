@@ -19,6 +19,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 public class PlayCommands implements CommandInheritor {
@@ -80,14 +81,28 @@ public class PlayCommands implements CommandInheritor {
                 .companions(companions)
                 .build();
 
-        List<Arena> arenaList = arcade.getArenas().stream().map(room -> (Arena) room).toList();
+        List<Arena> arenaList = arcade.getArenas()
+                .stream()
+                .map(room -> (Arena) room)
+                .toList();
+
+        // Filtrando por:
+        // - Arena disponível
+        // - Arena não é a mesma que a atual
+        // - O tipo (CASUAL, RANKED) é o mesmo que dá arena atual
 
         Arena arena = arenaList.stream()
-                .filter(room -> room.isAvailable() && !room.equals(user.getArena()) && room.getType().equals(currentArena.getType()))
+                .filter(room -> room.isAvailable()
+                                && !room.equals(currentArena)
+                                && room.getType().equals(currentArena.getType()))
                 .findFirst()
                 .orElse(null);
 
-        if (arena == null) {
+        if (arena != null) {
+            user.setRoute(transformRouteByArena(type, arena, companions));
+
+            arena.onEnter(player);
+        } else {
             arena = arcade.createArena(route);
 
             if (!arena.isLoaded()) {
@@ -101,30 +116,18 @@ public class PlayCommands implements CommandInheritor {
                         if (finalArena.isLoaded()) {
                             cancel();
 
-                            user.setSuperState(PlayerState.PLAYING);
-
-                            user.setRoute(ArcadeRoute.builder()
-                                    .arcade(type)
-                                    .slot(finalArena.getSlot())
-                                    .arenaId(finalArena.id())
-                                    .mapId(finalArena.getMap().getId())
-                                    .companions(companions)
-                                    .maxPlayers(finalArena.getMaxPlayers())
-                                    .state(PlayerState.PLAYING)
-                                    .build());
+                            user.setRoute(transformRouteByArena(type, finalArena, companions));
 
                             finalArena.onEnter(player);
                         }
                     }
                 }.runTaskTimer(BedWars.getInstance(), 0L, 1L);
-
-                return;
             }
         }
+    }
 
-        user.setSuperState(PlayerState.PLAYING);
-
-        user.setRoute(ArcadeRoute.builder()
+    protected ArcadeRoute transformRouteByArena(ArcadeType type, Arena arena, List<UUID> companions) {
+        return ArcadeRoute.builder()
                 .arcade(type)
                 .slot(arena.getSlot())
                 .arenaId(arena.id())
@@ -132,8 +135,6 @@ public class PlayCommands implements CommandInheritor {
                 .companions(companions)
                 .maxPlayers(arena.getMaxPlayers())
                 .state(PlayerState.PLAYING)
-                .build());
-
-        arena.onEnter(player);
+                .build();
     }
 }

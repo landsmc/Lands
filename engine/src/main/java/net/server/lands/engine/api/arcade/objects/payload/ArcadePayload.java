@@ -5,6 +5,7 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
 import net.server.lands.engine.api.arcade.objects.payload.room.RoomPayload;
 import net.server.lands.engine.api.arcade.objects.room.Room;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.room.map.Map;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
@@ -74,5 +75,9 @@ public class ArcadePayload {
 
     public int getCurrentPlayers() {
         return payloads.stream().mapToInt(RoomPayload::getCurrentPlayers).sum();
+    }
+
+    public int getCurrentPlayers(RoomType type) {
+        return payloads.stream().filter(payload -> payload.getType() == type).mapToInt(RoomPayload::getCurrentPlayers).sum();
     }
 }
