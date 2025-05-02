@@ -11,7 +11,6 @@ import net.server.lands.engine.bukkit.menu.arcade.edit.ArcadeEditSelectorMenu;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
-import net.server.lands.hub.menu.navigation.arcade.ArcadeMenu;
 import net.server.lands.hub.user.User;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -149,7 +148,7 @@ public class PracticeModeMenu extends Menu {
     }
 
     private Item buildArcadeItem(User user, ArcadeType arcade, int slot) {
-        int onlinePlayers = Engine.getArcadeData().getTotalPlayers(arcade);
+        int onlinePlayers = Engine.getArcadeData().getCurrentPlayers(arcade);
 
         List<String> lore = new ArrayList<>(arcade.getLore());
 
@@ -189,7 +188,7 @@ public class PracticeModeMenu extends Menu {
                         List<String> contentLore = content.getItemMeta().getLore();
 
                         if (contentLore != null && !contentLore.isEmpty()) {
-                            int online = Engine.getArcadeData().getTotalPlayers(arcade);
+                            int online = Engine.getArcadeData().getCurrentPlayers(arcade);
 
                             content.setAmount(online);
                             contentLore.set(contentLore.size() - 1, "§e" + Util.formatNumber(online) + " jogando.");

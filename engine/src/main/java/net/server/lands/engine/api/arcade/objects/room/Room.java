@@ -18,6 +18,7 @@ import net.server.lands.engine.api.arcade.objects.room.map.rollback.pattern.Patt
 import net.server.lands.engine.api.arcade.objects.room.team.Team;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPresetType;
+import net.server.lands.engine.api.arcade.objects.room.world.WorldNameBuilder;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.util.list.StringUtil;
@@ -105,11 +106,12 @@ public abstract class Room {
         return code + id;
     }
 
-    public World getWorld() {
-        String[] mapSplit = map.getName().split(" ");
-        String mapName = mapSplit.length > 1 ? mapSplit[0] + "-" + mapSplit[1] : map.getName();
+    public WorldNameBuilder getWorldNameBuilder() {
+        return new WorldNameBuilder(arcade.getName(), map.getName(), id);
+    }
 
-        return Bukkit.getWorld(arcade.getName().toLowerCase() + "-" + mapName.toLowerCase() + "-" + id);
+    public World getWorld() {
+        return Bukkit.getWorld(getWorldNameBuilder().build());
     }
 
     // Exclusive methods

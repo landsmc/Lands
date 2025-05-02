@@ -61,13 +61,15 @@ public class BedWars extends BukkitEngine {
         new BukkitCommandHandler(this).handle(Constant.SOURCE_DIR + ".arcade.command");
         new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".arcade.listener");
 
-        getLogger().info("BedWars iniciado com sucesso.");
+        getLogger().info("Bed Wars iniciado com sucesso.");
     }
 
     @Override
     public void onDisable() {
+        getManager().getArcade().unload();
+
         super.onDisable();
 
-        getLogger().info("BedWars desligado com sucesso.");
+        getLogger().info("Bed Wars desligado com sucesso.");
     }
 }

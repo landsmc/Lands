@@ -21,6 +21,8 @@ import java.util.stream.Collectors;
 public class ArcadePayload {
 
     private final ArcadeType type;
+
+    private final String id;
     private final int serverId;
 
     private final List<RoomPayload> payloads = new CopyOnWriteArrayList<>();
@@ -30,6 +32,8 @@ public class ArcadePayload {
 
     public ArcadePayload(ArcadeHandler arcade, int serverId) {
         this.type = arcade.getType();
+
+        this.id = arcade.id();
         this.serverId = serverId;
 
         this.maps.addAll(arcade.getMaps());

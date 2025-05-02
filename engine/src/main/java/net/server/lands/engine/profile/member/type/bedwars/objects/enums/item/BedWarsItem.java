@@ -144,7 +144,7 @@ public enum BedWarsItem {
             "§7Faça pontes automaticamente!",
             "§7irado né?")),
     UTIL_TRACKING("Rastreador", BedShop.UTIL, BedOre.EMERALD, Item.of(Material.COMPASS, "§cRastreador"), 2,
-            asList(RoomType.CASUAL, RoomType.COMPETITIVE),
+            asList(RoomType.CASUAL, RoomType.RANKED),
             asList("§7Localize os times inimigos.", "§7Uso único."),
             singletonList(BedItemFlag.CAN_BUY_AFTER_BED_BREAK));
 
@@ -163,11 +163,11 @@ public enum BedWarsItem {
     private final List<BedItemFlag> flags;
 
     BedWarsItem(String name, BedShop shop, BedOre ore, ItemStack stack, int price) {
-        this(name, shop, ore, stack, price, asList(RoomType.CASUAL, RoomType.COMPETITIVE), new ArrayList<>(), new ArrayList<>());
+        this(name, shop, ore, stack, price, asList(RoomType.CASUAL, RoomType.RANKED), new ArrayList<>(), new ArrayList<>());
     }
 
     BedWarsItem(String name, BedShop shop, BedOre ore, ItemStack stack, int price, List<String> lore) {
-        this(name, shop, ore, stack, price, asList(RoomType.CASUAL, RoomType.COMPETITIVE), lore, new ArrayList<>());
+        this(name, shop, ore, stack, price, asList(RoomType.CASUAL, RoomType.RANKED), lore, new ArrayList<>());
     }
 
     BedWarsItem(String name, BedShop shop, BedOre ore, ItemStack stack, int price, List<RoomType> types, List<String> lore) {

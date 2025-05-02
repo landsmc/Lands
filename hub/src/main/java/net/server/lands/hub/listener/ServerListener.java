@@ -48,7 +48,7 @@ public class ServerListener implements Listener {
                     HologramServer hologram = BukkitEngine.getManager().getHologram().getServer(arcade.id());
 
                     if (hologram != null) {
-                        int onlinePlayers = Engine.getArcadeData().getTotalPlayers(arcade, RoomType.CASUAL);
+                        int onlinePlayers = Engine.getArcadeData().getCurrentPlayers(arcade, RoomType.CASUAL);
 
                         hologram.setText(hologram.getRows().size() - 1, "§e" + Util.formatNumber(onlinePlayers) + " jogando.");
                     }

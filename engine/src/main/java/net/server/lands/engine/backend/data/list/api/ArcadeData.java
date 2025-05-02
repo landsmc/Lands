@@ -23,11 +23,14 @@ public class ArcadeData {
     private final String ARCADE_PAYLOAD_KEY = "arcade_payload:";
 
     public void save(ArcadeHandler arcade) {
-        redis.save(ARCADE_PAYLOAD_KEY + arcade.getType().id(), new ArcadePayload(arcade, Engine.getServerId()));
+        redis.save(ARCADE_PAYLOAD_KEY + arcade.id(), new ArcadePayload(arcade, Engine.getServerId()));
     }
 
     public void remove(ArcadeType arcade) {
-        redis.delete(ARCADE_PAYLOAD_KEY + arcade.id());
+        list(p -> p.getType().equals(arcade))
+                .stream()
+                .findFirst()
+                .ifPresent(payload -> redis.delete(ARCADE_PAYLOAD_KEY + payload.getId()));
     }
 
     public void clear(ServerType server) {
@@ -55,6 +58,18 @@ public class ArcadeData {
         return getCurrentPlayers(RoomType.CASUAL, arcades);
     }
 
+    public int getCurrentPlayers(RoomType type, ServerType server) {
+        int currentPlayers = 0;
+
+        for (ArcadePayload payload : list(payload -> payload.getType().getServer().equals(server))) {
+
+            if (payload != null)
+                currentPlayers += payload.getCurrentPlayers(type);
+        }
+
+        return currentPlayers;
+    }
+
     public int getCurrentPlayers(RoomType type, ArcadeType... arcades) {
         int currentPlayers = 0;
 
@@ -68,7 +83,8 @@ public class ArcadeData {
         return currentPlayers;
     }
 
-    public int getTotalPlayers(ArcadeType arcade) {
+
+    public int getCurrentPlayers(ArcadeType arcade) {
         int totalPlayers = 0;
 
         List<ArcadePayload> payloads = getPayloads(arcade);
@@ -79,7 +95,7 @@ public class ArcadeData {
         return totalPlayers;
     }
 
-    public int getTotalPlayers(ArcadeType arcade, RoomType type) {
+    public int getCurrentPlayers(ArcadeType arcade, RoomType type) {
         int totalPlayers = 0;
 
         List<ArcadePayload> payloads = getPayloads(arcade);

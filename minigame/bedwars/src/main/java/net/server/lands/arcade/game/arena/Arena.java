@@ -35,6 +35,7 @@ import net.server.lands.engine.api.arcade.objects.room.map.Map;
 import net.server.lands.engine.api.arcade.objects.room.map.area.Cuboid;
 import net.server.lands.engine.api.arcade.objects.room.map.location.SyntheticLocation;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPresetType;
+import net.server.lands.engine.api.arcade.objects.room.world.WorldNameBuilder;
 import net.server.lands.engine.api.arcade.slime.SlimeWorldApi;
 import net.server.lands.engine.api.reconnect.Reconnect;
 import net.server.lands.engine.bukkit.BukkitEngine;
@@ -62,9 +63,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
-import org.bukkit.scoreboard.DisplaySlot;
-import org.bukkit.scoreboard.Objective;
-import org.bukkit.scoreboard.Scoreboard;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -76,10 +74,31 @@ public class Arena extends Room {
 
     private final ArenaContext context;
 
+    private final boolean isVersus;
+
     public Arena(int id, Arcade arcade, Map map, Slot slot, RoomType type) {
         super(id, arcade, map, slot, type);
 
         this.context = new ArenaContext();
+
+        this.isVersus = arcade.getType().name().contains("VERSUS");
+    }
+
+    @Override
+    public WorldNameBuilder getWorldNameBuilder() {
+        // Ex: Versus ficará versus-solo-ocean,
+        // Outros modos ficaram: casual-solo-ocean, ranked-solo-ocean, etc
+
+        String identifier = (isVersus
+                ? "versus-"
+                : !getType().equals(RoomType.CUSTOM) ? getType().name() + "-" : "")
+                            + (getType() == RoomType.RANKED ? getArcade().getType().getSlot().name() : getArcade().getName());
+
+        return new WorldNameBuilder(
+                identifier,
+                getMap().getName(),
+                getId()
+        );
     }
 
     public void unload() {

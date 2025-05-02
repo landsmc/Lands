@@ -144,7 +144,7 @@ public class ArenaStateProvider {
                 }, 5L);
 
                 // Tocar um trovão nas ilhas
-                if (arena.isType(RoomType.COMPETITIVE))
+                if (arena.isType(RoomType.RANKED))
                     arena.getTeamList().forEach(team -> {
                         if (!team.isDead()) {
                             Location base = team.getSpawn();

@@ -7,9 +7,9 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum RoomType {
 
-    CUSTOM("Customizada"),
-    CASUAL("Treino"),
-    COMPETITIVE("Competitivo");
+    CUSTOM("Personalizada"),
+    CASUAL("Casual"),
+    RANKED("Ranked");
 
     private final String name;
 }

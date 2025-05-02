@@ -194,8 +194,19 @@ public class TagBuilder {
         if (profile.hasPermission(getPermission())) return true;
 
         if (category.equals(TagCategory.COLORED)) return false;
-        if (category.equals(TagCategory.EXCLUSIVE) && !profile.hasGroup(GroupType.ADMIN)) return false;
-        if (category.equals(TagCategory.STAFF) && !profile.hasGroup(GroupType.ADMIN) && !profile.hasOnlyGroup(getGroup())) return false;
+
+        if (category.equals(TagCategory.EXCLUSIVE)) {
+            if (getGroup().equals(GroupType.DEFAULT)) {
+                return profile.hasPermission(getPermission());
+            } else {
+                return profile.hasOnlyGroup(getGroup()) || profile.hasGroup(GroupType.ADMIN);
+            }
+        }
+
+        if (category.equals(TagCategory.STAFF)) {
+            if (!profile.hasGroup(GroupType.ADMIN) && !profile.hasOnlyGroup(getGroup()))
+                return false;
+        }
 
         return profile.hasGroup(getGroup());
     }

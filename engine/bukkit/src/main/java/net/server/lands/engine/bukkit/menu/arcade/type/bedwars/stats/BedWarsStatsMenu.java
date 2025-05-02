@@ -1,7 +1,6 @@
 package net.server.lands.engine.bukkit.menu.arcade.type.bedwars.stats;
 
 import lombok.Setter;
-import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
@@ -86,7 +85,7 @@ public class BedWarsStatsMenu extends Menu {
 
         add(getTotalSlots() - 4, Item.of(Material.BREWING_STAND_ITEM, "§bFiltrando por:", filterLore)
                 .click(event -> {
-                    setType(type.equals(RoomType.CASUAL) ? RoomType.COMPETITIVE : RoomType.CASUAL);
+                    setType(type.equals(RoomType.CASUAL) ? RoomType.RANKED : RoomType.CASUAL);
 
                     sound(MenuSound.PAGINATED);
                     build();

@@ -10,6 +10,7 @@ import net.server.lands.engine.api.arcade.objects.room.enums.RoomType;
 import net.server.lands.engine.api.arcade.objects.room.map.location.SignedLocation;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.item.Item;
+import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.bossbar.BossBarTest;
 import net.server.lands.engine.bukkit.api.hologram.type.client.HologramClient;
@@ -31,7 +32,7 @@ import net.server.lands.engine.util.list.StringUtil;
 import net.server.lands.hub.Hub;
 import net.server.lands.hub.architect.Architect;
 import net.server.lands.hub.architect.type.bedwars.leaderboard.*;
-import net.server.lands.hub.architect.type.bedwars.menu.BedCompetitiveMenu;
+import net.server.lands.hub.architect.type.bedwars.menu.BedRankedMenu;
 import net.server.lands.hub.architect.type.bedwars.menu.BedNormalNavigationMenu;
 import net.server.lands.hub.architect.type.bedwars.menu.BedVersusMenu;
 import net.server.lands.hub.user.User;
@@ -184,13 +185,14 @@ public class BedWars extends Architect {
                 "ewogICJ0aW1lc3RhbXAiIDogMTc0NTk0OTc3MTAwMywKICAicHJvZmlsZUlkIiA6ICI2ZDcwZjM0OGFjODA0MWM5YjY4ZDA4MWUwMTUyNzVjNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJ0ZXN0YWx0MSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9mNTI0NTYyODZhNzY4OGQzOTQwZDFjMTg1YzE2MGExMDAwOWU2M2M5N2NkMTc2YWE3YmEwNjYwNmVlYzU2N2JlIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
                 "eLWLDz45zV78eCwPlBkxh0tzwJlWvx7dIGGRwhznWn+WtAmf4d5gveTwcWx/I6t0pfm/qtqLAhD3NqwFhyt9CXTP0LVUcjU7ZIk6FgQzCeiskiqTJlv+q8OLOJ2dsnJvgqc3KIEqkY7gqAakKmM7f6WQCwkm3hXyMnW9XMFkREZiPPwufqCKrs4+OetQu6M7MGW0oACr/+DNrrUmGVwPPL+uLotbJDle9v8rEnxrOGsXpO9m/0+NZmDYXpBykPMzJ93wy+4KruJsBpnOMpUBB/cjaFsZqgmvXPOzst1wsH2NC+fPc06IBjRxdnk9VRIlJ3xFJlWF3+ayjNfz17aUSVbw2YRJC/o1PQL4fInxXB6qPX14ScWMT6PBKToBHuFPzrvvRZ/gXckkCNcDQrGN9rl606VEBvPszj4GYQmoyI4aQTKcQ2KqcfMguqKtvI6aoDQvUbvkcLjMza3svqGSLKYe/niKEu6zl+nP0HCLdIWxz/0AAjCVX7Ux2HO4Jd7YmlPgfDgIMHctGApeS1gzU6szIIG6TuztNaG50UoBmvlMUlsov/X5/UnAaeXdQebihM7TZzpGJ/vE4cAqVrQUQ3UYy7j7daybju4CpeoVDf5Y61lUQPjI/PYkJHeCald0cB9WlZkFPrF3Sxj5nutJZ/fMmVzEGn7gPBGBv2QBQNc=");
 
-        // NPC Competitivo
-        NpcServer competitive = handleNpc("Competitivo", list.get(6),
-                "ewogICJ0aW1lc3RhbXAiIDogMTU5MjM5ODIxNDY3MCwKICAicHJvZmlsZUlkIiA6ICI5YjBkNDI0OGI5NmQ0YTg0OWZlYjg0NzA4N2QxNmIxYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJCZWRXYXJzIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzFmYTEyNWI1N2ExYWVjMDViN2NlYmI3NWYzMWU5YzhjMTUzYjRlNzZjZGZjNjE0MDJjNzIyYjE4ODZlNmU2ZjIiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
-                "P02a5v0gqfDY8dX823NxY0Xhf4WrOZv+UALS2GYYczKTD7QkzVjAnRP2Bjl0laIedfwg3Yy6SuPWRaMI9VelEbtwjSevyDNoEOI2pFmaUWdmPiv0oxzCJhvWi8Jv1Q0DnN1tK/eIhVUsUrtvL9WKStYkcDIc09I1AdTCgWvS9jZMYPphvvc0vH3DalOs54nAsK/+bHWN158TYUiq8oqerGXnYUFkD1x24wul9o2kLsf90BbpDgC8gVs+YS5jWsca7CiQiUP9glo9KhjI0CB5Ori4FnbjOmsR3Ftxqsn+PGqYi5X8LL5S6XOqWlkAGQHGO0su2LXMWqQD8CwHwPtE/EzbtKBNV3NAbmklbyFZBX/O92AxOaj0j38qYj4tYwTcQfvvUtaKu/31NiWjcYBqZQdymcFJxj44lpwgMQj+SQHAGhagdoOhFvB1p9MnUEo53f0Xnsqq3ZRHVVTPtrgjZW/ixke+P6La2UeKBq9r7jhci1mS1bN4reiGS+cpaRPyVUZwBg5QSQDbktRE2Ac8NPkUI8EVSIh18VC5hzANL8HGjopgFvJx8pfxl791tzuc5eCwn8Z4DpnUWrksrEIYPYv3ukxxJGqbMAojmBfZjLV3km+FlEJ4HBbCmoPbiQcVm73iTZj+8CxvxsEWOCSRBxh66j7ZkflMtCR3AmAFpeg=");
+        // NPC Ranked
+        NpcServer ranked = handleNpc("Ranked", list.get(6),
+                "ewogICJ0aW1lc3RhbXAiIDogMTc0NjIwMjIzNTk1MCwKICAicHJvZmlsZUlkIiA6ICI0NmNhODkyZTY4ODA0YThmYjFkYzkwYjg0ZTY5ZjVmZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJPbG8xNjA2IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzdkMzY3M2E0M2E0MWViM2IxYjlmNDc5YmIxYWMwZGU0ZGVmOGQyNjcxNmE4YzFiY2Y0M2U5OGI4MjU0ZjA5MzUiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+                "XhXz1rGr9P6wwMyeDeuZUD0PN9iW4JomrBZl380rJJDQMfEFs+dDEqlOgvTPlJJLPWhEp4FpxJ2BnFskLTbcf2V7CQXvndUGlpuh3SA0ZiH+e65D8IVfdJ7nTYbXKMmWVYeY2WU6Wu83E+MnvCvf/AblGnRysEKlxnspOq/DbTs6XTtHh/WEO0veH01maiIaT9gRHSQYBRkQgbhbEi9W/wjo64rdLgPPjp7vx5ug4abPcfL2pchoG9tpYLyOWJZH2HkI9c714msG0plsC8V69TT0wgNX0BJ8bkBbHwUIiAvCpj4pAN0E4CzmiaLpTqXlVdSJ/tCMgDESXj5RrwIwdFaclIrKIFtLXprBwWZz/gFcX7R6UY5bKVI1upZ4fw7/FbhmM0jPSDtaaItEzqLuO5auGHE4UBjb/AAFqYjko2KuAHDI3jm0nZzMbW7sTiA8u/gHU6HIgoWfCqbnXc6qaBy483v6n8KtOYvQwpkNHnljATBlnJqpFMCLLFQ/e19iik7+J2s1Utp8ipHWMocPNua2DoV6KmTLv1vyD1BaM1tT/wkodEPeOKD8jPHM4KKkqFJD1nTzrGnX7WUsjTXBsubi7RJBdCqAwWsG5PM3TJq9hNEtTTSncchTRS/TeCCJUxqwzOgU09UW6poKkdlKq6CFQG+Xmvbw8I+PmrnZqkA=",
+                true);
 
-        competitive.setContact(true);
-        competitive.setTouch((target, action) -> new BedCompetitiveMenu(target).build());
+        ranked.setContact(true);
+        ranked.setTouch((target, action) -> new BedRankedMenu(target).build());
 
         // NPC de Versus
         NpcServer versus = handleNpc("1V1/2V2/3V3/4V4", list.get(7),
@@ -344,11 +346,17 @@ public class BedWars extends Architect {
             return;
         }
 
+        Medal medal = profile.getMedal();
+
         Elo elo = member.getElo();
 
         Engine.getProfileController().list().forEach(target -> {
-            TextComponent text = new TextComponent((member.isProfile(ProfileType.NORMAL) ? member.getLevelId() : elo.getChat())
-                                                   + " " + profile.getTag().getByPrefix(target.getTagPrefix()) + profile.getNickname() + ": ");
+            TextComponent text = new TextComponent(
+                    (member.isProfile(ProfileType.NORMAL)
+                            ? member.getLevelId()
+                            : elo.getChat())
+                    + (!profile.isUsingMedal(Medal.none()) ? " " + medal.getColoredSymbol() : "")
+                    + " " + profile.getTag().getByPrefix(target.getTagPrefix()) + profile.getNickname() + ": ");
 
             text.addExtra(profile.isAllowColoredChat() ? "§f" + Util.color(message) : "§7" + message);
 
@@ -370,7 +378,7 @@ public class BedWars extends Architect {
 
         if (event.isType(UpdateType.SECOND)) {
 
-            HologramServer competitive = BukkitEngine.getManager().getHologram().getServer("Competitivo");
+            HologramServer competitive = BukkitEngine.getManager().getHologram().getServer("Ranked");
 
             if (competitive != null) {
                 int onlinePlayers = 0;
@@ -379,7 +387,7 @@ public class BedWars extends Architect {
                         .list(payload -> payload.getType().getServer() == ServerType.BEDWARS);
 
                 for (ArcadePayload payload : payloads)
-                    onlinePlayers += payload.getCurrentPlayers(RoomType.COMPETITIVE);
+                    onlinePlayers += payload.getCurrentPlayers(RoomType.RANKED);
 
                 if (!competitive.getRows().isEmpty() && competitive.getRows().size() >= 2)
                     competitive.setText(1, "§e" + onlinePlayers + " jogando.");

@@ -31,7 +31,7 @@ public enum ArcadeType {
             .iconId("BED")
             .slot(Slot.SOLO)
             .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
-            .types(asList(RoomType.CASUAL, RoomType.COMPETITIVE))
+            .types(singletonList(RoomType.CASUAL))
             .build()),
     BEDWARS_DUO(ArcadeTypeBuilder.builder()
             .server(ServerType.BEDWARS)
@@ -39,7 +39,7 @@ public enum ArcadeType {
             .iconId("BED")
             .slot(Slot.DUO)
             .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
-            .types(asList(RoomType.CASUAL, RoomType.COMPETITIVE))
+            .types(singletonList(RoomType.CASUAL))
             .build()),
     BEDWARS_TRIO(ArcadeTypeBuilder.builder()
             .server(ServerType.BEDWARS)
@@ -47,7 +47,7 @@ public enum ArcadeType {
             .iconId("BED")
             .slot(Slot.TRIO)
             .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
-            .types(asList(RoomType.CASUAL, RoomType.COMPETITIVE))
+            .types(singletonList(RoomType.CASUAL))
             .build()),
     BEDWARS_QUARTET(ArcadeTypeBuilder.builder()
             .server(ServerType.BEDWARS)
@@ -55,7 +55,7 @@ public enum ArcadeType {
             .iconId("BED")
             .slot(Slot.QUARTET)
             .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
-            .types(asList(RoomType.CASUAL, RoomType.COMPETITIVE))
+            .types(singletonList(RoomType.CASUAL))
             .build()),
     BEDWARS_VERSUS_SOLO(ArcadeTypeBuilder.builder()
             .server(ServerType.BEDWARS)
@@ -88,6 +88,38 @@ public enum ArcadeType {
             .slot(Slot.QUARTET)
             .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
             .types(singletonList(RoomType.CASUAL))
+            .build()),
+    BEDWARS_RANKED_SOLO(ArcadeTypeBuilder.builder()
+            .server(ServerType.BEDWARS)
+            .name("Solo")
+            .iconId("BED")
+            .slot(Slot.SOLO)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
+            .types(singletonList(RoomType.RANKED))
+            .build()),
+    BEDWARS_RANKED_DUO(ArcadeTypeBuilder.builder()
+            .server(ServerType.BEDWARS)
+            .name("Dupla")
+            .iconId("BED")
+            .slot(Slot.DUO)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
+            .types(singletonList(RoomType.RANKED))
+            .build()),
+    BEDWARS_RANKED_TRIO(ArcadeTypeBuilder.builder()
+            .server(ServerType.BEDWARS)
+            .name("Trio")
+            .iconId("BED")
+            .slot(Slot.TRIO)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
+            .types(singletonList(RoomType.RANKED))
+            .build()),
+    BEDWARS_RANKED_QUARTET(ArcadeTypeBuilder.builder()
+            .server(ServerType.BEDWARS)
+            .name("Quarteto")
+            .iconId("BED")
+            .slot(Slot.QUARTET)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
+            .types(singletonList(RoomType.RANKED))
             .build()),
 
     /* Aquatic Modes */
@@ -421,6 +453,11 @@ public enum ArcadeType {
                 .stream().findFirst().orElse(null);
     }
 
+    public static ArcadeType getArcadeWithSlotAndServer(Slot slot, ServerType server) {
+        return list(arcade -> arcade.getServer().equals(server) && arcade.getSlot().equals(slot))
+                .stream().findFirst().orElse(null);
+    }
+
     public boolean isSimilar(ArcadeType another) {
         return another.getNameNonSlot().equalsIgnoreCase(getNameNonSlot());
     }
@@ -497,6 +534,6 @@ public enum ArcadeType {
     }
 
     public int getPlayingNow() {
-        return Engine.getArcadeData().getTotalPlayers(this);
+        return Engine.getArcadeData().getCurrentPlayers(this);
     }
 }

@@ -77,6 +77,11 @@ public abstract class Arcade extends ArcadeHandler {
     }
 
     @Override
+    public String getName() {
+        return getType().getTypes().contains(RoomType.RANKED) ? "Ranked" : super.getName();
+    }
+
+    @Override
     public boolean handle() {
         Engine.getLogger().info("[" + getName() + "] Iniciando jogo...");
 
@@ -89,30 +94,22 @@ public abstract class Arcade extends ArcadeHandler {
             return false;
         }
 
-        int numRooms = getMinRooms(),
-                casualRooms = (int) Math.floor(numRooms * 0.7), // 70% das salas serão casual,
-                rankedRooms = numRooms - casualRooms;
-
-        List<RoomType> availableTypes = new ArrayList<>();
-
-        for (int i = 0; i < casualRooms; i++)
-            availableTypes.add(RoomType.CASUAL);
-
-        for (int i = 0; i < rankedRooms; i++)
-            availableTypes.add(RoomType.COMPETITIVE);
-
-        Collections.shuffle(availableTypes); // embaralha a lista para que os modos sejam distribuídos aleatoriamente
+        int minRooms = getMinRooms();
 
         int mapIndex = 0;
-        for (RoomType type : availableTypes) {
+        for (int index = 0; index < minRooms; index++) {
             Map map = availableMaps.get(mapIndex);
 
-            if (createArena(map, getType().getSlot(), type) == null) return false;
+            if (map == null) continue;
+
+            if (createArena(map, getType().getSlot(), getType().getTypes().get(0)) == null)
+                return false;
 
             mapIndex = (mapIndex + 1) % availableMaps.size();
         }
 
         Engine.getLogger().info("[" + getName() + "] Jogo iniciado com sucesso.");
+
         return true;
     }
 
@@ -127,27 +124,19 @@ public abstract class Arcade extends ArcadeHandler {
 
     @Override
     public Arena createArena(Map map, Slot slot, RoomType type) {
-        Instant now = Instant.now();
-
-        // Gerando ID da sala
         int id = (getIdCounter().getAndIncrement() + 1);
+
+        Engine.getLogger().info("[" + getName() + "/" + id + "] Gerando arena...");
 
         Arena arena = new Arena(id, this, map, slot, type);
 
-        Engine.getLogger().info("[" + getName() + "/" + id + "] Iniciando arena...");
-
-        String templateName = getName().toLowerCase() + "-" + map.getName().toLowerCase(),
-                worldName = templateName + "-" + id;
-
-        handleArenaData(templateName, worldName, arena, id, now);
+        buildData(id, arena);
 
         return arena;
     }
 
     @Override
     public Arena createArena(ArcadeRoute route) {
-        Instant now = Instant.now();
-
         Map map = route.hasMap() ? getMap(route.getMapId()) : getRandomMap();
 
         if (map == null) {
@@ -157,14 +146,11 @@ public abstract class Arcade extends ArcadeHandler {
 
         int id = (getIdCounter().getAndIncrement() + 1);
 
-        Arena arena = new Arena(id, this, map, getType().getSlot(), route.getType());
+        Arena arena = new Arena(id, this, map, getType().getSlot(), getType().getTypes().get(0));
 
         Engine.getLogger().info("[Match Making - " + getName() + "/" + id + "] Gerando arena por requisição...");
 
-        String templateName = getName().toLowerCase() + "-" + map.getName().toLowerCase(),
-                worldName = templateName + "-" + id;
-
-        handleArenaData(templateName, worldName, arena, id, now);
+        buildData(id, arena);
 
         return arena;
     }
@@ -176,41 +162,40 @@ public abstract class Arcade extends ArcadeHandler {
         getArenas().remove(root);
     }
 
-    public Arena copyArena(Arena root) {
-        Instant now = Instant.now();
+    public Arena copyArena(Arena origin) {
+        int id = origin.getId();
 
-        int id = root.getId();
-
-        Map map = root.getMap();
-
-        Arena arena = new Arena(id, this, map, root.getSlot(), root.getType());
+        Map map = origin.getMap();
 
         Engine.getLogger().info("[" + getName() + "/" + id + "] Copiando arena...");
 
-        String[] mapSplit = map.getName().split(" ");
+        Arena arena = new Arena(id, origin.getArcade(), map, origin.getSlot(), origin.getType());
 
-        String mapName = mapSplit.length > 1 ? mapSplit[0] + "-" + mapSplit[1] : map.getName();
-
-        String templateName = getName().toLowerCase() + "-" + mapName.toLowerCase(),
-                worldName = templateName + "-" + id;
-
-        handleArenaData(templateName, worldName, arena, id, now);
+        buildData(id, arena);
 
         return arena;
     }
 
-    protected void handleArenaData(String template, String world, Arena arena, int id, Instant now) {
-        ArcadeType arcade = arena.getArcade().getType();
+    protected void buildData(int id, Arena arena) {
+        Instant start = Instant.now();
+
         Slot slot = arena.getSlot();
 
+        String templateName = arena.getWorldNameBuilder().build(false);
+
+        System.out.println("Template name: " + templateName);
+
+        String worldName = templateName + "-" + id;
+
+        System.out.println("World name: " + worldName);
+
         SlimeWorldApi.cloneWorldFromTemplate(SWMPlugin.getInstance(),
-                template,
-                world, () -> {
+                templateName,
+                worldName, () -> {
 
-                    boolean versus = arcade.name().contains("VERSUS"),
-                            competitive = arena.isType(RoomType.COMPETITIVE);
+                    boolean competitive = arena.isType(RoomType.RANKED);
 
-                    List<Team> teamList = versus
+                    List<Team> teamList = arena.isVersus()
                             ? arena.buildTeams(ChatColor.RED, ChatColor.BLUE)
                             : (slot.equals(Slot.TRIO) || slot.equals(Slot.QUARTET) || competitive
                             ? arena.buildTeams(ChatColor.RED, ChatColor.BLUE, ChatColor.GREEN, ChatColor.YELLOW)
@@ -223,7 +208,7 @@ public abstract class Arcade extends ArcadeHandler {
                         int playersPercent = (int) Math.ceil(teamList.size() * 0.8); // 80%
 
                         minPlayers = playersPercent * (slot.getMaxPlayers() / 2);
-                    } else if (!versus) {
+                    } else if (!arena.isVersus()) {
                         minPlayers = switch (slot) {
                             case SOLO -> 4;
                             case DUO -> 8;
@@ -237,7 +222,7 @@ public abstract class Arcade extends ArcadeHandler {
                     int maxPlayers;
                     if (competitive) {
                         maxPlayers = slot.getMaxPlayers() * 2;
-                    } else if (!versus) {
+                    } else if (!arena.isVersus()) {
                         maxPlayers = switch (slot) {
                             case DUO, QUARTET -> 16;
                             case TRIO -> 12;
@@ -258,8 +243,7 @@ public abstract class Arcade extends ArcadeHandler {
 
                     getArenas().add(arena);
 
-                    Engine.getLogger().info("[" + getName() + "/" + id + "] Arena iniciada com sucesso. " +
-                                            "(Tempo médio: " + Util.formatInstant(now) + ")");
+                    Engine.getLogger().info("[" + getType().getName() + "/" + id + "] Arena gerada com sucesso. (Tempo: " + Util.formatInstant(start) + ")");
                 });
     }
 
@@ -647,7 +631,7 @@ public abstract class Arcade extends ArcadeHandler {
 
                     handleDefeatStats(user);
 
-                    if (arena.isType(RoomType.COMPETITIVE))
+                    if (arena.isType(RoomType.RANKED))
                         member.removeEloXp(lostXp);
                     else
                         member.removeInfoLevelXp(lostXp);

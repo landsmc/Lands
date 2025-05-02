@@ -101,7 +101,7 @@ public class ItemListener implements Listener {
                     /* Cooldowns Keys */
                     String SLINGSHOT_COOLDOWN = "Estilingue";
 
-                    if (arena.isType(RoomType.COMPETITIVE)) return;
+                    if (arena.isType(RoomType.RANKED)) return;
 
 //                    if (hasCooldown(player, SLINGSHOT_COOLDOWN)) return;
 

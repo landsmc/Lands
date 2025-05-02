@@ -1,33 +1,49 @@
 modes:
   Solo:
-    directory: solo
+    directory: normal/solo
     min: 8
     max: 8
   Duo:
-    directory: duo
+    directory: normal/duo
     min: 8
     max: 8
   Trio:
-    directory: trio
+    directory: normal/trio
     min: 8
     max: 8
   Quartet:
-    directory: quartet
+    directory: normal/quartet
     min: 8
     max: 8
   SoloVersus:
-    directory: soloversus
+    directory: versus/solo
     min: 8
     max: 8
   DuoVersus:
-    directory: duoversus
+    directory: versus/duo
     min: 8
     max: 8
   TrioVersus:
-    directory: trioversus
+    directory: versus/trio
     min: 8
     max: 8
   QuartetVersus:
-    directory: quartetversus
+    directory: versus/quartet
+    min: 8
+    max: 8
+  RankedSolo:
+    directory: ranked/solo
+    min: 8
+    max: 8
+  RankedDuo:
+    directory: ranked/duo
+    min: 8
+    max: 8
+  RankedTrio:
+    directory: ranked/trio
+    min: 8
+    max: 8
+  RankedQuartet:
+    directory: ranked/quartet
     min: 8
     max: 8

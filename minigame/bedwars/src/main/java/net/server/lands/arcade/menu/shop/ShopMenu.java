@@ -227,7 +227,7 @@ public class ShopMenu extends Menu {
                     }
 
                     // Comprar Ovo de Pontes somente na Esmeralda II
-                    if (arena.isType(RoomType.COMPETITIVE) && item.equals(BedWarsItem.UTIL_EGG) && arena.getGeneratorsLevel(BedOre.EMERALD) != GeneratorLevel.TWO) {
+                    if (arena.isType(RoomType.RANKED) && item.equals(BedWarsItem.UTIL_EGG) && arena.getGeneratorsLevel(BedOre.EMERALD) != GeneratorLevel.TWO) {
                         sound(MenuSound.ERROR);
 
                         getPlayer().sendMessage("§cO " + item.getName() + " só pode ser adquirido na Esmeralda II.");
