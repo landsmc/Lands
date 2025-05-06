@@ -26,7 +26,7 @@ public class MapSelectorMenu extends Menu {
     private final RoomType type;
 
     public MapSelectorMenu(Player player, ArcadeType arcade, RoomType type, UserModel target, Menu last) {
-        super(player, "Mapas - " + arcade.getFullName(), last, 5, 21);
+        super(player, "Mapas - %s %s".formatted(arcade.getServer().getName(), arcade.getName()), last, 5, 21);
 
         this.user = UserModel.of(player.getUniqueId());
         this.target = target;

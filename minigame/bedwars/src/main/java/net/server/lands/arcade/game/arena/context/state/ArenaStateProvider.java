@@ -30,6 +30,7 @@ import net.server.lands.engine.profile.member.objects.elo.Elo;
 import net.server.lands.engine.profile.member.type.bedwars.BedMember;
 import net.server.lands.engine.profile.metadata.tag.Tag;
 import net.server.lands.engine.util.Util;
+import net.server.lands.engine.util.list.StringUtil;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
@@ -55,46 +56,38 @@ public class ArenaStateProvider {
         Arcade arcade = arena.getArcade();
 
         switch (phase) {
-            case WAITING: {
+            case WAITING -> {
                 arena.setTime(0);
 
                 users.forEach(arcade::handleSidebar);
-                break;
             }
-            case STARTING: {
+            case STARTING -> {
                 arena.setTime(30);
 
                 users.forEach(arcade::handleSidebar);
-                break;
             }
-            case PLAYING: {
+            case PLAYING -> {
                 arena.setTime(0);
                 arena.setFullTime(0);
 
-                arena.getContext().setEvent(new Event());
+                arena.getData().setEvent(new Event());
                 arena.spawnGenerators();
-
-                /* Definir times */
-                for (Team team : arena.getTeamList()) {
-                    if (team == null || team.isFull()) continue;
-
-                    for (User user : users) {
-                        if (user == null || !user.isPlayer()) continue;
-
-                        Team userTeam = user.getTeam();
-
-                        if (userTeam == null) {
-                            team.getMembers().add(user.getPlayer().getUniqueId());
-
-                            user.setTeam(team);
-                            break;
-                        }
-                    }
-                }
 
                 /* Atualizar dados dos jogadores */
                 users.forEach(user -> {
                     Player player = user.getPlayer();
+
+                    if (!user.hasTeam()) {
+                        arena.getTeamList().stream()
+                                .filter(Objects::nonNull)
+                                .filter(team -> !team.isFull())
+                                .findFirst()
+                                .ifPresent(team -> {
+                                    team.getMembers().add(player.getUniqueId());
+
+                                    user.setTeam(team);
+                                });
+                    }
 
                     Team team = user.getTeam();
 
@@ -126,7 +119,7 @@ public class ArenaStateProvider {
 
                     arcade.handleSidebar(user);
 
-                    Engine.getService().runTask(() -> arcade.handleHotbar(user), 5L);
+                    Engine.getExecutor().runTask(() -> arcade.handleHotbar(user), 5L);
 
                     arena.getPlayers().stream().filter(search -> !search.equals(player)).findFirst().ifPresent(player::teleport);
                 });
@@ -134,7 +127,7 @@ public class ArenaStateProvider {
                 handleDestroyColiseum(arena);
 
                 // Remover times mortos
-                Engine.getService().runTask(() -> {
+                Engine.getExecutor().runTask(() -> {
                     for (Team team : arena.getTeamList()) {
                         if (team.getAliveUsers().isEmpty())
                             team.destructBed();
@@ -154,10 +147,22 @@ public class ArenaStateProvider {
                         }
                     });
 
-                arena.send("",
-                        "§4§lIMPORTANTE",
-                        " §4§l* §cA aliança entre times é proibida e resultará em punição.",
-                        "");
+                if (arena.isType(RoomType.RANKED))
+                    arena.send(
+                            "§a§m--------------------------------",
+                            StringUtil.StringHelper.makeCenteredMessage("§5§lRANKED BED WARS"),
+                            "",
+                            StringUtil.StringHelper.makeCenteredMessage("§eAlguns §6itens§e estão inativos."),
+                            StringUtil.StringHelper.makeCenteredMessage("§eVença e suba seu §6rank."),
+                            StringUtil.StringHelper.makeCenteredMessage("§eMas §ccuidado§e! Na derrota, você perde §bXP§e."),
+                            "",
+                            "§a§m--------------------------------"
+                    );
+                else
+                    arena.send("",
+                            "§4§lIMPORTANTE",
+                            " §4§l* §cA aliança entre times é proibida e resultará em punição.",
+                            "");
 
                 arena.sound(Sound.NOTE_PLING);
 
@@ -168,11 +173,10 @@ public class ArenaStateProvider {
                 PlayerUtil.handleLifeBar(playedPlayers);
 
                 Engine.getLogger().info("[" + arcade.getName() + "/" + arena.getId() + "/" + arena.getMap().getName() + "]" +
-                        " A partida foi iniciada com " + arena.getTotalPlayers() + " jogadores!");
+                                        " A partida foi iniciada com " + arena.getTotalPlayers() + " jogadores!");
 
-                break;
             }
-            case ENDING: {
+            case ENDING -> {
                 arena.setTime(10);
 
                 arcade.updateStatisticalData((Team) arena.getWinner(),
@@ -198,7 +202,7 @@ public class ArenaStateProvider {
 
                     // Criar mensagem de vitória
                     String winnerName = winner.getColor()
-                            + (arena.isSlot(Slot.SOLO) ? winner.getPlayers().stream().map(HumanEntity::getName).findFirst().orElse(winner.getName()) : winner.getName());
+                                        + (arena.isSlot(Slot.SOLO) ? winner.getPlayers().stream().map(HumanEntity::getName).findFirst().orElse(winner.getName()) : winner.getName());
 
                     for (Player winnerPlayer : winner.getPlayers()) {
                         if (winnerPlayer == null) continue;
@@ -213,9 +217,8 @@ public class ArenaStateProvider {
                 }
 
                 arena.sound(Sound.ENDERDRAGON_GROWL, 13, 1);
-                break;
             }
-            case RESET: {
+            case RESET -> {
                 users.forEach(user -> {
                     Player player = user.getPlayer();
 
@@ -224,7 +227,7 @@ public class ArenaStateProvider {
                 });
 
                 // Gerar uma cópia nova da sala
-                Engine.getService().runTask(() -> {
+                Engine.getExecutor().runTask(() -> {
                     if (arena.getPlayers().isEmpty()) {
                         SlimeWorldApi.unloadWorld(arena.getWorld(), () -> {
                             arcade.getArenas().remove(arena);
@@ -233,8 +236,6 @@ public class ArenaStateProvider {
                         });
                     }
                 }, 25L);
-
-                break;
             }
         }
     }
@@ -310,13 +311,13 @@ public class ArenaStateProvider {
                 "",
                 separatorBar,
                 makeCenteredMessage((arena.isType(RoomType.CASUAL) ? "§b" : "§5") + "§l "
-                        + arcade.getServer().getName().toUpperCase() + " " + arcade.getName().toUpperCase()),
+                                    + arcade.getServer().getName().toUpperCase() + " " + arcade.getName().toUpperCase()),
                 makeCenteredMessage("§eVencedor: " + winner.getColor() + "Time " + winner.getName()),
                 ""
         ));
 
         // Renderizar tops
-        for (Top top : arena.getContext().getTops()) {
+        for (Top top : arena.getData().getTops()) {
             if (top == null || top.getUsers().isEmpty()) continue;
 
             messageList.add(makeCenteredMessage("§b§lTOP " + top.getType().getName().toUpperCase()));
@@ -408,7 +409,7 @@ public class ArenaStateProvider {
         return new String[]{
                 " §8[" + Util.createProgressBar(ChatColor.GREEN, ChatColor.GRAY, "|", current, max, 50) + "§8] ",
                 " §7(" + Util.formatNumberWithLetter(current) + "/" + Util.formatNumberWithLetter(max) + ") "
-                        + Util.percentage(current, max) + "%"
+                + Util.percentage(current, max) + "%"
         };
     }
 }

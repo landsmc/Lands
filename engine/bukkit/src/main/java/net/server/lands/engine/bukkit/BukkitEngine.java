@@ -10,7 +10,7 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.backend.database.type.redis.listener.RedisListener;
 import net.server.lands.engine.bukkit.command.structure.BukkitCommandHandler;
 import net.server.lands.engine.bukkit.listener.ListenerHandler;
-import net.server.lands.engine.bukkit.service.BukkitService;
+import net.server.lands.engine.bukkit.service.BukkitExecutor;
 import net.server.lands.engine.bukkit.service.filter.BukkitLogFilter;
 import net.server.lands.engine.bukkit.service.manager.Manager;
 import net.server.lands.engine.bukkit.service.manager.list.TaskManager;
@@ -59,7 +59,7 @@ public class BukkitEngine extends JavaPlugin {
 
         Engine.setJavaPlugin(this);
 
-        Engine.load(getLogger(), new BukkitService(this), new BukkitServer());
+        Engine.load(getLogger(), new BukkitExecutor(this), new BukkitServer());
     }
 
     @Override
@@ -72,7 +72,7 @@ public class BukkitEngine extends JavaPlugin {
 
         CompletableFuture.runAsync(() -> new RedisListener(new RedisMessenger(), Constant.REDIS_CHANNELS_LIST).load());
 
-        Engine.getService().runTask(() -> BukkitUtil.removeCommand(this, COMMANDS_TO_DISABLE), 3L);
+        Engine.getExecutor().runTask(() -> BukkitUtil.removeCommand(this, COMMANDS_TO_DISABLE), 3L);
 
         new BukkitCommandHandler(this).handle(Constant.SOURCE_DIR + ".engine.bukkit.command.list");
         new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".engine.bukkit");

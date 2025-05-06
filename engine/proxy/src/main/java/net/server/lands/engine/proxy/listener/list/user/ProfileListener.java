@@ -61,7 +61,7 @@ public class ProfileListener implements Listener {
     @EventHandler
     public void onProfileUpdateField(ProfileUpdateFieldEvent event) {
         Profile profile = event.getProfile();
-        if (Engine.getService().isOnlinePlayer(profile.getId())) {
+        if (Engine.getExecutor().isOnlinePlayer(profile.getId())) {
             controller.save(profile);
         }
     }

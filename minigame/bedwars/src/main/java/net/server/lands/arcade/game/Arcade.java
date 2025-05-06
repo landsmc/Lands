@@ -44,6 +44,7 @@ import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.DateUtil;
 import net.server.lands.engine.util.list.TimeUtil;
+import net.server.lands.engine.util.list.WorldUtil;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -78,7 +79,11 @@ public abstract class Arcade extends ArcadeHandler {
 
     @Override
     public String getName() {
-        return getType().getTypes().contains(RoomType.RANKED) ? "Ranked" : super.getName();
+        return getType().name().contains("VERSUS")
+                ? getType().getSlot().name()
+                : getType().getTypes().contains(RoomType.RANKED)
+                ? "Ranked"
+                : super.getName();
     }
 
     @Override
@@ -374,7 +379,7 @@ public abstract class Arcade extends ArcadeHandler {
 
                     // Haste
                     if (team.hasHaste())
-                        Engine.getService().runTask(() -> team.getHaste().applyEnchantment(player), 5L);
+                        Engine.getExecutor().runTask(() -> team.getHaste().applyEnchantment(player), 5L);
 
                     // Shears
                     if (context.isPurchasedShears())

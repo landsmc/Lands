@@ -89,7 +89,7 @@ public class PunishCommands implements CommandInheritor {
 
         sender.send("§cVocê puniu " + target.getNickname() + " por " + reason.getName() + ".");
 
-        if (punishment.getCategory() == PunishmentCategory.BAN && Engine.getService().isOnlinePlayer(target.getId()))
+        if (punishment.getCategory() == PunishmentCategory.BAN && Engine.getExecutor().isOnlinePlayer(target.getId()))
             target.proxiedPlayer().disconnect(TextComponent.fromLegacyText(String.format(Constant.BAN_TEMPLATE_MESSAGE,
                     punishment.isTemporary() ? "temporariamente" : "permanentemente",
                     reason.getName(),

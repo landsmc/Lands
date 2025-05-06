@@ -17,7 +17,7 @@ import net.server.lands.engine.controller.list.ProfileController;
 import net.server.lands.engine.server.Server;
 import net.server.lands.engine.server.enums.ServerStyle;
 import net.server.lands.engine.server.enums.ServerType;
-import net.server.lands.engine.service.Service;
+import net.server.lands.engine.executor.Executor;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.net.http.HttpClient;
@@ -44,7 +44,7 @@ public class Engine {
 
     @Getter
     @Setter
-    private static Service service;
+    private static Executor executor;
 
     @Getter
     @Setter
@@ -169,11 +169,11 @@ public class Engine {
             .followRedirects(HttpClient.Redirect.NORMAL)
             .build();
 
-    public static void load(Logger logger, Service service, ServerData serverData) {
+    public static void load(Logger logger, Executor executor, ServerData serverData) {
         TimeZone.setDefault(TimeZone.getTimeZone("GMT-3"));
 
         setLogger(logger);
-        setService(service);
+        setExecutor(executor);
 
         setServerData(serverData);
 

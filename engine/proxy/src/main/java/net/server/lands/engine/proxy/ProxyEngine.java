@@ -9,7 +9,7 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.backend.database.type.redis.listener.RedisListener;
 import net.server.lands.engine.proxy.command.structure.ProxyCommandHandler;
 import net.server.lands.engine.proxy.listener.ListenerHandler;
-import net.server.lands.engine.proxy.service.ProxyService;
+import net.server.lands.engine.proxy.service.ProxyExecutor;
 import net.server.lands.engine.proxy.service.config.ConfigHandler;
 import net.server.lands.engine.proxy.service.filter.ProxyLogFilter;
 import net.server.lands.engine.proxy.service.redis.RedisMessenger;
@@ -36,7 +36,7 @@ public class ProxyEngine extends Plugin {
 
         instance = this;
 
-        Engine.load(getLogger(), new ProxyService(this), new ProxyServer());
+        Engine.load(getLogger(), new ProxyExecutor(this), new ProxyServer());
     }
 
     @Override

@@ -35,7 +35,6 @@ import org.bukkit.scoreboard.Scoreboard;
 import org.github.paperspigot.Title;
 
 import java.util.*;
-import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -57,7 +56,7 @@ public abstract class Room {
 
     private final List<Team> teams = new ArrayList<>();
 
-    private final List<Player> players = Collections.synchronizedList(new ArrayList<>());
+    private final Set<Player> players = Collections.synchronizedSet(new HashSet<>());
 
     private final Set<UUID> reserves = Collections.synchronizedSet(new HashSet<>());
     private final Set<RollbackBlock> rollbackBlocks = Collections.synchronizedSet(new CopyOnWriteArraySet<>());

@@ -121,7 +121,7 @@ public class RedisListener implements Listener {
                                     return;
                                 }
 
-                                Engine.getService().runTask(() -> {
+                                Engine.getExecutor().runTask(() -> {
                                     ItemStack map = QRCodeRenderer.handleQRCodeMapTo(payer, image);
 
                                     payer.getInventory().remove(Material.MAP);
@@ -265,7 +265,7 @@ public class RedisListener implements Listener {
                                 + totalReserves + " reservas foram alocadas para a party '" + party.getId() + "'.");
                 }
 
-                Engine.getService().runTask(() -> {
+                Engine.getExecutor().runTask(() -> {
                     if (arena.isLoaded()) {
                         profile.sendGlobal("§aEnviando para " + arena.id() + "...");
 
@@ -317,7 +317,7 @@ public class RedisListener implements Listener {
 
                 arena.setReserved(true);
 
-                Engine.getService().runTask(() -> {
+                Engine.getExecutor().runTask(() -> {
                     if (arena.isLoaded()) {
                         sender.sendGlobal("§aEnviando para " + arena.id() + "...");
                         receiver.sendGlobal("§aEnviando para " + arena.id() + "...");
@@ -362,7 +362,7 @@ public class RedisListener implements Listener {
 
                 model.setOnlyState(route.getState());
 
-                Engine.getService().runTask(() -> arena.onEnter(model.getPlayer()));
+                Engine.getExecutor().runTask(() -> arena.onEnter(model.getPlayer()));
                 break;
             }
 
@@ -535,7 +535,7 @@ public class RedisListener implements Listener {
 
                 Profile profile = message.getProfile();
 
-                if (profile != null && Engine.getService().isOnlinePlayer(profile.getId()))
+                if (profile != null && Engine.getExecutor().isOnlinePlayer(profile.getId()))
                     new ProfileClanModifyEvent(profile, message.getClanId()).call();
 
                 break;
@@ -550,7 +550,7 @@ public class RedisListener implements Listener {
 
                 Profile profile = message.getProfile();
 
-                if (profile != null && Engine.getService().isOnlinePlayer(profile.getId()))
+                if (profile != null && Engine.getExecutor().isOnlinePlayer(profile.getId()))
                     new ProfileClanInfoEvent(profile, message.getClan(), message.getInfo()).call();
 
                 break;

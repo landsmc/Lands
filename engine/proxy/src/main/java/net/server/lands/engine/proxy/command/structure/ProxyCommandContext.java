@@ -31,7 +31,7 @@ public class ProxyCommandContext extends CommandContext {
     }
 
     public List<String> getPlayersNames() {
-        return Engine.getService().getOnlinePlayers()
+        return Engine.getExecutor().getOnlinePlayers()
                 .stream()
                 .map(id -> {
                     ProxiedPlayer player = getPlayer(id);

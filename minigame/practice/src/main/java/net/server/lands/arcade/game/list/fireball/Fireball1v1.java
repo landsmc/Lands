@@ -34,7 +34,6 @@ import org.bukkit.util.Vector;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static net.server.lands.arcade.game.list.fireball.assets.FireballAssets.*;
@@ -234,7 +233,7 @@ public class Fireball1v1 extends Arcade {
 
         if (arena != null) {
 
-            Engine.getService().runTask(() -> {
+            Engine.getExecutor().runTask(() -> {
                 List<Block> blocks = event.blockList()
                         .stream()
                         .filter(block -> {

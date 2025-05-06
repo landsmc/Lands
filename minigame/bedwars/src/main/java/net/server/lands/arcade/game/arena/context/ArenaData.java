@@ -13,7 +13,7 @@ import java.util.*;
 
 @Getter
 @Setter
-public class ArenaContext {
+public class ArenaData {
 
     private Event event;
 

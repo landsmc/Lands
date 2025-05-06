@@ -51,7 +51,7 @@ public class Ghost extends BedDestroyCollectible {
             this.ghostMap.put(bat, ghost);
         }
 
-        Engine.getService().runTask(() -> {
+        Engine.getExecutor().runTask(() -> {
             ghostMap.forEach((bat, stand) -> {
                 bat.remove();
                 stand.remove();

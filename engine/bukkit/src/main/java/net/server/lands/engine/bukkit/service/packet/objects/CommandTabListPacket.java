@@ -26,7 +26,7 @@ public class CommandTabListPacket extends PacketAdapter {
     public CommandTabListPacket(Plugin plugin) {
         super(plugin, ListenerPriority.NORMAL, PacketType.Play.Client.TAB_COMPLETE);
 
-        Engine.getService().runTask(() -> {
+        Engine.getExecutor().runTask(() -> {
             this.defaultCommands = new ArrayList<>(getCommandList());
             this.defaultCommands.addAll(Arrays.asList(
                     "/account", "/reply", "/tell",

@@ -120,7 +120,7 @@ public class ArenaStateProvider {
                 });
 
                 // Gerar uma cópia nova da sala
-                Engine.getService().runTask(() -> {
+                Engine.getExecutor().runTask(() -> {
                     if (arena.getPlayers().isEmpty()) {
                         SlimeWorldApi.unloadWorld(arena.getWorld(), () -> {
                             arcade.getArenas().remove(arena);

@@ -77,7 +77,7 @@ public class Arena extends Room {
     }
 
     protected void hideAndShow(Player player) {
-        Engine.getService().runTask(() -> {
+        Engine.getExecutor().runTask(() -> {
             for (Player target : Bukkit.getOnlinePlayers()) {
                 if (player.equals(target)) continue;
 

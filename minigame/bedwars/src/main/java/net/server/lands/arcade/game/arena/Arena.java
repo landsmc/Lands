@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import lombok.Getter;
 import net.md_5.bungee.api.ChatColor;
 import net.server.lands.arcade.game.Arcade;
-import net.server.lands.arcade.game.arena.context.ArenaContext;
+import net.server.lands.arcade.game.arena.context.ArenaData;
 import net.server.lands.arcade.game.arena.context.objects.event.Event;
 import net.server.lands.arcade.game.arena.context.objects.event.phase.EventPhase;
 import net.server.lands.arcade.game.arena.context.objects.top.Top;
@@ -72,14 +72,14 @@ import java.util.stream.Collectors;
 @Getter
 public class Arena extends Room {
 
-    private final ArenaContext context;
+    private final ArenaData data;
 
     private final boolean isVersus;
 
     public Arena(int id, Arcade arcade, Map map, Slot slot, RoomType type) {
         super(id, arcade, map, slot, type);
 
-        this.context = new ArenaContext();
+        this.data = new ArenaData();
 
         this.isVersus = arcade.getType().name().contains("VERSUS");
     }
@@ -118,7 +118,7 @@ public class Arena extends Room {
 
         arena.setCustom(getCustom());
 
-        Engine.getService().runTask(() -> {
+        Engine.getExecutor().runTask(() -> {
             if (arena.getWorld() != null) {
                 send("§b" + author.getName() + "§e reiniciou a sala.");
 
@@ -223,7 +223,8 @@ public class Arena extends Room {
             } else {
                 user.setState(PlayerState.PLAYING);
 
-                player.teleport(spawn);
+                if (!user.isFirstLogin())
+                    player.teleport(spawn);
             }
 
             TagBuilder tag = user.getTag();
@@ -265,14 +266,22 @@ public class Arena extends Room {
     public void onQuit(Player player) {
         User user = (User) User.of(player.getUniqueId());
 
+        getPlayers().remove(player);
+
         if (user.isPlayer() && !user.isState(PlayerState.DIED)) {
             Team team = user.getTeam();
 
             if (team != null) {
                 team.getMembers().remove(player.getUniqueId());
 
-                if (isState(RoomState.PLAYING)) {
-                    Engine.getService().runTask(() -> {
+                if (isState(RoomState.WAITING)) {
+
+                    send(team.getColor() + player.getName() + "§e saiu da sala. (§b%s§e/§b%s§e)".formatted(
+                            getTotalPlayers(), getMaxPlayers()
+                    ));
+
+                } else if (isState(RoomState.PLAYING)) {
+                    Engine.getExecutor().runTask(() -> {
                         boolean hasReconnect = Engine.getReconnectData().of(player.getUniqueId()) != null;
 
                         send(team.getColor() + player.getName() + "§e desconectou." +
@@ -296,8 +305,6 @@ public class Arena extends Room {
         }
 
         BukkitEngine.getManager().getHologram().removeClients(player);
-
-        getPlayers().remove(player);
     }
 
     public void handlePulse() {
@@ -344,14 +351,14 @@ public class Arena extends Room {
             /* Verificar camas */
             checkTeamBeds();
 
-            if (getTotalPlayers() > 1) {
+            if (getTotalPlayers() >= 1) {
                 /* Atualizar geradores */
                 updateGenerators();
 
                 /* Gerenciando eventos */
                 Event event = getEvent();
 
-                if (context.isCounterEnabled()) {
+                if (data.isCounterEnabled()) {
                     if (event != null) {
                         int eventTime = event.getTime();
 
@@ -420,7 +427,7 @@ public class Arena extends Room {
                 setState(RoomState.RESET);
 
             if (hasWinner())
-                getWinner().getPlayers().forEach(player -> Engine.getService().runTask(() -> FireworkApi.random(player.getLocation())));
+                getWinner().getPlayers().forEach(player -> Engine.getExecutor().runTask(() -> FireworkApi.random(player.getLocation())));
         }
 
         getAllUsers().forEach(user -> updateSidebarTime(user.getSidebar()));
@@ -502,7 +509,7 @@ public class Arena extends Room {
 
     @Override
     public boolean canBeCount() {
-        return context.isCounterEnabled() && getTotalPlayers() >= getMinPlayers();
+        return data.isCounterEnabled() && getTotalPlayers() >= getMinPlayers();
     }
 
     public boolean isProtectedArea(Location center) {
@@ -613,7 +620,7 @@ public class Arena extends Room {
     }
 
     public Event getEvent() {
-        return context.getEvent();
+        return data.getEvent();
     }
 
     public List<Team> getTeamList() {
@@ -818,11 +825,11 @@ public class Arena extends Room {
     }
 
     public Top getTop(TopType type) {
-        return context.getTop(type);
+        return data.getTop(type);
     }
 
     public boolean inTop(User user) {
-        return context.getTops().stream().anyMatch(top -> top.inTop(user.getProfile().getId()));
+        return data.getTops().stream().anyMatch(top -> top.inTop(user.getProfile().getId()));
     }
 
     public void verifyTop(TopType type, UUID id, int value) {
@@ -862,7 +869,7 @@ public class Arena extends Room {
 
     /* Lidando com o sistema de geradores */
     public List<OreGenerator> getGenerators() {
-        return context.getGenerators();
+        return data.getGenerators();
     }
 
     public OreGenerator getGenerator(String code) {

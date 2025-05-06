@@ -1,11 +1,11 @@
-package net.server.lands.engine.service;
+package net.server.lands.engine.executor;
 
 import net.md_5.bungee.api.chat.BaseComponent;
 
 import java.util.List;
 import java.util.UUID;
 
-public interface Service {
+public interface Executor {
 
     <T> T fetchPlayer(Class<T> playerClass, UUID id);
 

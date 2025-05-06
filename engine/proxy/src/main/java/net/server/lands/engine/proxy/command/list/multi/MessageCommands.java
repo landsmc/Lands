@@ -9,7 +9,6 @@ import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.toggle.Toggle;
 import net.server.lands.engine.proxy.command.structure.ProxyCommandContext;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class MessageCommands implements CommandInheritor {
@@ -52,7 +51,7 @@ public class MessageCommands implements CommandInheritor {
 
         Profile receiver = context.getProfile(args[0]);
 
-        if (receiver == null || !Engine.getService().isOnlinePlayer(receiver.getId())) {
+        if (receiver == null || !Engine.getExecutor().isOnlinePlayer(receiver.getId())) {
             sender.send(TARGET_NOT_FOUND);
             return;
         }
@@ -105,7 +104,7 @@ public class MessageCommands implements CommandInheritor {
 
         Profile receiver = sender.getLastMessage();
 
-        if (receiver == null || !Engine.getService().isOnlinePlayer(receiver.getId())) {
+        if (receiver == null || !Engine.getExecutor().isOnlinePlayer(receiver.getId())) {
             sender.send(TARGET_NOT_FOUND);
             return;
         }

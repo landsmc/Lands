@@ -189,11 +189,16 @@ public class Party {
     }
 
     public void removeUser(UUID id) {
-        if (!isUser(id)) return;
+        if (!isUser(id)) {
+            System.out.println("usuario não encontrado");
+            return;
+        }
 
         // Se só existir ele e mais outro, acabar a party.
         if (getTotalUsers() - 1 <= 1) {
             disband();
+
+            System.out.println("party acabou");
             return;
         }
 
@@ -206,11 +211,18 @@ public class Party {
                 profile.removeParty();
 
                 send(profile.getColoredName() + "§e saiu.");
-            }
+
+                System.out.println("perfil encontrado");
+            } else
+                System.out.println("perfíl não encontrado");
 
             this.users.remove(user);
             update();
-        }
+
+            System.out.println("usuario removido da party");
+
+        } else
+            System.out.println("usuário não encontrado na party");
     }
 
     public int getTotalUsers() {

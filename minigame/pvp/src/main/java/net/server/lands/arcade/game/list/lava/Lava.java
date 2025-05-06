@@ -65,7 +65,7 @@ public class Lava extends Arcade {
                 if (user != null && event.getFinalDamage() >= player.getHealth()) {
                     handleDeath(user, null);
 
-                    Engine.getService().runTask(() -> {
+                    Engine.getExecutor().runTask(() -> {
                         player.setFireTicks(0);
                         player.setHealth(player.getMaxHealth());
                     }, 5);

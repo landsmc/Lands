@@ -1,6 +1,5 @@
 package net.server.lands.arcade.listener;
 
-import net.server.lands.arcade.BedWars;
 import net.server.lands.arcade.event.PlayerBedBreakEvent;
 import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
@@ -21,6 +20,7 @@ import net.server.lands.engine.bukkit.service.event.list.update.type.list.SyncUp
 import net.server.lands.engine.bukkit.service.manager.Manager;
 import net.server.lands.engine.bukkit.util.option.ServerOptions;
 import net.server.lands.engine.profile.member.type.bedwars.BedMember;
+import net.server.lands.engine.profile.member.type.bedwars.objects.enums.BedOre;
 import net.server.lands.engine.profile.member.type.bedwars.objects.enums.item.BedWarsItem;
 import net.server.lands.engine.profile.member.type.bedwars.objects.metadata.objects.collectible.objects.list.bed.BedDestroyCollectible;
 import net.server.lands.engine.profile.member.type.bedwars.objects.metadata.objects.collectible.objects.list.bed.list.Random;
@@ -357,7 +357,7 @@ public class ArcadeListener implements Listener {
             destroy.execute(event.getLocation());
         }
 
-        Engine.getService().runTask(() -> arena.getUsers().forEach(arena::updateSidebarTeams), 2L);
+        Engine.getExecutor().runTask(() -> arena.getUsers().forEach(arena::updateSidebarTeams), 2L);
 
         bedTeam.destructBed();
 
@@ -400,13 +400,27 @@ public class ArcadeListener implements Listener {
                 if (parts.length >= 3) {
                     String id = parts[2];
 
-                    ForgeGenerator forge = team.getForge(id);
+                    BedOre ore = BedOre.fromMaterial(stack.getType());
+
+                    ForgeGenerator forge = team.getForge(id, ore);
+
                     if (forge != null) {
-                        forge.setDrops(forge.getDrops() - 1);
+                        int drops = forge.getDrops() - 1;
+
+                        if (drops < 0)
+                            drops = 0;
+
+                        forge.setDrops(drops);
                     } else {
                         OreGenerator generator = arena.getGenerator(id);
-                        if (generator != null)
-                            generator.setDrops(generator.getDrops() - 1);
+                        if (generator != null) {
+                            int drops = generator.getDrops() - 1;
+
+                            if (drops < 0)
+                                drops = 0;
+
+                            generator.setDrops(drops);
+                        }
                     }
                 }
 

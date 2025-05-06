@@ -15,7 +15,7 @@ import java.util.logging.Level;
 @RequiredArgsConstructor
 public class ListenerHandler {
 
-    private final ProxyEngine pylon;
+    private final ProxyEngine proxy;
 
     public void handle(String listenerDir) {
         Instant start = Instant.now();
@@ -24,12 +24,12 @@ public class ListenerHandler {
 
         Engine.getLogger().info("[Listener] Registrando eventos...");
 
-        for (Class<?> eventClass : ClassLoader.getClassesForPackage(pylon, listenerDir)) {
+        for (Class<?> eventClass : ClassLoader.getClassesForPackage(proxy, listenerDir)) {
             if (Listener.class.isAssignableFrom(eventClass)) {
                 try {
-                    Listener listener = (Listener) eventClass.newInstance();
+                    Listener listener = (Listener) eventClass.getDeclaredConstructor().newInstance();
 
-                    pylon.getProxy().getPluginManager().registerListener(pylon, listener);
+                    proxy.getProxy().getPluginManager().registerListener(proxy, listener);
 
                     for (Method method : eventClass.getDeclaredMethods()) {
                         if (method.isAnnotationPresent(EventHandler.class))

@@ -1,8 +1,15 @@
 package net.server.lands.engine.util.list;
 
+import com.grinderwolf.swm.plugin.SWMPlugin;
+import org.bukkit.Chunk;
 import org.bukkit.Difficulty;
+import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
+import org.bukkit.scheduler.BukkitRunnable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class WorldUtil {
 
@@ -28,5 +35,45 @@ public class WorldUtil {
         world.setTime(6000);
 
         world.getEntities().forEach(Entity::remove);
+    }
+
+    public static void loadChunksAsync(World world, Location center, int radius, Runnable whenDone) {
+        int centerX = center.getBlockX() >> 4;
+        int centerZ = center.getBlockZ() >> 4;
+
+        List<Chunk> chunksToLoad = new ArrayList<>();
+
+        for (int x = centerX - radius; x <= centerX + radius; x++) {
+            for (int z = centerZ - radius; z <= centerZ + radius; z++) {
+                Chunk chunk = world.getChunkAt(x, z);
+                if (!chunk.isLoaded()) {
+                    chunksToLoad.add(chunk);
+                }
+            }
+        }
+
+        if (chunksToLoad.isEmpty()) {
+            whenDone.run();
+            return;
+        }
+
+        // Carrega 5 chunks por tick (ajustável)
+        int chunksPerTick = 5;
+
+        new BukkitRunnable() {
+            int index = 0;
+
+            @Override
+            public void run() {
+                for (int i = 0; i < chunksPerTick && index < chunksToLoad.size(); i++, index++) {
+                    chunksToLoad.get(index).load();
+                }
+
+                if (index >= chunksToLoad.size()) {
+                    cancel();
+                    whenDone.run();
+                }
+            }
+        }.runTaskTimer(SWMPlugin.getInstance(), 0L, 1L);
     }
 }

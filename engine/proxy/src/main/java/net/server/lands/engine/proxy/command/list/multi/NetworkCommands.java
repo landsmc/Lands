@@ -49,7 +49,7 @@ public class NetworkCommands implements CommandInheritor {
 
         Profile target = context.getProfile(args[0]);
 
-        if (target == null || !Engine.getService().isOnlinePlayer(profile.getId())) {
+        if (target == null || !Engine.getExecutor().isOnlinePlayer(profile.getId())) {
             profile.send(TARGET_NOT_FOUND);
             return;
         }

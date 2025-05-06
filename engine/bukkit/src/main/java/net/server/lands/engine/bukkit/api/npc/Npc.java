@@ -109,7 +109,7 @@ public class Npc {
 
         updateEquipment(player);
 
-        Engine.getService().runTask(() -> connection.sendPacket(buildPlayerInfoPacket(PacketPlayOutPlayerInfo.EnumPlayerInfoAction.REMOVE_PLAYER, profile)), 40);
+        Engine.getExecutor().runTask(() -> connection.sendPacket(buildPlayerInfoPacket(PacketPlayOutPlayerInfo.EnumPlayerInfoAction.REMOVE_PLAYER, profile)), 40);
     }
 
     public void despawnTo(Player player) {

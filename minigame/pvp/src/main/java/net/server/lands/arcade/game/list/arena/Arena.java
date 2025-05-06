@@ -170,7 +170,7 @@ public class Arena extends Arcade {
         member.updateStats(user.getStats());
 
         if (player.getFireTicks() > 0)
-            Engine.getService().runTask(() -> player.setFireTicks(0), 5L);
+            Engine.getExecutor().runTask(() -> player.setFireTicks(0), 5L);
 
         /* Drop Itens do Inventário */
         for (ItemStack content : player.getInventory().getContents()) {

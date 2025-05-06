@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.structure.generator.objects.level.GeneratorLevel;
+import net.server.lands.arcade.structure.generator.objects.type.forge.ForgeGenerator;
 import net.server.lands.engine.api.arcade.objects.room.map.area.Cuboid;
 import net.server.lands.engine.profile.member.type.bedwars.objects.enums.BedOre;
 import net.server.lands.engine.util.list.StringUtil;
@@ -40,7 +41,8 @@ public abstract class Generator {
     }
 
     public void drop(Arena arena, Location... centers) {
-        if (isFull()) return;
+        if (isFull())
+            return;
 
         for (Location center : centers) {
             World world = center.getWorld();
@@ -59,7 +61,9 @@ public abstract class Generator {
             String oreName = getOre().name().toLowerCase();
 
             String uniqueId = StringUtil.generateExclusiveCode(6);
-            String fullDisplayName = oreName + "-" + uniqueId + "-" + code;
+
+            String fullDisplayName = oreName + "-" + uniqueId + "-"
+                                     + (this instanceof ForgeGenerator ? ((ForgeGenerator) this).getTeam().getName() : code);
 
             meta.setDisplayName(fullDisplayName);
             stack.setItemMeta(meta);

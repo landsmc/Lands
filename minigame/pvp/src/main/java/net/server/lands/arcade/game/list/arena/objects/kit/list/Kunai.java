@@ -135,7 +135,7 @@ public class Kunai extends Kit implements Listener {
 
                     arrowMap.remove(shooter.getUniqueId());
                 } else {
-                    Engine.getService().runTask(() -> {
+                    Engine.getExecutor().runTask(() -> {
                         if (arrow.isValid()) {
                             arrow.remove();
                             arrowMap.remove(shooter.getUniqueId());

@@ -36,10 +36,10 @@ public enum EventPhase {
         arena.send("§aGerador de Esmeralda§e evoluiu para o nível §cIII§e.");
     }),
     SUDDEN_DEATH("Morte Súbita", arena -> {
-        arena.getContext().setEvent(null);
+        arena.getData().setEvent(null);
 
         for (Team team : arena.getTeamList())
-            Engine.getService().runTask(team::destructBed);
+            Engine.getExecutor().runTask(team::destructBed);
 
         arena.getUsers().forEach(user -> CompletableFuture.runAsync(() -> arena.getArcade().handleSidebar(user)));
 

@@ -84,16 +84,16 @@ public class CustomRoomMenu extends Menu {
                     arena.setState(RoomState.PLAYING);
                 }));
 
-        add(30, Item.of(Material.SKULL_ITEM, 3, "§b" + (arena.getContext().isCounterEnabled() ? "Pausar" : "Ativar") + " temporizador",
-                        "§eClique para " + (arena.getContext().isCounterEnabled() ? "pausar" : "ativar") + " o temporizador.")
+        add(30, Item.of(Material.SKULL_ITEM, 3, "§b" + (arena.getData().isCounterEnabled() ? "Pausar" : "Ativar") + " temporizador",
+                        "§eClique para " + (arena.getData().isCounterEnabled() ? "pausar" : "ativar") + " o temporizador.")
                 .skullByBase64("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmQ5ZmVlNDA1MzIzMmFmZmU0YzdiZWMxMTc3MmFlM2JkYTQ0Y2JjZmFiZGJjMzFlM2QwYzA1MGY1MzNlZTA2YiJ9fX0=")
                 .click(event -> {
                     close();
                     sound(MenuSound.DONE);
 
-                    arena.getContext().setCounterEnabled(!arena.getContext().isCounterEnabled());
+                    arena.getData().setCounterEnabled(!arena.getData().isCounterEnabled());
 
-                    arena.send(arena.getContext().isCounterEnabled()
+                    arena.send(arena.getData().isCounterEnabled()
                             ? "§aO temporizador de tempo foi ativado."
                             : "§cO temporizador de tempo foi pausado.");
                 }));

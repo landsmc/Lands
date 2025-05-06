@@ -35,7 +35,7 @@ public class BukkitUtil {
     }
 
     public static void removeItemInHand(Player player) {
-        Engine.getService().runTask(() -> player.setItemInHand(null), 1L);
+        Engine.getExecutor().runTask(() -> player.setItemInHand(null), 1L);
     }
 
     public static void consumeItem(Player player) {

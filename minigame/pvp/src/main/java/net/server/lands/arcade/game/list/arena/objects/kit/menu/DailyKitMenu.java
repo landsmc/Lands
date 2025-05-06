@@ -96,7 +96,7 @@ public class DailyKitMenu extends Menu {
         runnable.runTaskTimer(PvP.getInstance(), 0, interval);
 
         // Agendar a parada da animação após um tempo (exemplo: 3 segundos)
-        Engine.getService().runTask(() -> {
+        Engine.getExecutor().runTask(() -> {
             isRunning.set(false);
 
             // Escolher um item final aleatoriamente quando a animação parar com base nas probabilidades
@@ -127,7 +127,7 @@ public class DailyKitMenu extends Menu {
                 account.send("§aO seu kit diário é o " + kit.getName() + ".");
                 account.sound(Sound.EXPLODE);
 
-                Engine.getService().runTask(this::close, 20L);
+                Engine.getExecutor().runTask(this::close, 20L);
             } else
                 getPlayer().sendMessage("§cOcorreu um problema ao definir o seu kit diário!");
 

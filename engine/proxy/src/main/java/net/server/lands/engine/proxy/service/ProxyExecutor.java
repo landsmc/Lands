@@ -9,14 +9,14 @@ import net.server.lands.engine.backend.database.type.redis.message.list.profile.
 import net.server.lands.engine.backend.database.type.redis.message.list.server.ServerCommandMessage;
 import net.server.lands.engine.proxy.ProxyEngine;
 import net.server.lands.engine.proxy.command.structure.ProxyCommandHandler;
-import net.server.lands.engine.service.Service;
+import net.server.lands.engine.executor.Executor;
 
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
-public class ProxyService implements Service {
+public class ProxyExecutor implements Executor {
 
     private final ProxyEngine pylon;
 

@@ -49,7 +49,7 @@ public class RedisListener implements Listener {
                         if (Validator.isValidUUID(idFormat)) {
                             UUID id = UUID.fromString(idFormat);
 
-                            Engine.getService().runTaskAsync(() -> Engine.getProfileData().refreshData(id));
+                            Engine.getExecutor().runTaskAsync(() -> Engine.getProfileData().refreshData(id));
                         }
                     }
 

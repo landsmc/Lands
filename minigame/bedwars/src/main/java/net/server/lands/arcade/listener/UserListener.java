@@ -14,6 +14,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
+import org.spigotmc.event.player.PlayerSpawnLocationEvent;
 
 import java.util.UUID;
 
@@ -74,6 +75,15 @@ public class UserListener implements Listener {
     public void onPlayerLogin(PlayerLoginEvent event) {
         if (!User.has(event.getPlayer().getUniqueId()))
             event.disallow(PlayerLoginEvent.Result.KICK_OTHER, Constant.PROFILE_LOAD_FAILED_MESSAGE + " (Ex0002)");
+    }
+
+    @EventHandler
+    public void onPlayerSpawn(PlayerSpawnLocationEvent event) {
+        User user = (User) User.of(event.getPlayer().getUniqueId());
+
+        if (user != null && user.hasArena()) {
+            event.setSpawnLocation(user.getArena().getLocation("spawn"));
+        }
     }
 
     @EventHandler

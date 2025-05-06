@@ -115,7 +115,7 @@ public class ProfileData implements EntityTemplate<Profile> {
                     new Document("$set", update)
             );
 
-            if (Engine.getService().isOnlinePlayer(profile.getId()))
+            if (Engine.getExecutor().isOnlinePlayer(profile.getId()))
                 controller.save(profile);
 
             redis.delete(Constant.REDIS_PROFILE_BACKUP_KEY + id);

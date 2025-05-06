@@ -86,7 +86,7 @@ public class PartyCommand implements CommandInheritor {
         if (!commands.contains(args[0].toLowerCase())) {
             Profile target = context.getProfile(args[0]);
 
-            if (target == null || !Engine.getService().isOnlinePlayer(target.getId()) || target.inServer(ServerType.AUTH)) {
+            if (target == null || !Engine.getExecutor().isOnlinePlayer(target.getId()) || target.inServer(ServerType.AUTH)) {
                 profile.send(TARGET_NOT_FOUND);
                 return;
             }
@@ -231,7 +231,11 @@ public class PartyCommand implements CommandInheritor {
             return;
         }
 
+        System.out.println("chamando remove party para " + profile.getNickname());
+
         party.removeUser(profile.getId());
+
+        System.out.println("Party remove chamado para " + profile.getNickname());
     }
 
     @Command(name = "party.chat", aliases = {"pc"})
@@ -275,7 +279,7 @@ public class PartyCommand implements CommandInheritor {
 
         Profile sender = context.getProfile(args[0]);
 
-        if (sender == null || !Engine.getService().isOnlinePlayer(sender.getId())) {
+        if (sender == null || !Engine.getExecutor().isOnlinePlayer(sender.getId())) {
             receiver.send(TARGET_NOT_FOUND);
             return;
         }

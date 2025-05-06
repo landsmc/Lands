@@ -35,6 +35,8 @@ public class User extends UserModel {
     private ArcadeRoute route;
     private int respawnTime;
 
+    private boolean firstLogin = true;
+
     public User(BedMember member, Arena arena, ArcadeRoute route) {
         super(member.getId(), route.getState());
 
@@ -59,6 +61,8 @@ public class User extends UserModel {
 
         if (getArena() != null)
             getArena().onEnter(player);
+
+        this.firstLogin = false;
     }
 
     public void reset() {

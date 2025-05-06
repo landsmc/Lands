@@ -165,15 +165,15 @@ public class Profile {
 
     /* Service Methods */
     public Player player() {
-        return Engine.getService().fetchPlayer(Player.class, id);
+        return Engine.getExecutor().fetchPlayer(Player.class, id);
     }
 
     public ProxiedPlayer proxiedPlayer() {
-        return Engine.getService().fetchPlayer(ProxiedPlayer.class, id);
+        return Engine.getExecutor().fetchPlayer(ProxiedPlayer.class, id);
     }
 
     public void send(String... message) {
-        Engine.getService().send(id, message);
+        Engine.getExecutor().send(id, message);
     }
 
     public void send(List<String> message) {
@@ -181,7 +181,7 @@ public class Profile {
     }
 
     public void send(BaseComponent... message) {
-        Engine.getService().send(id, message);
+        Engine.getExecutor().send(id, message);
     }
 
     public void sendGlobal(String message) {
