@@ -43,8 +43,11 @@ import net.server.lands.engine.util.list.DateUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.material.Bed;
 
 import java.io.File;
 import java.text.DecimalFormat;
@@ -215,7 +218,7 @@ public abstract class Arcade extends ArcadeHandler {
             List<TeamPreset> teams = arena.buildTeamList(ChatColor.RED, ChatColor.BLUE)
                     .stream()
                     .map(team -> (TeamPreset) team)
-                    .collect(Collectors.toList());
+                    .toList();
 
             int minPlayersByTeam = maxPlayers / 2;
 
@@ -537,7 +540,7 @@ public abstract class Arcade extends ArcadeHandler {
             }
         }
 
-        arena.hideAndShow(user);
+        arena.hideAndShow(player);
 
         BukkitEngine.getManager().getCooldown().resetCooldown(player);
 
@@ -605,5 +608,25 @@ public abstract class Arcade extends ArcadeHandler {
         }
 
         return false;
+    }
+
+    public void handleBedBreak(Location location) {
+        Block bedBlock =location.getBlock();
+        Material type = bedBlock.getType();
+
+        if (type != Material.BED_BLOCK) return;
+
+        Bed bed = (Bed) bedBlock.getState().getData();
+
+        BlockFace facing = bed.getFacing();
+        boolean isHead = bed.isHeadOfBed();
+
+        Block otherPart = isHead
+                ? bedBlock.getRelative(facing.getOppositeFace())
+                : bedBlock.getRelative(facing);
+
+        // Remove as duas partes
+        bedBlock.setType(Material.AIR);
+        otherPart.setType(Material.AIR);
     }
 }

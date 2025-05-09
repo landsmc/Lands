@@ -16,7 +16,7 @@ import java.util.concurrent.TimeUnit;
 public class IronForge extends ForgeGenerator {
 
     public IronForge(Arena arena, Team team) {
-        super(BedOre.IRON, arena, team, TimeUnit.SECONDS.toMillis(1) + TimeUnit.MILLISECONDS.toMillis(500));
+        super(BedOre.IRON, arena, team, TimeUnit.SECONDS.toMillis(2) + TimeUnit.MILLISECONDS.toMillis(500));
 
         setMaxDrops(48);
     }

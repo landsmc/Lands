@@ -15,9 +15,7 @@ import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 @Getter
 @Setter
@@ -29,7 +27,7 @@ public class Forge {
 
     private GeneratorLevel level = GeneratorLevel.NONE;
 
-    private final List<ForgeGenerator> generators = new ArrayList<>();
+    private final Map<String, ForgeGenerator> generators = Collections.synchronizedMap(new HashMap<>());
 
     public boolean canPurchase(Player player) {
         if (isHighest()) return false;
@@ -52,10 +50,11 @@ public class Forge {
     }
 
     public void spawn() {
-        generators.addAll(Arrays.asList(
-                new IronForge(arena, team),
-                new GoldForge(arena, team)
-        ));
+        IronForge iron = new IronForge(arena, team);
+        GoldForge gold = new GoldForge(arena, team);
+
+        generators.put(iron.getIdentifier(), iron);
+        generators.put(gold.getIdentifier(), gold);
     }
 
     public void upgrade() {
@@ -66,10 +65,13 @@ public class Forge {
         GeneratorLevel next = GeneratorLevel.values()[level.ordinal() + 1];
 
         // Adicionar gerador de esmeraldas
-        if (next.equals(GeneratorLevel.THREE))
-            generators.add(new EmeraldForge(arena, team));
+        if (next.equals(GeneratorLevel.THREE)) {
+            EmeraldForge emerald = new EmeraldForge(arena, team);
 
-        for (ForgeGenerator generator : generators) {
+            generators.put(emerald.getIdentifier(), emerald);
+        }
+
+        for (ForgeGenerator generator : generators.values()) {
             if (!next.equals(GeneratorLevel.THREE)) {
                 int percentage = next.equals(GeneratorLevel.ONE) ? 50 : next.equals(GeneratorLevel.TWO) ? 100 : 200;
                 double productionFactor = 1 + (percentage / 100.0); // fator de aumento de produção

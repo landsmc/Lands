@@ -579,7 +579,7 @@ public class Arcade extends ArcadeHandler {
             user.setTag(Tag.SPECTATOR.getBuilder());
         }
 
-        arena.hideAndShow(user);
+        arena.hideAndShow(player);
     }
 
     public void sendDiedMessage(Arena arena, User damager, User user, DeathStyle death) {

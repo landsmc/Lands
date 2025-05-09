@@ -13,10 +13,11 @@ import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.util.breaker.BlockBreakerApi;
 import net.server.lands.engine.bukkit.util.breaker.objects.BlockBreak;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
-import net.server.lands.engine.bukkit.service.event.list.block.BlockBreakerReturnEvent;
+import net.server.lands.engine.bukkit.event.list.block.BlockBreakerReturnEvent;
 import net.server.lands.engine.event.IgnoreEvent;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import net.server.lands.engine.util.list.bukkit.ColorUtil;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
@@ -118,11 +119,13 @@ public class BedSumo extends Arcade {
             }
 
             if (type.name().contains("BED")) {
-                TeamPreset found = arena.getTeamByBed(block.getLocation());
+                Location location = block.getLocation();
+
+                TeamPreset found = arena.getTeamByBed(location);
 
                 event.setCancelled(true);
 
-                if (team.isYourBed(block.getLocation())) {
+                if (team.isYourBed(location)) {
                     player.sendMessage("§cVocê não pode destruir a sua própria cama.");
                     return;
                 }

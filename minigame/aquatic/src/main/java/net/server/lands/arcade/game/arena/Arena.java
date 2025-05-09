@@ -19,7 +19,7 @@ import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.util.firework.FireworkApi;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.api.vanish.VanishHandler;
-import net.server.lands.engine.bukkit.service.event.list.arcade.ArcadeArenaEnterEvent;
+import net.server.lands.engine.bukkit.event.list.arcade.ArcadeArenaEnterEvent;
 import net.server.lands.engine.bukkit.service.user.UserModel;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
@@ -127,7 +127,7 @@ public class Arena extends Room {
                 VanishHandler.force(player);
         }
 
-        hideAndShow(user);
+        hideAndShow(player);
 
         arcade.handleEnter(player);
 
@@ -269,7 +269,7 @@ public class Arena extends Room {
                         profile.sound(Sound.SUCCESSFUL_HIT);
 
                         user.setState(PlayerState.PLAYING);
-                        hideAndShow(user);
+                        hideAndShow(player);
 
                         arcade.spawn(player, this);
 
@@ -316,8 +316,9 @@ public class Arena extends Room {
         updateTimer();
     }
 
-    public void hideAndShow(User user) {
-        Player player = user.getPlayer();
+    @Override
+    public void hideAndShow(Player player) {
+        User user = (User) User.of(player.getUniqueId());
 
         // Primeiro, esconda todos os jogadores
         for (Player target : Bukkit.getOnlinePlayers()) {

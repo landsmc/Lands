@@ -28,9 +28,9 @@ public enum GroupType {
 
     /* Staff Groups */
     HELPER("Helper", ChatColor.BLUE, new ArrayList<>()),
-    PRIME("Prime", ChatColor.DARK_AQUA, new ArrayList<>()),
     STUDIO("Studio", ChatColor.DARK_AQUA, new ArrayList<>()),
     BUILDER("Builder", ChatColor.DARK_AQUA, new ArrayList<>()),
+    PRIME("Prime", ChatColor.DARK_AQUA, new ArrayList<>()),
     TRIAL("Trial", ChatColor.DARK_PURPLE, new ArrayList<>()),
     MOD("Mod", ChatColor.DARK_PURPLE, new ArrayList<>()),
     MOD_PLUS("Mod+", ChatColor.DARK_PURPLE, new ArrayList<>()),

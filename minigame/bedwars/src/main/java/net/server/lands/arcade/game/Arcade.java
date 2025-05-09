@@ -522,6 +522,11 @@ public abstract class Arcade extends ArcadeHandler {
 
             TitleAnimation.sendDefeatFrame(player, "", TimeUnit.SECONDS.toMillis(5));
 
+            user.setTag(Tag.SPECTATOR.getBuilder());
+            TagHandler.updateTag(user.getProfile());
+
+            handleHotbar(user);
+
             if (arena.getTeamUsers(team).isEmpty()) {
                 arena.send("",
                         "§f§lTIME ELIMINADO §f» §cO " + team.getColor() + "Time " + team.getName() + "§c foi eliminado.",
@@ -544,17 +549,12 @@ public abstract class Arcade extends ArcadeHandler {
                 arena.setState(RoomState.ENDING);
                 return;
             }
-
-            user.setTag(Tag.SPECTATOR.getBuilder());
-            TagHandler.updateTag(user.getProfile());
-
-            handleHotbar(user);
         }
 
         sendDeathMessage(arena, user, killer, cause);
 
         /* Alterar Visibilidade */
-        arena.hideAndShow(user);
+        arena.hideAndShow(player);
     }
 
     /* Death Messages */

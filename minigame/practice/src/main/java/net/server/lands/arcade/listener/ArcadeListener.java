@@ -10,9 +10,11 @@ import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.map.rollback.RollbackBlock;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.bukkit.BukkitEngine;
-import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerChatEvent;
-import net.server.lands.engine.bukkit.service.event.list.update.type.UpdateType;
-import net.server.lands.engine.bukkit.service.event.list.update.type.list.SyncUpdateEvent;
+import net.server.lands.engine.bukkit.event.list.player.objects.PlayerChatEvent;
+import net.server.lands.engine.bukkit.event.list.update.type.UpdateType;
+import net.server.lands.engine.bukkit.event.list.update.type.list.SyncUpdateEvent;
+import net.server.lands.engine.profile.member.type.practice.PracticeMember;
+import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -65,12 +67,18 @@ public class ArcadeListener implements Listener {
                 ? "§7(MORTO) "
                 : "";
 
+        PracticeMember member = user.getMember();
+
+        TagBuilder tag = user.getProfile().getTag();
+
+        String team_display = user.getTeam().getBrackets();
+
         stream.forEach(target -> {
             Player targetPlayer = target.getPlayer();
 
             if (targetPlayer != null)
                 targetPlayer.sendMessage(
-                        stateTitle + user.getColoredName() + ": §f" + event.getMessage()
+                        stateTitle + team_display + " " + member.getLevelId() + " " + tag.getByPrefix(target.getProfile().getTagPrefix()) + user.getProfile().getNickname() + ": §f" + event.getMessage()
                 );
         });
     }
@@ -162,7 +170,7 @@ public class ArcadeListener implements Listener {
             Arena arena = user.getArena();
 
             if (arena.isState(RoomState.PLAYING) && !arena.getArcade().hasFlag(ArcadeFlag.CAN_MOVE_ARMOR)
-                    && clicked.getType().equals(InventoryType.PLAYER) && event.getSlot() >= 36 && event.getSlot() <= 39)
+                && clicked.getType().equals(InventoryType.PLAYER) && event.getSlot() >= 36 && event.getSlot() <= 39)
                 event.setCancelled(true);
 
         }

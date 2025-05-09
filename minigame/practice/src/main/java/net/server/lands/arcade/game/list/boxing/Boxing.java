@@ -9,7 +9,7 @@ import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
-import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerDamageTargetEvent;
+import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageTargetEvent;
 import net.server.lands.engine.event.IgnoreEvent;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;

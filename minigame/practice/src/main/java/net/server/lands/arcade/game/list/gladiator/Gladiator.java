@@ -5,7 +5,7 @@ import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.user.User;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
-import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerDamageEvent;
+import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageEvent;
 import net.server.lands.engine.event.IgnoreEvent;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import net.server.lands.engine.util.list.serialization.Serialization;

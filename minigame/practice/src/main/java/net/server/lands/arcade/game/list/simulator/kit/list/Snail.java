@@ -3,7 +3,7 @@ package net.server.lands.arcade.game.list.simulator.kit.list;
 import net.server.lands.arcade.game.list.simulator.kit.Kit;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.item.Item;
-import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerDamageTargetEvent;
+import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageTargetEvent;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;

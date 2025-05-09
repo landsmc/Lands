@@ -18,7 +18,6 @@ import net.server.lands.engine.api.arcade.objects.room.map.location.SyntheticLoc
 import net.server.lands.engine.api.arcade.objects.room.team.objects.IslandArea;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPresetType;
-import net.server.lands.engine.profile.member.type.bedwars.objects.enums.BedOre;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -81,12 +80,8 @@ public class Team extends TeamPreset {
         return hasBed() ? (bedExpiresAt > -1L ? "§e" : "§a") + "✓" : aliveUsers > 0 ? "§a" + aliveUsers : "§c✘";
     }
 
-    public ForgeGenerator getForge(String id, BedOre ore) {
-        return forge.getGenerators()
-                .stream()
-                .filter(generator -> generator.getOre().equals(ore) && generator.getTeam().getName().equalsIgnoreCase(id))
-                .findFirst()
-                .orElse(null);
+    public ForgeGenerator getForge(String id) {
+        return forge.getGenerators().get(id);
     }
 
     public List<User> getAliveUsers() {

@@ -11,6 +11,7 @@ import net.server.lands.engine.event.IgnoreEvent;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import net.server.lands.engine.util.list.bukkit.ColorUtil;
 import net.server.lands.engine.util.list.serialization.Serialization;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
@@ -65,9 +66,11 @@ public class BedFight1v1 extends Arcade {
             Block block = event.getBlock();
 
             if (block.getType().name().contains("BED")) {
-                TeamPreset found = arena.getTeamByBed(block.getLocation());
+                Location location = block.getLocation();
 
-                if (team.isYourBed(block.getLocation())) {
+                TeamPreset found = arena.getTeamByBed(location);
+
+                if (team.isYourBed(location)) {
                     event.setCancelled(true);
 
                     player.sendMessage("§cVocê não pode destruir a sua própria cama.");
@@ -81,7 +84,7 @@ public class BedFight1v1 extends Arcade {
                     return;
                 }
 
-                block.setType(Material.AIR);
+                handleBedBreak(location);
 
                 arena.send("",
                         "§f§lCAMA DESTRUÍDA §f" + Constant.ARROW_SYMBOL + "§7 A " + found.getColor() + "Cama do " + found.getName()

@@ -4,14 +4,12 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.clan.Clan;
 import net.server.lands.engine.backend.data.list.api.RedirectData;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanInfoMessage;
-import net.server.lands.engine.bukkit.service.event.list.clan.ClanTagChangeEvent;
-import net.server.lands.engine.bukkit.service.event.list.profile.objects.ProfileClanModifyEvent;
-import net.server.lands.engine.bukkit.service.event.list.profile.objects.ProfileGroupChangeEvent;
-import net.server.lands.engine.bukkit.service.event.list.profile.objects.ProfileTagChangeEvent;
+import net.server.lands.engine.bukkit.event.list.clan.ClanTagChangeEvent;
+import net.server.lands.engine.bukkit.event.list.profile.objects.*;
 import net.server.lands.engine.bukkit.service.manager.list.PermissionManager;
+import net.server.lands.engine.bukkit.service.user.UserModel;
 import net.server.lands.engine.bukkit.util.option.ServerOptions;
-import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerChatEvent;
-import net.server.lands.engine.bukkit.service.event.list.profile.objects.ProfileClanInfoEvent;
+import net.server.lands.engine.bukkit.event.list.player.objects.PlayerChatEvent;
 import net.server.lands.engine.bukkit.menu.server.clan.ClanMenu;
 import net.server.lands.engine.bukkit.menu.server.clan.objects.member.ClanUsersMenu;
 import net.server.lands.engine.bukkit.menu.server.clan.objects.tag.ClanTagMenu;
@@ -131,12 +129,13 @@ public class ApiListener implements Listener {
     public void onProfileTagChange(ProfileTagChangeEvent event) {
         Profile profile = event.getProfile();
 
-        TagBuilder tag = event.getTag();
+        TagBuilder tag = Engine.isArcadeServer() && UserModel.has(profile.getId())
+                ? UserModel.of(profile.getId()).getTag()
+                : profile.getTag();
 
         if (tag == null) return;
 
-        if (ServerOptions.CHANGE_SKIN_AND_TAG_IN_FAKE)
-            TagHandler.updateTag(profile, tag);
+        TagHandler.updateTag(profile, tag);
     }
 
     @EventHandler
@@ -149,5 +148,17 @@ public class ApiListener implements Listener {
             if (profile != null)
                 new ProfileTagChangeEvent(profile, profile.getOldTag(), profile.getTag()).call();
         });
+    }
+
+    @EventHandler
+    public void onProfilePrefixTypeChange(ProfilePrefixTypeChangeEvent event) {
+
+        Profile profile = event.getProfile();
+
+        TagBuilder tag = UserModel.has(profile.getId())
+                ? UserModel.of(profile.getId()).getTag()
+                : profile.getTag();
+
+        TagHandler.updateTag(profile, tag);
     }
 }

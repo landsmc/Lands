@@ -20,7 +20,7 @@ public class PunishCommands implements CommandInheritor {
 
     private final PunishmentData data = Engine.getPunishmentData();
 
-    @Command(name = "punish", aliases = {"p"}, group = GroupType.TRIAL, onlyPlayer = false)
+    @Command(name = "punish", aliases = {"p"}, group = GroupType.PRIME, onlyPlayer = false)
     public void punish(ProxyCommandContext context) {
         CommandSender sender = context.getSender();
 
@@ -96,7 +96,7 @@ public class PunishCommands implements CommandInheritor {
                     punishment.getCode())));
     }
 
-    @Command(name = "cban", aliases = {"cheatingban"}, group = GroupType.TRIAL, onlyPlayer = false)
+    @Command(name = "cban", aliases = {"cheatingban"}, group = GroupType.PRIME, onlyPlayer = false)
     public void cheatingBan(ProxyCommandContext context) {
         CommandSender sender = context.getSender();
 
@@ -114,7 +114,7 @@ public class PunishCommands implements CommandInheritor {
                 String.format("punish ban cheating never %s %s", nickname, reason));
     }
 
-    @Command(name = "unpunish", aliases = {"up", "pardon"}, group = GroupType.TRIAL, onlyPlayer = false)
+    @Command(name = "unpunish", aliases = {"up", "pardon"}, group = GroupType.PRIME, onlyPlayer = false)
     public void unpunish(ProxyCommandContext context) {
         CommandSender sender = context.getSender();
 

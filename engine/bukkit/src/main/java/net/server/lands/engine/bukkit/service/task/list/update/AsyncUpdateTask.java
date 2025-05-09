@@ -1,7 +1,7 @@
 package net.server.lands.engine.bukkit.service.task.list.update;
 
-import net.server.lands.engine.bukkit.service.event.list.update.type.UpdateType;
-import net.server.lands.engine.bukkit.service.event.list.update.type.list.AsyncUpdateEvent;
+import net.server.lands.engine.bukkit.event.list.update.type.UpdateType;
+import net.server.lands.engine.bukkit.event.list.update.type.list.AsyncUpdateEvent;
 import net.server.lands.engine.bukkit.service.task.Task;
 import org.bukkit.plugin.Plugin;
 

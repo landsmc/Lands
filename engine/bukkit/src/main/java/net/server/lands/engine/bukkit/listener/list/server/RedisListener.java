@@ -31,11 +31,11 @@ import net.server.lands.engine.backend.database.type.redis.message.list.profile.
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.teleport.ProfileTeleportRequestMessage;
 import net.server.lands.engine.backend.database.type.redis.message.list.server.ServerCommandMessage;
 import net.server.lands.engine.bukkit.BukkitEngine;
+import net.server.lands.engine.bukkit.event.list.profile.objects.*;
 import net.server.lands.engine.bukkit.util.option.ServerOptions;
 import net.server.lands.engine.bukkit.util.protocol.ProtocolHandler;
 import net.server.lands.engine.bukkit.util.tag.TagHandler;
-import net.server.lands.engine.bukkit.service.event.list.profile.objects.*;
-import net.server.lands.engine.bukkit.service.event.list.redis.RedisMessageEvent;
+import net.server.lands.engine.bukkit.event.list.redis.RedisMessageEvent;
 import net.server.lands.engine.bukkit.menu.profile.friend.FriendMenu;
 import net.server.lands.engine.bukkit.service.user.UserModel;
 import net.server.lands.engine.profile.Profile;

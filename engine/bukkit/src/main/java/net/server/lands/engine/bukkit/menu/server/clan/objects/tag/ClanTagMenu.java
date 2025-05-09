@@ -9,7 +9,7 @@ import net.server.lands.engine.api.clan.metadata.tag.enums.ClanTagStyle;
 import net.server.lands.engine.bukkit.api.menu.Menu;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
-import net.server.lands.engine.bukkit.service.event.list.clan.ClanTagChangeEvent;
+import net.server.lands.engine.bukkit.event.list.clan.ClanTagChangeEvent;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 

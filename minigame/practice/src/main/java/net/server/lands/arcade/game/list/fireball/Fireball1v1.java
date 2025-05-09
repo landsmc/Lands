@@ -87,9 +87,11 @@ public class Fireball1v1 extends Arcade {
             if (!block.getType().name().contains("BED")) {
                 event.setCancelled(!canDestruct);
             } else {
-                TeamPreset found = arena.getTeamByBed(block.getLocation());
+                Location location = block.getLocation();
 
-                if (team.isYourBed(block.getLocation())) {
+                TeamPreset found = arena.getTeamByBed(location);
+
+                if (team.isYourBed(location)) {
                     event.setCancelled(true);
 
                     player.sendMessage("§cVocê não pode destruir a sua própria cama.");
@@ -103,11 +105,11 @@ public class Fireball1v1 extends Arcade {
                     return;
                 }
 
-                block.setType(Material.AIR);
+                handleBedBreak(location);
 
                 arena.send("",
                         "§f§lCAMA DESTRUÍDA §f" + Constant.ARROW_SYMBOL + "§7 A " + found.getColor() + "Cama do " + found.getName()
-                                + "§7 foi destruída por " + team.getColor() + player.getName() + "§7.",
+                        + "§7 foi destruída por " + team.getColor() + player.getName() + "§7.",
                         "");
 
                 arena.sound(Sound.ENDERDRAGON_GROWL, 13, 1);
@@ -192,8 +194,7 @@ public class Fireball1v1 extends Arcade {
 
     @EventHandler
     public void onDamage(EntityDamageEvent event) {
-        if (event.getEntity() instanceof Player && CAUSES.contains(event.getCause())) {
-            Player player = (Player) event.getEntity();
+        if (event.getEntity() instanceof Player player && CAUSES.contains(event.getCause())) {
 
             if (!isAllowedToReceive(player)) return;
 
@@ -246,7 +247,7 @@ public class Fireball1v1 extends Arcade {
                             return isDestructible || BLOCKS_PERMITTED_TO_EXPLODE.contains(block.getType()) && arena.isReversible(block);
                         })
                         .limit(Engine.getRandom().ints(5, 9).findFirst().orElse(5))
-                        .collect(Collectors.toList());
+                        .toList();
 
                 blocks.forEach(Block::breakNaturally);
             }, 2L);

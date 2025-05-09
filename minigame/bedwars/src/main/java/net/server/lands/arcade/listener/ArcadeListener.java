@@ -15,8 +15,8 @@ import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.enums.Slot;
 import net.server.lands.engine.api.arcade.objects.room.map.rollback.RollbackBlock;
 import net.server.lands.engine.bukkit.BukkitEngine;
-import net.server.lands.engine.bukkit.service.event.list.update.type.UpdateType;
-import net.server.lands.engine.bukkit.service.event.list.update.type.list.SyncUpdateEvent;
+import net.server.lands.engine.bukkit.event.list.update.type.UpdateType;
+import net.server.lands.engine.bukkit.event.list.update.type.list.SyncUpdateEvent;
 import net.server.lands.engine.bukkit.service.manager.Manager;
 import net.server.lands.engine.bukkit.util.option.ServerOptions;
 import net.server.lands.engine.profile.member.type.bedwars.BedMember;
@@ -75,7 +75,7 @@ public class ArcadeListener implements Listener {
 
                 List<Arena> arenaList = arcade.getArenas().stream().map(room -> (Arena) room).toList();
 
-                arenaList.forEach(Arena::handlePulse);
+                arenaList.forEach(Arena::handleTimer);
             }
         }
     }
@@ -400,9 +400,7 @@ public class ArcadeListener implements Listener {
                 if (parts.length >= 3) {
                     String id = parts[2];
 
-                    BedOre ore = BedOre.fromMaterial(stack.getType());
-
-                    ForgeGenerator forge = team.getForge(id, ore);
+                    ForgeGenerator forge = team.getForge(id);
 
                     if (forge != null) {
                         int drops = forge.getDrops() - 1;

@@ -63,7 +63,7 @@ public abstract class Generator {
             String uniqueId = StringUtil.generateExclusiveCode(6);
 
             String fullDisplayName = oreName + "-" + uniqueId + "-"
-                                     + (this instanceof ForgeGenerator ? ((ForgeGenerator) this).getTeam().getName() : code);
+                                     + (this instanceof ForgeGenerator ? ((ForgeGenerator) this).getIdentifier() : code);
 
             meta.setDisplayName(fullDisplayName);
             stack.setItemMeta(meta);

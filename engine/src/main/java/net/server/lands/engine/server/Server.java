@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.config.ServerInfo;
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.server.enums.ServerFlag;
 import net.server.lands.engine.server.enums.ServerStyle;
@@ -13,6 +14,7 @@ import net.server.lands.engine.server.payload.ServerPayload;
 import net.server.lands.engine.server.whitelist.ServerWhitelist;
 
 import java.util.Set;
+import java.util.UUID;
 
 @Getter
 @RequiredArgsConstructor
@@ -76,6 +78,16 @@ public class Server {
         whitelist.getGroups().addAll(groups);
 
         update();
+    }
+
+    public boolean isWhitelistAndUnlist(UUID sender) {
+        if (!whitelist.isEnabled()) return false;
+
+        Profile profile = Engine.getProfileController().of(sender);
+
+        if (profile == null) return false;
+
+        return whitelist.hasPlayer(profile.getName()) || whitelist.hasGroup(profile.getGroup().getType());
     }
 
     public ServerInfo getServerInfo() {

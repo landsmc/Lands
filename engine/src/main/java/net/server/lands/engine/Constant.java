@@ -46,7 +46,9 @@ public class Constant {
     public static final String CLAN_CHAT_PREFIX = "§8(CLAN) §r";
 
     /* Database URLs */
-    public static final String MONGO_DATABASE_NAME = SERVER_NAME.toLowerCase() + "_storage";
+    public static final String MONGO_DATABASE_NAME = SERVER_NAME.toLowerCase();
+    public static final String MONGO_CONNECTION_URL = "mongodb://lands:lands%40%2312@127.0.0.1:27017/lands";
+
     public static final String SLIME_FILE_LOADER = "file";
 
     /* Redis Channels */

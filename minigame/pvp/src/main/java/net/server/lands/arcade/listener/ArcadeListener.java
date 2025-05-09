@@ -7,11 +7,11 @@ import net.server.lands.arcade.user.User;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.bukkit.BukkitEngine;
-import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerChatEvent;
-import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerDamageEvent;
-import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerDamageTargetEvent;
-import net.server.lands.engine.bukkit.service.event.list.update.type.UpdateType;
-import net.server.lands.engine.bukkit.service.event.list.update.type.list.AsyncUpdateEvent;
+import net.server.lands.engine.bukkit.event.list.player.objects.PlayerChatEvent;
+import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageEvent;
+import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageTargetEvent;
+import net.server.lands.engine.bukkit.event.list.update.type.UpdateType;
+import net.server.lands.engine.bukkit.event.list.update.type.list.AsyncUpdateEvent;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.type.pvp.PvPMember;
 import net.server.lands.engine.profile.metadata.tag.builder.TagBuilder;
@@ -27,7 +27,6 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class ArcadeListener implements Listener {
 

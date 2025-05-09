@@ -14,10 +14,10 @@ import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.util.breaker.BlockBreakerApi;
 import net.server.lands.engine.bukkit.util.breaker.objects.BlockBreak;
-import net.server.lands.engine.bukkit.service.event.list.block.BlockBreakerReturnEvent;
-import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerChatEvent;
-import net.server.lands.engine.bukkit.service.event.list.update.type.UpdateType;
-import net.server.lands.engine.bukkit.service.event.list.update.type.list.SyncUpdateEvent;
+import net.server.lands.engine.bukkit.event.list.block.BlockBreakerReturnEvent;
+import net.server.lands.engine.bukkit.event.list.player.objects.PlayerChatEvent;
+import net.server.lands.engine.bukkit.event.list.update.type.UpdateType;
+import net.server.lands.engine.bukkit.event.list.update.type.list.SyncUpdateEvent;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import net.server.lands.engine.util.list.bukkit.ColorUtil;
 import org.bukkit.Bukkit;
@@ -35,7 +35,6 @@ import org.bukkit.inventory.Inventory;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class ArcadeListener implements Listener {
@@ -117,8 +116,7 @@ public class ArcadeListener implements Listener {
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
         // Bloquear interação com armadura
-        if (event.getWhoClicked() instanceof Player) {
-            Player player = (Player) event.getWhoClicked();
+        if (event.getWhoClicked() instanceof Player player) {
 
             Inventory clicked = event.getClickedInventory();
 

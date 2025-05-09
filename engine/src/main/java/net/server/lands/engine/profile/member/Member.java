@@ -288,8 +288,17 @@ public abstract class Member {
     }
 
     public void addInfoLevelXp(int xp) {
-        if (xp > 0)
-            setInfoLevelXp(getInfoLevelXp() + xp);
+        if (xp > 0) {
+            int xpToAdd = getInfoLevelXp() + xp;
+
+            if (xpToAdd >= getMinXpLevel()) {
+                xpToAdd = 0;
+
+                setInfoLevel(getInfoLevel() + 1);
+            }
+
+            setInfoLevelXp(xpToAdd);
+        }
     }
 
     public void removeInfoLevelXp(int xp) {

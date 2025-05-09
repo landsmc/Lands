@@ -107,10 +107,10 @@ public class FriendCommand implements CommandInheritor {
         TextComponent message = new TextComponent("\n§e" + profile.getColoredName() + "§e enviou um pedido de amizade.");
 
         TextComponent accept = new TextComponent("§a§lAQUI");
-        accept.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/" + context.getLabel() + " aceitar " + profile.getName()));
+        accept.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/amigo aceitar " + profile.getName()));
 
         TextComponent refuse = new TextComponent("§c§lAQUI");
-        refuse.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/" + context.getLabel() + " recusar " + profile.getName()));
+        refuse.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/amigo recusar " + profile.getName()));
 
         message.addExtra("\n");
         message.addExtra("§eClique ");

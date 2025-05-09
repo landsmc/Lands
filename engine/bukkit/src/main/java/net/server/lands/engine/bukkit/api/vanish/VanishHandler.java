@@ -1,6 +1,7 @@
 package net.server.lands.engine.bukkit.api.vanish;
 
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.bukkit.event.list.player.objects.PlayerVanishEnterEvent;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import lombok.Getter;
@@ -27,6 +28,8 @@ public class VanishHandler {
             hideOrShow(player, false);
 
             vanishList.add(player);
+
+            new PlayerVanishEnterEvent(player).call();
         } else {
             // Saiu
 

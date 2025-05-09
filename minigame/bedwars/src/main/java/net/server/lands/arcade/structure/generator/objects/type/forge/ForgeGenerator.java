@@ -38,4 +38,8 @@ public abstract class ForgeGenerator extends Generator {
     public void resetTime() {
         this.updateAt = System.currentTimeMillis() + originTime;
     }
+
+    public String getIdentifier() {
+        return "generator_" + getOre().name().toLowerCase() + "_" + team.getTypeName().toLowerCase();
+    }
 }

@@ -138,6 +138,10 @@ public abstract class Room {
 
     }
 
+    public void hideAndShow(Player player) {
+
+    }
+
     // Message
     public String getModeName() {
         return arcade.getType().getFullName();

@@ -162,7 +162,14 @@ public class RedisListener implements Listener {
                     if (server == null || server.getServerInfo() == null) {
                         Engine.getLogger().warning("[Route-Search] Busca inválida. O servidor não foi encontrado.");
 
-                        player.sendMessage(TextComponent.fromLegacyText(String.format(Constant.SERVER_NOT_FOUND_MESSAGE, route.getServerType().getName())));
+                        player.sendMessage(TextComponent.fromLegacyText(Constant.SERVER_NOT_FOUND_MESSAGE.formatted(route.getServerType().getName())));
+                        return;
+                    }
+
+                    if (server.isWhitelistAndUnlist(player.getUniqueId())) {
+                        player.sendMessage(TextComponent.fromLegacyText(
+                                "§cEsta sala está disponível somente para membros da equipe."
+                        ));
                         return;
                     }
 

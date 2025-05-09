@@ -166,7 +166,7 @@ public class ArenaStateProvider {
 
                 arena.sound(Sound.NOTE_PLING);
 
-                arena.getAllUsers().forEach(arena::hideAndShow);
+                arena.getPlayers().forEach(arena::hideAndShow);
 
                 List<Player> playedPlayers = arena.getAliveUsers().stream().map(UserModel::getPlayer).toList();
 

@@ -19,7 +19,6 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import java.util.UUID;
 
 public class PlayCommands implements CommandInheritor {
@@ -99,6 +98,8 @@ public class PlayCommands implements CommandInheritor {
                 .orElse(null);
 
         if (arena != null) {
+            user.setOnlyState(PlayerState.PLAYING);
+
             user.setRoute(transformRouteByArena(type, arena, companions));
 
             arena.onEnter(player);
@@ -115,6 +116,8 @@ public class PlayCommands implements CommandInheritor {
 
                         if (finalArena.isLoaded()) {
                             cancel();
+
+                            user.setOnlyState(PlayerState.PLAYING);
 
                             user.setRoute(transformRouteByArena(type, finalArena, companions));
 

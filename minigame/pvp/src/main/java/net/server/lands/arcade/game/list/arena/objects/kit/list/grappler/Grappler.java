@@ -5,7 +5,7 @@ import net.server.lands.arcade.game.list.arena.objects.kit.enums.KitStyle;
 import net.server.lands.arcade.game.list.arena.objects.kit.list.Kangaroo;
 import net.server.lands.arcade.game.list.arena.objects.kit.list.grappler.hook.GrapplingHook;
 import net.server.lands.engine.api.item.Item;
-import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerDamageTargetEvent;
+import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageTargetEvent;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;

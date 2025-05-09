@@ -7,7 +7,7 @@ import net.server.lands.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
 import net.server.lands.engine.api.clan.metadata.tag.cache.ClanTagCacheLoader;
 import net.server.lands.engine.api.clan.metadata.tag.enums.ClanTagStyle;
 import net.server.lands.engine.bukkit.command.structure.BukkitCommandContext;
-import net.server.lands.engine.bukkit.service.event.list.profile.objects.ProfileTagChangeEvent;
+import net.server.lands.engine.bukkit.event.list.profile.objects.ProfileTagChangeEvent;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
 import net.server.lands.engine.profile.Profile;

@@ -17,7 +17,7 @@ import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.cooldown.Cooldown;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
-import net.server.lands.engine.bukkit.service.event.list.player.objects.PlayerCooldownEndEvent;
+import net.server.lands.engine.bukkit.event.list.player.objects.PlayerCooldownEndEvent;
 import net.server.lands.engine.event.IgnoreEvent;
 import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import org.bukkit.Material;
@@ -96,10 +96,7 @@ public class Chamber1v1 extends Arcade {
 
     @Override
     public void handlePoint(Arena arena, User userObj, User shooterObj, DeathStyle death) {
-        if (!(userObj instanceof ChamberUser && shooterObj instanceof ChamberUser)) return;
-
-        ChamberUser user = (ChamberUser) userObj,
-                shooter = (ChamberUser) shooterObj;
+        if (!(userObj instanceof ChamberUser user && shooterObj instanceof ChamberUser shooter)) return;
 
         this.updateTeamStyleAll(arena);
 
@@ -113,7 +110,7 @@ public class Chamber1v1 extends Arcade {
         } else {
             user.setState(PlayerState.RESPAWNING);
 
-            arena.hideAndShow(user);
+            arena.hideAndShow(user.getPlayer());
 
             shooterObj.getPlayer().playSound(Sound.SUCCESSFUL_HIT);
         }

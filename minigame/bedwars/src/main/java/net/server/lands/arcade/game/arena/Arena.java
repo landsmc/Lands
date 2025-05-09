@@ -43,7 +43,7 @@ import net.server.lands.engine.bukkit.api.hologram.type.server.HologramServer;
 import net.server.lands.engine.bukkit.api.npc.list.client.NpcClient;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.api.vanish.VanishHandler;
-import net.server.lands.engine.bukkit.service.event.list.arcade.ArcadeArenaEnterEvent;
+import net.server.lands.engine.bukkit.event.list.arcade.ArcadeArenaEnterEvent;
 import net.server.lands.engine.bukkit.util.firework.FireworkApi;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.type.bedwars.BedMember;
@@ -247,7 +247,7 @@ public class Arena extends Room {
 
         System.out.println("[Arena - " + id() + "] " + player.getName() + " entrou na sala.");
 
-        hideAndShow(user);
+        hideAndShow(player);
 
         arcade.load(user);
 
@@ -257,7 +257,8 @@ public class Arena extends Room {
 
         BukkitEngine.getManager().getCooldown().resetCooldown(player);
 
-        handleLeaderboards(player);
+        if (isState(RoomState.WAITING) && user.isState(PlayerState.PLAYING))
+            handleLeaderboards(player);
 
         new ArcadeArenaEnterEvent(this, player, user.getRoute()).call();
     }
@@ -307,7 +308,8 @@ public class Arena extends Room {
         BukkitEngine.getManager().getHologram().removeClients(player);
     }
 
-    public void handlePulse() {
+    @Override
+    public void handleTimer() {
         if (isState(RoomState.WAITING) && canBeCount())
             setState(RoomState.STARTING);
 
@@ -351,7 +353,7 @@ public class Arena extends Room {
             /* Verificar camas */
             checkTeamBeds();
 
-            if (getTotalPlayers() >= 1) {
+            if (getTotalPlayers() > 1) {
                 /* Atualizar geradores */
                 updateGenerators();
 
@@ -393,7 +395,7 @@ public class Arena extends Room {
                         profile.title("", "§aRenasceu!");
 
                         arcade.handleHotbar(user);
-                        hideAndShow(user);
+                        hideAndShow(player);
 
                         Location spawn = user.getTeam().getSpawn();
                         if (spawn != null) player.teleport(spawn);
@@ -698,8 +700,9 @@ public class Arena extends Room {
         return getTeamList().stream().anyMatch(Team::hasBed);
     }
 
-    public void hideAndShow(User user) {
-        Player player = user.getPlayer();
+    @Override
+    public void hideAndShow(Player player) {
+        User user = (User) User.of(player.getUniqueId());
 
         // Primeiro, esconda todos os jogadores
         for (Player target : Bukkit.getOnlinePlayers()) {
@@ -919,7 +922,7 @@ public class Arena extends Room {
 
             Forge forge = team.getForge();
 
-            for (ForgeGenerator generator : forge.getGenerators()) {
+            for (ForgeGenerator generator : forge.getGenerators().values()) {
                 if (generator != null && generator.hasPendentUpdate()) {
                     generator.resetTime();
 

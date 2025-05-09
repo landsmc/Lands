@@ -4,6 +4,7 @@ import lombok.Getter;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
+import net.server.lands.engine.api.level.LevelApi;
 import net.server.lands.engine.profile.member.Member;
 import net.server.lands.engine.profile.member.objects.arcade.ArcadeMenuData;
 import net.server.lands.engine.profile.member.objects.arcade.level.ArcadeLevel;
@@ -42,6 +43,11 @@ public class PracticeMember extends Member {
         for (String field : fields) {
             Engine.getPracticeData().update(this, field);
         }
+    }
+
+    @Override
+    public String getLevelId() {
+        return LevelApi.getDefaultLevelColor(getInfoLevel());
     }
 
     // Metadata

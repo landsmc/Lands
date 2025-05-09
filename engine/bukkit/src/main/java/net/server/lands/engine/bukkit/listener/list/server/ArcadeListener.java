@@ -5,8 +5,9 @@ import net.server.lands.engine.api.arcade.objects.room.Room;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
-import net.server.lands.engine.bukkit.service.event.list.arcade.ArcadeArenaEnterEvent;
-import net.server.lands.engine.bukkit.service.event.list.profile.objects.ProfileNickChangeEvent;
+import net.server.lands.engine.bukkit.event.list.arcade.ArcadeArenaEnterEvent;
+import net.server.lands.engine.bukkit.event.list.player.objects.PlayerVanishEnterEvent;
+import net.server.lands.engine.bukkit.event.list.profile.objects.ProfileNickChangeEvent;
 import net.server.lands.engine.bukkit.service.user.UserModel;
 import net.server.lands.engine.bukkit.util.tag.TagHandler;
 import net.server.lands.engine.profile.Profile;
@@ -66,8 +67,14 @@ public class ArcadeListener implements Listener {
 
                         UserModel model = UserModel.of(player.getUniqueId());
 
-                        if (model != null)
-                            model.setOnlyState(PlayerState.PLAYING);
+                        if (model == null) continue;
+
+                        Room last = model.getArena();
+
+                        if (last != null)
+                            last.onQuit(target);
+
+                        model.setOnlyState(PlayerState.PLAYING);
 
                         System.out.println("[Arena Enter] Enviando " + target.getName() + " para " + arena.id() + "...");
 
@@ -104,6 +111,23 @@ public class ArcadeListener implements Listener {
                     TagHandler.updateTag(profile, tag.getBuilder());
                 }
             }
+        }
+    }
+
+    @EventHandler
+    public void onPlayerVanishEnter(PlayerVanishEnterEvent event) {
+        Player player = event.getPlayer();
+
+        UserModel user = UserModel.of(player.getUniqueId());
+
+        // Se existir o usuário, e ele estiver em uma arena
+        if (user != null && user.hasArena()) {
+
+            Room arena = user.getArena();
+
+            user.setState(PlayerState.VANISH);
+
+            arena.hideAndShow(player);
         }
     }
 }

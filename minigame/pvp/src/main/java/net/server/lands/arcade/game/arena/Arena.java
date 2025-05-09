@@ -76,7 +76,8 @@ public class Arena extends Room {
         player.teleport(getLocation("spawn"));
     }
 
-    protected void hideAndShow(Player player) {
+    @Override
+    public void hideAndShow(Player player) {
         Engine.getExecutor().runTask(() -> {
             for (Player target : Bukkit.getOnlinePlayers()) {
                 if (player.equals(target)) continue;

@@ -20,10 +20,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class ArenaStateProvider {
@@ -32,7 +29,7 @@ public class ArenaStateProvider {
 
         Arcade arcade = arena.getArcade();
 
-        List<Player> players = arena.getPlayers();
+        Set<Player> players = arena.getPlayers();
 
         switch (state) {
             case WAITING: {
@@ -104,7 +101,7 @@ public class ArenaStateProvider {
 
                         player.setWalkSpeed(0.2f);
 
-                        arena.hideAndShow(user);
+                        arena.hideAndShow(player);
                         arcade.handleSidebar(user);
                     }
                 }
@@ -188,7 +185,7 @@ public class ArenaStateProvider {
                         arcade.handleHotbar(player, arena);
                     }
 
-                    arena.hideAndShow(user);
+                    arena.hideAndShow(player);
                     arcade.handleSidebar(user);
 
                     player.setHealth(player.getMaxHealth());
