@@ -1,0 +1,4 @@
+name: event
+author: Cássio Martim
+version: 0.0.1
+main: net.server.lands.event.Event

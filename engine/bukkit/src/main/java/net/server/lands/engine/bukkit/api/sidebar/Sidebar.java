@@ -167,7 +167,7 @@ public class Sidebar {
     }
 
     public void addWebsiteRow() {
-        addWebsiteRow("&e");
+        addWebsiteRow("&e&o");
     }
 
     public String randomColor() {

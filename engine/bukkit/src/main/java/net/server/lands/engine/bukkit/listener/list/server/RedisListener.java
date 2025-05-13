@@ -200,6 +200,12 @@ public class RedisListener implements Listener {
                 break;
             }
 
+            case ARROW_SOUND_GLOBAL: {
+
+                Bukkit.getOnlinePlayers().forEach(player -> player.playSound(player.getLocation(), Sound.ARROW_HIT, 2f, 2f));
+                break;
+            }
+
             case ARCADE_ROUTE_SEARCH: {
                 // Chamado quando o jogador busca uma partida 'arcade'
 

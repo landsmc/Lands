@@ -71,6 +71,10 @@ public class Server {
         return type.getId() + (type.hasFlag(ServerFlag.MULTIPLE_SERVERS) ? "-" + getId() : ""); // proxy, practice-1, ...
     }
 
+    public ServerInfo getServerInfo() {
+        return ProxyServer.getInstance().getServerInfo(type.getId() + (type.hasFlag(ServerFlag.MULTIPLE_SERVERS) ? "-" + getId() : ""));
+    }
+
     public void setWhitelist(boolean enabled, Set<String> players, Set<GroupType> groups) {
         whitelist.setEnabled(enabled);
 
@@ -90,7 +94,21 @@ public class Server {
         return whitelist.hasPlayer(profile.getName()) || whitelist.hasGroup(profile.getGroup().getType());
     }
 
-    public ServerInfo getServerInfo() {
-        return ProxyServer.getInstance().getServerInfo(type.getId() + (type.hasFlag(ServerFlag.MULTIPLE_SERVERS) ? "-" + getId() : ""));
+    public void writeProperty(String key, Object value) {
+        payload.getProperties().put(key.toLowerCase(), value);
+        update();
+    }
+
+    public Object readProperty(String key) {
+        return payload.getProperties().get(key.toLowerCase());
+    }
+
+    public boolean hasProperty(String key) {
+        return payload.getProperties().containsKey(key.toLowerCase());
+    }
+
+    public void removeProperty(String key) {
+        payload.getProperties().remove(key.toLowerCase());
+        update();
     }
 }

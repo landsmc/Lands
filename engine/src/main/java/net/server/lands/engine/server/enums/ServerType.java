@@ -22,6 +22,8 @@ public enum ServerType {
     PROXY("Proxy", "proxy", ServerStyle.NORMAL, emptyList()),
     AUTH("Auth", "auth", ServerStyle.NORMAL, emptyList()),
 
+    EVENT("Evento", "event", ServerStyle.NORMAL, emptyList()),
+
     HUB("Hub", "hub", ServerStyle.NORMAL, emptyList()),
     HUB_BEDWARS("BedWars", "hub-bedwars", ServerStyle.NORMAL, emptyList()),
     HUB_PVP("PvP", "hub-pvp", ServerStyle.NORMAL, emptyList()),
@@ -97,7 +99,7 @@ public enum ServerType {
     }
 
     public ServerType getServerLobby() {
-        if (isLobby()) return HUB;
+        if (isLobby() || this == EVENT) return HUB;
 
         return list(type -> type.isLobby() && type.getName().toLowerCase().endsWith(name.toLowerCase())).stream().findFirst().orElse(null);
     }

@@ -1,0 +1,266 @@
+package net.server.lands.event.game;
+
+import lombok.Getter;
+import lombok.Setter;
+import net.md_5.bungee.api.chat.BaseComponent;
+import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.item.Item;
+import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
+import net.server.lands.engine.bukkit.service.user.UserModel;
+import net.server.lands.engine.bukkit.util.firework.FireworkApi;
+import net.server.lands.engine.bukkit.util.tag.TagHandler;
+import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.server.Server;
+import net.server.lands.engine.util.Util;
+import net.server.lands.engine.util.list.StringUtil;
+import net.server.lands.engine.util.list.TimeUtil;
+import net.server.lands.event.game.state.GameState;
+import net.server.lands.event.menu.PlayersAlivesMenu;
+import net.server.lands.event.user.User;
+import net.server.lands.event.variable.Variable;
+import org.bukkit.*;
+import org.bukkit.entity.Player;
+import org.github.paperspigot.Title;
+
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+@Getter
+@Setter
+public class Game {
+
+    private String id;
+
+    private GameState state;
+
+    private Location spawn;
+
+    private UUID winner;
+
+    private int time, minPlayers, maxPlayers;
+
+    public Game() {
+        this.id = StringUtil.generateExclusiveCode(5) + "1";
+
+        this.state = GameState.WAITING;
+        this.spawn = new Location(getWorld(), 0, 100, 0);
+
+        this.time = 0;
+
+        this.minPlayers = (int) Variable.MIN_PLAYERS.getDefaultValue();
+        this.maxPlayers = (int) Variable.MAX_PLAYERS.getDefaultValue();
+    }
+
+    public void handlePulse() {
+
+        if (isState(GameState.WAITING) && canBeCount())
+            setState(GameState.STARTING);
+
+        if (isState(GameState.STARTING)) {
+
+            if (!canBeCount()) {
+                setState(GameState.WAITING);
+                return;
+            }
+
+            time--;
+
+            if (time % 15 == 0) {
+                send("§cO evento irá iniciar em %s segundos.".formatted(time));
+                sound(Sound.CLICK);
+            }
+
+            if (time >= 1 && time <= 5) {
+                send("§cO evento irá iniciar em %s segundo%s.".formatted(time, time > 1 ? "s" : ""));
+                sound(Sound.CLICK);
+
+                if (time <= 3)
+                    title("", (time == 3 ? "§c" : time == 2 ? "§e" : "§a") + time);
+            }
+
+            if (time <= 0) {
+                send("§aO evento iniciou! Boa sorte a todos :)");
+                sound(Sound.LEVEL_UP);
+
+                title("");
+
+                setState(GameState.PLAYING);
+
+                getAllUsers().forEach(this::handleSidebar);
+            }
+        }
+
+        if (isState(GameState.PLAYING)) {
+            time++;
+        }
+
+        if (isState(GameState.ENDING)) {
+            time--;
+
+            if (time >= 1 && time <= 5) {
+                send("§cO evento acabará em %s segundo%s.".formatted(time, time > 1 ? "s" : ""));
+                sound(Sound.WOOD_CLICK);
+            }
+
+            if (time <= 0) {
+                send("§cO evento acabou.");
+
+                reset();
+            } else if (hasWinner()) {
+
+                Player winner = Bukkit.getPlayer(this.winner);
+
+                if (winner != null)
+                    FireworkApi.random(winner.getLocation());
+            }
+        }
+
+        getAllUsers().forEach(this::updateSidebar);
+    }
+
+    public void reset() {
+        getAllUsers().forEach(user -> user.getProfile().redirectToLobby());
+
+        this.id = StringUtil.generateExclusiveCode(5) + "1";
+        this.winner = null;
+
+        this.spawn = new Location(getWorld(), 0, 100, 0);
+
+        Server local = Engine.getLocalServer();
+
+        local.writeProperty("enabled", false);
+
+        setState(GameState.WAITING);
+    }
+
+    public void setState(GameState state) {
+        this.state = state;
+        this.time = state.getDefaultTime();
+    }
+
+    public boolean isState(GameState state) {
+        return this.state.equals(state);
+    }
+
+    public boolean canBeCount() {
+        return getOnlineCount() >= getMinPlayers();
+    }
+
+    public boolean isFull() {
+        return getOnlineCount() >= getMaxPlayers();
+    }
+
+    public void handleSidebar(User user) {
+        Profile profile = user.getProfile();
+
+        Sidebar sidebar = user.getSidebar();
+
+        sidebar.clear();
+        sidebar.addRow("id", "§8" + id);
+
+        sidebar.blankRow();
+
+        if (!isState(GameState.PLAYING)) {
+
+            String text = isState(GameState.WAITING)
+                    ? "Aguardando..."
+                    : isState(GameState.STARTING)
+                    ? "Inicia em §a" + TimeUtil.time(time)
+                    : "Acaba em §c" + TimeUtil.time(time);
+
+            sidebar.addRow("time", text);
+        } else if (!user.isSpectator())
+            sidebar.addRow("kills", "Kills: §a" + Util.formatNumber(user.getKills()));
+
+        sidebar.blankRow();
+
+        sidebar.addRow("players", "Players: §a" + getOnlineCount() + "/" + maxPlayers);
+
+        if (user.isSpectator()) {
+            sidebar.blankRow();
+            sidebar.addRow("spectator", "§cMODO ESPECTADOR");
+        }
+
+        sidebar.blankRow();
+        sidebar.addWebsiteRow();
+
+        sidebar.display();
+        TagHandler.updateTag(profile);
+    }
+
+    public void updateSidebar(User user) {
+
+        Sidebar sidebar = user.getSidebar();
+
+        if (!isState(GameState.PLAYING)) {
+            String text = isState(GameState.WAITING)
+                    ? "Aguardando..."
+                    : isState(GameState.STARTING)
+                    ? "Inicia em §a" + TimeUtil.time(time)
+                    : "Acaba em §c" + TimeUtil.time(time);
+
+            sidebar.updateRow("time", text);
+        } else if (!user.isSpectator())
+            sidebar.updateRow("kills", "Kills: §a" + Util.formatNumber(user.getKills()));
+
+        sidebar.updateRow("players", "Players: §a" + getOnlineCount() + "/" + maxPlayers);
+
+    }
+
+    public void handleHotbar(Player player) {
+        User user = (User) User.of(player.getUniqueId());
+
+        player.clearInventory();
+
+        if (user.isSpectator())
+            player.getInventory().setItem(0, Item.of(Material.COMPASS, "§aJogadores vivos")
+                    .interact(event -> new PlayersAlivesMenu(event.getPlayer()).build()));
+    }
+
+    public World getWorld() {
+        return Bukkit.getWorlds().get(0);
+    }
+
+    public Set<User> getAllUsers() {
+        return User.getList().stream()
+                .map(user -> (User) user)
+                .collect(Collectors.toSet());
+    }
+
+    public Set<User> getUsers() {
+        return getAllUsers().stream().filter(user -> !user.isSpectator()).collect(Collectors.toSet());
+    }
+
+    public Set<Player> getOnlinePlayers() {
+        return getUsers().stream().map(UserModel::getPlayer).collect(Collectors.toSet());
+    }
+
+    public int getOnlineCount() {
+        return getOnlinePlayers().size();
+    }
+
+    public void send(String message) {
+        getWorld().getPlayers().forEach(player -> player.sendMessage(message));
+    }
+
+    public void send(BaseComponent message) {
+        getWorld().getPlayers().forEach(player -> player.sendMessage(message));
+    }
+
+    public void sound(Sound sound) {
+        getWorld().getPlayers().forEach(player -> player.playSound(sound));
+    }
+
+    public void title(String title, String subTitle) {
+        getWorld().getPlayers().forEach(player -> player.sendTitle(new Title(title, subTitle, 5, 60, 80)));
+    }
+
+    public void title(String title) {
+        this.title(title, "");
+    }
+
+    public boolean hasWinner() {
+        return winner != null && Bukkit.getPlayer(winner) != null;
+    }
+}

@@ -13,5 +13,6 @@ include(
     "engine:proxy",
     "engine:bukkit",
 
+    "event",
     "hub"
 )

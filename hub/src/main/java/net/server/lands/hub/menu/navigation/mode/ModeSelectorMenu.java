@@ -28,7 +28,7 @@ public class ModeSelectorMenu extends Menu {
     private final User user;
 
     public ModeSelectorMenu(Player player) {
-        super(player, "Selecionar modo", 4);
+        super(player, "Selecionar modo", 3);
 
         this.user = (User) User.of(player.getUniqueId());
     }
@@ -37,50 +37,50 @@ public class ModeSelectorMenu extends Menu {
     public void build() {
         clear();
 
-        add(10, Item.of(Material.ACACIA_DOOR_ITEM, "§eLobby Principal",
-                        "§7Visite o Lobby Principal",
-                        "§7do servidor.",
-                        "",
-                        "§aClique para ir.")
-                .click(event -> {
-                    close();
-                    sound(MenuSound.SUCCESS);
+//        add(10, Item.of(Material.ACACIA_DOOR_ITEM, "§eLobby Principal",
+//                        "§7Visite o Lobby Principal",
+//                        "§7do servidor.",
+//                        "",
+//                        "§aClique para ir.")
+//                .click(event -> {
+//                    close();
+//                    sound(MenuSound.SUCCESS);
+//
+//                    new ProfileCommandProcessMessage(getPlayer().getUniqueId(), "lobby", ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
+//                }));
+//
+//        add(19, Item.of(Material.SKULL_ITEM, 3, "§aSeu Manoel",
+//                        "§7Quando o assunto é vender,",
+//                        "§7pode contar com o Manoel!",
+//                        "",
+//                        "§7Deseja ter §aVIPs§7, §6Medalhas§7 ou §cTags",
+//                        "§7exclusivas? Visite nosso site em:",
+//                        "§b" + Constant.SERVER_STORE,
+//                        "",
+//                        "§eClique para ver a loja.")
+//                .skullByBase64(Constant.MANOEL_SKIN_VALUE)
+//                .click(event -> {
+//                    sound(MenuSound.PAGINATED);
+//                    new StoreMenu(getPlayer(), PaymentCategory.normal()).build();
+//                }));
 
-                    new ProfileCommandProcessMessage(getPlayer().getUniqueId(), "lobby", ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
-                }));
-
-        add(19, Item.of(Material.SKULL_ITEM, 3, "§aSeu Manoel",
-                        "§7Quando o assunto é vender,",
-                        "§7pode contar com o Manoel!",
-                        "",
-                        "§7Deseja ter §aVIPs§7, §6Medalhas§7 ou §cTags",
-                        "§7exclusivas? Visite nosso site em:",
-                        "§b" + Constant.SERVER_STORE,
-                        "",
-                        "§eClique para ver a loja.")
-                .skullByBase64(Constant.MANOEL_SKIN_VALUE)
-                .click(event -> {
-                    sound(MenuSound.PAGINATED);
-                    new StoreMenu(getPlayer(), PaymentCategory.normal()).build();
-                }));
-
-        buildComponent(12, ServerType.BEDWARS,
+        buildComponent(10, ServerType.BEDWARS,
                 "§7Destrua as camas inimigas,",
                 "§7seja o último vivo, e vença!");
 
-        buildComponent(13, ServerType.PRACTICE,
+        buildComponent(11, ServerType.PRACTICE,
                 "§7Jogue modos únicos,",
                 "§7e vença os inimigos!");
 
-        buildComponent(14, ServerType.PVP,
+        buildComponent(12, ServerType.PVP,
                 "§7Desafie outros jogadores",
                 "§7com suas habilidades especiais.");
 
-        buildComponent(15, ServerType.AQUATIC,
+        buildComponent(13, ServerType.AQUATIC,
                 "§7Enfrente outros jogadores",
                 "§7em zonas aquáticas.");
 
-        add(16, Item.of(Material.DIAMOND_PICKAXE, "§aRankUP Medieval",
+        add(14, Item.of(Material.DIAMOND_PICKAXE, "§aRankUP Medieval",
                         "",
                         "§7Upe o seu Rank",
                         "§7e torne-se o melhor.",

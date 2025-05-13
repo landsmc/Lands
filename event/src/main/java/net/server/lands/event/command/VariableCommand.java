@@ -1,0 +1,74 @@
+package net.server.lands.event.command;
+
+import net.server.lands.engine.bukkit.command.structure.BukkitCommandContext;
+import net.server.lands.engine.command.CommandInheritor;
+import net.server.lands.engine.command.CommandSender;
+import net.server.lands.engine.command.annotation.Command;
+import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.profile.metadata.group.type.GroupType;
+import net.server.lands.event.variable.Variable;
+
+import java.util.Set;
+
+public class VariableCommand implements CommandInheritor {
+
+    @Command(
+            name = "variable",
+            aliases = {"var"},
+            group = GroupType.PRIME,
+            onlyPlayer = false
+    )
+    public void variable(BukkitCommandContext context) {
+        CommandSender sender = context.getSender();
+
+        String[] args = context.getArgs();
+
+        Set<Variable> variables = Variable.find();
+
+        if (args.length == 0) {
+            sender.send("§cUso do /" + context.getLabel() + ":");
+
+            variables.forEach(variable -> sender.send("§c* /%s %s <valor>"
+                    .formatted(context.getLabel(), variable.getName()))
+            );
+
+            return;
+        }
+
+        if (args[0].equalsIgnoreCase("list")) {
+
+            sender.send("",
+                    "§aLista de variáveis:");
+
+            variables.forEach(var -> sender.send("§e%s §6= §b%s"
+                    .formatted(var.getName(), var.getValue())));
+
+            return;
+        }
+
+        Variable var = Variable.fromName(args[0]);
+
+        if (var == null) {
+            sender.send("§cA variável selecionada não foi encontrada.");
+            return;
+        }
+
+        if (args.length == 1) {
+            sender.send("§cUso: /" + context.getLabel() + " " + var.getName() + " <valor>.");
+            return;
+        }
+
+        String search = var.isBigArgs() ? context.getMessage(1, args) : args[1];
+
+        Object parsed = var.parseValue(search);
+
+        if (parsed == null) {
+            sender.send("§cO valor é inválido para a variável '" + var.getName() + "'.");
+            return;
+        }
+
+        var.setValue(parsed);
+
+        sender.send("§aVocê alterou a variável '%s' para '%s§a'.".formatted(var.getName(), var.getValue()));
+    }
+}

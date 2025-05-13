@@ -3,12 +3,14 @@ package net.server.lands.engine.profile.metadata.route;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 import net.server.lands.engine.api.arcade.objects.route.ArcadeRoute;
 import net.server.lands.engine.server.enums.ServerType;
 
 @Getter
 @Setter
 @Builder
+@ToString
 public class Route {
 
     @Builder.Default

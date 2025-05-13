@@ -14,6 +14,9 @@ public enum RedisChannel {
     EXPIRATION("__keyevent@0__:expired"),
     SERVER_COMMAND,
 
+    // Sound Arrow
+    ARROW_SOUND_GLOBAL,
+
     // Profile Messages
     PROFILE_SEND_GLOBAL,
     PROFILE_FRIEND_SEE,
@@ -36,7 +39,11 @@ public enum RedisChannel {
     PAYMENT_GENERATE,
     PAYMENT_GENERATED,
     PAYMENT_RECEIVED,
-    PAYMENT_CANCELLED;
+    PAYMENT_CANCELLED,
+
+    // Event Messages
+    EVENT_OPEN_MESSAGE,
+    EVENT_CLOSED_MESSAGE;
 
     private final String id;
 
