@@ -3,7 +3,9 @@ package net.server.lands.event.listener;
 import net.server.lands.engine.Constant;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
+import net.server.lands.engine.bukkit.service.manager.list.PermissionManager;
 import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.server.Server;
 import net.server.lands.event.Event;
 import net.server.lands.event.game.Game;
@@ -65,6 +67,20 @@ public class UserListener implements Listener {
         if (user == null) {
             player.kickPlayer(Constant.PROFILE_LOAD_FAILED_MESSAGE);
             return;
+        }
+
+        Profile profile = user.getProfile();
+
+        if (profile.hasGroup(GroupType.PRIME)) {
+
+            // Adicionando permissão especiais
+
+            PermissionManager.addPermissions(player,
+                    "worldedit.*",
+                    "bukkit.command.gamerule",
+                    "bukkit.command.time.add",
+                    "bukkit.command.time.set",
+                    "bukkit.command.effect");
         }
 
         user.handle();

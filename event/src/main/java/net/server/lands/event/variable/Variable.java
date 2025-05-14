@@ -7,6 +7,7 @@ import net.server.lands.engine.bukkit.util.option.ServerOptions;
 import net.server.lands.engine.util.Util;
 import net.server.lands.event.Event;
 import net.server.lands.event.game.Game;
+import org.bukkit.Bukkit;
 
 import java.util.Comparator;
 import java.util.LinkedHashSet;
@@ -51,6 +52,14 @@ public enum Variable {
     }),
 
     /* Server variables */
+    PLAYER_HP("player_hp", Double.class, 20.0, value -> {
+        double hp = (double) value;
+
+        Bukkit.getOnlinePlayers().forEach(player -> {
+            player.setMaxHealth(hp);
+            player.setHealth(hp);
+        });
+    }),
     JOIN("join", Boolean.class, false),
     DROPS("drops", Boolean.class, false, value -> ServerOptions.DROP_ITEM_ENABLED = (boolean) value),
     CHAT("chat", Boolean.class, false),
@@ -61,6 +70,7 @@ public enum Variable {
     }),
     DAMAGE_PLAYER("damage_player", Boolean.class, false),
     DAMAGE_NORMAL("damage_normal", Boolean.class, false),
+    WATER_KILL("water_kill", Boolean.class, false),
     BUCKET("bucket", Boolean.class, false, value -> ServerOptions.BUCKET_ENABLED = (boolean) value);
 
     private final String name;
@@ -99,6 +109,10 @@ public enum Variable {
                 .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 
+    public static void reset() {
+        Stream.of(values()).forEach(var -> var.setValue(var.getDefaultValue()));
+    }
+
     private static int getTypePriority(Class<?> clazz) {
         return switch (clazz.getSimpleName()) {
             case "String" -> 0;
@@ -117,6 +131,34 @@ public enum Variable {
 
     public boolean isDefaultValue() {
         return defaultValue.equals(value);
+    }
+
+    public boolean isValue(Object value) {
+        if (this.value == null || value == null) return false;
+
+        return switch (expectedClass.getSimpleName()) {
+            case "String" -> this.value.toString().equalsIgnoreCase(value.toString());
+            case "Integer" -> toInt(this.value) == toInt(value);
+            case "Double" -> Double.compare(toDouble(this.value), toDouble(value)) == 0;
+            case "Boolean" -> Boolean.parseBoolean(this.value.toString()) == Boolean.parseBoolean(value.toString());
+            default -> this.value.equals(value);
+        };
+    }
+
+    private int toInt(Object obj) {
+        try {
+            return Integer.parseInt(obj.toString());
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    private double toDouble(Object obj) {
+        try {
+            return Double.parseDouble(obj.toString());
+        } catch (NumberFormatException e) {
+            return 0.0;
+        }
     }
 
     public Object getValue() {

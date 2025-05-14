@@ -29,7 +29,7 @@ public class ListenerHandler {
 
             if (Listener.class.isAssignableFrom(listenerClass)) {
                 try {
-                    Listener listener = (Listener) listenerClass.newInstance();
+                    Listener listener = (Listener) listenerClass.getDeclaredConstructor().newInstance();
 
                     engine.getServer().getPluginManager().registerEvents(listener, engine);
 

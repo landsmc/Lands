@@ -67,6 +67,11 @@ public class VariableCommand implements CommandInheritor {
             return;
         }
 
+        if (var.isValue(parsed)) {
+            sender.send("§cO valor '" + parsed + "' já foi aplicado.");
+            return;
+        }
+
         var.setValue(parsed);
 
         sender.send("§aVocê alterou a variável '%s' para '%s§a'.".formatted(var.getName(), var.getValue()));

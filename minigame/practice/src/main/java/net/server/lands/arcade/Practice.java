@@ -34,6 +34,8 @@ public class Practice extends BukkitEngine {
 
         ServerOptions.BLOCK_INTERACTION_ENABLED = true;
 
+        ServerOptions.BUCKET_ENABLED = true;
+
         Engine.setServerType(ServerType.PRACTICE);
     }
 

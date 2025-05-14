@@ -32,13 +32,13 @@ public class BukkitEngine extends JavaPlugin {
     private final String[] COMMANDS_TO_DISABLE = new String[]{
             "minecraft:",
             "icanhasbukkit", "?", "about", "help", "ban", "ban-ip", "banlist", "clear", "deop",
-            "op", "difficulty", "effect", "enchant", "kick", "list", "me", "say", "gamerule",
+            "op", "difficulty", "enchant", "kick", "list", "me", "say",
             "scoreboard", "seed", "spawnpoint", "spreadplayers", "summon", "tell", "tellraw", "testfor",
             "testforblocks", "weather", "xp", "reload", "rl", "worldborder", "achievement",
             "blockdata", "clone", "defaultgamemode", "entitydata", "execute", "fill", "gamemode",
             "pardon", "pardon-ip", "replaceitem", "setidletimeout", "testforblock", "title",
             "trigger", "viaver", "ps", "holograms", "hd", "holo", "hologram", "restart", "filter",
-            "packetlog", "?", "minecraft:gamerule", "minecraft:gm", "minecraft:gr",
+            "packetlog", "?", "minecraft:gm", "minecraft:gr",
             "minecraft:kill", "minecraft:pl", "minecraft:plugin", "minecraft:plugins", "minecraft:save-all",
             "give", "minecraft:give", "minecraft:list", "minecraft:save-off", "minecraft:save-on", "minecraft:setblock", "minecraft:setworldspawn",
             "minecraft:time", "ver", "version", "minecraft:stop",
@@ -72,7 +72,7 @@ public class BukkitEngine extends JavaPlugin {
 
         CompletableFuture.runAsync(() -> new RedisListener(new RedisMessenger(), Constant.REDIS_CHANNELS_LIST).load());
 
-        Engine.getExecutor().runTask(() -> BukkitUtil.removeCommand(this, COMMANDS_TO_DISABLE), 3L);
+        BukkitUtil.removeCommand(this, COMMANDS_TO_DISABLE);
 
         new BukkitCommandHandler(this).handle(Constant.SOURCE_DIR + ".engine.bukkit.command.list");
         new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".engine.bukkit");

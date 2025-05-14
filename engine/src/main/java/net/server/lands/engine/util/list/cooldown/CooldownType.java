@@ -16,7 +16,8 @@ public enum CooldownType {
     PLAY_GAME,
 
     // Useful
-    CHAT;
+    CHAT,
+    TELEPORT_ALL;
 
     private final String id;
 

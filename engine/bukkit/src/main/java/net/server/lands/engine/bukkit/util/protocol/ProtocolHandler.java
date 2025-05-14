@@ -93,6 +93,7 @@ public class ProtocolHandler {
 
     public static void sendBar(Player player, String text) {
         PacketContainer packet = new PacketContainer(PacketType.Play.Server.CHAT);
+
         packet.getChatComponents().write(0, WrappedChatComponent.fromText(text));
         packet.getBytes().write(0, (byte) 2);
 

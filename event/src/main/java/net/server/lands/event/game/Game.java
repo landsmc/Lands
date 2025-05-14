@@ -14,6 +14,7 @@ import net.server.lands.engine.server.Server;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.StringUtil;
 import net.server.lands.engine.util.list.TimeUtil;
+import net.server.lands.event.controller.SkitController;
 import net.server.lands.event.game.state.GameState;
 import net.server.lands.event.menu.PlayersAlivesMenu;
 import net.server.lands.event.user.User;
@@ -131,6 +132,9 @@ public class Game {
 
         local.writeProperty("enabled", false);
 
+        SkitController.clear();
+        Variable.reset();
+
         setState(GameState.WAITING);
     }
 
@@ -234,6 +238,12 @@ public class Game {
 
     public Set<Player> getOnlinePlayers() {
         return getUsers().stream().map(UserModel::getPlayer).collect(Collectors.toSet());
+    }
+
+    public String createPlayerMessageRemaining() {
+        int onlineCount = getOnlineCount();
+
+        return "§c" + onlineCount + "§e jogador" + (onlineCount > 1 ? "es" : "") + " restante" + (onlineCount > 1 ? "s" : "") + ".";
     }
 
     public int getOnlineCount() {

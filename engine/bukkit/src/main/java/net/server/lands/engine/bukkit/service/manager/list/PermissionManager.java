@@ -28,6 +28,16 @@ public class PermissionManager {
         permissions.forEach(permission -> attachment.setPermission(permission, true));
     }
 
+    public static void addPermissions(Player player, String... permissions) {
+
+        PermissionAttachment attachment = player.addAttachment(BukkitEngine.getInstance());
+
+        for (String permission : permissions) {
+            attachment.setPermission(permission, true);
+        }
+
+    }
+
     public static void unloadPermissions(Player player) {
         for (PermissionAttachmentInfo permission : player.getEffectivePermissions()) {
             PermissionAttachment attachment = permission.getAttachment();

@@ -1,6 +1,7 @@
 package net.server.lands.engine.util.list.serialization;
 
 import lombok.SneakyThrows;
+import net.server.lands.engine.util.list.bukkit.BukkitUtil;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -218,7 +219,17 @@ public class Serialization {
 
         String internalSerialized = Serialization.itemStackArrayToBase64(internalItems);
 
-        return internalSerialized + " @ " + hotbarSerialized;
+        String result = "%s @ %s".formatted(internalSerialized, hotbarSerialized);
+
+        if (!BukkitUtil.isNotUsingArmors(player)) {
+            ItemStack[] armor = player.getInventory().getArmorContents(); // Armadura completa
+
+            String armorSerialized = Serialization.itemStackArrayToBase64(Arrays.asList(armor));
+
+            result = result + " @ " + armorSerialized;
+        }
+
+        return result;
     }
 
     public static void sendInventoryToPlayerFromBase64(Player player, String base64) {
@@ -252,6 +263,14 @@ public class Serialization {
 
             inv.setItem(slot, content);
             slot++;
+        }
+
+        if (data.length > 2) {
+            String armorData = data[2];
+
+            List<ItemStack> armorContents = itemStackArrayFromBase64(armorData);
+
+            inv.setArmorContents(armorContents.toArray(new ItemStack[0]));
         }
     }
 

@@ -11,6 +11,7 @@ import net.server.lands.engine.bukkit.menu.arcade.SoupMenu;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.server.Server;
+import net.server.lands.engine.server.enums.ServerType;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.cooldown.CooldownType;
 import org.bukkit.block.Sign;
@@ -91,6 +92,11 @@ public class ServerListener implements Listener {
         System.out.println("[Chat] " + event.getSender().getName() + ": " + event.getMessage());
     }
 
+    @EventHandler
+    public void onPlayerBucketEmpty(PlayerBucketEmptyEvent event) {
+        event.setCancelled(!ServerOptions.BUCKET_ENABLED);
+    }
+
     @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGH)
     public void onPlayerDrop(PlayerDropItemEvent event) {
         Item item = event.getItemDrop();
@@ -138,11 +144,13 @@ public class ServerListener implements Listener {
 
         Server server = Engine.getLocalServer();
 
-        if (server != null && server.isArcade() && event.getAction().name().contains("RIGHT")) {
+        if (server != null
+            && (server.isArcade() || server.isType(ServerType.EVENT))
+            && event.getAction().name().contains("RIGHT")) {
             ItemStack item = player.getItemInHand();
 
             if (item != null && item.getType().equals(Material.MUSHROOM_SOUP) &&
-                    (player.getHealth() != player.getMaxHealth() || player.getFoodLevel() != 20)) {
+                (player.getHealth() != player.getMaxHealth() || player.getFoodLevel() != 20)) {
 
                 double lifeToRescue = Math.min(player.getHealth() + 7, player.getMaxHealth());
                 double previousHealth = player.getHealth();
@@ -167,7 +175,7 @@ public class ServerListener implements Listener {
         if (profile == null) return true;
 
         return !(profile.hasGroup(GroupType.BUILDER) || profile.hasGroup(GroupType.ADMIN))
-                || !player.inGameMode(GameMode.CREATIVE) || !profile.getToggle().isBuildEnabled();
+               || !player.inGameMode(GameMode.CREATIVE) || !profile.getToggle().isBuildEnabled();
     }
 
     @EventHandler(priority = EventPriority.LOWEST)

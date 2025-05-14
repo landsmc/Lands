@@ -3,16 +3,21 @@ package net.server.lands.engine.bukkit.command.list.multi;
 import net.server.lands.engine.bukkit.api.vanish.VanishHandler;
 import net.server.lands.engine.bukkit.command.structure.BukkitCommandContext;
 import net.server.lands.engine.bukkit.menu.server.report.ReportsMenu;
+import net.server.lands.engine.bukkit.util.protocol.ProtocolHandler;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.annotation.Command;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.engine.profile.metadata.toggle.Toggle;
+import net.server.lands.engine.util.list.bukkit.BukkitUtil;
+import net.server.lands.engine.util.list.cooldown.CooldownType;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
+
+import java.util.concurrent.TimeUnit;
 
 public class ModeratorCommands implements CommandInheritor {
 
@@ -169,7 +174,76 @@ public class ModeratorCommands implements CommandInheritor {
                 player.getName(), posX, posY, posZ));
     }
 
-    @Command(name = "vanish", aliases = {"admin", "v"}, group = GroupType.PRIME)
+    @Command(
+            name = "clear",
+            group = GroupType.PRIME
+    )
+    public void clear(BukkitCommandContext context) {
+        Player player = context.getPlayer();
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+
+            if (BukkitUtil.isInventoryEmpty(player))
+                player.sendMessage("§cO seu inventário já está vázio.");
+            else {
+                player.clearInventory();
+
+                player.sendMessage("§aO seu inventário foi limpo.");
+            }
+
+            return;
+        }
+
+        Player target = context.getPlayer(args[0]);
+
+        if (target == null) {
+            player.sendMessage(TARGET_NOT_FOUND);
+            return;
+        }
+
+        if (BukkitUtil.isInventoryEmpty(target)) {
+            player.sendMessage("§cO inventário de " + target.getName() + " já está vázio.");
+            return;
+        }
+
+        target.clearInventory();
+
+        target.sendMessage("§eO seu inventário foi limpo por " + player.getName());
+
+        player.sendMessage("§aVocê limpou o inventário de " + target.getName() + ".");
+    }
+
+    @Command(
+            name = "tpall",
+            aliases = {"teleportall"},
+            group = GroupType.PRIME
+    )
+    public void tpAll(BukkitCommandContext context) {
+
+        Player player = context.getPlayer();
+
+        Profile profile = context.getProfile();
+
+        if (profile.hasCooldown(CooldownType.TELEPORT_ALL)) {
+            profile.send("§cAguarde " + profile.getCooldownTime(CooldownType.TELEPORT_ALL) + " para teleportar todos os jogadores novamente.");
+            return;
+        }
+
+        ProtocolHandler.handleTeleport(player.getLocation());
+
+        player.sendMessage("§aTodos os jogadores foram puxados até você.");
+
+        if (!profile.hasGroup(GroupType.ADMIN))
+            profile.setCooldown(CooldownType.TELEPORT_ALL, TimeUnit.SECONDS.toMillis(5));
+    }
+
+    @Command(
+            name = "vanish",
+            aliases = {"admin", "v"},
+            group = GroupType.PRIME
+    )
     public void vanish(BukkitCommandContext context) {
         VanishHandler.handle(context.getPlayer());
     }

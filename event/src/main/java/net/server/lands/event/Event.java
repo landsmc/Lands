@@ -9,6 +9,7 @@ import net.server.lands.engine.bukkit.listener.ListenerHandler;
 import net.server.lands.engine.bukkit.util.option.ServerOptions;
 import net.server.lands.engine.server.Server;
 import net.server.lands.engine.server.enums.ServerType;
+import net.server.lands.event.controller.SkitController;
 import net.server.lands.event.game.Game;
 import net.server.lands.event.variable.Variable;
 
@@ -33,6 +34,8 @@ public class Event extends BukkitEngine {
         ServerOptions.BLOCK_BREAK = Boolean.TRUE.equals(Variable.BUILD.getValueAs(Boolean.class));
 
         ServerOptions.BUCKET_ENABLED = Boolean.TRUE.equals(Variable.BUCKET.getValueAs(Boolean.class));
+
+        ServerOptions.BLOCK_PHYSICS = true;
     }
 
     @Override
@@ -53,6 +56,8 @@ public class Event extends BukkitEngine {
 
     @Override
     public void onDisable() {
+        SkitController.clear();
+
         super.onDisable();
     }
 }
