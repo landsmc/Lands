@@ -5,6 +5,7 @@ import net.server.lands.arcade.game.list.arena.objects.kit.enums.KitStyle;
 import net.server.lands.arcade.game.list.arena.objects.kit.list.Kangaroo;
 import net.server.lands.arcade.game.list.arena.objects.kit.list.grappler.hook.GrapplingHook;
 import net.server.lands.engine.api.item.Item;
+import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageEvent;
 import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageTargetEvent;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -15,6 +16,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.PlayerLeashEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemHeldEvent;
@@ -160,6 +162,20 @@ public class Grappler extends Kit implements Listener {
         if (grapplerHooks.containsKey(e.getPlayer().getUniqueId())) {
             grapplerHooks.get(e.getPlayer().getUniqueId()).remove();
             grapplerHooks.remove(e.getPlayer().getUniqueId());
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onPlayerDamage(PlayerDamageEvent event) {
+        Player player = event.getPlayer();
+
+        if (isUsingKit(player)) {
+
+            if (event.getCause().equals(EntityDamageEvent.DamageCause.FALL) && event.died()) {
+                event.setCancelled(true);
+
+                player.damage(0);
+            }
         }
     }
 

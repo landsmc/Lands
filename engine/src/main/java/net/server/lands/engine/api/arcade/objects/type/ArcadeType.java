@@ -198,7 +198,7 @@ public enum ArcadeType {
             .iconId("STAINED_CLAY")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
-            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.CABIN, ArcadeFlag.MENU_CUSTOM, ArcadeFlag.NOT_DROP))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.NON_BUILD_SPAWN, ArcadeFlag.BUILD, ArcadeFlag.CABIN, ArcadeFlag.MENU_CUSTOM, ArcadeFlag.NOT_DROP))
             .base64(ArcadeAssets.PRACTICE_THE_BRIDGE_DATA)
             .lore(asList(
                     "§7Marque 3 pontos na ilha inimiga",
@@ -234,7 +234,7 @@ public enum ArcadeType {
             .iconId("BED")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
-            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NOT_DROP, ArcadeFlag.NOT_WITHDRAW, ArcadeFlag.WITHOUT_MOVING_STARTING))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NON_BUILD_SPAWN, ArcadeFlag.NOT_DROP, ArcadeFlag.NOT_WITHDRAW, ArcadeFlag.WITHOUT_MOVING_STARTING))
             .lore(asList(
                     "§7Destrua a cama inimiga",
                     "§73x e torne-se o vencedor!"
@@ -245,7 +245,7 @@ public enum ArcadeType {
             .iconId("ENDER_PEARL")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
-            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NOT_WITHDRAW, ArcadeFlag.ONLY_PLAYER_DAMAGE, ArcadeFlag.NON_BLOCK_BREAK_NOTIFY, ArcadeFlag.NOT_DROP))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NON_BUILD_SPAWN, ArcadeFlag.NOT_WITHDRAW, ArcadeFlag.ONLY_PLAYER_DAMAGE, ArcadeFlag.NON_BLOCK_BREAK_NOTIFY, ArcadeFlag.NOT_DROP))
             .lore(asList(
                     "§7Você tem 3 vidas,",
                     "§7se perder todas, já era!"
@@ -326,7 +326,7 @@ public enum ArcadeType {
             .iconId("BED")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
-            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NOT_DROP))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NON_BUILD_SPAWN, ArcadeFlag.NOT_DROP, ArcadeFlag.FALL_DAMAGE))
             .base64(ArcadeAssets.PRACTICE_BED_FIGHT_DATA)
             .lore(asList(
                     "§7Destrua a cama inimiga,",
@@ -338,7 +338,7 @@ public enum ArcadeType {
             .iconId("BED")
             .server(ServerType.PRACTICE)
             .slot(Slot.DUO)
-            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NOT_DROP))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NON_BUILD_SPAWN, ArcadeFlag.NOT_DROP, ArcadeFlag.FALL_DAMAGE))
             .lore(asList(
                     "§7Destrua a cama inimiga,",
                     "§7e derrote seus oponentes."

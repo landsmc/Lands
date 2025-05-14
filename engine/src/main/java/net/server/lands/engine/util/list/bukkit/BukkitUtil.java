@@ -11,6 +11,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.FireworkMeta;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -290,6 +291,31 @@ public class BukkitUtil {
         inv.setItem(13, new ItemStack(Material.BOWL, amount));
         inv.setItem(14, new ItemStack(Material.RED_MUSHROOM, amount));
         inv.setItem(15, new ItemStack(Material.BROWN_MUSHROOM, amount));
+    }
+
+    public static void makeItemUnbreakable(ItemStack stack) {
+        ItemMeta meta = stack.getItemMeta();
+
+        meta.spigot().setUnbreakable(true);
+        stack.setItemMeta(meta);
+    }
+
+    public static void handleInventoryInquisitive(Player player) {
+        PlayerInventory inv = player.getInventory();
+
+        for (ItemStack content : inv.getArmorContents()) {
+
+            if (content != null && !content.isType(Material.AIR))
+                makeItemUnbreakable(content);
+        }
+
+        for (ItemStack content : inv.getContents()) {
+
+            if (content != null && !content.isType(Material.AIR) && !content.isBlock())
+                makeItemUnbreakable(content);
+        }
+
+        player.updateInventory();
     }
 
     public static void sendLeatherArmor(Player player, Color color) {

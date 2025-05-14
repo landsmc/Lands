@@ -26,6 +26,7 @@ import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPhysicsEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
@@ -125,9 +126,7 @@ public class PearlFight extends Arcade {
 
     @Override
     public void handlePoint(Arena arena, User userObj, User killerObj, DeathStyle death) {
-        if (!(userObj instanceof PearlFightUser)) return;
-
-        PearlFightUser user = (PearlFightUser) userObj;
+        if (!(userObj instanceof PearlFightUser user)) return;
 
         if (user.died()) {
             arena.getTeamsList().stream().filter(team -> !team.equals(user.getTeam())).findFirst().ifPresent(arena::setWinner);
@@ -185,7 +184,7 @@ public class PearlFight extends Arcade {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGH)
     public void onWoolPlace(BlockPlaceEvent event) {
         Player player = event.getPlayer();
 

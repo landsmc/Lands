@@ -9,6 +9,7 @@ import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.api.arcade.slime.SlimeWorldApi;
 import net.server.lands.engine.util.list.loader.ClassLoader;
 import org.bukkit.Bukkit;
+import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -100,6 +101,10 @@ public class ArcadeManager {
         return arcade.getArenas().stream().findFirst().orElse(null);
     }
 
+    public Room getArena(World world) {
+        return getArenas().stream().filter(room -> room.getWorld().equals(world)).findFirst().orElse(null);
+    }
+
     public List<Room> getArenas() {
         List<Room> list = new ArrayList<>();
 
@@ -112,7 +117,7 @@ public class ArcadeManager {
         ArcadeHandler arcade = read(category);
 
         return arcade != null
-                ? Collections.unmodifiableList(new ArrayList<>(arcade.getArenas()))
+                ? List.copyOf(arcade.getArenas())
                 : Collections.emptyList();
     }
 }

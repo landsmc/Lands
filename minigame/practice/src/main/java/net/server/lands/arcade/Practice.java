@@ -12,6 +12,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.inventory.ShapelessRecipe;
 
+import java.util.Set;
+
 public class Practice extends BukkitEngine {
 
     @Override
@@ -35,6 +37,7 @@ public class Practice extends BukkitEngine {
         ServerOptions.BLOCK_INTERACTION_ENABLED = true;
 
         ServerOptions.BUCKET_ENABLED = true;
+        ServerOptions.BLOCK_PHYSICS = true;
 
         Engine.setServerType(ServerType.PRACTICE);
     }
@@ -42,6 +45,8 @@ public class Practice extends BukkitEngine {
     @Override
     public void onEnable() {
         super.onEnable();
+
+        Engine.getLocalServer().setWhitelist(true, Set.of(), Set.of());
 
         new BukkitCommandHandler(this).handle(Constant.SOURCE_DIR + ".arcade.command");
         new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".arcade");

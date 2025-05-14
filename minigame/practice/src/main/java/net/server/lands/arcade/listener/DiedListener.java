@@ -93,7 +93,7 @@ public class DiedListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
+    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
     public void onPlayerDamageTarget(PlayerDamageTargetEvent event) {
         Player damager = event.getDamager(), target = event.getTarget();
 

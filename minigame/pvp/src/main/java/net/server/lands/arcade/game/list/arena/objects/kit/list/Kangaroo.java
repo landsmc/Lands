@@ -76,7 +76,7 @@ public class Kangaroo extends Kit implements Listener {
             applyCooldown(event.getTarget());
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @EventHandler(ignoreCancelled = true)
     public void onDamage(PlayerDamageEvent event) {
         if (event.getCause().equals(EntityDamageEvent.DamageCause.FALL)) {
             Player player = event.getPlayer();
@@ -87,13 +87,15 @@ public class Kangaroo extends Kit implements Listener {
 
                     event.setCancelled(true);
                 } else {
-                    double damage = 1.5D,
-                            remainingLife = player.getHealth() - damage;
+                    double damage = event.getDamage();
 
-                    if (remainingLife <= 0.5)
+                    if (damage > player.getHealth())
+                        damage = Math.min(damage, player.getHealth());
+
+                    if (event.died())
                         event.setCancelled(true);
                     else
-                        event.setDamage(1.5D);
+                        event.setDamage(damage);
                 }
             }
         }

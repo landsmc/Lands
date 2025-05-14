@@ -55,6 +55,18 @@ public class ServerListener implements Listener {
                 }
             }
 
+            // Atualizar hologramas de servidores
+            for (ServerType server : ServerType.list()) {
+                HologramServer hologram = BukkitEngine.getManager().getHologram().getServer(server.name().toLowerCase());
+
+                if (hologram != null) {
+                    int onlinePlayers = Engine.getServerData().getOnlinePlayers(server)
+                                        + (server.isLobby() && server.getRealServer() != null ? Engine.getServerData().getOnlinePlayers(server.getRealServer()) : 0);
+
+                    hologram.setText(hologram.getRows().size() - 1, "§e" + Util.formatNumber(onlinePlayers) + " jogando.");
+                }
+            }
+
             for (Sidebar sidebar : BukkitEngine.getManager().getSidebar().list()) {
                 if (sidebar == null || sidebar.getOwner() == null) continue;
 

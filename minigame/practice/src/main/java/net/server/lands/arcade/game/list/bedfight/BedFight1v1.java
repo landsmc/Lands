@@ -18,6 +18,7 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.github.paperspigot.Title;
 
 import java.util.Arrays;
 
@@ -48,6 +49,9 @@ public class BedFight1v1 extends Arcade {
 
             if (base64 != null)
                 Serialization.sendInventoryToPlayerFromBase64WithColor(player, base64, Material.WOOL, ColorUtil.getIdByColor(user.getTeam().getColor()));
+
+            BukkitUtil.handleInventoryInquisitive(player);
+
         } else
             handleDefaultHotbar(player);
     }
@@ -86,9 +90,14 @@ public class BedFight1v1 extends Arcade {
 
                 handleBedBreak(location);
 
+                found.getPlayers().forEach(target -> target.sendTitle(new Title(
+                        found.getColor() + "§lCAMA DESTRUÍDA",
+                        "§7Você não vai mais renascer!",
+                        0, 40, 90)));
+
                 arena.send("",
                         "§f§lCAMA DESTRUÍDA §f" + Constant.ARROW_SYMBOL + "§7 A " + found.getColor() + "Cama do " + found.getName()
-                                + "§7 foi destruída por " + team.getColor() + player.getName() + "§7.",
+                        + "§7 foi destruída por " + team.getColor() + player.getName() + "§7.",
                         "");
 
                 arena.sound(Sound.ENDERDRAGON_GROWL, 13, 1);

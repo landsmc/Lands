@@ -166,7 +166,7 @@ public class ArcadeListener implements Listener {
         ItemStack hand = player.getItemInHand();
 
         if (event.getAction().equals(Action.RIGHT_CLICK_BLOCK)
-                && event.hasBlock() && ServerOptions.NON_INTERACTIVE_BLOCKS.contains(event.getClickedBlock().getType())) {
+            && event.hasBlock() && ServerOptions.NON_INTERACTIVE_BLOCKS.contains(event.getClickedBlock().getType())) {
 
             if (!player.isSneaking() || hand == null || !hand.getType().isBlock())
                 event.setCancelled(true);
@@ -177,7 +177,7 @@ public class ArcadeListener implements Listener {
     public void onBlockChestItems(InventoryClickEvent event) {
         // Bloquear interação com armadura
         if (event.getClickedInventory() != null && event.getClickedInventory().getType().equals(InventoryType.PLAYER)
-                && event.getSlot() >= 36 && event.getSlot() <= 39) {
+            && event.getSlot() >= 36 && event.getSlot() <= 39) {
             event.setCancelled(true);
             return;
         }
@@ -191,7 +191,7 @@ public class ArcadeListener implements Listener {
                     : event.getCurrentItem();
 
             if (item != null && (BLOCKED_CHEST_ITEMS.stream().anyMatch(name -> item.getType().name().contains(name))
-                    || item.isSimilar(BedWarsItem.UTIL_TRACKING.getStack())))
+                                 || item.isSimilar(BedWarsItem.UTIL_TRACKING.getStack())))
                 event.setCancelled(true);
         }
     }
@@ -339,7 +339,7 @@ public class ArcadeListener implements Listener {
 
         arena.send("",
                 "§f§lCAMA DESTRUÍDA §f» §7A " + bedTeam.getColor() + "Cama do " + bedTeam.getName()
-                        + "§7 " + message + " " + team.getColor() + player.getName() + "§7.",
+                + "§7 " + message + " " + team.getColor() + player.getName() + "§7.",
                 "");
 
         // Renderizar animação
@@ -429,9 +429,22 @@ public class ArcadeListener implements Listener {
             return;
         }
 
-        if (stack.getType().name().contains("_SWORD") && !stack.getType().equals(Material.WOOD_SWORD)) {
-            if (BukkitUtil.hasItemInInventory(player, Material.WOOD_SWORD))
-                player.getInventory().remove(Material.WOOD_SWORD);
+        if (stack.isSword()) {
+
+            boolean hasWoodSword = BukkitUtil.hasItemInInventory(player, Material.WOOD_SWORD);
+
+            // Não é uma espada de madeira
+            if (!stack.isType(Material.WOOD_SWORD)) {
+                if (hasWoodSword)
+                    player.getInventory().remove(Material.WOOD_SWORD);
+            } else {
+
+                // Se ele já tiver uma espada de madeira, remover essa que ele pegou
+                if (hasWoodSword)
+                    stack.setType(Material.AIR);
+            }
+
+            player.updateInventory();
 
             return;
         }

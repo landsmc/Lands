@@ -22,6 +22,7 @@ import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.api.vanish.VanishHandler;
 import net.server.lands.engine.bukkit.event.list.arcade.ArcadeArenaEnterEvent;
 import net.server.lands.engine.bukkit.service.user.UserModel;
+import net.server.lands.engine.bukkit.util.player.PlayerUtil;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
@@ -99,6 +100,8 @@ public class Arena extends Room {
 
             user.setArena(this);
         }
+
+        PlayerUtil.removeLifeBar(player);
 
         player.setWalkSpeed(0.2f);
 

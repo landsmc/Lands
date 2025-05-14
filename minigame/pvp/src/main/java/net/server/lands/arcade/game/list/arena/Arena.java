@@ -346,7 +346,9 @@ public class Arena extends Arcade {
 
             Location spawn = arena.getLocation("spawn");
 
-            if (user.isProtected() && player.getLocation().distance(spawn) > 20 && event.getCause().equals(EntityDamageEvent.DamageCause.FALL)) {
+            Location playerLocation = player.getLocation();
+
+            if (user.isProtected() && playerLocation.getY() <= (spawn.getY() - 10) && event.getCause().equals(EntityDamageEvent.DamageCause.FALL)) {
                 event.setCancelled(true);
 
                 user.setProtected(false);

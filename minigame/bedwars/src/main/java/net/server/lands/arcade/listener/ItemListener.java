@@ -103,7 +103,7 @@ public class ItemListener implements Listener {
 
                     if (arena.isType(RoomType.RANKED)) return;
 
-//                    if (hasCooldown(player, SLINGSHOT_COOLDOWN)) return;
+                    if (hasCooldown(player, SLINGSHOT_COOLDOWN)) return;
 
                     consumeItem(player);
 
@@ -114,7 +114,7 @@ public class ItemListener implements Listener {
 
                     playSlimeSounds(player);
 
-//                    setCooldown(player, SLINGSHOT_COOLDOWN, 5);
+                    setCooldown(player, SLINGSHOT_COOLDOWN, 3);
                     break;
                 }
 

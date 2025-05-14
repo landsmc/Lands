@@ -66,7 +66,7 @@ public class Boxing extends Arcade {
             handleDefaultHotbar(player);
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onHit(PlayerDamageTargetEvent event) {
         Player damagerPlayer = event.getDamager(), targetPlayer = event.getTarget();
 

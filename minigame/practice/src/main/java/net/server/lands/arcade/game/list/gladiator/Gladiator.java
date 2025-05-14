@@ -4,6 +4,10 @@ import net.server.lands.arcade.Practice;
 import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.user.User;
+import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
+import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
+import net.server.lands.engine.api.arcade.objects.room.map.Map;
+import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
 import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageEvent;
 import net.server.lands.engine.event.IgnoreEvent;
@@ -14,6 +18,7 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.metadata.FixedMetadataValue;
 import org.github.paperspigot.Title;
 
@@ -54,6 +59,36 @@ public class Gladiator extends Arcade {
             if (clicked.getType().equals(Material.GLASS)) {
                 player.sendBlockChange(clicked.getLocation(), Material.BEDROCK, (byte) 0);
             }
+        }
+    }
+
+    @EventHandler
+    public void onPlayerLeave(PlayerMoveEvent event) {
+        Player player = event.getPlayer();
+
+        User user = (User) User.of(player.getUniqueId());
+
+        if (!isAllowedToReceive(player)) return;
+
+        TeamPreset team = user.getTeam();
+
+        Arena arena = user.getArena();
+
+        if (!arena.isState(RoomState.PLAYING)) return;
+
+        Map map = arena.getMap();
+
+        // Está fora do Gladiator, dar vitória para outro time
+        if (map.getArea().isOutside(player.getLocation())) {
+
+            TeamPreset winner = arena.getTeamsList().stream().filter(preset -> !preset.equals(team)).findFirst().orElse(null);
+
+            arena.send(user.getColoredName() + "§e saiu do Gladiator.");
+
+            arena.setWinner(winner);
+
+            arena.setState(RoomState.ENDING);
+
         }
     }
 

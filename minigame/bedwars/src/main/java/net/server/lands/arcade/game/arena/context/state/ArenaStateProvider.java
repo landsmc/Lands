@@ -241,7 +241,10 @@ public class ArenaStateProvider {
     }
 
     private static void sendEndGameTitles(TeamPreset winner, List<TeamPreset> losers, String subTitle) {
-        winner.getPlayers().forEach(player -> TitleAnimation.sendWinFrame(player, subTitle));
+
+        if (winner != null)
+            winner.getPlayers().stream().filter(Objects::nonNull).forEach(player -> TitleAnimation.sendWinFrame(player, subTitle));
+
         losers.forEach(loser -> loser.getPlayers().forEach(player -> TitleAnimation.sendDefeatFrame(player, subTitle)));
     }
 

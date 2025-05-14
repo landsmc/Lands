@@ -96,8 +96,13 @@ public class DamageListener implements Listener {
 
             playerDamage.call();
 
+            damage = playerDamage.getDamage();
+
+            if (event.getCause().equals(EntityDamageEvent.DamageCause.LAVA))
+                damage = 1.5;
+
             event.setCancelled(playerDamage.isCancelled());
-            event.setDamage(playerDamage.getDamage());
+            event.setDamage(damage);
         }
     }
 

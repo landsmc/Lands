@@ -40,6 +40,6 @@ public abstract class ForgeGenerator extends Generator {
     }
 
     public String getIdentifier() {
-        return "generator_" + getOre().name().toLowerCase() + "_" + team.getTypeName().toLowerCase();
+        return "generator_" + getOre().name().toLowerCase() + "_" + team.getTypeName().toLowerCase() + "_" + arena.id();
     }
 }

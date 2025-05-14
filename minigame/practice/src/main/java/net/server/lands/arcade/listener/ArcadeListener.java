@@ -4,6 +4,7 @@ import net.server.lands.arcade.Practice;
 import net.server.lands.arcade.game.Arcade;
 import net.server.lands.arcade.game.arena.Arena;
 import net.server.lands.arcade.user.User;
+import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
@@ -20,12 +21,13 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
+import org.bukkit.block.BlockState;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.block.*;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.*;
@@ -34,6 +36,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -93,7 +96,7 @@ public class ArcadeListener implements Listener {
 
                 List<Arena> arenas = new ArrayList<>(arcade.getArenas())
                         .stream().map(arena -> (Arena) arena)
-                        .collect(Collectors.toList());
+                        .toList();
 
                 arenas.forEach(Arena::handleTimer);
             }
@@ -156,8 +159,7 @@ public class ArcadeListener implements Listener {
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
         // Bloquear interação com armadura
-        if (event.getWhoClicked() instanceof Player) {
-            Player player = (Player) event.getWhoClicked();
+        if (event.getWhoClicked() instanceof Player player) {
 
             Inventory clicked = event.getClickedInventory();
 
@@ -292,5 +294,37 @@ public class ArcadeListener implements Listener {
         event.setCancelled(false);
 
         arena.addRollBack(block, RollbackBlock.RollbackType.REMOVE_BLOCK);
+    }
+
+    private static final Set<Material> BLOCKS_TO_ROLLBACK = Set.of(Material.OBSIDIAN, Material.COBBLESTONE, Material.STONE);
+
+    @EventHandler
+    public void onBlockPhysics(BlockPhysicsEvent event) {
+        Block block = event.getBlock();
+
+        if (block.getType() == Material.LAVA || block.getType() == Material.STATIONARY_LAVA) {
+
+            Arena arena = (Arena) Practice.getManager().getArcade().getArena(block.getWorld());
+
+            if (arena == null) return;
+
+            for (BlockFace face : BlockFace.values()) {
+                Block relative = block.getRelative(face);
+
+                Material type = relative.getType();
+
+                if (type == Material.WATER || type == Material.STATIONARY_WATER) {
+
+                    Engine.getExecutor().runTask(() -> {
+                        Material newType = block.getType();
+
+                        if (BLOCKS_TO_ROLLBACK.contains(newType))
+                            arena.addRollBack(block, RollbackBlock.RollbackType.PLACE_BLOCK);
+                    }, 1L);
+
+                    break;
+                }
+            }
+        }
     }
 }

@@ -45,6 +45,7 @@ import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.api.vanish.VanishHandler;
 import net.server.lands.engine.bukkit.event.list.arcade.ArcadeArenaEnterEvent;
 import net.server.lands.engine.bukkit.util.firework.FireworkApi;
+import net.server.lands.engine.bukkit.util.player.PlayerUtil;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.member.type.bedwars.BedMember;
 import net.server.lands.engine.profile.member.type.bedwars.objects.enums.BedOre;
@@ -245,6 +246,8 @@ public class Arena extends Room {
             player.teleport(spawn);
         }
 
+        PlayerUtil.removeLifeBar(player);
+
         System.out.println("[Arena - " + id() + "] " + player.getName() + " entrou na sala.");
 
         hideAndShow(player);
@@ -415,7 +418,12 @@ public class Arena extends Room {
             } else {
                 send("§4§lAVISO: §cNão há jogadores suficientes para continuar a partida!");
 
-                Team winner = getTeamList().stream().filter(team -> !team.getPlayers().isEmpty()).findFirst().orElse(null);
+                // Buscando por time vencedor
+                // O time precisa ter pelo menos 1 membro alocado
+                Team winner = getTeamList().stream()
+                        .filter(team -> !team.getMembers().isEmpty())
+                        .findFirst()
+                        .orElse(null);
 
                 setWinner(winner);
                 setState(RoomState.ENDING);

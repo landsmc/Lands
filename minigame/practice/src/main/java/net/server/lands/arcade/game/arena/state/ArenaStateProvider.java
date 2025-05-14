@@ -11,6 +11,7 @@ import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import net.server.lands.engine.api.arcade.slime.SlimeWorldApi;
 import net.server.lands.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
 import net.server.lands.engine.bukkit.BukkitEngine;
+import net.server.lands.engine.bukkit.util.player.PlayerUtil;
 import net.server.lands.engine.bukkit.util.title.TitleAnimation;
 import net.server.lands.engine.profile.member.objects.arcade.stats.ArcadeStats;
 import net.server.lands.engine.profile.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
@@ -105,6 +106,14 @@ public class ArenaStateProvider {
                         arcade.handleSidebar(user);
                     }
                 }
+
+                List<Player> playerList = players.stream().filter(player -> {
+                    User user = (User) User.of(player.getUniqueId());
+
+                    return user != null && user.isPlayer();
+                }).toList();
+
+                PlayerUtil.handleLifeBar(playerList);
                 break;
             }
 
@@ -155,8 +164,8 @@ public class ArenaStateProvider {
 
                     // Enviar títulos (Vitória / Derrota)
                     String victoryMessage = winner.getColor()
-                            + (arena.isSlot(Slot.SOLO) ? winner.getPlayers().stream().map(HumanEntity::getName).findFirst().orElse(winner.getName()) : winner.getName())
-                            + "§e venceu!";
+                                            + (arena.isSlot(Slot.SOLO) ? winner.getPlayers().stream().map(HumanEntity::getName).findFirst().orElse(winner.getName()) : winner.getName())
+                                            + "§e venceu!";
 
                     sendEndGameTitles(winner, losers, victoryMessage);
 
@@ -165,7 +174,7 @@ public class ArenaStateProvider {
 
                     // Criar mensagem de vitória
                     String winnerName = winner.getColor()
-                            + (arena.isSlot(Slot.SOLO) ? winner.getPlayers().stream().map(HumanEntity::getName).findFirst().orElse(winner.getName()) : winner.getName());
+                                        + (arena.isSlot(Slot.SOLO) ? winner.getPlayers().stream().map(HumanEntity::getName).findFirst().orElse(winner.getName()) : winner.getName());
 
                     arena.send(winnerName + "§e venceu a partida.");
                 } else {
@@ -201,6 +210,8 @@ public class ArenaStateProvider {
                     }
 
                     BukkitEngine.getManager().getCooldown().resetCooldown(player);
+
+                    PlayerUtil.removeLifeBar(player);
                 }
                 break;
             }

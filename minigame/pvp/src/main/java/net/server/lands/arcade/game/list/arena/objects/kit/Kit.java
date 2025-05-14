@@ -89,7 +89,10 @@ public abstract class Kit {
     public boolean isAllow(Player player) {
         User user = (User) User.of(player.getUniqueId());
 
-        return user != null && !user.isProtected() && user.getArcade().getType() == ArcadeType.PVP_ARENA && user instanceof ArenaUser;
+        return user != null
+               && !user.isProtected()
+               && user.getArcade().getType() == ArcadeType.PVP_ARENA
+               && user instanceof ArenaUser;
     }
 
     public boolean isUsingKit(Player player) {
