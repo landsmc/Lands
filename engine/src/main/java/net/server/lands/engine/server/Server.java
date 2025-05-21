@@ -55,6 +55,10 @@ public class Server {
         return type.isStyle(ServerStyle.ARCADE_GAMES);
     }
 
+    public boolean isAllowSoup() {
+        return isArcade() || isType(ServerType.EVENT);
+    }
+
     public boolean isType(ServerType type) {
         return this.type == type;
     }

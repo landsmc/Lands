@@ -34,6 +34,8 @@ public class ServerOptions {
     public static boolean BLOCK_EXPLODE = false;
     public static boolean BLOCK_PHYSICS = false;
 
+    public static double LAVA_DAMAGE = 1.5;
+
     public static boolean ITEM_DAMAGE = true;
     public static boolean BUCKET_ENABLED = false;
 

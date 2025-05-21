@@ -200,10 +200,6 @@ public class ArenaStateProvider {
                     // Enviar títulos (Vitória / Derrota)
                     sendEndGameTitles(winner, losers, "");
 
-                    // Criar mensagem de vitória
-                    String winnerName = winner.getColor()
-                                        + (arena.isSlot(Slot.SOLO) ? winner.getPlayers().stream().map(HumanEntity::getName).findFirst().orElse(winner.getName()) : winner.getName());
-
                     for (Player winnerPlayer : winner.getPlayers()) {
                         if (winnerPlayer == null) continue;
 
@@ -222,8 +218,13 @@ public class ArenaStateProvider {
                 users.forEach(user -> {
                     Player player = user.getPlayer();
 
-                    if (player != null)
-                        player.performCommand("playagain");
+                    if (player == null) return;
+
+                    Profile profile = user.getProfile();
+
+                    if (profile.hasParty() && !profile.getParty().isChief(player.getUniqueId())) return;
+
+                    player.performCommand("playagain");
                 });
 
                 // Gerar uma cópia nova da sala
@@ -374,11 +375,6 @@ public class ArenaStateProvider {
         if (arena.inTop(user)) {
             int xpForBeingAtTop = Engine.getRandom().ints(120, 250).findFirst().orElse(120);
 
-            if (arena.isType(RoomType.CASUAL))
-                member.addInfoLevelXp(xpForBeingAtTop);
-            else
-                member.addEloXp(xpForBeingAtTop);
-
             user.setXpGain(xpForBeingAtTop);
 
             account.send("§b+" + xpForBeingAtTop + " XP");
@@ -389,7 +385,7 @@ public class ArenaStateProvider {
         if (arena.isType(RoomType.CASUAL)) {
             String current = member.getLevelId(), next = member.getNextLevelId();
 
-            final int xp = member.getInfoLevelXp(), minXp = member.getMinLevelXp();
+            final int xp = member.getInfoLevelXp(), minXp = member.getMinXpLevel();
 
             String[] barAndPercentage = buildBarAndPercentage(xp, minXp);
 

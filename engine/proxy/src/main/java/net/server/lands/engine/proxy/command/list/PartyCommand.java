@@ -231,11 +231,7 @@ public class PartyCommand implements CommandInheritor {
             return;
         }
 
-        System.out.println("chamando remove party para " + profile.getNickname());
-
         party.removeUser(profile.getId());
-
-        System.out.println("Party remove chamado para " + profile.getNickname());
     }
 
     @Command(name = "party.chat", aliases = {"pc"})

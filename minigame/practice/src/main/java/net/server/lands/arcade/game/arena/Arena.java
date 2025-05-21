@@ -426,7 +426,7 @@ public class Arena extends Room {
             Sidebar sidebar = user.getSidebar();
 
             sidebar.updateRow("players", "Players: §a" + getUsers().size() + "/" + getMaxPlayers());
-            sidebar.updateRow("id", "§7" + DateUtil.getCurrentDate() + " §8" + user.getArena().id());
+            sidebar.updateRow("id", "§8" + user.getArena().id());
 
             sidebar.updateRow("time", prefix + suffix);
         }

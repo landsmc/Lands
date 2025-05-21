@@ -7,12 +7,10 @@ import net.server.lands.engine.bukkit.command.structure.BukkitCommandHandler;
 import net.server.lands.engine.bukkit.listener.ListenerHandler;
 import net.server.lands.engine.bukkit.util.option.ServerOptions;
 import net.server.lands.engine.profile.member.type.bedwars.objects.metadata.objects.collectible.objects.BedCollectibleController;
-import net.server.lands.engine.server.Server;
 import net.server.lands.engine.server.enums.ServerType;
 import org.bukkit.Material;
 
 import java.util.List;
-import java.util.Set;
 
 public class BedWars extends BukkitEngine {
 
@@ -47,10 +45,6 @@ public class BedWars extends BukkitEngine {
     @Override
     public void onEnable() {
         super.onEnable();
-
-        Server local = Engine.getLocalServer();
-
-        local.setWhitelist(true, Set.of(), Set.of());
 
         /* Iniciando jogos */
         getManager().getArcade().handle(this, Constant.SOURCE_DIR + ".arcade.game.list");

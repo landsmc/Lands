@@ -273,7 +273,7 @@ public class Arcade extends ArcadeHandler {
         AquaticMember member = user.getMember();
 
         sidebar.clear();
-        sidebar.addRow("date", "§7" + DateUtil.getCurrentDate() + " §8" + arena.id()
+        sidebar.addRow("date", "§8" + arena.id()
                 + (arena.isType(RoomType.CUSTOM) ? " (C)" : ""));
         sidebar.blankRow();
 

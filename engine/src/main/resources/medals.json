@@ -5,5 +5,165 @@
     "symbol": "✦",
     "packet": "gfhd6",
     "createdAt": "05/02/2025"
+  },
+  {
+    "name": "Amável",
+    "color": "DARK_RED",
+    "symbol": "❤",
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "Sigma",
+    "color": "GOLD",
+    "symbol": "∑",
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "Tranks",
+    "color": "YELLOW",
+    "symbol": "ツ",
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "Gelado",
+    "color": "AQUA",
+    "symbol": "❄",
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "Celebrity",
+    "color": "GOLD",
+    "symbol": "✰",
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "Veterano",
+    "color": "RED",
+    "symbol": "☬",
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "Ying-Yang",
+    "color": "WHITE",
+    "symbol": "☯",
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "CassioMartim",
+    "color": "DARK_PURPLE",
+    "bold": true,
+    "symbol": "CM",
+    "onlyGroups": [
+      "CEO"
+    ],
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "FlezyCodes",
+    "color": "WHITE",
+    "bold": true,
+    "symbol": "FL",
+    "onlyGroups": [
+      "CEO"
+    ],
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "willzaum",
+    "color": "DARK_RED",
+    "bold": true,
+    "symbol": "W",
+    "onlyGroups": [
+      "CEO"
+    ],
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "Natal",
+    "color": "WHITE",
+    "symbol": "☃",
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "Meigo",
+    "color": "LIGHT_PURPLE",
+    "symbol": "✿",
+    "group": "PRO",
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "Biohazard",
+    "color": "GREEN",
+    "symbol": "☣",
+    "group": "PRO",
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "Aprendiz",
+    "color": "YELLOW",
+    "symbol": "✎",
+    "group": "PRO",
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "Modo-Avião",
+    "color": "DARK_AQUA",
+    "symbol": "✈",
+    "group": "PRO",
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "Davi",
+    "color": "AQUA",
+    "symbol": "✡",
+    "group": "PRO",
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "Lands",
+    "color": "GOLD",
+    "symbol": "Ⓛ",
+    "group": "PRO",
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "Verificado",
+    "color": "AQUA",
+    "symbol": "✔",
+    "onlyGroups": [
+      "TIKTOK",
+      "STREAM",
+      "YOUTUBER",
+      "PRIME"
+    ],
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "Perigo",
+    "color": "YELLOW",
+    "symbol": "⚠",
+    "group": "TRIAL",
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "Amor",
+    "color": "RED",
+    "symbol": "愛",
+    "group": "TRIAL",
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "Paz",
+    "color": "YELLOW",
+    "symbol": "✌",
+    "group": "TRIAL",
+    "createdAt": "21/05/2025"
+  },
+  {
+    "name": "Staff",
+    "color": "LIGHT_PURPLE",
+    "symbol": "✖",
+    "group": "TRIAL",
+    "createdAt": "21/05/2025"
   }
 ]

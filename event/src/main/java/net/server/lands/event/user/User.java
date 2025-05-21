@@ -36,6 +36,22 @@ public class User extends UserModel {
         }
     }
 
+    @Override
+    public void setState(PlayerState state) {
+        super.setState(state);
+
+        Player player = getPlayer();
+
+        switch (state) {
+            case PLAYING -> player.setFlying(false);
+            case VANISH, SPECTATOR -> {
+                player.setFlying(true);
+                player.setHealth(player.getMaxHealth());
+            }
+        }
+    }
+
+    @Override
     public boolean isSpectator() {
         return isState(PlayerState.SPECTATOR) || isState(PlayerState.VANISH);
     }

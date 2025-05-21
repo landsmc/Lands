@@ -13,6 +13,8 @@ import net.server.lands.event.controller.SkitController;
 import net.server.lands.event.game.Game;
 import net.server.lands.event.variable.Variable;
 
+import java.util.Objects;
+
 public class Event extends BukkitEngine {
 
     @Getter
@@ -34,6 +36,8 @@ public class Event extends BukkitEngine {
         ServerOptions.BLOCK_BREAK = Boolean.TRUE.equals(Variable.BUILD.getValueAs(Boolean.class));
 
         ServerOptions.BUCKET_ENABLED = Boolean.TRUE.equals(Variable.BUCKET.getValueAs(Boolean.class));
+
+        ServerOptions.LAVA_DAMAGE = Objects.requireNonNull(Variable.LAVA_DAMAGE.getValueAs(Double.class));
 
         ServerOptions.BLOCK_PHYSICS = true;
     }

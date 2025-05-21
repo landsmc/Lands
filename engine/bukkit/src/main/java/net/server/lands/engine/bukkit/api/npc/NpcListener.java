@@ -10,13 +10,17 @@ import net.server.lands.engine.bukkit.service.manager.list.NpcManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Sound;
+import org.bukkit.World;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
+import org.bukkit.event.world.WorldUnloadEvent;
 import org.bukkit.util.Vector;
+
+import java.util.List;
 
 public class NpcListener implements Listener {
 
@@ -53,8 +57,7 @@ public class NpcListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onInteractedPlayer(PlayerInteractEntityEvent event) {
-        if (event.getRightClicked() instanceof LivingEntity) {
-            LivingEntity clicked = (LivingEntity) event.getRightClicked();
+        if (event.getRightClicked() instanceof LivingEntity clicked) {
 
             Npc npc = manager.getNPC(clicked.getEntityId());
 
@@ -89,6 +92,15 @@ public class NpcListener implements Listener {
                 player.playSound(Sound.PISTON_EXTEND, 1, 1);
             }
         }
+    }
+
+    @EventHandler
+    public void onWorldUnload(WorldUnloadEvent event) {
+        World world = event.getWorld();
+
+        manager.getNPCs().stream()
+                .filter(npc -> npc.getWorld().equals(world))
+                .forEach(Npc::destroy);
     }
 
     private void updatePlayer(Player viewer) {

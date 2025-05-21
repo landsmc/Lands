@@ -1,8 +1,8 @@
 package net.server.lands.event.listener;
 
-import com.google.errorprone.annotations.Var;
 import net.server.lands.engine.Engine;
 import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
+import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.backend.database.type.redis.message.channel.RedisChannel;
 import net.server.lands.engine.bukkit.event.list.player.objects.*;
 import net.server.lands.engine.bukkit.event.list.redis.RedisMessageEvent;
@@ -14,7 +14,10 @@ import net.server.lands.event.game.Game;
 import net.server.lands.event.game.state.GameState;
 import net.server.lands.event.user.User;
 import net.server.lands.event.variable.Variable;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.OfflinePlayer;
+import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
@@ -22,7 +25,10 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerMoveEvent;
 
-public class VariableListener implements Listener {
+import java.util.List;
+import java.util.Objects;
+
+public class GameVariableListener implements Listener {
 
     @EventHandler
     public void onRedisMessage(RedisMessageEvent event) {
@@ -72,8 +78,9 @@ public class VariableListener implements Listener {
             user.setState(PlayerState.SPECTATOR);
 
             game.handleHotbar(player);
+            game.hideAndShow(player);
 
-            game.send(user.getProfile().getColoredName() + "§e morreu. " + game.createPlayerMessageRemaining());
+            game.send(user.getProfile().getColoredName() + "§e morreu.");
         }
     }
 
@@ -110,11 +117,13 @@ public class VariableListener implements Listener {
             damagerUser.setKills(damagerUser.getKills() + 1);
 
             game.handleHotbar(target);
+            game.hideAndShow(target);
 
-            game.send("§e%s§e morreu para %s§e. %s".formatted(
+            damager.playSound(Sound.SUCCESSFUL_HIT);
+
+            game.send("%s§r§e morreu para %s§e.".formatted(
                     user.getProfile().getColoredName(),
-                    damagerUser.getProfile().getColoredName(),
-                    game.createPlayerMessageRemaining()
+                    damagerUser.getProfile().getColoredName()
             ));
         }
     }
@@ -139,27 +148,10 @@ public class VariableListener implements Listener {
             user.setState(PlayerState.SPECTATOR);
 
             game.handleHotbar(player);
+            game.hideAndShow(player);
 
-            game.send("§e%s§e foi morto instantaneamente pela água. %s".formatted(user.getProfile().getColoredName(), game.createPlayerMessageRemaining()));
+            game.send("%s§r§e foi morto pela água.".formatted(user.getProfile().getColoredName()));
         }
-    }
-
-    @EventHandler
-    public void onPlayerVanishEnter(PlayerVanishEnterEvent event) {
-        Player player = event.getPlayer();
-
-        User user = (User) User.of(player.getUniqueId());
-
-        if (user != null) {
-
-            user.setState(PlayerState.SPECTATOR);
-
-            Game game = Event.getGame();
-
-            game.handleHotbar(player);
-            game.handleSidebar(user);
-        }
-
     }
 
     @EventHandler
@@ -180,14 +172,58 @@ public class VariableListener implements Listener {
             return;
         }
 
-        String title = user.isSpectator() ? "§7(ESPECTADOR) " : "";
+        Medal medal = profile.getMedal();
 
-        game.send("%s %s: %s"
-                .formatted(
-                        title,
-                        profile.getTag().getPrefix() + profile.getNickname(),
-                        profile.isVip() ? "§f" + Util.color(message) : "§7" + message
-                ));
+        String title = user.isState(PlayerState.SPECTATOR) ? "§7(SPEC) " : "";
+
+        List<Player> playersToSend = Bukkit.getOnlinePlayers()
+                .stream()
+                .filter(target -> {
+                    User targetUser = (User) User.of(target.getUniqueId());
+                    if (targetUser == null) return false;
+
+                    return switch (user.getState()) {
+                        case VANISH, PLAYING -> true;
+                        case SPECTATOR -> targetUser.isSpectator();
+                        default -> false;
+                    };
+                })
+                .map(OfflinePlayer::getPlayer)
+                .filter(Objects::nonNull)
+                .toList();
+
+        playersToSend.forEach(target -> {
+            User targetUser = (User) User.of(target.getUniqueId());
+
+            target.sendMessage("%s%s: %s"
+                    .formatted(
+                            title,
+                            (!medal.isNone() ? medal.getColoredSymbol() + " " : "")
+                            + profile.getTag().getByPrefix(targetUser.getProfile().getTagPrefix()) + profile.getNickname(),
+                            profile.isVip() ? "§f" + Util.color(message) : "§7" + message
+                    ));
+        });
+    }
+
+
+    @EventHandler
+    public void onPlayerVanishEnter(PlayerVanishEnterEvent event) {
+        Player player = event.getPlayer();
+
+        User user = (User) User.of(player.getUniqueId());
+
+        if (user != null) {
+
+            user.setState(PlayerState.VANISH);
+
+            Game game = Event.getGame();
+
+            game.handleHotbar(player);
+            game.handleSidebar(user);
+
+            game.hideAndShow(player);
+        }
+
     }
 
     @EventHandler
@@ -204,6 +240,8 @@ public class VariableListener implements Listener {
 
             game.handleHotbar(player);
             game.handleSidebar(user);
+
+            game.hideAndShow(player);
         }
 
     }

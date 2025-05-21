@@ -33,7 +33,7 @@ public class MedalCacheLoader {
             JsonObject json = element.getAsJsonObject();
 
             if (!json.has("name") || getAsString(json, "name").isEmpty() || !json.has("color") || getAsString(json, "color").isEmpty()
-                    || !json.has("symbol") || getAsString(json, "symbol").isEmpty())
+                || !json.has("symbol") || getAsString(json, "symbol").isEmpty())
                 throw new IllegalArgumentException("Os campos 'name', 'color' e 'symbol' são obrigatórios.");
 
             String name = getAsString(json, "name"),
@@ -51,9 +51,26 @@ public class MedalCacheLoader {
                     group = find;
             }
 
+            Set<GroupType> onlyGroups = new HashSet<>();
+
+            if (json.has("onlyGroups")) {
+
+                JsonArray groups = getAsArray(json, "onlyGroups");
+
+                if (groups != null) {
+                    groups.forEach(type -> {
+                        GroupType find = GroupType.fromName(type.getAsString());
+
+                        if (find != null)
+                            onlyGroups.add(find);
+                    });
+                }
+            }
+
             String packet = json.has("packet") ? getAsString(json, "packet") : "";
 
-            boolean free = json.has("free") && getAsBoolean(json, "free");
+            boolean free = json.has("free") && getAsBoolean(json, "free"),
+                    bold = json.has("bold") && getAsBoolean(json, "bold");
 
             long createdAt = json.has("createdAt") ? TimeUtil.convertCreatedAt(getAsString(json, "createdAt")) : System.currentTimeMillis();
 
@@ -64,8 +81,10 @@ public class MedalCacheLoader {
                     .symbol(symbol)
                     .color(color)
                     .group(group)
+                    .onlyGroups(onlyGroups)
                     .packet(packet)
                     .free(free)
+                    .bold(bold)
                     .price(price)
                     .createdAt(createdAt)
                     .build();

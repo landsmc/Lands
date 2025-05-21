@@ -2,6 +2,7 @@ package net.server.lands.event.menu;
 
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.menu.Menu;
+import net.server.lands.engine.bukkit.api.menu.sound.MenuSound;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.util.Util;
 import net.server.lands.event.Event;
@@ -17,7 +18,7 @@ public class PlayersAlivesMenu extends Menu {
     private final Game game;
 
     public PlayersAlivesMenu(Player player) {
-        super(player, "Jogadores vivos", 3);
+        super(player, "Jogadores vivos", 3, 18);
 
         this.game = Event.getGame();
     }
@@ -38,8 +39,17 @@ public class PlayersAlivesMenu extends Menu {
                 Player player = user.getPlayer();
 
                 add(slot, Item.of(Material.SKULL_ITEM, 3, profile.getColoredName(),
-                                "§fVida: §c" + Util.formatDouble(player.getHealth()) + "❤")
-                        .skullByBase64(profile.getSkin().getValue()));
+                                "",
+                                "§7Vida: §c" + Util.formatDoubleWithoutRounding(player.getHealth()) + "❤",
+                                "",
+                                "§eClique para ir até o jogador.")
+                        .skullByBase64(profile.getSkin().getValue())
+                        .click(event -> {
+                            close();
+                            sound(MenuSound.DONE);
+
+                            getPlayer().teleport(player);
+                        }));
             });
 
         show();

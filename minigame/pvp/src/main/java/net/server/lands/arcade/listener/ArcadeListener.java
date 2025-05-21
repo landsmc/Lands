@@ -6,6 +6,7 @@ import net.server.lands.arcade.game.list.arena.objects.feast.Feast;
 import net.server.lands.arcade.user.User;
 import net.server.lands.engine.api.arcade.ArcadeHandler;
 import net.server.lands.engine.api.arcade.objects.type.ArcadeType;
+import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.event.list.player.objects.PlayerChatEvent;
 import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageEvent;
@@ -41,16 +42,19 @@ public class ArcadeListener implements Listener {
         if (user == null) return;
 
         Profile profile = user.getProfile();
-        PvPMember member = user.getMember();
 
         Arena arena = user.getArena();
         TagBuilder tag = profile.getTag();
 
+        Medal medal = profile.getMedal();
+
         String message = event.getMessage();
 
         arena.getProfiles().forEach(target -> target.send(
-                tag.getByPrefix(target.getTagPrefix()) + profile.getNickname() + ": "
-                        + (profile.isAllowColoredChat() ? "§f" + Util.color(message) : "§7" + message)
+                (!medal.isNone() ? medal.getColoredSymbol() + " " : "")
+                + tag.getByPrefix(target.getTagPrefix())
+                + profile.getNickname()
+                + ": " + (profile.isAllowColoredChat() ? "§f" + Util.color(message) : "§7" + message)
         ));
     }
 

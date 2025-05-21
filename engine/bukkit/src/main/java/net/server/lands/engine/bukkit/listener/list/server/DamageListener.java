@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Sets;
 import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageEvent;
 import net.server.lands.engine.bukkit.event.list.player.objects.PlayerDamageTargetEvent;
+import net.server.lands.engine.bukkit.util.option.ServerOptions;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
@@ -99,7 +100,7 @@ public class DamageListener implements Listener {
             damage = playerDamage.getDamage();
 
             if (event.getCause().equals(EntityDamageEvent.DamageCause.LAVA))
-                damage = 1.5;
+                damage = ServerOptions.LAVA_DAMAGE;
 
             event.setCancelled(playerDamage.isCancelled());
             event.setDamage(damage);

@@ -19,7 +19,7 @@ public class ProfileMenu extends Menu {
     private final Profile profile;
 
     public ProfileMenu(Player player) {
-        super(player, "Meus dados", 6);
+        super(player, "Meus dados", 5);
 
         this.profile = Engine.getProfileController().of(player.getUniqueId());
     }

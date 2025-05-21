@@ -44,10 +44,8 @@ public class Simulator1v1 extends Arcade {
         PracticeMember member = user.getMember();
 
         sidebar.clear();
-        sidebar.addRow("date", "§7" + DateUtil.getCurrentDate() + " §8" + arena.id());
+        sidebar.addRow("date", "§8" + arena.id());
         sidebar.blankRow();
-
-        addBaseboardSidebar(sidebar, 1);
 
         sidebar.addRow("mode", "Modo: §a" + arena.getModeName());
 
@@ -94,8 +92,6 @@ public class Simulator1v1 extends Arcade {
 
         sidebar.blankRow();
         sidebar.addWebsiteRow();
-
-        addBaseboardSidebar(sidebar, 2);
 
         sidebar.display();
         TagHandler.updateTag(user.getProfile());

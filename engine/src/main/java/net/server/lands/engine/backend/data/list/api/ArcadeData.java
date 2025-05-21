@@ -85,14 +85,11 @@ public class ArcadeData {
 
 
     public int getCurrentPlayers(ArcadeType arcade) {
-        int totalPlayers = 0;
+        ArcadePayload payload = fromType(arcade);
 
-        List<ArcadePayload> payloads = getPayloads(arcade);
+        if (payload == null) return 0;
 
-        for (ArcadePayload payload : payloads)
-            totalPlayers += payload.getCurrentPlayers();
-
-        return totalPlayers;
+        return payload.getCurrentPlayers();
     }
 
     public int getCurrentPlayers(ArcadeType arcade, RoomType type) {

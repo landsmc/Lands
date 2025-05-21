@@ -4,13 +4,41 @@ import net.server.lands.engine.bukkit.command.structure.BukkitCommandContext;
 import net.server.lands.engine.command.CommandInheritor;
 import net.server.lands.engine.command.CommandSender;
 import net.server.lands.engine.command.annotation.Command;
+import net.server.lands.engine.command.annotation.Completer;
 import net.server.lands.engine.profile.Profile;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
 import net.server.lands.event.variable.Variable;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 
 public class VariableCommand implements CommandInheritor {
+
+    @Completer(
+            name = "variable",
+            subCommands = {"var"},
+            group = GroupType.PRIME
+    )
+    public List<String> variableCompleter(BukkitCommandContext context) {
+        String[] args = context.getArgs();
+
+        List<String> result = new ArrayList<>(),
+                names = Variable.find().stream().map(Variable::getName).toList();
+
+        if (args.length > 0 && !args[0].isEmpty()) {
+            String varName = args[0].toLowerCase();
+
+            for (String name : names) {
+                if (name.toLowerCase().startsWith(varName))
+                    result.add(name);
+            }
+
+        } else
+            result.addAll(names);
+
+        return result;
+    }
 
     @Command(
             name = "variable",

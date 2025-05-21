@@ -6,7 +6,12 @@ import net.md_5.bungee.api.ChatColor;
 import net.server.lands.engine.api.packet.PacketBuilder;
 import net.server.lands.engine.api.packet.cache.PacketCacheLoader;
 import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.profile.metadata.group.Group;
 import net.server.lands.engine.profile.metadata.group.type.GroupType;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Getter
 @Builder
@@ -19,6 +24,9 @@ public class Medal {
     private final GroupType group = GroupType.DEFAULT;
 
     @Builder.Default
+    private final Set<GroupType> onlyGroups = new HashSet<>();
+
+    @Builder.Default
     private final String packet = "";
 
     @Builder.Default
@@ -26,6 +34,9 @@ public class Medal {
 
     @Builder.Default
     private final boolean free = false;
+
+    @Builder.Default
+    private final boolean bold = false;
 
     @Builder.Default
     private final long createdAt = System.currentTimeMillis();
@@ -50,9 +61,18 @@ public class Medal {
     public boolean has(Profile profile) {
         if (isFree()) return true;
 
-        if (!profile.hasPermission(getPermission()) && !profile.hasGroup(GroupType.ADMIN)) return false;
+        // CEOs possuem todas as medalhas liberadas
+        if (profile.hasGroup(GroupType.CEO)) return true;
 
-        return profile.hasGroup(group);
+        if (group != GroupType.DEFAULT && (profile.hasGroup(group) || profile.hasGroup(GroupType.ADMIN)))
+            return true;
+
+        Set<GroupType> types = profile.getGroups().stream().map(Group::getType).collect(Collectors.toSet());
+
+        if (!onlyGroups.isEmpty() && (types.stream().anyMatch(onlyGroups::contains) || profile.hasGroup(GroupType.ADMIN)))
+            return true;
+
+        return profile.hasPermission(getPermission());
     }
 
     public PacketBuilder getPacket() {
@@ -72,7 +92,7 @@ public class Medal {
     }
 
     public String getColoredSymbol() {
-        return color + (symbol == null || symbol.isEmpty() ? name : symbol);
+        return color + (bold ? ChatColor.BOLD.toString() : "") + (symbol == null || symbol.isEmpty() ? name : symbol);
     }
 
     public String getFullName() {

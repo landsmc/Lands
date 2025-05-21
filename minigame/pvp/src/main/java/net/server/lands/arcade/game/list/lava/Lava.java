@@ -107,7 +107,7 @@ public class Lava extends Arcade {
         sidebar.clear();
         sidebar.setTitle("LAVA");
 
-        sidebar.addRow("date", "§7" + DateUtil.getCurrentDate() + " §8" + user.getArena().id());
+        sidebar.addRow("date", "§8" + user.getArena().id());
         sidebar.blankRow();
 
         sidebar.addRow("easy", "Dif. Fácil: §a" + Util.formatNumber(user.getInt(LavaStatsAssets.EASY)));

@@ -4,14 +4,13 @@ import net.server.lands.engine.Engine;
 import net.server.lands.engine.bukkit.api.hologram.leaderboard.LeaderboardHologram;
 import net.server.lands.engine.bukkit.api.hologram.type.client.HologramClient;
 import net.server.lands.engine.profile.Profile;
+import net.server.lands.engine.profile.member.Member;
 import net.server.lands.engine.profile.member.type.bedwars.BedMember;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Stream;
 
 public class BedLevelLeaderboard extends LeaderboardHologram {
@@ -27,17 +26,17 @@ public class BedLevelLeaderboard extends LeaderboardHologram {
         int itemsPerPage = 10;
         int totalPages = (int) Math.ceil(100.0 / itemsPerPage); // 100 items, 10 per page
 
-        // Retrieve the page number from the hologram, default to 0 if not set
         hologram.writeProperty("page", 0);
 
         int currentPage = hologram.getInt("page");
 
-        // Fetch top 100 players
-        Stream<BedMember> stream = Engine.getBedData().ranking("context.level", 100).stream();
+        Stream<BedMember> stream = Engine.getBedData().ranking("info.level", 100).stream();
 
         stream = stream.filter(member -> Engine.getProfileData().of(member.getId()) != null);
 
-        List<BedMember> members = stream.toList();
+        List<BedMember> members = stream
+                .sorted(Comparator.comparingInt(Member::getInfoLevel).reversed())
+                .toList();
 
         // Add header
         List<String> lines = new ArrayList<>(Arrays.asList(
@@ -46,11 +45,9 @@ public class BedLevelLeaderboard extends LeaderboardHologram {
                 ""
         ));
 
-        // Calculate start and end indices for the current page
         int start = currentPage * itemsPerPage;
 
-        // Convert Collection to List for easier access by index
-        List<BedMember> memberList = new ArrayList<>(members);
+        List<BedMember> memberList = new LinkedList<>(members);
 
         for (int i = start; i < start + itemsPerPage; i++) {
             if (i < memberList.size()) {
@@ -68,12 +65,10 @@ public class BedLevelLeaderboard extends LeaderboardHologram {
             }
         }
 
-        // Add footer
         lines.add("§6§lClique para trocar!");
 
         hologram.setSpaciousText(lines);
 
-        // Handle touch events to navigate pages
         hologram.setTouch((player, touch) -> {
             int nextPage = (hologram.getInt("page") + 1) % totalPages;
             hologram.writeProperty("page", nextPage);
@@ -83,7 +78,6 @@ public class BedLevelLeaderboard extends LeaderboardHologram {
         });
     }
 
-    // Method to update hologram text based on page
     private void updateHologram(List<BedMember> memberList, int itemsPerPage, int totalPages, int nextPage) {
         HologramClient hologram = getHologram();
 

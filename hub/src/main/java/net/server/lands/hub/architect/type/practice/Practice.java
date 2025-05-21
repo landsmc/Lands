@@ -112,7 +112,8 @@ public class Practice extends Architect {
         sidebar.clear();
         sidebar.setTitle("§b§lPRACTICE");
 
-        sidebar.addRow("base_1", "§0§7§m----------------");
+        sidebar.addRow("id", "§8" + getId());
+        sidebar.blankRow();
 
         sidebar.addRow("rank", "Rank: " + profile.getGroup().getColoredName());
         sidebar.blankRow();
@@ -126,8 +127,6 @@ public class Practice extends Architect {
 
         sidebar.blankRow();
         sidebar.addWebsiteRow();
-
-        sidebar.addRow("base_2", "§7§m----------------");
 
         sidebar.display();
         TagHandler.updateTag(profile);

@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.server.lands.engine.Engine;
+import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.item.Item;
 import net.server.lands.engine.bukkit.api.sidebar.Sidebar;
 import net.server.lands.engine.bukkit.service.user.UserModel;
@@ -14,6 +15,7 @@ import net.server.lands.engine.server.Server;
 import net.server.lands.engine.util.Util;
 import net.server.lands.engine.util.list.StringUtil;
 import net.server.lands.engine.util.list.TimeUtil;
+import net.server.lands.engine.util.list.WorldUtil;
 import net.server.lands.event.controller.SkitController;
 import net.server.lands.event.game.state.GameState;
 import net.server.lands.event.menu.PlayersAlivesMenu;
@@ -42,7 +44,7 @@ public class Game {
     private int time, minPlayers, maxPlayers;
 
     public Game() {
-        this.id = StringUtil.generateExclusiveCode(5) + "1";
+        this.id = StringUtil.generateExclusiveCode(3) + "cm";
 
         this.state = GameState.WAITING;
         this.spawn = new Location(getWorld(), 0, 100, 0);
@@ -51,6 +53,8 @@ public class Game {
 
         this.minPlayers = (int) Variable.MIN_PLAYERS.getDefaultValue();
         this.maxPlayers = (int) Variable.MAX_PLAYERS.getDefaultValue();
+
+        WorldUtil.setup(getWorld());
     }
 
     public void handlePulse() {
@@ -67,7 +71,7 @@ public class Game {
 
             time--;
 
-            if (time % 15 == 0) {
+            if (time > 0 && time % 15 == 0) {
                 send("§cO evento irá iniciar em %s segundos.".formatted(time));
                 sound(Sound.CLICK);
             }
@@ -123,7 +127,7 @@ public class Game {
     public void reset() {
         getAllUsers().forEach(user -> user.getProfile().redirectToLobby());
 
-        this.id = StringUtil.generateExclusiveCode(5) + "1";
+        this.id = StringUtil.generateExclusiveCode(3) + "cm";
         this.winner = null;
 
         this.spawn = new Location(getWorld(), 0, 100, 0);
@@ -174,10 +178,11 @@ public class Game {
                     : "Acaba em §c" + TimeUtil.time(time);
 
             sidebar.addRow("time", text);
-        } else if (!user.isSpectator())
+            sidebar.blankRow();
+        } else if (!user.isSpectator()) {
             sidebar.addRow("kills", "Kills: §a" + Util.formatNumber(user.getKills()));
-
-        sidebar.blankRow();
+            sidebar.blankRow();
+        }
 
         sidebar.addRow("players", "Players: §a" + getOnlineCount() + "/" + maxPlayers);
 
@@ -222,6 +227,49 @@ public class Game {
                     .interact(event -> new PlayersAlivesMenu(event.getPlayer()).build()));
     }
 
+    public void hideAndShow(Player player) {
+
+        User user = (User) User.of(player.getUniqueId());
+
+        Bukkit.getOnlinePlayers().forEach(onlinePlayer -> {
+            if (onlinePlayer.equals(player)) return;
+
+            onlinePlayer.hidePlayer(player);
+            player.hidePlayer(onlinePlayer);
+
+            User target = (User) User.of(onlinePlayer.getUniqueId());
+
+            if (target == null) return;
+
+            if (user.isVanish()) {
+                player.showPlayer(onlinePlayer);
+
+                if (target.isVanish())
+                    onlinePlayer.showPlayer(player);
+            }
+
+            if (user.isState(PlayerState.SPECTATOR)) {
+
+                if (target.isState(PlayerState.SPECTATOR) || target.isState(PlayerState.PLAYING))
+                    player.showPlayer(onlinePlayer);
+
+                if (!target.isPlayer())
+                    onlinePlayer.showPlayer(player);
+            }
+
+            if (user.isPlayer()) {
+
+                if (target.isPlayer())
+                    player.showPlayer(onlinePlayer);
+
+                onlinePlayer.showPlayer(player);
+            }
+
+        });
+
+
+    }
+
     public World getWorld() {
         return Bukkit.getWorlds().get(0);
     }
@@ -238,12 +286,6 @@ public class Game {
 
     public Set<Player> getOnlinePlayers() {
         return getUsers().stream().map(UserModel::getPlayer).collect(Collectors.toSet());
-    }
-
-    public String createPlayerMessageRemaining() {
-        int onlineCount = getOnlineCount();
-
-        return "§c" + onlineCount + "§e jogador" + (onlineCount > 1 ? "es" : "") + " restante" + (onlineCount > 1 ? "s" : "") + ".";
     }
 
     public int getOnlineCount() {

@@ -166,7 +166,7 @@ public class TagBuilder {
                         ? ChatColor.stripColor(getPrefix()).split(" ")[0]
                         : getName().toUpperCase();
 
-                result = getColor() + "[" + name + "] ";
+                result = getColor() + (!name.isBlank() ? "[" + name + "] " : "");
                 break;
             }
             case BRACKETS_NORMAL_CASE: {
@@ -174,7 +174,7 @@ public class TagBuilder {
                         ? ChatColor.stripColor(getPrefix()).split(" ")[0]
                         : getName();
 
-                result = getColor() + "[" + name + "] ";
+                result = getColor() + (!name.isBlank() ? "[" + name + "] " : "");
                 break;
             }
             case DEFAULT_WHITE: {

@@ -69,12 +69,7 @@ public class ArcadeListener implements Listener {
 
                         if (model == null) continue;
 
-                        Room last = model.getArena();
-
-                        if (last != null)
-                            last.onQuit(target);
-
-                        model.setOnlyState(PlayerState.PLAYING);
+                        model.setState(PlayerState.PLAYING);
 
                         System.out.println("[Arena Enter] Enviando " + target.getName() + " para " + arena.id() + "...");
 

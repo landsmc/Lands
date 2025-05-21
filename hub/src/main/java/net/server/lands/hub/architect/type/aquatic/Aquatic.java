@@ -62,7 +62,7 @@ public class Aquatic extends Architect {
         sidebar.clear();
         sidebar.setTitle("§b§lWATER FIGHT");
 
-        sidebar.addRow("id", "§7" + DateUtil.getCurrentDate() + " §8" + getId());
+        sidebar.addRow("id", "§8" + getId());
 
         sidebar.blankRow();
         sidebar.addRow("lore_one", "§7Bem-vindo(a)!");

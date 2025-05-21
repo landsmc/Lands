@@ -115,7 +115,7 @@ public class PreferenceMenu extends Menu {
                         ? member.getInfoLevelXp()
                         : member.getEloXp(),
                         minXp = member.isProfile(ProfileType.NORMAL)
-                                ? member.getMinLevelXp()
+                                ? member.getMinXpLevel()
                                 : member.getNextElo() != null ? member.getNextElo().getMinXp() : member.getElo().getMinXp();
 
                 if (sidebar != null) {

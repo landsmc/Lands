@@ -70,6 +70,13 @@ public class PlayCommands implements CommandInheritor {
 
             // É o líder da party
             companions.addAll(party.getPossibleReserves(currentArena));
+
+            companions.forEach(id -> {
+                User company = (User) User.of(id);
+
+                if (company != null)
+                    company.setOnlyState(PlayerState.PLAYING);
+            });
         }
 
         ArcadeRoute route = ArcadeRoute.builder()

@@ -52,6 +52,7 @@ import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.github.paperspigot.Title;
 
 import java.io.File;
 import java.time.Instant;
@@ -188,11 +189,7 @@ public abstract class Arcade extends ArcadeHandler {
 
         String templateName = arena.getWorldNameBuilder().build(false);
 
-        System.out.println("Template name: " + templateName);
-
         String worldName = templateName + "-" + id;
-
-        System.out.println("World name: " + worldName);
 
         SlimeWorldApi.cloneWorldFromTemplate(SWMPlugin.getInstance(),
                 templateName,
@@ -295,7 +292,7 @@ public abstract class Arcade extends ArcadeHandler {
         sidebar.clear();
         sidebar.setTitle((arena.isType(RoomType.CASUAL) ? "§b" : arena.isCustom() ? "§c" : "§5") + "§lBED WARS");
 
-        sidebar.addRow("date", "§7" + DateUtil.getCurrentDate() + " §8" + arena.id()
+        sidebar.addRow("date", "§8" + arena.id()
                                + (arena.isCustom() ? " (C)" : ""));
 
         sidebar.blankRow();
@@ -347,46 +344,44 @@ public abstract class Arcade extends ArcadeHandler {
             player.clearInventory();
 
             if (user.isPlayer()) {
-                if (user.isState(PlayerState.PLAYING)) {
-                    Team team = user.getTeam();
+                Team team = user.getTeam();
 
-                    BukkitUtil.sendLeatherArmor(player, team.getRgb());
+                BukkitUtil.sendLeatherArmor(player, team.getRgb());
 
-                    inv.setItem(0, new Item(Material.WOOD_SWORD).unbreakable());
+                inv.setItem(0, new Item(Material.WOOD_SWORD).unbreakable());
 
-                    if (team.hasSword())
-                        team.getSword().applyEnchantment(player);
+                if (team.hasSword())
+                    team.getSword().applyEnchantment(player);
 
-                    UserContext context = user.getContext();
+                UserContext context = user.getContext();
 
-                    BedWarsItem armor = context.getArmorItem();
+                BedWarsItem armor = context.getArmorItem();
 
-                    if (armor != null) {
-                        String name = armor.name().split("_")[1].toUpperCase();
+                if (armor != null) {
+                    String name = armor.name().split("_")[1].toUpperCase();
 
-                        inv.setLeggings(Item.of(Material.getMaterial(name + "_LEGGINGS")).unbreakable());
-                        inv.setBoots(Item.of(Material.getMaterial(name + "_BOOTS")).unbreakable());
-                    }
+                    inv.setLeggings(Item.of(Material.getMaterial(name + "_LEGGINGS")).unbreakable());
+                    inv.setBoots(Item.of(Material.getMaterial(name + "_BOOTS")).unbreakable());
+                }
 
-                    if (team.hasArmor())
-                        team.getArmor().applyEnchantment(player);
+                if (team.hasArmor())
+                    team.getArmor().applyEnchantment(player);
 
-                    if (context.getPickaxeItem() != null)
-                        inv.addItem(Item.fromStack(context.getPickaxeItem().getStack()).unbreakable());
+                if (context.getPickaxeItem() != null)
+                    inv.addItem(Item.fromStack(context.getPickaxeItem().getStack()).unbreakable());
 
-                    if (context.getAxeItem() != null)
-                        inv.addItem(Item.fromStack(context.getAxeItem().getStack()).unbreakable());
+                if (context.getAxeItem() != null)
+                    inv.addItem(Item.fromStack(context.getAxeItem().getStack()).unbreakable());
 
-                    // Haste
-                    if (team.hasHaste())
-                        Engine.getExecutor().runTask(() -> team.getHaste().applyEnchantment(player), 5L);
+                // Haste
+                if (team.hasHaste())
+                    Engine.getExecutor().runTask(() -> team.getHaste().applyEnchantment(player), 5L);
 
-                    // Shears
-                    if (context.isPurchasedShears())
-                        inv.addItem(new Item(Material.SHEARS).unbreakable());
-                } else
-                    sendDeathHotbar(player, arena);
-            }
+                // Shears
+                if (context.isPurchasedShears())
+                    inv.addItem(new Item(Material.SHEARS).unbreakable());
+            } else
+                sendDeathHotbar(player, arena);
 
         } else {
             if (user.isPlayer() && arena.isPreGame()) {
@@ -493,14 +488,12 @@ public abstract class Arcade extends ArcadeHandler {
             }
 
             if (finalKill) {
-                BedMember member = killer.getMember();
-
                 int xp = 100;
 
                 killer.setXpGain(xp);
                 killer.setFinalKill();
 
-                arena.verifyTop(TopType.FINAL_KILL, killer.getProfile().getId(), context.getFinalKill());
+                arena.verifyTop(TopType.FINAL_KILL, killer.getProfile().getId(), killer.getFinalKill());
 
                 account.send("§b+" + xp + " XP §7(Kill Final)");
             } else {
@@ -517,10 +510,21 @@ public abstract class Arcade extends ArcadeHandler {
 
         user.setState(finalKill ? PlayerState.DIED : PlayerState.RESPAWNING);
 
+        sendDeathMessage(arena, user, killer, cause);
+
+        /* Alterar Visibilidade */
+        arena.hideAndShow(player);
+
         if (finalKill) {
             Team team = user.getTeam();
 
-            TitleAnimation.sendDefeatFrame(player, "", TimeUnit.SECONDS.toMillis(5));
+            player.sendTitle(new Title(
+                    "§c§lVOCÊ MORREU!",
+                    "§7Você não pode mais renascer.",
+                    0,
+                    60,
+                    70
+            ));
 
             user.setTag(Tag.SPECTATOR.getBuilder());
             TagHandler.updateTag(user.getProfile());
@@ -550,11 +554,6 @@ public abstract class Arcade extends ArcadeHandler {
                 return;
             }
         }
-
-        sendDeathMessage(arena, user, killer, cause);
-
-        /* Alterar Visibilidade */
-        arena.hideAndShow(player);
     }
 
     /* Death Messages */
@@ -616,7 +615,7 @@ public abstract class Arcade extends ArcadeHandler {
 
                 member.updateStats(stats);
 
-                user.setXpGain(user.getXpGain() + gainXp);
+                user.setXpGain(gainXp);
                 user.getProfile().send("§b+" + gainXp + " XP §7(Ganhador)");
             }
         }

@@ -75,8 +75,6 @@ public class UserProvider {
 
             userArena.getPlayers().remove(player);
 
-            System.out.println("Arena id: " + userArena.id() + " : Player: " + userArena.getPlayers());
-
             User newUser = constructor.newInstance(member, arena, state, route);
 
             newUser.setArena(arena);

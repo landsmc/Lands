@@ -29,7 +29,7 @@ public class Trio extends Arcade {
         sidebar.clear();
         sidebar.setTitle((arena.isType(RoomType.CASUAL) ? "§b" : "§5") + "§lBED WARS");
 
-        sidebar.addRow("date", "§7" + DateUtil.getCurrentDate() + " §8" + arena.id());
+        sidebar.addRow("date", "§8" + arena.id());
         sidebar.blankRow();
 
         // Renderizar scoreboard quando o jogo iniciou

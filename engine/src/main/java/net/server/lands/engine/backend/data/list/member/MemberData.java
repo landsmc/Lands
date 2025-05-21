@@ -130,7 +130,7 @@ public class MemberData<T extends Member> {
         return collection.find()
                 .sort(Sorts.descending(field))
                 .limit(limit * 2)
-                .into(new ArrayList<>())
+                .into(new LinkedList<>())
                 .stream()
                 .map(document -> Engine.getGson().fromJson(Engine.getGson().toJson(document), generic))
                 .collect(Collectors.toList());

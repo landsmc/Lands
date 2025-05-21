@@ -218,7 +218,7 @@ public class Arena extends Arcade {
         sidebar.clear();
         sidebar.setTitle("ARENA");
 
-        sidebar.addRow("date", "§7" + DateUtil.getCurrentDate() + " §8" + user.getArena().id());
+        sidebar.addRow("date", "§8" + user.getArena().id());
         sidebar.blankRow();
 
         sidebar.addRow("kills", "Kills: §7" + formatNumber(user.getInt(DefaultStatsAssets.KILLS)));

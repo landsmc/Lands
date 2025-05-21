@@ -392,6 +392,19 @@ public class ArcadeListener implements Listener {
         if (stack.isOre()) {
             ItemMeta meta = stack.getItemMeta();
 
+            BedOre ore = BedOre.fromMaterial(stack.getType());
+
+            ForgeGenerator forge = team.getForge(ore);
+
+            if (forge != null) {
+                int drops = forge.getDrops() - 1;
+
+                if (drops < 0)
+                    drops = 0;
+
+                forge.setDrops(drops);
+            }
+
             if (meta != null && meta.hasDisplayName()) {
                 String displayName = meta.getDisplayName();
 
@@ -400,29 +413,18 @@ public class ArcadeListener implements Listener {
                 if (parts.length >= 3) {
                     String id = parts[2];
 
-                    ForgeGenerator forge = team.getForge(id);
-
-                    if (forge != null) {
-                        int drops = forge.getDrops() - 1;
+                    OreGenerator generator = arena.getGenerator(id);
+                    if (generator != null) {
+                        int drops = generator.getDrops() - 1;
 
                         if (drops < 0)
                             drops = 0;
 
-                        forge.setDrops(drops);
-                    } else {
-                        OreGenerator generator = arena.getGenerator(id);
-                        if (generator != null) {
-                            int drops = generator.getDrops() - 1;
-
-                            if (drops < 0)
-                                drops = 0;
-
-                            generator.setDrops(drops);
-                        }
+                        generator.setDrops(drops);
                     }
                 }
 
-                meta.setDisplayName(null); // limpa o displayName depois
+                meta.setDisplayName(null);
                 stack.setItemMeta(meta);
             }
 

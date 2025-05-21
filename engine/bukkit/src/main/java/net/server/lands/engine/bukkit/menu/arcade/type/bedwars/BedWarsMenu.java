@@ -28,7 +28,7 @@ public class BedWarsMenu extends Menu {
     private final BedMember member;
 
     public BedWarsMenu(Player player) {
-        super(player, "Menu do BedWars", 6);
+        super(player, "Menu do BedWars", 5);
 
         this.member = (BedMember) Engine.getMemberController().of(player.getUniqueId(), ServerType.BEDWARS);
     }
@@ -75,8 +75,6 @@ public class BedWarsMenu extends Menu {
             // Carregar os colecionáveis
             handleCollectibles();
         }
-
-        addCloseButton();
 
         show();
     }

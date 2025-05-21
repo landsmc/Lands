@@ -71,7 +71,8 @@ public class BedMember extends Member {
         return LevelApi.getDefaultLevelColor(getInfoLevel());
     }
 
-    public int getMinLevelXp() {
+    @Override
+    public int getMinXpLevel() {
         return 15000;
     }
 

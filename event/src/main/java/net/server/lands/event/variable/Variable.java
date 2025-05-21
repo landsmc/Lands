@@ -60,6 +60,7 @@ public enum Variable {
             player.setHealth(hp);
         });
     }),
+    LAVA_DAMAGE("lava_damage", Double.class, 1.5, value -> ServerOptions.LAVA_DAMAGE = (double) value),
     JOIN("join", Boolean.class, false),
     DROPS("drops", Boolean.class, false, value -> ServerOptions.DROP_ITEM_ENABLED = (boolean) value),
     CHAT("chat", Boolean.class, false),

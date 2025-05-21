@@ -176,8 +176,6 @@ public class PracticeModeMenu extends Menu {
                                 player.getName(),
                                 arcade.name().toLowerCase()));
                     } else {
-                        System.out.println("Enviando requisição para arcade -> " + arcade.name());
-
                         profile.redirectTo(arcade);
                     }
                 })

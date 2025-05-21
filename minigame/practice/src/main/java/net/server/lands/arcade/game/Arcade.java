@@ -254,7 +254,7 @@ public abstract class Arcade extends ArcadeHandler {
         if (UserProvider.hasInstance(this) && !UserProvider.isInstance(this, user)) return false;
 
         return user != null && user.isState(PlayerState.PLAYING) && user.getArcade().getType() == getType()
-                && user.getArena().isState(RoomState.PLAYING);
+               && user.getArena().isState(RoomState.PLAYING);
     }
 
     public boolean inArcade(Player player) {
@@ -287,11 +287,9 @@ public abstract class Arcade extends ArcadeHandler {
         PracticeMember member = user.getMember();
 
         sidebar.clear();
-        sidebar.addRow("date", "§7" + DateUtil.getCurrentDate() + " §8" + arena.id()
-                + (arena.isType(RoomType.CUSTOM) ? " (C)" : ""));
+        sidebar.addRow("date", "§8" + arena.id()
+                               + (arena.isType(RoomType.CUSTOM) ? " (C)" : ""));
         sidebar.blankRow();
-
-        addBaseboardSidebar(sidebar, 1);
 
         sidebar.addRow("mode", "Modo: §a" + arena.getModeName());
         sidebar.addRow("map", "Mapa: §a" + arena.getMap().getName());
@@ -326,7 +324,6 @@ public abstract class Arcade extends ArcadeHandler {
 
         sidebar.blankRow();
         sidebar.addWebsiteRow();
-        addBaseboardSidebar(sidebar, 2);
 
         sidebar.display();
         TagHandler.updateTag(user.getProfile(), user.getTag());
@@ -582,7 +579,7 @@ public abstract class Arcade extends ArcadeHandler {
 
         if (spawnList.stream()
                 .anyMatch(spawn -> spawn.getWorld().getName().equalsIgnoreCase(location.getWorld().getName())
-                        && spawn.distance(location) <= 3)) {
+                                   && spawn.distance(location) <= 3)) {
             player.sendMessage("§cVocê não pode colocar blocos perto do spawn.");
             return true;
         }
@@ -611,7 +608,7 @@ public abstract class Arcade extends ArcadeHandler {
     }
 
     public void handleBedBreak(Location location) {
-        Block bedBlock =location.getBlock();
+        Block bedBlock = location.getBlock();
         Material type = bedBlock.getType();
 
         if (type != Material.BED_BLOCK) return;

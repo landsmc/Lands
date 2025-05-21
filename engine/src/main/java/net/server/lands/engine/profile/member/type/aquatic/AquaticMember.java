@@ -20,8 +20,6 @@ public class AquaticMember extends Member {
         super(id);
 
         ArcadeType.fromServer(ServerType.AQUATIC).forEach(arcade -> {
-            System.out.println("Arcade to add: " + arcade.getName());
-            
             getArcadeStats().put(arcade, new NormalStats(arcade));
         });
 

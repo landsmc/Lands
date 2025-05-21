@@ -37,6 +37,7 @@ import net.server.lands.engine.api.arcade.objects.room.map.location.SyntheticLoc
 import net.server.lands.engine.api.arcade.objects.room.team.preset.TeamPresetType;
 import net.server.lands.engine.api.arcade.objects.room.world.WorldNameBuilder;
 import net.server.lands.engine.api.arcade.slime.SlimeWorldApi;
+import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.api.reconnect.Reconnect;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.api.hologram.type.server.HologramServer;
@@ -263,7 +264,8 @@ public class Arena extends Room {
         if (isState(RoomState.WAITING) && user.isState(PlayerState.PLAYING))
             handleLeaderboards(player);
 
-        new ArcadeArenaEnterEvent(this, player, user.getRoute()).call();
+        if (profile.hasParty() && profile.getParty().isChief(player.getUniqueId()))
+            new ArcadeArenaEnterEvent(this, player, user.getRoute()).call();
     }
 
     @Override
@@ -280,30 +282,34 @@ public class Arena extends Room {
 
                 if (isState(RoomState.WAITING)) {
 
-                    send(team.getColor() + player.getName() + "§e saiu da sala. (§b%s§e/§b%s§e)".formatted(
+                    send(team.getColor() + player.getName() + "§e saiu da sala. %s (§b%s§e/§b%s§e)".formatted(
+                            id(),
                             getTotalPlayers(), getMaxPlayers()
                     ));
 
                 } else if (isState(RoomState.PLAYING)) {
-                    Engine.getExecutor().runTask(() -> {
-                        boolean hasReconnect = Engine.getReconnectData().of(player.getUniqueId()) != null;
 
-                        send(team.getColor() + player.getName() + "§e desconectou." +
-                             (hasReconnect ? " Quebre a cama dele para evitar que renasça." : ""));
+                    if (user.isParcialPlayer()) {
+                        Engine.getExecutor().runTask(() -> {
+                            boolean hasReconnect = Engine.getReconnectData().of(player.getUniqueId()) != null;
 
-                        // Tem reconexão/cama, e os membros ficaram vazios, adicionar expiração para a cama
-                        if (team.getMembers().isEmpty() && team.hasBed()) {
-                            if (hasReconnect) {
-                                team.setBedExpiresAt(System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(1));
-                            } else {
-                                team.destructBed();
+                            send(team.getColor() + player.getName() + "§e desconectou." +
+                                 (hasReconnect ? " Quebre a cama dele para evitar que renasça." : ""));
 
-                                getArcade().handleDefeatStats(user);
+                            // Tem reconexão/cama, e os membros ficaram vazios, adicionar expiração para a cama
+                            if (team.getMembers().isEmpty() && team.hasBed()) {
+                                if (hasReconnect) {
+                                    team.setBedExpiresAt(System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(1));
+                                } else {
+                                    team.destructBed();
+
+                                    getArcade().handleDefeatStats(user);
+                                }
+
+                                getUsers().forEach(this::updateSidebarTeams);
                             }
-
-                            getUsers().forEach(this::updateSidebarTeams);
-                        }
-                    }, 3L);
+                        }, 3L);
+                    }
                 }
             }
         }
@@ -464,6 +470,8 @@ public class Arena extends Room {
 
         Team team = user.getTeam();
 
+        Medal medal = account.getMedal();
+
         String prefix = !user.isState(PlayerState.PLAYING) ? "§7[MORTO] " : "";
 
         if (Objects.requireNonNull(type) == ChatType.TEAM) {
@@ -476,8 +484,12 @@ public class Arena extends Room {
 
                 if (player != null) {
                     player.sendMessage((!user.isState(PlayerState.DIED) ? team.getBrackets() + " " : "")
-                                       + prefix + rank + account.getTag().getByPrefix(teamMember.getProfile().getTagPrefix())
-                                       + account.getNickname() + ": §f" + message);
+                                       + prefix
+                                       + (!medal.isNone() ? medal.getColoredSymbol() + " " : "")
+                                       + rank
+                                       + account.getTag().getByPrefix(teamMember.getProfile().getTagPrefix())
+                                       + account.getNickname()
+                                       + ": §f" + message);
                 }
             });
 
@@ -754,11 +766,13 @@ public class Arena extends Room {
 
             if (user.isState(PlayerState.DIED)) {
 
-                if (other.isState(PlayerState.PLAYING) || other.isState(PlayerState.DIED))
+                if (other.isState(PlayerState.PLAYING) || other.isState(PlayerState.DIED)) {
                     player.showPlayer(target);
+                }
 
-                if (other.isVanish() || other.isSpectator() || other.isState(PlayerState.DIED))
+                if (other.isVanish() || other.isSpectator() || other.isState(PlayerState.DIED)) {
                     target.showPlayer(player);
+                }
             }
 
             if (user.isState(PlayerState.PLAYING)) {

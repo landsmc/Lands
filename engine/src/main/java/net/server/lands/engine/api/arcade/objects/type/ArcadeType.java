@@ -326,7 +326,7 @@ public enum ArcadeType {
             .iconId("BED")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
-            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NON_BUILD_SPAWN, ArcadeFlag.NOT_DROP, ArcadeFlag.FALL_DAMAGE))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NON_BUILD_SPAWN, ArcadeFlag.NOT_DROP))
             .base64(ArcadeAssets.PRACTICE_BED_FIGHT_DATA)
             .lore(asList(
                     "§7Destrua a cama inimiga,",
@@ -338,7 +338,7 @@ public enum ArcadeType {
             .iconId("BED")
             .server(ServerType.PRACTICE)
             .slot(Slot.DUO)
-            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NON_BUILD_SPAWN, ArcadeFlag.NOT_DROP, ArcadeFlag.FALL_DAMAGE))
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NON_BUILD_SPAWN, ArcadeFlag.NOT_DROP))
             .lore(asList(
                     "§7Destrua a cama inimiga,",
                     "§7e derrote seus oponentes."
@@ -463,7 +463,7 @@ public enum ArcadeType {
     }
 
     public String id() {
-        return getServer().getName().toLowerCase() + "-" + getName().toLowerCase() + "-" + getSlot().name().toLowerCase();
+        return getServer().getName().toLowerCase() + "-" + name().toLowerCase() + "-" + getSlot().name().toLowerCase();
     }
 
     /* Métodos do Builder */

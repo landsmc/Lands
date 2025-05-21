@@ -68,7 +68,7 @@ public abstract class ArcadeHandler implements Listener {
     }
 
     public String id() {
-        return type.getServer().getName().toLowerCase() + "-" + getName().toLowerCase() + "-" + type.getSlot().name().toLowerCase();
+        return type.getServer().getName().toLowerCase() + "-" + type.name().toLowerCase() + "-" + type.getSlot().name().toLowerCase();
     }
 
     public boolean isArena(World world) {

@@ -144,9 +144,8 @@ public class ServerListener implements Listener {
 
         Server server = Engine.getLocalServer();
 
-        if (server != null
-            && (server.isArcade() || server.isType(ServerType.EVENT))
-            && event.getAction().name().contains("RIGHT")) {
+        if (server != null && server.isAllowSoup() && event.getAction().name().contains("RIGHT")) {
+
             ItemStack item = player.getItemInHand();
 
             if (item != null && item.getType().equals(Material.MUSHROOM_SOUP) &&

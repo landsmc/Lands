@@ -44,10 +44,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.util.Vector;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
 public class BedWars extends Architect {
@@ -112,7 +109,7 @@ public class BedWars extends Architect {
                 ? member.getInfoLevelXp()
                 : member.getEloXp(),
                 minXp = member.isProfile(ProfileType.NORMAL)
-                        ? member.getMinLevelXp()
+                        ? member.getMinXpLevel()
                         : member.getNextElo() != null ? member.getNextElo().getMinXp() : member.getElo().getMinXp();
 
         sidebar.addRow("rank", member.isProfile(ProfileType.RANKED) ? "Rank: " + member.getElo().getFullName()
@@ -244,7 +241,7 @@ public class BedWars extends Architect {
                     ? member.getInfoLevelXp()
                     : member.getEloXp(),
                     minXp = member.isProfile(ProfileType.NORMAL)
-                            ? member.getMinLevelXp()
+                            ? member.getMinXpLevel()
                             : member.getNextElo() != null ? member.getNextElo().getMinXp() : member.getElo().getMinXp();
 
             details.setText(Arrays.asList(
@@ -369,6 +366,10 @@ public class BedWars extends Architect {
         return direction.multiply(1.8).setY(0.6);
     }
 
+    private static final Set<ArcadeType> RANKED_TYPES = Set.of(
+            ArcadeType.BEDWARS_RANKED_SOLO, ArcadeType.BEDWARS_RANKED_DUO, ArcadeType.BEDWARS_RANKED_TRIO, ArcadeType.BEDWARS_RANKED_QUARTET
+    );
+
     @EventHandler
     public void onHologramUpdate(AsyncUpdateEvent event) {
         if (event.isType(UpdateType.TICK)) {
@@ -383,14 +384,11 @@ public class BedWars extends Architect {
             if (competitive != null) {
                 int onlinePlayers = 0;
 
-                List<ArcadePayload> payloads = Engine.getArcadeData()
-                        .list(payload -> payload.getType().getServer() == ServerType.BEDWARS);
-
-                for (ArcadePayload payload : payloads)
-                    onlinePlayers += payload.getCurrentPlayers(RoomType.RANKED);
+                for (ArcadeType rankedType : RANKED_TYPES)
+                    onlinePlayers += Engine.getArcadeData().getCurrentPlayers(rankedType);
 
                 if (!competitive.getRows().isEmpty() && competitive.getRows().size() >= 2)
-                    competitive.setText(1, "§e" + onlinePlayers + " jogando.");
+                    competitive.setText(competitive.getRows().size() - 1, "§e" + onlinePlayers + " jogando.");
             }
 
             HologramServer versus = BukkitEngine.getManager().getHologram().getServer("1V1/2V2/3V3/4V4");

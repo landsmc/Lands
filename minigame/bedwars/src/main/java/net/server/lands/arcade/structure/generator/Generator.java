@@ -50,7 +50,10 @@ public abstract class Generator {
             if (world == null) return;
 
             // Centraliza a localização exatamente no meio do bloco
-            center = arena.getMap().isNormal() ? center.clone().add(0.5, 0, 0.5) : Cuboid.getBlockCenter(center);
+
+            center = arena.getMap().isNormal()
+                    ? center.clone().add(0.5, 0, 0.5)
+                    : Cuboid.getBlockCenter(center);
 
             center = center.clone().add(0, 1.0, 0);
 

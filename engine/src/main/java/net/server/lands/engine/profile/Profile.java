@@ -459,7 +459,16 @@ public class Profile {
     }
 
     public Medal getMedal() {
-        return MedalCacheLoader.fromName(getMedalData().getId());
+        Medal medal =  MedalCacheLoader.fromName(getMedalData().getId());
+
+        // Não tem mais acesso à medalha que está usando
+        if (!medal.has(this)) {
+            medal = Medal.none();
+
+            setMedal(medal);
+        }
+
+        return medal;
     }
 
     public Medal getLastMedal() {

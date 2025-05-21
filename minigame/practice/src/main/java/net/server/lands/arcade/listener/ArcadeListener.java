@@ -10,6 +10,7 @@ import net.server.lands.engine.api.arcade.objects.room.enums.PlayerState;
 import net.server.lands.engine.api.arcade.objects.room.enums.RoomState;
 import net.server.lands.engine.api.arcade.objects.room.map.rollback.RollbackBlock;
 import net.server.lands.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
+import net.server.lands.engine.api.medal.Medal;
 import net.server.lands.engine.bukkit.BukkitEngine;
 import net.server.lands.engine.bukkit.event.list.player.objects.PlayerChatEvent;
 import net.server.lands.engine.bukkit.event.list.update.type.UpdateType;
@@ -74,6 +75,8 @@ public class ArcadeListener implements Listener {
 
         TagBuilder tag = user.getProfile().getTag();
 
+        Medal medal = user.getProfile().getMedal();
+
         String team_display = user.getTeam().getBrackets();
 
         stream.forEach(target -> {
@@ -81,7 +84,13 @@ public class ArcadeListener implements Listener {
 
             if (targetPlayer != null)
                 targetPlayer.sendMessage(
-                        stateTitle + team_display + " " + member.getLevelId() + " " + tag.getByPrefix(target.getProfile().getTagPrefix()) + user.getProfile().getNickname() + ": §f" + event.getMessage()
+                        stateTitle
+                        + team_display
+                        + (!medal.isNone() ? medal.getColoredSymbol() + " " : "")
+                        + " " + member.getLevelId()
+                        + " " + tag.getByPrefix(target.getProfile().getTagPrefix())
+                        + user.getProfile().getNickname()
+                        + ": §f" + event.getMessage()
                 );
         });
     }
