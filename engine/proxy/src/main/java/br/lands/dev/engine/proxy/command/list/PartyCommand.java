@@ -1,0 +1,565 @@
+package br.lands.dev.engine.proxy.command.list;
+
+import net.md_5.bungee.api.chat.ClickEvent;
+import net.md_5.bungee.api.chat.TextComponent;
+import br.lands.dev.engine.Constant;
+import br.lands.dev.engine.Engine;
+import br.lands.dev.engine.account.Account;
+import br.lands.dev.engine.api.party.Party;
+import br.lands.dev.engine.api.party.objects.invite.PartyInvite;
+import br.lands.dev.engine.api.party.objects.type.PartyType;
+import br.lands.dev.engine.api.party.objects.user.PartyUser;
+import br.lands.dev.engine.command.CommandInheritor;
+import br.lands.dev.engine.command.annotation.Command;
+import br.lands.dev.engine.command.annotation.Completer;
+import br.lands.dev.engine.account.metadata.group.type.GroupType;
+import br.lands.dev.engine.proxy.command.structure.ProxyCommandContext;
+import br.lands.dev.engine.server.enums.ServerType;
+import br.lands.dev.engine.util.Util;
+import br.lands.dev.engine.util.list.cache.extra.ConfirmationCache;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+public class PartyCommand implements CommandInheritor {
+
+    private final transient String
+            PARTY_CHIEF_ONLY = "§cApenas o líder da party pode fazer isso.",
+            IN_PARTY = "§cVocê já está em uma party.",
+            NOT_IN_PARTY = "§cVocê não está em uma party.";
+
+    @Completer(name = "party")
+    public List<String> partyCompleter(ProxyCommandContext context) {
+        List<String> list = new ArrayList<>(),
+                subCommands = context.getSubCommands(),
+                playerList = context.getPlayersNames();
+
+        String[] args = context.getArgs();
+
+        if (args.length > 0 && !args[0].isEmpty()) {
+            String search = args[0].toLowerCase();
+
+            for (String subCommand : subCommands) {
+                if (subCommand.toLowerCase().startsWith(search))
+                    list.add(subCommand);
+            }
+
+            for (String playerName : playerList) {
+                if (playerName.toLowerCase().startsWith(search))
+                    list.add(playerName);
+            }
+        } else {
+            list.addAll(subCommands);
+            list.addAll(playerList);
+        }
+
+        return list;
+    }
+
+    @Command(name = "party")
+    public void party(ProxyCommandContext context) {
+        Account account = context.getAccount();
+
+        String[] args = context.getArgs();
+
+        String label = "/" + context.getLabel();
+
+        List<String> commands = context.getSubCommands();
+
+        if (args.length == 0) {
+            account.send("§cUso do " + label + ":",
+                    "§c* " + label + " criar <tipo> <slots>",
+                    "§c* " + label + " acabar",
+                    "§c* " + label + " <jogador>",
+                    "§c* " + label + " sair",
+                    "§c* " + label + " chat (Alternativa: /pc)",
+                    "§c* " + label + " aceitar <jogador>",
+                    "§c* " + label + " remover <jogador>",
+                    "§c* " + label + " membros",
+                    "§c* " + label + " entrar <jogador>",
+                    "§c* " + label + " transferir <jogador>",
+                    "§c* " + label + " tipo <nome>");
+            return;
+        }
+
+        if (!commands.contains(args[0].toLowerCase())) {
+            Account target = context.getAccount(args[0]);
+
+            if (target == null || !Engine.getExecutor().isOnlinePlayer(target.getId()) || target.inServer(ServerType.AUTH)) {
+                account.send(TARGET_NOT_FOUND);
+                return;
+            }
+
+            if (account.equals(target)) {
+                account.send("§cVocê não pode convidar a si mesmo para uma party.");
+                return;
+            }
+
+            if (target.hasParty()) {
+                account.send("§c" + target.getNickname() + " já está em uma party!");
+                return;
+            }
+
+            if (!target.getToggle().isPartyInviteEnabled()) {
+                account.send("§c" + target.getNickname() + " não está aceitando convites de party.");
+                return;
+            }
+
+            if (account.hasParty() && PartyInvite.has(account.getPartyId(), target.getId())) {
+                account.send("§c" + target.getNickname() + " já foi convidado para a sua party.");
+                return;
+            }
+
+            Party party = account.hasParty() ? account.getParty() : new Party(account);
+
+            if (!party.isChief(account.getId())) {
+                account.send(PARTY_CHIEF_ONLY);
+                return;
+            }
+
+            if (party.isFull()) {
+                account.send("§cA sua party está cheia.");
+                return;
+            }
+
+            if (!account.hasParty())
+                account.setParty(party.getId());
+
+            account.send("§aVocê convidou '" + target.getNickname() + "' para a sua party.");
+
+            // Mensagem de convite
+            TextComponent inviteMessage = new TextComponent("\n");
+
+            inviteMessage.addExtra(account.getColoredName() + "§e convidou você para a party\n");
+
+            TextComponent acceptButton = new TextComponent("§a§lCLIQUE AQUI");
+            acceptButton.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/party aceitar " + account.getName()));
+
+            inviteMessage.addExtra(acceptButton);
+            inviteMessage.addExtra("§e para entrar.\n");
+
+            target.send(inviteMessage);
+
+            new PartyInvite(party.getId(), account.getId(), target.getId());
+        }
+    }
+
+    @Command(name = "party.criar", aliases = {"party.abrir"})
+    public void partyOpen(ProxyCommandContext context) {
+        Account account = context.getAccount();
+
+        if (account.hasParty()) {
+            account.send(IN_PARTY);
+            return;
+        }
+
+        String[] args = context.getArgs();
+
+        // Tipo da party
+        PartyType type = PartyType.PUBLIC;
+
+        if (args.length == 1)
+            type = PartyType.fromName(args[0]);
+
+        // Definindo slots
+        int totalSlots = 12;
+
+        if (args.length == 2 && Util.isNumber(args[1])) {
+
+            if (!account.hasPermission(Constant.PARTY_SLOTS_PERMISSION) && !account.isVip()) {
+                account.send("§cVocê não pode alterar o número de slots da sua party!",
+                        "§cAdquira o rank " + GroupType.PRO.getColoredName() + "§c ou superior em: §e" + Constant.SERVER_STORE);
+                return;
+            }
+
+            totalSlots = Integer.parseInt(args[1]);
+
+            if (totalSlots <= 1)
+                totalSlots = 12;
+        }
+
+        new Party(account, type, totalSlots);
+    }
+
+    @Command(name = "party.acabar", aliases = {"party.deletar"})
+    public void partyFinish(ProxyCommandContext context) {
+        Account account = context.getAccount();
+
+        if (!account.hasParty()) {
+            account.send(NOT_IN_PARTY);
+            return;
+        }
+
+        Party party = account.getParty();
+
+        if (!party.isChief(account.getId())) {
+            account.send(PARTY_CHIEF_ONLY);
+            return;
+        }
+
+        UUID id = account.getId();
+        String code = "party_finish";
+
+        if (!ConfirmationCache.has(code, id)) {
+
+            account.send("",
+                    "§cDigite /" + context.getSubCommand() + " novamente para acabar a sua party.",
+                    "");
+
+            ConfirmationCache.save(code, id);
+        } else {
+            ConfirmationCache.remove(code, id);
+
+            party.disband();
+        }
+    }
+
+    @Command(name = "party.sair")
+    public void partyQuit(ProxyCommandContext context) {
+        Account account = context.getAccount();
+
+        if (!account.hasParty()) {
+            account.send(NOT_IN_PARTY);
+            return;
+        }
+
+        Party party = account.getParty();
+
+        if (party.isChief(account.getId())) {
+            account.send("§cVocê não pode sair da sua party.");
+            return;
+        }
+
+        party.removeUser(account.getId());
+    }
+
+    @Command(name = "party.chat", aliases = {"pc"})
+    public void partyChat(ProxyCommandContext context) {
+        Account account = context.getAccount();
+
+        if (!account.hasParty()) {
+            account.send(NOT_IN_PARTY);
+            return;
+        }
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            account.send("§cUso: /" + context.getSubCommand() + " <mensagem>.");
+            return;
+        }
+
+        Party party = account.getParty();
+
+        String message = context.getMessage(0, args);
+
+        party.send((party.isChief(account.getId()) ? "§4(Líder) " : "") + account.getColoredName() + ": §e" + message);
+    }
+
+    @Command(name = "party.aceitar")
+    public void partyAccept(ProxyCommandContext context) {
+        Account receiver = context.getAccount();
+
+        if (receiver.hasParty()) {
+            receiver.send(IN_PARTY);
+            return;
+        }
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            receiver.send("§cUso: /" + context.getSubCommand() + " <jogador>.");
+            return;
+        }
+
+        Account sender = context.getAccount(args[0]);
+
+        if (sender == null || !Engine.getExecutor().isOnlinePlayer(sender.getId())) {
+            receiver.send(TARGET_NOT_FOUND);
+            return;
+        }
+
+        if (sender.equals(receiver)) {
+            receiver.send(SAME_SENDER);
+            return;
+        }
+
+        if (!sender.hasParty()) {
+            receiver.send("§c" + sender.getNickname() + " não está em uma party.");
+            return;
+        }
+
+        Party party = sender.getParty();
+
+        if (!PartyInvite.has(party.getId(), receiver.getId())) {
+            receiver.send("§cNenhum convite foi encontrado para a party de " + sender.getNickname() + ".");
+            return;
+        }
+
+        PartyInvite.remove(party.getId(), receiver.getId());
+
+        if (party.isFull()) {
+            receiver.send("§cA party de " + sender.getNickname() + " está cheia.");
+            return;
+        }
+
+        party.addUser(receiver.getId());
+
+        receiver.send("§aVocê aceitou o convite de party de " + sender.getNickname() + ".");
+    }
+
+    @Command(name = "party.remover", aliases = {"party.expulsar"})
+    public void partyRemove(ProxyCommandContext context) {
+        Account account = context.getAccount();
+
+        if (!account.hasParty()) {
+            account.send(NOT_IN_PARTY);
+            return;
+        }
+
+        Party party = account.getParty();
+
+        if (!party.isChief(account.getId())) {
+            account.send(PARTY_CHIEF_ONLY);
+            return;
+        }
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            account.send("§cUso: /" + context.getSubCommand() + " <jogador>.");
+            return;
+        }
+
+        Account target = context.getAccount(args[0]);
+
+        if (target == null) {
+            account.send(TARGET_NOT_FOUND);
+            return;
+        }
+
+        if (account.equals(target)) {
+            account.send("§cVocê não pode remover a si mesmo da party.");
+            return;
+        }
+
+        if (!party.isUser(target.getId())) {
+            account.send("§c" + target.getNickname() + " não está na sua party.");
+            return;
+        }
+
+        account.send("§cVocê removeu o jogador " + target.getNickname() + " da sua party.");
+
+        party.removeUser(target.getId());
+    }
+
+    @Command(name = "party.membros", aliases = {"party.list"})
+    public void partyMembers(ProxyCommandContext context) {
+        Account account = context.getAccount();
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            account.send(account.hasParty()
+                    ? getPartyMembersList(account.getParty())
+                    : "§cUso: /" + context.getSubCommand() + " <jogador>.");
+            return;
+        }
+
+        Account target = context.getAccount(args[0]);
+
+        if (target == null) {
+            account.send(TARGET_NOT_FOUND);
+            return;
+        }
+
+        if (account.equals(target)) {
+            account.send(SAME_SENDER);
+            return;
+        }
+
+        if (!target.hasParty()) {
+            account.send("§cO jogador " + target.getNickname() + " não está em uma party.");
+            return;
+        }
+
+        account.send(getPartyMembersList(target.getParty()));
+    }
+
+    protected String getPartyMembersList(Party party) {
+        List<PartyUser> users = party.getUsers();
+
+        StringBuilder builder = new StringBuilder("§aMembros (§f" + users.size() + "§a): ");
+
+        int index = 1;
+        boolean end = false;
+        for (PartyUser user : users) {
+            if (index >= users.size())
+                end = true;
+
+            String name = user.getProfile() != null ? user.getProfile().getNickname() : "§cErro";
+
+            builder.append("§f")
+                    .append(name)
+                    .append("§f")
+                    .append(end ? "." : ", ");
+
+            index++;
+        }
+
+        return builder.toString();
+    }
+
+    @Command(name = "party.entrar")
+    public void partyJoin(ProxyCommandContext context) {
+        Account account = context.getAccount();
+
+        if (account.hasParty()) {
+            account.send(IN_PARTY);
+            return;
+        }
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            account.send("§cUso: /" + context.getSubCommand() + " <jogador>.");
+            return;
+        }
+
+        Account target = context.getAccount(args[0]);
+
+        if (target == null) {
+            account.send(TARGET_NOT_FOUND);
+            return;
+        }
+
+        if (account.equals(target)) {
+            account.send(SAME_SENDER);
+            return;
+        }
+
+        if (!target.hasParty()) {
+            account.send("§cO jogador " + target.getNickname() + " não está em uma party.");
+            return;
+        }
+
+        Party party = target.getParty();
+
+        if (!party.isType(PartyType.PUBLIC)) {
+            account.send("§cA party de " + target.getNickname() + " não é pública.");
+            return;
+        }
+
+        if (party.isFull()) {
+            account.send("§cA party de " + target.getNickname() + " está cheia.");
+            return;
+        }
+
+        party.addUser(account.getId());
+
+        account.send("§aVocê entrou na party de " + target.getNickname() + ".");
+    }
+
+    @Command(name = "party.transferir")
+    public void partyTransfer(ProxyCommandContext context) {
+        Account account = context.getAccount();
+
+        if (!account.hasParty()) {
+            account.send(NOT_IN_PARTY);
+            return;
+        }
+
+        Party party = account.getParty();
+
+        if (!party.isChief(account.getId())) {
+            account.send(PARTY_CHIEF_ONLY);
+            return;
+        }
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            account.send("§cUso: /" + context.getSubCommand() + " <jogador>.");
+            return;
+        }
+
+        Account target = context.getAccount(args[0]);
+
+        if (target == null) {
+            account.send(TARGET_NOT_FOUND);
+            return;
+        }
+
+        if (account.equals(target)) {
+            account.send(SAME_SENDER);
+            return;
+        }
+
+        if (!target.hasParty()) {
+            account.send("§c" + target.getNickname() + " não está em uma party.");
+            return;
+        }
+
+        if (!party.isUser(target.getId())) {
+            account.send("§c" + target.getNickname() + " não está na sua party.");
+            return;
+        }
+
+        UUID id = account.getId();
+        String code = "party_transfer";
+
+        if (!ConfirmationCache.has(code, id)) {
+
+            account.send("",
+                    "§cDigite /" + context.getSubCommand() + " " + target.getNickname() + " novamente para transferir a party.",
+                    "");
+
+            ConfirmationCache.save(code, id);
+        } else {
+            party.setChief(target);
+
+            account.send("§eVocê transferiu a sua party para §b" + target.getNickname() + "§e.");
+
+            ConfirmationCache.remove(code, id);
+        }
+    }
+
+    @Command(name = "party.tipo")
+    public void partyType(ProxyCommandContext context) {
+        Account account = context.getAccount();
+
+        if (!account.hasParty()) {
+            account.send(NOT_IN_PARTY);
+            return;
+        }
+
+        Party party = account.getParty();
+
+        if (!party.isChief(account.getId())) {
+            account.send(PARTY_CHIEF_ONLY);
+            return;
+        }
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            account.send("§cUso: /" + context.getSubCommand() + " <nome>.");
+            return;
+        }
+
+        PartyType type = PartyType.fromName(args[0]);
+
+        if (type == null) {
+            account.send("§cO tipo '" + args[0] + "' não foi encontrado.");
+            return;
+        }
+
+        if (party.isType(type)) {
+            account.send("§cA sua party já está usando o tipo '" + type.getName() + "'.");
+            return;
+        }
+
+        party.setType(type);
+    }
+}

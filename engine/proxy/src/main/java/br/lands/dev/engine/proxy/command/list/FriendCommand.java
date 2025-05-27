@@ -1,0 +1,284 @@
+package br.lands.dev.engine.proxy.command.list;
+
+import net.md_5.bungee.api.chat.ClickEvent;
+import net.md_5.bungee.api.chat.TextComponent;
+import br.lands.dev.engine.account.Account;
+import br.lands.dev.engine.backend.database.type.redis.message.list.profile.friend.ProfileFriendSeeMessage;
+import br.lands.dev.engine.command.CommandInheritor;
+import br.lands.dev.engine.command.annotation.Command;
+import br.lands.dev.engine.command.annotation.Completer;
+import br.lands.dev.engine.proxy.command.structure.ProxyCommandContext;
+import br.lands.dev.engine.util.list.cache.extra.ConfirmationCache;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+public class FriendCommand implements CommandInheritor {
+
+    @Completer(name = "amigo")
+    public List<String> friendCompleter(ProxyCommandContext context) {
+        List<String> list = new ArrayList<>(),
+                subCommands = context.getSubCommands();
+
+        String[] args = context.getArgs();
+
+        if (args.length > 0 && !args[0].isEmpty()) {
+            String search = args[0].toLowerCase();
+
+            for (String subCommand : subCommands) {
+                if (subCommand.toLowerCase().startsWith(search))
+                    list.add(subCommand);
+            }
+
+        } else {
+            list.addAll(subCommands);
+        }
+
+        return list;
+    }
+
+    @Command(name = "amigo", aliases = {"friend"})
+    public void friend(ProxyCommandContext context) {
+        Account account = context.getAccount();
+
+        List<String> subCommands = context.getSubCommands();
+
+        String[] args = context.getArgs();
+
+        String label = "/" + context.getLabel();
+
+        if (args.length == 0 || subCommands.stream().noneMatch(command -> command.equalsIgnoreCase(args[0])))
+            account.send("§cUso do " + label + ":",
+                    "§c* " + label + " ver",
+                    "§c* " + label + " adicionar <jogador>",
+                    "§c* " + label + " remover <jogador>",
+                    "§c* " + label + " aceitar <jogador>",
+                    "§c* " + label + " recusar <jogador>",
+                    "§c* " + label + " cancelar <jogador>");
+    }
+
+    @Command(name = "amigo.ver", aliases = {"friend.ver"})
+    public void friendSee(ProxyCommandContext context) {
+        new ProfileFriendSeeMessage(context.getPlayer().getUniqueId()).submit();
+    }
+
+    @Command(name = "amigo.adicionar", aliases = {"friend.adicionar"})
+    public void friendAdd(ProxyCommandContext context) {
+        Account account = context.getAccount();
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            account.send("§cUso: /" + context.getSubCommand() + " <jogador>.");
+            return;
+        }
+
+        Account target = context.getAccount(args[0]);
+
+        if (target == null) {
+            account.send(TARGET_NOT_FOUND);
+            return;
+        }
+
+        if (account.equals(target)) {
+            account.send(SAME_SENDER);
+            return;
+        }
+
+        if (account.isFriend(target.getId()) || target.isFriend(account.getId())) {
+            account.send("§cVocê e " + target.getNickname() + " já são amigos.");
+            return;
+        }
+
+        if (!target.getToggle().isFriendRequestEnabled()) {
+            account.send("§c" + target.getNickname() + " não está aceitando pedidos de amizade.");
+            return;
+        }
+
+        if (target.hasFriendRequest(account.getId())) {
+            account.send("§cVocê já enviou um pedido de amizade para " + target.getNickname() + ".");
+            return;
+        }
+
+        account.addFriendSubmit(target.getId());
+        target.addFriendRequest(account.getId());
+
+        TextComponent message = new TextComponent("\n§e" + account.getColoredName() + "§e enviou um pedido de amizade.");
+
+        TextComponent accept = new TextComponent("§a§lAQUI");
+        accept.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/amigo aceitar " + account.getName()));
+
+        TextComponent refuse = new TextComponent("§c§lAQUI");
+        refuse.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/amigo recusar " + account.getName()));
+
+        message.addExtra("\n");
+        message.addExtra("§eClique ");
+        message.addExtra(accept);
+        message.addExtra("§e para aceitar, ou ");
+        message.addExtra(refuse);
+        message.addExtra("§e para recusar.");
+        message.addExtra("\n");
+
+        target.send(message);
+
+        account.send("§aVocê enviou um pedido de amizade para '" + target.getNickname() + "'.");
+    }
+
+    @Command(name = "amigo.remover", aliases = {"friend.remover"})
+    public void friendRemove(ProxyCommandContext context) {
+        Account account = context.getAccount();
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            account.send("§cUso: /" + context.getSubCommand() + " <jogador>.");
+            return;
+        }
+
+        Account target = context.getAccount(args[0]);
+
+        if (target == null) {
+            account.send(TARGET_NOT_FOUND);
+            return;
+        }
+
+        if (account.equals(target)) {
+            account.send(SAME_SENDER);
+            return;
+        }
+
+        if (!account.isFriend(target.getId()) || !target.isFriend(account.getId())) {
+            account.send("§cVocê e " + target.getNickname() + " não são amigos.");
+            return;
+        }
+
+        UUID id = account.getId();
+        String code = "friend_remove";
+
+        if (!ConfirmationCache.has(code, id)) {
+
+            account.send("",
+                    "§cDigite /" + context.getSubCommand() + " " + target.getName() + " novamente para desfazer a amizade.",
+                    "");
+
+            ConfirmationCache.save(code, id);
+        } else {
+            ConfirmationCache.remove(code, id);
+
+            account.removeFriend(target.getId());
+            target.removeFriend(account.getId());
+
+            account.send("§cVocê desfez a sua amizade com " + target.getName() + ".");
+            target.send("§c" + account.getName() + " desfez a amizade entre vocês.");
+        }
+    }
+
+    @Command(name = "amigo.aceitar", aliases = {"friend.aceitar"})
+    public void friendAccept(ProxyCommandContext context) {
+        Account account = context.getAccount();
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            account.send("§cUso: /" + context.getSubCommand() + " <jogador>.");
+            return;
+        }
+
+        Account target = context.getAccount(args[0]);
+
+        if (target == null) {
+            account.send(TARGET_NOT_FOUND);
+            return;
+        }
+
+        if (account.equals(target)) {
+            account.send(SAME_SENDER);
+            return;
+        }
+
+        if (!account.hasFriendRequest(target.getId())) {
+            account.send("§cO jogador " + target.getNickname() + " não enviou um pedido de amizade.");
+            return;
+        }
+
+        account.removeFriendRequest(target.getId());
+        target.removeFriendSubmit(account.getId());
+
+        account.addFriend(target.getId());
+        target.addFriend(account.getId());
+
+        account.send("§aVocê aceitou o pedido de amizade do '" + target.getNickname() + "'.");
+        target.send("§a" + account.getNickname() + " aceitou o seu pedido de amizade.");
+    }
+
+    @Command(name = "amigo.recusar", aliases = {"friend.recusar"})
+    public void friendRefuse(ProxyCommandContext context) {
+        Account account = context.getAccount();
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            account.send("§cUso: /" + context.getSubCommand() + " <jogador>.");
+            return;
+        }
+
+        Account target = context.getAccount(args[0]);
+
+        if (target == null) {
+            account.send(TARGET_NOT_FOUND);
+            return;
+        }
+
+        if (account.equals(target)) {
+            account.send(SAME_SENDER);
+            return;
+        }
+
+        if (!account.hasFriendRequest(target.getId())) {
+            account.send("§cO jogador " + target.getNickname() + " não enviou um pedido de amizade.");
+            return;
+        }
+
+        account.removeFriendRequest(target.getId());
+        target.removeFriendSubmit(account.getId());
+
+        account.send("§cVocê recusou o pedido de amizade do '" + target.getNickname() + "'.");
+        target.send("§c" + account.getNickname() + " recusou o seu pedido de amizade.");
+    }
+
+    @Command(name = "amigo.cancelar", aliases = {"friend.cancelar"})
+    public void friendCancel(ProxyCommandContext context) {
+        Account account = context.getAccount();
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            account.send("§cUso: /" + context.getSubCommand() + " <jogador>.");
+            return;
+        }
+
+        Account target = context.getAccount(args[0]);
+
+        if (target == null) {
+            account.send(TARGET_NOT_FOUND);
+            return;
+        }
+
+        if (account.equals(target)) {
+            account.send(SAME_SENDER);
+            return;
+        }
+
+        if (!account.hasFriendSubmit(target.getId())) {
+            account.send("§cVocê não enviou um pedido de amizade para " + target.getNickname() + ".");
+            return;
+        }
+
+        account.removeFriendSubmit(target.getId());
+        target.removeFriendRequest(account.getId());
+
+        account.send("§cVocê cancelou o pedido de amizade para '" + target.getNickname() + "'.");
+        target.send("§c" + account.getNickname() + " cancelou o pedido de amizade.");
+    }
+}

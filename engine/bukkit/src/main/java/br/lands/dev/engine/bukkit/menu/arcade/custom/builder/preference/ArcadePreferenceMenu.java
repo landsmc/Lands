@@ -1,0 +1,69 @@
+package br.lands.dev.engine.bukkit.menu.arcade.custom.builder.preference;
+
+import br.lands.dev.engine.api.arcade.objects.room.enums.Slot;
+import br.lands.dev.engine.api.item.Item;
+import br.lands.dev.engine.bukkit.api.arcade.ArcadeConfig;
+import br.lands.dev.engine.bukkit.api.menu.Menu;
+import br.lands.dev.engine.bukkit.api.menu.sound.MenuSound;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+
+public class ArcadePreferenceMenu extends Menu {
+
+    private final ArcadeConfig config;
+
+    public ArcadePreferenceMenu(Player player, ArcadeConfig config, Menu last) {
+        super(player, "Configurações: " + config.getArcade().getServer().getName() + " " + config.getArcade().getName(),
+                last, 3);
+
+        this.config = config;
+
+        setAllowClickItemWithQuantity(true);
+    }
+
+    @Override
+    public void build() {
+        clear();
+
+        Slot slot = config.getSlot();
+
+        int minPlayers = slot.getMaxPlayers() / 2;
+
+        int teamSize = (int) config.getProperty("team_size", minPlayers);
+
+        add(10, Item.of(Material.SKULL_ITEM, 3, "§aTamanho do time")
+                .skullByBase64("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWE2YTIyZDA3NWVjNTQzYmNjOWEyYzZlMWE1ZWI5YWIwMDc0ZjNmZDhiYWJiYTU0NWUyZThhNjAzYTRjOGNhOCJ9fX0=")
+                .amount(teamSize)
+                .lore("§7Defina a quantidade de",
+                        "§7jogadores por time.",
+                        "",
+                        "§7Quantidade: §a" + teamSize,
+                        "",
+                        "§eClique esquerdo: §fAumentar",
+                        "§eClique direito: §fDiminuir")
+                .click(event -> {
+                    if (event.isLeftClick()) {
+                        config.setProperty("team_size", teamSize + 1);
+
+                        sound(MenuSound.DONE);
+                        build();
+                    } else if (event.isRightClick()) {
+
+                        if (teamSize <= minPlayers) {
+                            sound(MenuSound.ERROR);
+                            return;
+                        }
+
+                        config.setProperty("team_size", teamSize - 1);
+
+                        sound(MenuSound.DONE);
+                        build();
+                    }
+                }));
+
+        if (isReturnable())
+            addBackButton();
+
+        show();
+    }
+}

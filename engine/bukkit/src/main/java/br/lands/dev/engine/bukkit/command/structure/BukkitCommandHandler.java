@@ -1,0 +1,197 @@
+package br.lands.dev.engine.bukkit.command.structure;
+
+import lombok.Getter;
+import br.lands.dev.engine.Engine;
+import br.lands.dev.engine.bukkit.BukkitEngine;
+import br.lands.dev.engine.bukkit.command.structure.annotation.BukkitCommand;
+import br.lands.dev.engine.bukkit.command.structure.annotation.BukkitCompleter;
+import br.lands.dev.engine.command.CommandContext;
+import br.lands.dev.engine.command.CommandHandler;
+import br.lands.dev.engine.command.CommandInheritor;
+import br.lands.dev.engine.command.annotation.Command;
+import br.lands.dev.engine.command.annotation.Completer;
+import br.lands.dev.engine.account.metadata.group.type.GroupType;
+import br.lands.dev.engine.server.enums.ServerType;
+import br.lands.dev.engine.util.Util;
+import br.lands.dev.engine.util.list.loader.ClassLoader;
+import org.bukkit.Bukkit;
+import org.bukkit.command.CommandMap;
+
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.time.Instant;
+import java.util.AbstractMap;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.logging.Level;
+
+public class BukkitCommandHandler implements CommandHandler {
+
+    // Cache de comandos/completadores
+    @Getter
+    private final static Map<String, Map.Entry<Method, Object>> commandCache = new HashMap<>(),
+            completerCache = new HashMap<>();
+
+    private final BukkitEngine engine;
+
+    private final CommandMap map;
+
+    private Map<String, org.bukkit.command.Command> knownCommands;
+
+    @SuppressWarnings("unchecked")
+    public BukkitCommandHandler(BukkitEngine engine) {
+        this.engine = engine;
+
+        this.map = Bukkit.getServer().getCommandMap();
+
+        try {
+            Field field = map.getClass().getDeclaredField("knownCommands");
+            field.setAccessible(true);
+
+            knownCommands = (HashMap<String, org.bukkit.command.Command>) field.get(map);
+        } catch (Exception e) {
+            engine.getLogger().log(Level.SEVERE, "Erro ao tentar acessar os comandos conhecidos!", e);
+        }
+    }
+
+    @Override
+    public void handle(String commandDir) {
+        Instant now = Instant.now();
+
+        int success = 0;
+
+        engine.getLogger().info("[Command] Registrando comandos...");
+
+        for (Class<?> commandClass : ClassLoader.getClassesForPackage(engine, commandDir)) {
+            if (CommandInheritor.class.isAssignableFrom(commandClass)) {
+                try {
+                    CommandInheritor inheritor = (CommandInheritor) commandClass.getDeclaredConstructor().newInstance();
+
+                    loadInheritor(inheritor);
+
+                    for (Method method : commandClass.getMethods()) {
+                        if (method.isAnnotationPresent(Command.class))
+                            success++;
+                    }
+                } catch (Exception e) {
+                    engine.getLogger().log(Level.WARNING, "[Command] Erro ao tentar registrar o comando " + commandClass.getSimpleName(), e);
+                }
+            }
+        }
+
+        if (success > 0)
+            engine.getLogger().info("[Command] Registro de comandos concluído. (Total de comandos registrados: " + success + " em " + Util.formatInstant(now) + ")");
+        else
+            engine.getLogger().info("[Command] Não há comandos para registrar.");
+    }
+
+    @Override
+    public void loadInheritor(CommandInheritor inheritor) {
+        for (Method method : inheritor.getClass().getMethods()) {
+
+            // Registrando @Command
+            if (method.isAnnotationPresent(Command.class)) {
+                if (method.getParameterCount() != 1 || !CommandContext.class.isAssignableFrom(method.getParameterTypes()[0])) {
+                    Engine.getLogger().log(Level.SEVERE, "[CommandHandler] Erro ao registrar o comando " + method.getName() + ". Argumentos inesperados!");
+                    continue;
+                }
+
+                Command command = method.getAnnotation(Command.class);
+
+                if (command == null) break;
+
+                if (command.server() != ServerType.PROXY && !Engine.getServerType().equals(command.server()))
+                    continue;
+
+                for (String alias : command.aliases())
+                    handleCommand(alias, method, inheritor, command);
+
+                handleCommand(command.name(), method, inheritor, command);
+            }
+
+            // Registrando @Completer
+            if (method.isAnnotationPresent(Completer.class)) {
+                if (method.getParameterCount() != 1 || !CommandContext.class.isAssignableFrom(method.getParameterTypes()[0])) {
+                    Engine.getLogger().log(Level.SEVERE, "[CommandHandler] Erro ao registrar o completer " + method.getName() + ". Argumentos inesperados!");
+                    continue;
+                }
+
+                if (method.getReturnType() != List.class) {
+                    Engine.getLogger().log(Level.SEVERE, "[CommandHandler] Erro ao registrar o completer " + method.getName() + ". Tipo de retorno não é List!");
+                    continue;
+                }
+
+                Completer completer = method.getAnnotation(Completer.class);
+
+                if (completer == null) break;
+
+                for (String subCommand : completer.subCommands())
+                    handleCompleter(subCommand, method, inheritor);
+
+                handleCompleter(completer.name(), method, inheritor);
+            }
+        }
+    }
+
+    private void handleCommand(String label, Method method, CommandInheritor inheritor, Command annotation) {
+        if (label == null || method == null || inheritor == null || annotation == null) {
+            Engine.getLogger().log(Level.SEVERE, "[CommandHandler] Argumentos inválidos ao registrar comando.");
+            return;
+        }
+
+        try {
+            Map.Entry<Method, Object> entry = new AbstractMap.SimpleEntry<>(method, inheritor);
+
+            commandCache.put(label.toLowerCase(), entry);
+
+            String commandLabel = label.split("\\.")[0].toLowerCase();
+
+            org.bukkit.command.Command command = map.getCommand(commandLabel);
+
+            if (command == null) {
+                command = new BukkitCommand(engine, commandLabel, annotation.group());
+
+                map.register(commandLabel, command);
+            }
+
+            if (!(command instanceof BukkitCommand bukkitCommand)) {
+                Engine.getLogger().warning("[CommandHandler] " + commandLabel + " não herda Bukkit Command.");
+                return;
+            }
+
+            bukkitCommand.setGroup(annotation.group());
+        } catch (Exception e) {
+            Engine.getLogger().log(Level.SEVERE, "Erro ao registrar comando '" + inheritor.getClass().getSimpleName() + "'!", e);
+        }
+    }
+
+    private void handleCompleter(String label, Method method, CommandInheritor inheritor) {
+        String cmdLabel = label.split("\\.")[0].toLowerCase();
+
+        org.bukkit.command.Command command = map.getCommand(cmdLabel);
+
+        if (command == null) {
+            command = new BukkitCommand(engine, cmdLabel, GroupType.DEFAULT);
+
+            map.register(cmdLabel, command);
+            knownCommands.put(cmdLabel, command);
+        }
+
+        if (!(command instanceof BukkitCommand bukkitCommand)) {
+            Engine.getLogger().warning("[CommandHandler] O comando '" + cmdLabel + "' não é um Bukkit Command.");
+            return;
+        }
+
+        BukkitCompleter completer = bukkitCommand.getCompleter();
+
+        if (completer == null) {
+            completer = new BukkitCompleter();
+            bukkitCommand.setCompleter(completer);
+        }
+
+        completer.add(label, method, inheritor);
+
+    }
+
+}

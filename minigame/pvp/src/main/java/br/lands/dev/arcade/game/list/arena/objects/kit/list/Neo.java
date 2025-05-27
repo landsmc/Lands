@@ -1,0 +1,21 @@
+package br.lands.dev.arcade.game.list.arena.objects.kit.list;
+
+import br.lands.dev.arcade.game.list.arena.objects.kit.Kit;
+import br.lands.dev.arcade.game.list.arena.objects.kit.enums.KitStyle;
+import br.lands.dev.engine.api.item.Item;
+import br.lands.dev.engine.account.metadata.group.type.GroupType;
+import org.bukkit.Material;
+
+import java.util.Arrays;
+
+public class Neo extends Kit {
+
+    public Neo() {
+        super("Neo", Item.of(Material.ARROW), KitStyle.STRATEGY, Arrays.asList(
+                "§7Seja imune à projeteis", "§7e ninja."
+        ));
+
+        setRanks(GroupType.PRO);
+        setPrice(30000);
+    }
+}

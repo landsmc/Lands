@@ -1,0 +1,15 @@
+package br.lands.dev.engine.api.arcade.objects.room.enums;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
+public enum RoomType {
+
+    CUSTOM("Personalizada"),
+    CASUAL("Casual"),
+    RANKED("Ranked");
+
+    private final String name;
+}
