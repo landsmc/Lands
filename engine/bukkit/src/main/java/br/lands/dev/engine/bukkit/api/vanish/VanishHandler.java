@@ -59,14 +59,14 @@ public class VanishHandler {
     }
 
     private static void hideOrShow(Player player, boolean show) {
-        Account account = Engine.getProfileController().of(player.getUniqueId());
+        Account account = Engine.getAccountController().of(player.getUniqueId());
 
         if (!show) {
 
             GroupType bellowGroup = account.getGroup().getType().bellow();
 
             // Esconder o jogador 'player' de todos os que tem um grupo abaixo do dele
-            Engine.getProfileController()
+            Engine.getAccountController()
                     .list(search -> search.player() != null && !search.hasGroup(bellowGroup))
                     .forEach(search -> search.player().hidePlayer(player));
 

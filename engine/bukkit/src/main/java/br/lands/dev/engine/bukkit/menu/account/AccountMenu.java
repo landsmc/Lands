@@ -21,7 +21,7 @@ public class AccountMenu extends Menu {
     public AccountMenu(Player player) {
         super(player, "Meus dados", 5);
 
-        this.account = Engine.getProfileController().of(player.getUniqueId());
+        this.account = Engine.getAccountController().of(player.getUniqueId());
     }
 
     @Override

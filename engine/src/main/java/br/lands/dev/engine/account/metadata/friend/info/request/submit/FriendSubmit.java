@@ -22,6 +22,6 @@ public class FriendSubmit {
     }
 
     public Account getProfile() {
-        return Engine.getProfileData().of(receiver);
+        return Engine.getAccountData().of(receiver);
     }
 }

@@ -26,7 +26,7 @@ public class CommandTabListPacket extends PacketAdapter {
     public CommandTabListPacket(Plugin plugin) {
         super(plugin, ListenerPriority.NORMAL, PacketType.Play.Client.TAB_COMPLETE);
 
-        Engine.getExecutor().runTask(() -> {
+        Engine.getExecutor().sync(() -> {
             this.defaultCommands = new ArrayList<>(getCommandList());
             this.defaultCommands.addAll(Arrays.asList(
                     "/account", "/reply", "/tell",
@@ -96,7 +96,7 @@ public class CommandTabListPacket extends PacketAdapter {
     public void onPacketReceiving(PacketEvent event) {
         Player player = event.getPlayer();
 
-        Account account = Engine.getProfileController().of(player.getUniqueId());
+        Account account = Engine.getAccountController().of(player.getUniqueId());
 
         String message = event.getPacket().getStrings().read(0);
 

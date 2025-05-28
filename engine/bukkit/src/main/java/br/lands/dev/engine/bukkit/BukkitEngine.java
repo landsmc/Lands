@@ -87,7 +87,7 @@ public class BukkitEngine extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        Engine.getProfileController().list().forEach(Account::redirectToLobby);
+        Engine.getAccountController().list().forEach(Account::redirectToLobby);
 
         TaskManager.unload();
 

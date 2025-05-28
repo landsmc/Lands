@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.function.Predicate;
 
-public class ProfileController extends Controller<UUID, Account> {
+public class AccountController extends Controller<UUID, Account> {
 
     @Override
     public void save(Account account) {

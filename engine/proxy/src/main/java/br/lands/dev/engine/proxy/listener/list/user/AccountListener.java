@@ -14,8 +14,8 @@ import br.lands.dev.engine.api.party.Party;
 import br.lands.dev.engine.api.party.objects.reconnect.PartyReconnect;
 import br.lands.dev.engine.api.punishment.enums.PunishmentCategory;
 import br.lands.dev.engine.backend.data.list.api.PunishmentData;
-import br.lands.dev.engine.backend.data.list.profile.ProfileData;
-import br.lands.dev.engine.controller.list.ProfileController;
+import br.lands.dev.engine.backend.data.list.profile.AccountData;
+import br.lands.dev.engine.controller.list.AccountController;
 import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.account.metadata.route.Route;
 import br.lands.dev.engine.proxy.ProxyEngine;
@@ -35,26 +35,26 @@ import java.util.concurrent.*;
 
 import static br.lands.dev.engine.util.Util.formatInstant;
 
-public class ProfileListener implements Listener {
+public class AccountListener implements Listener {
 
     private final ProxyEngine engine;
 
-    private final ProfileData data;
-    private final ProfileController controller;
+    private final AccountData data;
+    private final AccountController controller;
     private final PunishmentData punishmentData;
 
     private static final ExecutorService executor = Executors.newCachedThreadPool();
 
     private static final CacheProvider<Pair<String, String>, Boolean> accountLimitCache = new CacheProvider<>(
-            key -> Engine.getProfileData().isLimitAlternatives(key.getLeft(), key.getRight()),
+            key -> Engine.getAccountData().isLimitAlternatives(key.getLeft(), key.getRight()),
             Duration.ofHours(1),
             1000
     );
 
-    public ProfileListener() {
+    public AccountListener() {
         this.engine = ProxyEngine.getInstance();
-        this.data = Engine.getProfileData();
-        this.controller = Engine.getProfileController();
+        this.data = Engine.getAccountData();
+        this.controller = Engine.getAccountController();
         this.punishmentData = Engine.getPunishmentData();
     }
 
@@ -165,7 +165,7 @@ public class ProfileListener implements Listener {
         account.proxyEvaluation(connection);
         controller.save(account);
 
-        Engine.getLogger().info("[Profile] O perfil de " + name + " foi carregado. Tempo: " + formatInstant(start));
+        Engine.getLogger().info("[Account] O perfil de " + name + " foi carregado. Tempo: " + formatInstant(start));
 
         event.completeIntent(engine);
     }
@@ -215,7 +215,6 @@ public class ProfileListener implements Listener {
             if (account.hasParty())
                 account.getParty().disconnect(account);
 
-            data.refreshData(account.getId());
             data.startExpiration(account);
         }
 

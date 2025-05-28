@@ -110,14 +110,14 @@ public class ArenaStateProvider {
 
             case RESET: {
                 players.forEach(player -> {
-                    Account account = Engine.getProfileController().of(player.getUniqueId());
+                    Account account = Engine.getAccountController().of(player.getUniqueId());
 
                     if (account != null)
                         account.redirectToLobby();
                 });
 
                 // Gerar uma cópia nova da sala
-                Engine.getExecutor().runTask(() -> {
+                Engine.getExecutor().sync(() -> {
                     if (arena.getPlayers().isEmpty()) {
                         SlimeWorldApi.unloadWorld(arena.getWorld(), () -> {
                             arcade.getArenas().remove(arena);

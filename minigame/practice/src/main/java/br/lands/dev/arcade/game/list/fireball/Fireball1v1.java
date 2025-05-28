@@ -233,7 +233,7 @@ public class Fireball1v1 extends Arcade {
 
         if (arena != null) {
 
-            Engine.getExecutor().runTask(() -> {
+            Engine.getExecutor().sync(() -> {
                 List<Block> blocks = event.blockList()
                         .stream()
                         .filter(block -> {

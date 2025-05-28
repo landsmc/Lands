@@ -111,7 +111,7 @@ public class BukkitCommand extends org.bukkit.command.Command {
         boolean isPlayer = sender instanceof Player;
 
         if (isPlayer) {
-            Account account = Engine.getProfileController().of(sender.getName());
+            Account account = Engine.getAccountController().of(sender.getName());
 
             if (account == null) {
                 sender.sendMessage("§cOcorreu um erro ao carregar os seus dados. Contate um administrador!");

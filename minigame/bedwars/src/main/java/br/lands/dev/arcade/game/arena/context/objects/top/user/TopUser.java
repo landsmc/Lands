@@ -17,6 +17,6 @@ public class TopUser {
     private int value;
 
     public Account getAccount() {
-        return Engine.getProfileData().of(id);
+        return Engine.getAccountData().of(id);
     }
 }

@@ -45,7 +45,7 @@ public class ProxyCommand extends net.md_5.bungee.api.plugin.Command {
 
                 // Executando verificações do comando
                 if (isPlayer) {
-                    Account account = Engine.getProfileController().of(((ProxiedPlayer) sender).getUniqueId());
+                    Account account = Engine.getAccountController().of(((ProxiedPlayer) sender).getUniqueId());
 
                     if (account == null) {
                         sender.sendMessage(TextComponent.fromLegacyText("§cOcorreu um erro ao carregar os seus dados. Contate um administrador!"));

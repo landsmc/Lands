@@ -178,7 +178,7 @@ public class Practice extends Architect {
 
         Medal medal = account.getMedal();
 
-        Engine.getProfileController().listUnblocked(account).forEach(target -> {
+        Engine.getAccountController().listUnblocked(account).forEach(target -> {
             String builder = (!medal.isNone() ? medal.getColoredSymbol() + " " : "")
                              + (!member.isLevelToShow(ArcadeType.NONE) ? member.getLevelId() + " " : "")
                              + account.getTag().getByPrefix(target.getTagPrefix()) + account.getNickname() + ": "

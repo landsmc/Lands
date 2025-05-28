@@ -24,9 +24,9 @@ public class ShareSearchMenu extends Menu {
     public ShareSearchMenu(Player player, List<BedItem> favoriteItems, Menu last) {
         super(player, "Compartilhar favoritos", last, 6, 21);
 
-        Account sender = Engine.getProfileData().of(player.getUniqueId());
+        Account sender = Engine.getAccountData().of(player.getUniqueId());
 
-        this.sharedAccounts = Engine.getProfileController()
+        this.sharedAccounts = Engine.getAccountController()
                 .list(account -> {
                     if (account == null || account.getId().equals(player.getUniqueId())) return false;
 

@@ -23,7 +23,7 @@ public class Skit {
     private final long createdAt = System.currentTimeMillis();
 
     public String getAuthorName() {
-        Account account = Engine.getProfileData().of(author);
+        Account account = Engine.getAccountData().of(author);
 
         return account != null ? account.getNickname() : "...";
     }

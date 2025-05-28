@@ -96,7 +96,7 @@ public class DailyKitMenu extends Menu {
         runnable.runTaskTimer(PvP.getInstance(), 0, interval);
 
         // Agendar a parada da animação após um tempo (exemplo: 3 segundos)
-        Engine.getExecutor().runTask(() -> {
+        Engine.getExecutor().sync(() -> {
             isRunning.set(false);
 
             // Escolher um item final aleatoriamente quando a animação parar com base nas probabilidades
@@ -116,7 +116,7 @@ public class DailyKitMenu extends Menu {
                 }
             }
 
-            Account account = Engine.getProfileController().of(getPlayer().getUniqueId());
+            Account account = Engine.getAccountController().of(getPlayer().getUniqueId());
 
             if (account != null) {
                 account.setCooldown(Arena.DAILY_KIT_COOLDOWN, TimeUnit.DAYS.toMillis(1));
@@ -127,7 +127,7 @@ public class DailyKitMenu extends Menu {
                 account.send("§aO seu kit diário é o " + kit.getName() + ".");
                 account.sound(Sound.EXPLODE);
 
-                Engine.getExecutor().runTask(this::close, 20L);
+                Engine.getExecutor().sync(this::close, 20L);
             } else
                 getPlayer().sendMessage("§cOcorreu um problema ao definir o seu kit diário!");
 

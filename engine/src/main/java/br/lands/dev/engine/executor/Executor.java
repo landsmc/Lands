@@ -21,9 +21,9 @@ public interface Executor {
 
     void execute(String command);
 
-    void runTask(Runnable runnable);
+    void sync(Runnable runnable);
 
-    void runTask(Runnable runnable, long delay);
+    void sync(Runnable runnable, long delay);
 
-    void runTaskAsync(Runnable runnable);
+    void async(Runnable runnable);
 }

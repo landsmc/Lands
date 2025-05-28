@@ -24,7 +24,7 @@ public class ProxyCompleter implements Listener {
 
         ProxiedPlayer player = (ProxiedPlayer) event.getSender();
 
-        Account account = Engine.getProfileController().of(player.getUniqueId());
+        Account account = Engine.getAccountController().of(player.getUniqueId());
 
         if (account == null) return;
 

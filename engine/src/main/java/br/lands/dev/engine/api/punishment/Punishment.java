@@ -64,7 +64,7 @@ public class Punishment {
     public String getAuthorName() {
         if (author.equals(Constant.CONSOLE_ID)) return "CONSOLE";
 
-        Account author = Engine.getProfileData().of(this.author, false);
+        Account author = Engine.getAccountData().of(this.author, false);
 
         return author != null ? author.getName() : "...";
     }

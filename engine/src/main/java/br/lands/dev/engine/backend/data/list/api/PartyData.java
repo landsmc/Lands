@@ -70,7 +70,7 @@ public class PartyData {
     public void checkReconnections() {
         for (PartyReconnect reconnect : getReconnects()) {
 
-            Account account = Engine.getProfileData().of(reconnect.getId());
+            Account account = Engine.getAccountData().of(reconnect.getId());
 
             // Conta não encontrada
             if (account == null) {

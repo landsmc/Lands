@@ -18,7 +18,7 @@ public class TagHandler {
     }
 
     public static void updateTag(Player player) {
-        Account account = Engine.getProfileController().of(player.getUniqueId());
+        Account account = Engine.getAccountController().of(player.getUniqueId());
 
         if (account != null)
             updateTag(account);
@@ -51,9 +51,9 @@ public class TagHandler {
         player.setScoreboard(scoreboard);
 
         for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
-            if (onlinePlayer.equals(player)) continue;
+            if (onlinePlayer.getUniqueId().equals(player.getUniqueId())) continue;
 
-            Account onlineAccount = Engine.getProfileController().of(onlinePlayer.getUniqueId());
+            Account onlineAccount = Engine.getAccountController().of(onlinePlayer.getUniqueId());
 
             // Exibe a tag do jogador `player` para `onlinePlayer`
             applyTagForViewer(player, onlinePlayer, tag);
@@ -69,44 +69,42 @@ public class TagHandler {
     }
 
     private static void applyTagForViewer(Player player, Player viewer, TagBuilder tag) {
-        UserModel viewerModel = UserModel.of(viewer.getUniqueId());
-        if (viewerModel == null) return;
+        if (viewer.getScoreboard() == null ||
+                viewer.getScoreboard().equals(Bukkit.getScoreboardManager().getMainScoreboard())) {
+            viewer.setScoreboard(Bukkit.getScoreboardManager().getNewScoreboard());
+        }
 
-        Account viewerAccount = viewerModel.getAccount();
+        Scoreboard scoreboard = viewer.getScoreboard();
 
-        // Definindo o prefixo do viewer com base no TagPrefix do visualizador
-        TagPrefix viewerPrefixType = viewerAccount.getTagPrefix();
-        String viewerPrefix = getAdjustedPrefix(viewerPrefixType, tag);
-
-        // Verifica a própria tag de clã do viewer
-        String viewerClanTag = !viewerAccount.isUsingFake() ? (viewerAccount.hasClan() && viewerAccount.getToggle().isClanTagEnabled()
-                ? " " + viewerAccount.getClanTagDisplay()
-                : "") : "";
-
-        // Verifica a tag de clã do player
-        Account playerAccount = Engine.getProfileController().of(player.getUniqueId());
-
-        String playerClanTag = playerAccount != null && !playerAccount.isUsingFake() ? (playerAccount.hasClan() && playerAccount.getToggle().isClanTagEnabled()
-                ? " " + playerAccount.getClanTagDisplay()
-                : "") : "";
-
-        // Gerar ordem para o time específico do visualizador
-        String viewerOrder = "tag:" + tag.getOrder() + ":" + player.getEntityId();
-
-        // Removendo times antigos para o visualizador
-        for (Team old : viewer.getScoreboard().getTeams()) {
+        for (Team old : scoreboard.getTeams()) {
             if (old.getName().startsWith("tag:") && old.hasEntry(player.getName())) {
                 old.unregister();
             }
         }
 
-        // Criando ou obtendo a equipe com a tag ajustada para o visualizador, com a tag de clã do player
-        Team viewerTeam = createTeamIfNotExists(viewerOrder, viewer, player.getName(), viewerPrefix, playerClanTag);
+        Account viewerAccount  = Engine.getAccountController().of(viewer.getUniqueId());
+        Account playerAccount  = Engine.getAccountController().of(player.getUniqueId());
 
-        // Adicionando o jogador (player) à equipe com a visualização do viewer
+        String viewerPrefix = getAdjustedPrefix(viewerAccount.getTagPrefix(), tag);
+
+        String playerClanTag = playerAccount != null && !playerAccount.isUsingFake() &&
+                playerAccount.hasClan() && playerAccount.getToggle().isClanTagEnabled()
+                ? " " + playerAccount.getClanTagDisplay() : "";
+
+        String viewerClanTag = !viewerAccount.isUsingFake() &&
+                viewerAccount.hasClan() && viewerAccount.getToggle().isClanTagEnabled()
+                ? " " + viewerAccount.getClanTagDisplay() : "";
+
+        String viewerOrder = "tag:" + tag.getOrder() + ":" + player.getEntityId();
+
+        Team viewerTeam = scoreboard.getTeam(viewerOrder);
+        if (viewerTeam == null) viewerTeam = scoreboard.registerNewTeam(viewerOrder);
+
+        viewerTeam.setCanSeeFriendlyInvisibles(false);
+        viewerTeam.setPrefix(viewerPrefix);
+        viewerTeam.setSuffix(playerClanTag);
         viewerTeam.addEntry(player.getName());
 
-        // Adicionando a própria tag de clã do viewer
         viewer.setDisplayName(viewerPrefix + viewer.getName() + viewerClanTag);
     }
 

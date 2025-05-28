@@ -6,14 +6,14 @@ import com.google.gson.*;
 import lombok.Getter;
 import lombok.Setter;
 import br.lands.dev.engine.api.geography.GeographyApi;
-import br.lands.dev.engine.backend.data.list.profile.ProfileData;
+import br.lands.dev.engine.backend.data.list.profile.AccountData;
 import br.lands.dev.engine.backend.data.list.server.RouteData;
 import br.lands.dev.engine.backend.data.list.server.ServerData;
 import br.lands.dev.engine.backend.database.type.mongo.MongoDatabase;
 import br.lands.dev.engine.backend.database.type.redis.RedisDatabase;
 import br.lands.dev.engine.controller.list.CollectibleController;
 import br.lands.dev.engine.controller.list.MemberController;
-import br.lands.dev.engine.controller.list.ProfileController;
+import br.lands.dev.engine.controller.list.AccountController;
 import br.lands.dev.engine.server.Server;
 import br.lands.dev.engine.server.enums.ServerStyle;
 import br.lands.dev.engine.server.enums.ServerType;
@@ -88,7 +88,7 @@ public class Engine {
 
     @Getter
     @Setter
-    private static ProfileData profileData;
+    private static AccountData accountData;
 
     @Getter
     @Setter
@@ -143,7 +143,11 @@ public class Engine {
     private static BedData bedData;
 
     @Getter
-    private final static ProfileController profileController = new ProfileController();
+    @Setter
+    private static RescueData rescueData;
+
+    @Getter
+    private final static AccountController accountController = new AccountController();
 
     @Getter
     private final static MemberController memberController = new MemberController();
@@ -203,9 +207,10 @@ public class Engine {
         setRouteData(new RouteData(redis));
 
         setRedirectData(new RedirectData(redis));
+        setRescueData(new RescueData(mongo));
 
         // Users
-        setProfileData(new ProfileData(mongo, redis, profileController));
+        setAccountData(new AccountData(mongo, redis, accountController));
 
         // Members
         setHubData(new HubData(mongo, redis));

@@ -20,7 +20,7 @@ public class ReportReason {
     private final long sentAt = System.currentTimeMillis();
 
     public String getAuthorName() {
-        Account account = Engine.getProfileData().of(author, false);
+        Account account = Engine.getAccountData().of(author, false);
 
         return account != null ? account.getNickname() : "Não encontrado";
     }

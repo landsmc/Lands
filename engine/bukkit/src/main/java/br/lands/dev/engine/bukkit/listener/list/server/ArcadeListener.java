@@ -51,7 +51,7 @@ public class ArcadeListener implements Listener {
                 }
 
                 for (UUID id : companions) {
-                    Account account = Engine.getProfileData().of(id);
+                    Account account = Engine.getAccountData().of(id);
 
                     if (account == null) continue;
 

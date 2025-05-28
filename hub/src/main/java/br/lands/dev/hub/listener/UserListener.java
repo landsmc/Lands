@@ -49,7 +49,7 @@ public class UserListener implements Listener {
     public void onPlayerSpawnLocation(PlayerSpawnLocationEvent event) {
         Player player = event.getPlayer();
 
-        Account account = Engine.getProfileController().of(player.getUniqueId());
+        Account account = Engine.getAccountController().of(player.getUniqueId());
 
         Location spawn = Hub.getLoader().getArchitect().getLocation("spawn");
 

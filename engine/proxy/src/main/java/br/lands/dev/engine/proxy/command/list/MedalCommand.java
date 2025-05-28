@@ -55,7 +55,7 @@ public class MedalCommand implements CommandInheritor {
             return;
         }
 
-        Medal medal = MedalCacheLoader.fromName(args[0]);
+        Medal medal = MedalCacheLoader.find(args[0]);
 
         if (medal == null || !medal.has(account)) {
             account.send("§cA medalha solicitada não foi encontrada ou você não a possui.");

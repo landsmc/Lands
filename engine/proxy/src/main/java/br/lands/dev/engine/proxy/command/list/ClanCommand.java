@@ -1,5 +1,6 @@
 package br.lands.dev.engine.proxy.command.list;
 
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.tag.AccountTagChangeMessage;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import br.lands.dev.engine.Constant;
@@ -33,7 +34,7 @@ public class ClanCommand implements CommandInheritor {
 
     // Validators
     private final Pattern VALIDATE_NAME = Pattern.compile("^[a-zA-Z0-9]{2,16}$"),
-            VALIDATE_TAG = Pattern.compile("^[A-Z0-9]{4,5}$");
+            VALIDATE_TAG = Pattern.compile("^[A-Z0-9]{3}$");
 
     // Messages
     private final String ALREADY_CLAN_MESSAGE = "§cVocê já está em um clan.",
@@ -126,7 +127,7 @@ public class ClanCommand implements CommandInheritor {
 
         if (!VALIDATE_TAG.matcher(tag).matches()) {
             account.send("§cA tag do seu clã é inválida!",
-                    "§cSomente letras maiúsculas, números com 4 a 5 caracteres.");
+                    "§cSomente letras maiúsculas, números e com 3 caractéres.");
             return;
         }
 

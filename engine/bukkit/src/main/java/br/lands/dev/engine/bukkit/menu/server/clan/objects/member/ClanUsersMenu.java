@@ -39,7 +39,7 @@ public class ClanUsersMenu extends Menu {
             boolean isMember = clan.isUser(getPlayer().getUniqueId());
 
             page(userList, 10, (user, slot) -> {
-                Account account = Engine.getProfileData().of(user.getId(), false);
+                Account account = Engine.getAccountData().of(user.getId(), false);
 
                 if (account == null) return;
 

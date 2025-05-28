@@ -43,13 +43,13 @@ public class Report {
     }
 
     public String getName() {
-        Account account = Engine.getProfileData().of(suspect);
+        Account account = Engine.getAccountData().of(suspect);
 
         return account != null ? account.getNickname() : "Não encontrado";
     }
 
     public Server getServer() {
-        Account account = Engine.getProfileData().of(suspect);
+        Account account = Engine.getAccountData().of(suspect);
 
         return account != null ? account.getServer() : null;
     }

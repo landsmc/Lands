@@ -47,7 +47,7 @@ public class ProxyListener implements Listener {
         if (event.getReason().equals(ServerConnectEvent.Reason.JOIN_PROXY)) {
             ProxiedPlayer proxied = event.getPlayer();
 
-            Account account = Engine.getProfileController().of(proxied.getUniqueId());
+            Account account = Engine.getAccountController().of(proxied.getUniqueId());
 
             if (account == null) {
                 event.setCancelled(true);

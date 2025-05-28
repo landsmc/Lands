@@ -120,7 +120,7 @@ public class Arena extends Room {
 
         arena.setCustom(getCustom());
 
-        Engine.getExecutor().runTask(() -> {
+        Engine.getExecutor().sync(() -> {
             if (arena.getWorld() != null) {
                 send("§b" + author.getName() + "§e reiniciou a sala.");
 
@@ -290,7 +290,7 @@ public class Arena extends Room {
                 } else if (isState(RoomState.PLAYING)) {
 
                     if (user.isParcialPlayer()) {
-                        Engine.getExecutor().runTask(() -> {
+                        Engine.getExecutor().sync(() -> {
                             boolean hasReconnect = Engine.getReconnectData().of(player.getUniqueId()) != null;
 
                             send(team.getColor() + player.getName() + "§e desconectou." +
@@ -443,7 +443,7 @@ public class Arena extends Room {
                 setState(RoomState.RESET);
 
             if (hasWinner())
-                getWinner().getPlayers().forEach(player -> Engine.getExecutor().runTask(() -> FireworkApi.random(player.getLocation())));
+                getWinner().getPlayers().forEach(player -> Engine.getExecutor().sync(() -> FireworkApi.random(player.getLocation())));
         }
 
         getAllUsers().forEach(user -> updateSidebarTime(user.getSidebar()));

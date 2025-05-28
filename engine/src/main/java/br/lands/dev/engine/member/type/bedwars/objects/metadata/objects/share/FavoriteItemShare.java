@@ -41,7 +41,7 @@ public class FavoriteItemShare {
     }
 
     public String getSenderName() {
-        Account account = Engine.getProfileData().of(sender);
+        Account account = Engine.getAccountData().of(sender);
 
         return account != null ? account.getNickname() : "...";
     }

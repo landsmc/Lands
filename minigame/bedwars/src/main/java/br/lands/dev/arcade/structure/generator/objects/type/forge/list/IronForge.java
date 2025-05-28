@@ -36,7 +36,7 @@ public class IronForge extends ForgeGenerator {
 
                     drop(getArena(), twoLocations);
 
-                    Engine.getExecutor().runTask(() -> drop(getArena(), relatives[2], relatives[3]), 15);
+                    Engine.getExecutor().sync(() -> drop(getArena(), relatives[2], relatives[3]), 15);
                     break;
                 }
                 case TRIO: {
@@ -44,7 +44,7 @@ public class IronForge extends ForgeGenerator {
 
                     drop(getArena(), threeLocations);
 
-                    Engine.getExecutor().runTask(() -> drop(getArena(), relatives[0]), 15);
+                    Engine.getExecutor().sync(() -> drop(getArena(), relatives[0]), 15);
                     break;
                 }
                 case QUARTET: {
@@ -59,7 +59,7 @@ public class IronForge extends ForgeGenerator {
 
                         drop(getArena(), primarySpawn);
 
-                        Engine.getExecutor().runTask(() -> drop(getArena(), secondarySpawn), 15);
+                        Engine.getExecutor().sync(() -> drop(getArena(), secondarySpawn), 15);
                     } else
                         sequentialDrops(relatives);
                     break;

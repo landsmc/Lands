@@ -25,7 +25,7 @@ public class FriendMenu extends Menu {
     public FriendMenu(Player player, Menu last) {
         super(player, "Amigos", last, 6, 21);
 
-        this.account = Engine.getProfileController().of(player.getUniqueId());
+        this.account = Engine.getAccountController().of(player.getUniqueId());
     }
 
     @Override
@@ -84,7 +84,7 @@ public class FriendMenu extends Menu {
 
                                 Player player = snapshot.getPlayer();
 
-                                Account target = Engine.getProfileData().of(snapshot.getText());
+                                Account target = Engine.getAccountData().of(snapshot.getText());
 
                                 if (target == null) {
                                     sound(MenuSound.ERROR);

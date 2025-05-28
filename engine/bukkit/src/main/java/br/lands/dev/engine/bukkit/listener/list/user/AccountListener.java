@@ -3,14 +3,14 @@ package br.lands.dev.engine.bukkit.listener.list.user;
 import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.account.Account;
-import br.lands.dev.engine.backend.data.list.profile.ProfileData;
+import br.lands.dev.engine.backend.data.list.profile.AccountData;
 import br.lands.dev.engine.bukkit.BukkitEngine;
 import br.lands.dev.engine.bukkit.util.protocol.ProtocolHandler;
 import br.lands.dev.engine.bukkit.event.list.account.objects.AccountUpdateFieldEvent;
 import br.lands.dev.engine.bukkit.service.manager.Manager;
 import br.lands.dev.engine.bukkit.service.manager.list.PermissionManager;
 import br.lands.dev.engine.bukkit.service.user.UserModel;
-import br.lands.dev.engine.controller.list.ProfileController;
+import br.lands.dev.engine.controller.list.AccountController;
 import br.lands.dev.engine.server.Server;
 import br.lands.dev.engine.server.whitelist.ServerWhitelist;
 import br.lands.dev.engine.util.Util;
@@ -26,20 +26,20 @@ import java.util.logging.Level;
 
 public class AccountListener implements Listener {
 
-    private final ProfileData data;
-    private final ProfileController controller;
+    private final AccountData data;
+    private final AccountController controller;
 
     private final Manager manager;
 
     public AccountListener() {
-        this.data = Engine.getProfileData();
-        this.controller = Engine.getProfileController();
+        this.data = Engine.getAccountData();
+        this.controller = Engine.getAccountController();
 
         this.manager = BukkitEngine.getManager();
     }
 
     @EventHandler
-    public void onProfileUpdate(AccountUpdateFieldEvent event) {
+    public void onAccountUpdate(AccountUpdateFieldEvent event) {
         Account account = event.getAccount();
 
         if (Engine.getExecutor().isOnlinePlayer(account.getId())) {
@@ -86,9 +86,9 @@ public class AccountListener implements Listener {
 
             event.allow();
 
-            Engine.getLogger().info("[Profile] A conta de " + name + " foi inicializada. (" + Util.formatInstant(start) + ")");
+            Engine.getLogger().info("[Account] A conta de " + name + " foi inicializada. (" + Util.formatInstant(start) + ")");
         } catch (Exception e) {
-            Engine.getLogger().log(Level.SEVERE, "[Profile] Erro ao tentar carregar a conta de " + name, e);
+            Engine.getLogger().log(Level.SEVERE, "[Account] Erro ao tentar carregar a conta de " + name, e);
         }
     }
 

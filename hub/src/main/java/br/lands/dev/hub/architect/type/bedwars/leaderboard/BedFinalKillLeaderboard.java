@@ -35,7 +35,7 @@ public class BedFinalKillLeaderboard extends LeaderboardHologram {
         // Fetch top 100 players
         List<BedMember> members = Engine.getBedData().ranking("metadata.statsList", 100)
                 .stream()
-                .filter(member -> Engine.getProfileData().of(member.getId()) != null)
+                .filter(member -> Engine.getAccountData().of(member.getId()) != null)
                 .sorted((a, b) -> Integer.compare(b.getTotalFinalKills(), a.getTotalFinalKills()))
                 .toList();
 
@@ -56,7 +56,7 @@ public class BedFinalKillLeaderboard extends LeaderboardHologram {
             if (i < memberList.size()) {
                 BedMember member = memberList.get(i);
 
-                Account account = Engine.getProfileData().of(member.getId());
+                Account account = Engine.getAccountData().of(member.getId());
 
                 lines.add(String.format("§e%s. %s §7- %s",
                         i + 1,
@@ -98,7 +98,7 @@ public class BedFinalKillLeaderboard extends LeaderboardHologram {
             if (i < memberList.size()) {
                 BedMember member = memberList.get(i);
 
-                Account account = Engine.getProfileData().of(member.getId());
+                Account account = Engine.getAccountData().of(member.getId());
 
                 if (account == null) {
                     newLines.add(String.format("§e%s. ...", i + 1));

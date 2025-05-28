@@ -27,7 +27,7 @@ public class ClanUser {
     }
 
     public Account getProfile() {
-        return Engine.getProfileData().of(id, false);
+        return Engine.getAccountData().of(id, false);
     }
 
     public String getName() {

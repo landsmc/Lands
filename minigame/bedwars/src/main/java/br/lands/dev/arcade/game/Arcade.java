@@ -371,7 +371,7 @@ public abstract class Arcade extends ArcadeHandler {
 
                 // Haste
                 if (team.hasHaste())
-                    Engine.getExecutor().runTask(() -> team.getHaste().applyEnchantment(player), 5L);
+                    Engine.getExecutor().sync(() -> team.getHaste().applyEnchantment(player), 5L);
 
                 // Shears
                 if (context.isPurchasedShears())

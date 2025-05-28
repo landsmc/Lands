@@ -13,6 +13,7 @@ import br.lands.dev.engine.executor.Executor;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
@@ -71,15 +72,22 @@ public class ProxyExecutor implements Executor {
     }
 
     @Override
-    public void runTask(Runnable runnable) {
+    public void sync(Runnable runnable) {
+        ProxyServer.getInstance().getScheduler().schedule(pylon, runnable, 0, java.util.concurrent.TimeUnit.MILLISECONDS);
     }
 
     @Override
-    public void runTask(Runnable runnable, long delay) {
+    public void sync(Runnable runnable, long delay) {
+        ProxyServer.getInstance().getScheduler().schedule(
+                pylon,
+                runnable,
+                delay,
+                TimeUnit.MILLISECONDS
+        );
     }
 
     @Override
-    public void runTaskAsync(Runnable runnable) {
+    public void async(Runnable runnable) {
         pylon.getProxy().getScheduler().runAsync(pylon, runnable);
     }
 }

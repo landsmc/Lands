@@ -117,7 +117,7 @@ public class ArenaStateProvider {
 
                     arcade.handleSidebar(user);
 
-                    Engine.getExecutor().runTask(() -> arcade.handleHotbar(user), 5L);
+                    Engine.getExecutor().sync(() -> arcade.handleHotbar(user), 5L);
 
                     arena.getPlayers().stream().filter(search -> !search.equals(player)).findFirst().ifPresent(player::teleport);
                 });
@@ -125,7 +125,7 @@ public class ArenaStateProvider {
                 handleDestroyColiseum(arena);
 
                 // Remover times mortos
-                Engine.getExecutor().runTask(() -> {
+                Engine.getExecutor().sync(() -> {
                     for (Team team : arena.getTeamList()) {
                         if (team.getAliveUsers().isEmpty())
                             team.destructBed();
@@ -226,7 +226,7 @@ public class ArenaStateProvider {
                 });
 
                 // Gerar uma cópia nova da sala
-                Engine.getExecutor().runTask(() -> {
+                Engine.getExecutor().sync(() -> {
                     if (arena.getPlayers().isEmpty()) {
                         SlimeWorldApi.unloadWorld(arena.getWorld(), () -> {
                             arcade.getArenas().remove(arena);

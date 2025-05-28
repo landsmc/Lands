@@ -23,7 +23,7 @@ public class ClanMenu extends Menu {
     public ClanMenu(Player player, Clan clan) {
         super(player, "Clã - " + clan.getName(), 6);
 
-        this.account = Engine.getProfileController().of(player.getUniqueId());
+        this.account = Engine.getAccountController().of(player.getUniqueId());
         this.clan = clan;
     }
 

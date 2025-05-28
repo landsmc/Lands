@@ -39,7 +39,7 @@ public enum EventPhase {
         arena.getData().setEvent(null);
 
         for (Team team : arena.getTeamList())
-            Engine.getExecutor().runTask(team::destructBed);
+            Engine.getExecutor().sync(team::destructBed);
 
         arena.getUsers().forEach(user -> CompletableFuture.runAsync(() -> arena.getArcade().handleSidebar(user)));
 

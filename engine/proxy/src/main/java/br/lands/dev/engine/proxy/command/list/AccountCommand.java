@@ -250,7 +250,7 @@ public class AccountCommand implements CommandInheritor {
                         return;
                     }
 
-                    GroupType type = GroupType.fromName(args[3]);
+                    GroupType type = GroupType.find(args[3]);
 
                     if (type == null) {
                         sender.send("§cO grupo \"" + args[3] + "\" não foi encontrado.");
@@ -306,7 +306,7 @@ public class AccountCommand implements CommandInheritor {
                         return;
                     }
 
-                    GroupType type = GroupType.fromName(args[3]);
+                    GroupType type = GroupType.find(args[3]);
 
                     if (type == null) {
                         sender.send("§cO grupo \"" + args[3] + "\" não foi encontrado.");
@@ -460,7 +460,7 @@ public class AccountCommand implements CommandInheritor {
                         return;
                     }
 
-                    TagBuilder tag = TagCacheLoader.from(args[3]);
+                    TagBuilder tag = TagCacheLoader.find(args[3]);
 
                     if (tag == null || !tag.isCategory(TagCategory.EXCLUSIVE)) {
                         sender.send("§cA tag solicitada não foi encontrada ou não é exclusiva.");
@@ -487,7 +487,7 @@ public class AccountCommand implements CommandInheritor {
                         return;
                     }
 
-                    TagBuilder tag = TagCacheLoader.from(args[3]);
+                    TagBuilder tag = TagCacheLoader.find(args[3]);
 
                     if (tag == null || !tag.isCategory(TagCategory.EXCLUSIVE)) {
                         sender.send("§cA tag solicitada não foi encontrada ou não é exclusiva.");
@@ -560,7 +560,7 @@ public class AccountCommand implements CommandInheritor {
                         return;
                     }
 
-                    ClanTagBuilder tag = ClanTagCacheLoader.fromName(args[3]);
+                    ClanTagBuilder tag = ClanTagCacheLoader.find(args[3]);
 
                     if (tag == null || tag.isCategory(ClanTagCategory.CLAN)) {
                         sender.send("§cA tag solicitada não foi encontrada ou não é para jogadores.");
@@ -587,7 +587,7 @@ public class AccountCommand implements CommandInheritor {
                         return;
                     }
 
-                    ClanTagBuilder tag = ClanTagCacheLoader.fromName(args[3]);
+                    ClanTagBuilder tag = ClanTagCacheLoader.find(args[3]);
 
                     if (tag == null || tag.isCategory(ClanTagCategory.CLAN)) {
                         sender.send("§cA tag solicitada não foi encontrada ou não é para jogadores.");
@@ -657,7 +657,7 @@ public class AccountCommand implements CommandInheritor {
                         return;
                     }
 
-                    Medal medal = MedalCacheLoader.fromName(args[3]);
+                    Medal medal = MedalCacheLoader.find(args[3]);
 
                     if (medal == null) {
                         sender.send("§cA medalha solicitada não foi encontrada.");
@@ -684,7 +684,7 @@ public class AccountCommand implements CommandInheritor {
                         return;
                     }
 
-                    Medal medal = MedalCacheLoader.fromName(args[3]);
+                    Medal medal = MedalCacheLoader.find(args[3]);
 
                     if (medal == null) {
                         sender.send("§cA medalha solicitada não foi encontrada.");

@@ -16,6 +16,7 @@ import br.lands.dev.engine.proxy.service.redis.RedisMessenger;
 import br.lands.dev.engine.proxy.service.server.ProxyServer;
 import br.lands.dev.engine.proxy.service.task.UpdateTask;
 
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
@@ -48,6 +49,8 @@ public class ProxyEngine extends Plugin {
 
         Engine.getServerData().handle(800);
 
+        Engine.getServerData().local().setWhitelist(true, Set.of(), Set.of());
+
         new ProxyCommandHandler(this).handle(Constant.SOURCE_DIR + ".engine.proxy.command.list");
         new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".engine.proxy");
 
@@ -63,7 +66,7 @@ public class ProxyEngine extends Plugin {
         Engine.getReportData().clear();
         Engine.getPartyData().clear();
 
-        Engine.getProfileData().refreshAll();
+        Engine.getAccountData().refreshAll();
 
         Engine.unload();
 

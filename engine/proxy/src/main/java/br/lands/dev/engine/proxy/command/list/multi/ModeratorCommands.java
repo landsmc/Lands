@@ -53,7 +53,7 @@ public class ModeratorCommands implements CommandInheritor {
             return;
         }
 
-        List<Account> accountsSameAddress = Engine.getProfileData().getAlternatives(target.getAddress());
+        List<Account> accountsSameAddress = Engine.getAccountData().getAlternatives(target.getAddress());
 
         if (accountsSameAddress.isEmpty()) {
             sender.send("§cEste jogador não possui contas alternativas.");
@@ -86,7 +86,7 @@ public class ModeratorCommands implements CommandInheritor {
 
         String[] args = context.getArgs();
 
-        List<Account> staffers = Engine.getProfileData().filteredList(Account::isStaffer);
+        List<Account> staffers = Engine.getAccountData().filteredList(Account::isStaffer);
 
         if (context.hasFlag(args, "-o"))
             staffers = staffers.stream().filter(Account::isOnline).toList();
@@ -121,7 +121,7 @@ public class ModeratorCommands implements CommandInheritor {
 
         String message = context.getMessage(0, args);
 
-        Engine.getProfileController().send(Constant.SERVER_PREFIX + "§f" + Util.color(message));
+        Engine.getAccountController().send(Constant.SERVER_PREFIX + "§f" + Util.color(message));
     }
 
     @Command(name = "staffchat", aliases = {"sc"}, onlyStaffer = true)

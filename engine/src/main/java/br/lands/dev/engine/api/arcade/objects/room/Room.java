@@ -324,7 +324,7 @@ public abstract class Room {
 
     // Booleans methods
     public List<Account> getProfiles() {
-        return Engine.getProfileController().list(profile -> getPlayers().stream().anyMatch(player -> player.getUniqueId().equals(profile.getId())));
+        return Engine.getAccountController().list(profile -> getPlayers().stream().anyMatch(player -> player.getUniqueId().equals(profile.getId())));
     }
 
     public boolean isAvailable() {

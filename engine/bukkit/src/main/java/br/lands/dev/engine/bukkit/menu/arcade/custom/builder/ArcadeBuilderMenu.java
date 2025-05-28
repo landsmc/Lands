@@ -35,7 +35,7 @@ public class ArcadeBuilderMenu extends Menu {
     public ArcadeBuilderMenu(Player player, ArcadeType arcade, Slot slot, Menu last) {
         super(player, "Painel: " + arcade.getServer().getName() + " " + arcade.getName(), last, 5);
 
-        this.account = Engine.getProfileController().of(player.getUniqueId());
+        this.account = Engine.getAccountController().of(player.getUniqueId());
 
         this.arcade = arcade;
         this.slot = slot;

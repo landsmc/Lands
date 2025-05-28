@@ -170,7 +170,7 @@ public class ProtocolHandler {
         PacketPlayOutPosition position = new PacketPlayOutPosition(entity.locX, entity.locY, entity.locZ, entity.yaw, entity.pitch, Collections.emptySet());
         PacketPlayOutEntityHeadRotation headRotation = new PacketPlayOutEntityHeadRotation(entity, (byte) MathHelper.d(entity.getHeadRotation() * 256.0F / 360.0F));
 
-        Engine.getExecutor().runTask(() -> {
+        Engine.getExecutor().sync(() -> {
             for (int i = 0; i < playerList.players.size(); i++) {
                 EntityPlayer ep1 = playerList.players.get(i);
 
@@ -257,7 +257,7 @@ public class ProtocolHandler {
         PacketPlayOutNamedEntitySpawn spawnEntity = new PacketPlayOutNamedEntitySpawn(entityPlayer);
         PacketPlayOutEntityHeadRotation headRotation = new PacketPlayOutEntityHeadRotation(entityPlayer, (byte) MathHelper.d(entityPlayer.getHeadRotation() * 256.0F / 360.0F));
 
-        Engine.getExecutor().runTask(() -> {
+        Engine.getExecutor().sync(() -> {
             EntityPlayer targetEntity = ((CraftPlayer) target).getHandle();
 
             PlayerConnection connection = targetEntity.playerConnection;
@@ -345,7 +345,7 @@ public class ProtocolHandler {
 
                 client.updateTexture(new Property("textures", skin.getValue(), skin.getSignature()));
 
-                Engine.getExecutor().runTaskAsync(client::respawn);
+                Engine.getExecutor().async(client::respawn);
             }
         }
 

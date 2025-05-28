@@ -70,17 +70,17 @@ public class BukkitExecutor implements Executor {
     }
 
     @Override
-    public void runTask(Runnable runnable) {
+    public void sync(Runnable runnable) {
         MinecraftServer.getServer().postToMainThread(runnable);
     }
 
     @Override
-    public void runTask(Runnable runnable, long delay) {
+    public void sync(Runnable runnable, long delay) {
         engine.getServer().getScheduler().runTaskLater(engine, runnable, delay);
     }
 
     @Override
-    public void runTaskAsync(Runnable runnable) {
+    public void async(Runnable runnable) {
         engine.getServer().getScheduler().runTaskAsynchronously(engine, runnable);
     }
 }

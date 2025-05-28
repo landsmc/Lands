@@ -35,13 +35,13 @@ public abstract class Member {
     public abstract void save(String... fields);
 
     public String getName() {
-        Account account = Engine.getProfileData().of(id, false);
+        Account account = Engine.getAccountData().of(id, false);
 
         return account != null ? account.getName() : "...";
     }
 
     public Account getProfile() {
-        return Engine.getProfileData().of(id, false);
+        return Engine.getAccountData().of(id, false);
     }
 
     /* Member Info */

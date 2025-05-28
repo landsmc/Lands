@@ -39,7 +39,7 @@ public class LevelLeaderboard extends LeaderboardHologram {
         ));
 
         List<PracticeMember> memberList = new ArrayList<>(Engine.getPracticeData().ranking("info.level", 100).stream()
-                .filter(member -> Engine.getProfileData().of(member.getId()) != null)
+                .filter(member -> Engine.getAccountData().of(member.getId()) != null)
                 .toList());
 
         for (int i = start; i < start + itemsPerPage; i++) {
@@ -48,7 +48,7 @@ public class LevelLeaderboard extends LeaderboardHologram {
 
                 if (member == null) continue;
 
-                Account account = Engine.getProfileData().of(member.getId());
+                Account account = Engine.getAccountData().of(member.getId());
 
                 lines.add(String.format("§e%s. %s §7- %s",
                         i + 1,
@@ -92,7 +92,7 @@ public class LevelLeaderboard extends LeaderboardHologram {
 
                 if (member == null) continue;
 
-                Account account = Engine.getProfileData().of(member.getId());
+                Account account = Engine.getAccountData().of(member.getId());
 
                 if (account == null) {
                     newLines.add(String.format("§e%s. ...", i + 1));

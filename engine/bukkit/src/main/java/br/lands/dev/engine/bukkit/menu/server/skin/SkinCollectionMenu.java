@@ -34,7 +34,7 @@ public class SkinCollectionMenu extends Menu {
     public SkinCollectionMenu(Player player, Menu last) {
         super(player, "Biblioteca de skins", last, 6, 21);
 
-        this.account = Engine.getProfileController().of(player.getUniqueId());
+        this.account = Engine.getAccountController().of(player.getUniqueId());
 
         // Adicionando filtros
         this.filterList = new ArrayList<>(Arrays.asList(

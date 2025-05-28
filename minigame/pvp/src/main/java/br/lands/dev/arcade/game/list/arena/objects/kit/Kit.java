@@ -117,7 +117,7 @@ public abstract class Kit {
     public boolean hasKit(Player player) {
         if (isFree()) return true;
 
-        Account account = Engine.getProfileController().of(player.getUniqueId());
+        Account account = Engine.getAccountController().of(player.getUniqueId());
 
         if (account == null) return false;
 
@@ -127,7 +127,7 @@ public abstract class Kit {
     }
 
     public void setKit(Player player) {
-        Account account = Engine.getProfileController().of(player.getUniqueId());
+        Account account = Engine.getAccountController().of(player.getUniqueId());
 
         if (account != null)
             account.setPermission(new Permission(getPermission(), Constant.CONSOLE_ID, -1));

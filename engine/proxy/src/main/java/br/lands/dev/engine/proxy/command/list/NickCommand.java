@@ -63,7 +63,7 @@ public class NickCommand implements CommandInheritor {
 
         /* Ver a lista de nomes */
         if (account.isStaffer() && name.equalsIgnoreCase("list")) {
-            List<Account> fakeList = Engine.getProfileController().list(Account::isUsingFake);
+            List<Account> fakeList = Engine.getAccountController().list(Account::isUsingFake);
 
             if (fakeList.isEmpty()) {
                 account.send("§cNão há jogadores com nomes falsos.");
@@ -130,6 +130,6 @@ public class NickCommand implements CommandInheritor {
     protected boolean isNotValidName(String name) {
         return !Validator.isNickname(name)
                 || MinecraftAccountService.getMinecraftStatus(name) == MinecraftStatus.ORIGINAL
-                || Engine.getProfileController().contains(profile -> profile.getNickname().equalsIgnoreCase(name));
+                || Engine.getAccountController().contains(profile -> profile.getNickname().equalsIgnoreCase(name));
     }
 }

@@ -29,7 +29,7 @@ public class NpcClient extends Npc {
     public void display() {
         super.display();
 
-        Engine.getExecutor().runTask(() -> spawnTo(receiver), 2L);
+        Engine.getExecutor().sync(() -> spawnTo(receiver), 2L);
     }
 
     @Override

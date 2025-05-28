@@ -42,21 +42,6 @@ public class RedisListener implements Listener {
 
         if (channel != null) {
             switch (channel) {
-                case EXPIRATION -> {
-                    String key = event.getMessage();
-
-                    if (key.toLowerCase().startsWith(Constant.REDIS_PROFILE_BACKUP_KEY)) {
-                        String idFormat = key.substring(Constant.REDIS_PROFILE_BACKUP_KEY.length());
-
-                        if (Validator.isValidUUID(idFormat)) {
-                            UUID id = UUID.fromString(idFormat);
-
-                            Engine.getExecutor().runTaskAsync(() -> Engine.getProfileData().refreshData(id));
-                        }
-                    }
-
-                }
-
                 case PAYMENT_GENERATE -> {
                     // Chamado quando vai gerar um novo pagamento
 

@@ -19,7 +19,7 @@ public class ChatListener implements Listener {
     public void onChat(ChatEvent event) {
         ProxiedPlayer player = (ProxiedPlayer) event.getSender();
 
-        Account account = Engine.getProfileController().of(player.getUniqueId());
+        Account account = Engine.getAccountController().of(player.getUniqueId());
 
         if (account == null) return;
 
@@ -43,7 +43,7 @@ public class ChatListener implements Listener {
             if (account.isStaffer() && account.getToggle().isStaffChatEnabled()) {
                 TagBuilder tag = account.getMainTag();
 
-                Engine.getProfileController()
+                Engine.getAccountController()
                         .list(search -> search.isStaffer() && search.getToggle().isStaffChatMessagesEnabled())
                         .forEach(search -> search.send(Constant.STAFF_CHAT_PREFIX + tag.getPrefix() + account.getName() + ": §f" + Util.color(message)));
 

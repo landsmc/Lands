@@ -60,7 +60,7 @@ public class Feast {
     }
 
     public void destruct() {
-        Engine.getExecutor().runTask(() -> {
+        Engine.getExecutor().sync(() -> {
             placedBlocks.forEach(block -> {
                 /* Limpando baú */
                 if (block.getType().equals(Material.CHEST)) {
@@ -100,7 +100,7 @@ public class Feast {
         int halfSize = size / 2;
 
         /* Surgir baús */
-        Engine.getExecutor().runTask(() -> {
+        Engine.getExecutor().sync(() -> {
             for (Block block : Cuboid.getBlocksFromCenterWithFixedY(location, halfSize)) {
                 Location blockLocation = block.getLocation();
 
@@ -122,7 +122,7 @@ public class Feast {
         });
 
         /* Surgir mesa de encantamento */
-        Engine.getExecutor().runTask(() -> {
+        Engine.getExecutor().sync(() -> {
             Block block = location.getBlock();
 
             block.setType(Material.ENCHANTMENT_TABLE);

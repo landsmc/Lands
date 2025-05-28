@@ -95,10 +95,13 @@ public class Normal extends Architect {
 
         NpcServer rankup = handleNpc("rankup", locations.get(4), (player, action) -> new ServerSendRequesterMessage(player.getUniqueId(), "rankup").submit(),
                 List.of("§6§lRANKUP", "§e0 jogando."),
-                "ewogICJ0aW1lc3RhbXAiIDogMTczNjY4MzY1MTYxMiwKICAicHJvZmlsZUlkIiA6ICJjYzU2NjAzYmZiZjg0OGJmOTM3MzY1N2VjYzUyNGI4NyIsCiAgInByb2ZpbGVOYW1lIiA6ICJpc2FhYWFhYV8iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDQ4ZGM2MTdmYWVjODc1YmM4N2M1MmFhOGQ1ZmVjMWIwYTk3MTBjM2RmZjMzYjM4NDY4ZjFlYjk5YTQzMTQ2YyIKICAgIH0KICB9Cn0=",
-                "K/2kXnkUVgh+FfO61U9vLe81Jplwg0TavFhvZ91XvH6FArnPv8FAUFm3EqNodlUkMJgG2GXNLMlndXZHaVHn2aOyODZ1PBOjbaOM8OsNm+4Dkvaw/sSXWlWVpTDPPQ4U5Kiwml4by4STPJEDBAQYM5kfg3pKtA0BgsnqFFcExpUjd4NGvxexIF2QeaumllrvfuEN9lwQpriph6ns/iEmfY0h14JbumEc6ts8LjBgpHsnlpdepLQHFPkJtZ4Qrtcs7FZzyodcQXsbFzpPpb7kyzzhOH3OKzfUm4Wjz7+hjEAisSo7SwIKD1ieYdDP6PQ+m56yKS3kf9ZME+OaDq03VQOCN1iMR+Smzk2DN0yM2JEBW2pArKL6mZs0tZ//m0LWT9vm3JxdCnUjHkVlbVwMmdqo+1gkF9ITn/nkdP6LcWV5rTHEdH9nm1svQF2lDwwOkMTklXQeLE6A8hg/SBjV4Rc279OZe4dwHbBB2ohgnrWaJn7Fi5zkjwMVjrvNuXHd6VhrMfEej7xs/lkJbfyyo8h05efgYIgoJWGlLzqhSVdnY2ldSPW5Ba6tEnUPb6Qu/fPH9kzAsFpRnPIwMv6dRo8wfQAQeiymixgowvg/qWZeBT9qn7adNg43cOLebhAdedhbn/cTz7tXPYiOVZztYwRIrcw0/7iPgx7aO4pHVr8=");
+                "ewogICJ0aW1lc3RhbXAiIDogMTczOTY0MzgzMTI2OCwKICAicHJvZmlsZUlkIiA6ICJiMGQ0YjI4YmMxZDc0ODg5YWYwZTg2NjFjZWU5NmFhYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJNaW5lU2tpbl9vcmciLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjQ1YmJmNzMzNGVhZjg4ZTRiNDgwNmUxN2QwZjM0MjU5MWEzZjU5YjVjNWU3NGIyMzgzODE1ZTRlNjg3NWRhZiIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+                "Jb5/6ij6db4+eb7hEd0Fz1zbhClPm01FUVspNUmeVXrpyiLLt2InI+/V05C1njh9a7f5dazPzY8v/NIwhAR/QFrlXkqM+fKvogczqDZNLRTjZQVFvfXu53YhrsKmWUZHUGkZMvmz2quQQoQ2YkJBbC5u1pefFIUdAWxkPiP9R7hLntyZb5kqVxFkgxe8GC9ePD5SvdUvg/vTldENYtiLUorbt/viH9JqtAlm+/eUx4zifrZZnNY2MJfmXRwRHNfCHYYYe9+UnMrLezM93qr+5PkRZg3+uViPrxmP7Gn5bvRz0sNNbmwDZo4pgQIBmmqKu142lwPB30bCOuTLW1YzxM/OY7/s0MaQ2C/bdk6XQeKO1VmbuBK9Zw4IsiDPDtOTblzKydu3Dk1cebr1qiK0cF3djTHutPpC4U51ChfI3gcOCPhv2vNtH+/zv92UgIvDY3nZDIhriZe5ImemmZnH0sqU6uTjTmIG8MDkGVRbojBW/9L76PznC1NQd5+p40NsF339EhfjxzSOfN2EVSPVVUOKv2N6b2EjfD/ttgUHtGn3jJWfWqch1IORBRnyvF5THsPsE+kQ2RaRQNV0vh/caajil8s+7jibf0blkheTPrJ6a4Xo/cB5O/qhbU3w/HRqQb13auvBw8y5nzbWAavRnRTgEhzAbbl9LtqyDug7hQ4=");
 
         rankup.setHand(Item.of(Material.DIAMOND_PICKAXE));
+
+        rankup.setContact(true);
+
     }
 
     @Override
@@ -109,10 +112,10 @@ public class Normal extends Architect {
 
         Medal medal = account.getMedal();
 
-        Engine.getProfileController().listUnblocked(account).forEach(target -> {
+        Engine.getAccountController().listUnblocked(account).forEach(target -> {
             String builder = (!medal.isNone() ? medal.getColoredSymbol() + " " : "") +
-                             account.getTag().getByPrefix(target.getTagPrefix()) + account.getNickname() + ": " +
-                             (account.isAllowColoredChat() ? "§f" + Util.color(message) : "§7" + message);
+                    account.getTag().getByPrefix(target.getTagPrefix()) + account.getNickname() + ": " +
+                    (account.isAllowColoredChat() ? "§f" + Util.color(message) : "§7" + message);
 
             target.send(builder);
         });

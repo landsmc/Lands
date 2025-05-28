@@ -15,13 +15,13 @@ public interface CommandInheritor {
             SAME_SENDER = "§cVocê não pode executar o comando em si mesmo.";
 
     default void log(String message) {
-        Engine.getProfileController()
+        Engine.getAccountController()
                 .list(profile -> profile.isStaffer() && profile.getToggle().isCommandLogsEnabled())
                 .forEach(profile -> profile.send("§7[" + message + "]"));
     }
 
     default void broadcast(String... messages) {
-        Engine.getProfileController().send(messages);
+        Engine.getAccountController().send(messages);
     }
 
     default List<String> getNameCompleterList(CommandContext context, List<String> nameList) {

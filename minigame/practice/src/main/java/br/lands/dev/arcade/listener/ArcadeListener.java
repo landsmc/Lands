@@ -322,7 +322,7 @@ public class ArcadeListener implements Listener {
 
                 if (type == Material.WATER || type == Material.STATIONARY_WATER) {
 
-                    Engine.getExecutor().runTask(() -> {
+                    Engine.getExecutor().sync(() -> {
                         Material newType = block.getType();
 
                         if (BLOCKS_TO_ROLLBACK.contains(newType))

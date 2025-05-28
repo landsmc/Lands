@@ -434,7 +434,7 @@ public class ItemListener implements Listener {
 
                         player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 20 * 30, 0));
 
-                        Engine.getExecutor().runTask(() -> arena.getPlayers().forEach(receiver -> {
+                        Engine.getExecutor().sync(() -> arena.getPlayers().forEach(receiver -> {
                             ProtocolHandler.showArmor(player, receiver);
                             ProtocolHandler.showPlayerName(player, receiver);
                         }), 20 * 30);
@@ -568,7 +568,7 @@ public class ItemListener implements Listener {
 
                 world.playSound(location, Sound.FALL_BIG, 2, 2f);
 
-                Engine.getExecutor().runTask(() -> block.setType(Material.AIR), 20 * 8);
+                Engine.getExecutor().sync(() -> block.setType(Material.AIR), 20 * 8);
             }
         }
     }
@@ -665,7 +665,7 @@ public class ItemListener implements Listener {
                 }
             }
 
-            Engine.getExecutor().runTask(() -> {
+            Engine.getExecutor().sync(() -> {
                 List<Block> blocks = event.blockList()
                         .stream()
                         .filter(block -> BLOCKS_PERMITTED_TO_EXPLODE.contains(block.getType()) && arena.isReversible(block))

@@ -16,6 +16,6 @@ public class PartyUser {
     private final long joinedAt = System.currentTimeMillis();
 
     public Account getProfile() {
-        return Engine.getProfileData().of(id);
+        return Engine.getAccountData().of(id);
     }
 }

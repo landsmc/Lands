@@ -22,6 +22,6 @@ public class Friend {
     }
 
     public Account getProfile() {
-        return Engine.getProfileData().of(id);
+        return Engine.getAccountData().of(id);
     }
 }

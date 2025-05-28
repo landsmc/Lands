@@ -123,7 +123,7 @@ public class RedisListener implements Listener {
                                     return;
                                 }
 
-                                Engine.getExecutor().runTask(() -> {
+                                Engine.getExecutor().sync(() -> {
                                     ItemStack map = QRCodeRenderer.handleQRCodeMapTo(payer, image);
 
                                     payer.getInventory().remove(Material.MAP);
@@ -153,7 +153,7 @@ public class RedisListener implements Listener {
 
                 if (product == null) return;
 
-                Account account = Engine.getProfileController().of(payment.getPayerId());
+                Account account = Engine.getAccountController().of(payment.getPayerId());
 
                 if (account == null) return;
 
@@ -186,7 +186,7 @@ public class RedisListener implements Listener {
 
                 Payment payment = message.getPayment();
 
-                Account account = Engine.getProfileController().of(payment.getPayerId());
+                Account account = Engine.getAccountController().of(payment.getPayerId());
 
                 if (account == null) return;
 
@@ -208,7 +208,7 @@ public class RedisListener implements Listener {
 
                 if (message == null) return;
 
-                Account account = Engine.getProfileData().of(message.getSender());
+                Account account = Engine.getAccountData().of(message.getSender());
 
                 if (account == null) return;
 
@@ -266,7 +266,7 @@ public class RedisListener implements Listener {
                                                 + totalReserves + " reservas foram alocadas para a party '" + party.getId() + "'.");
                 }
 
-                Engine.getExecutor().runTask(() -> {
+                Engine.getExecutor().sync(() -> {
                     if (arena.isLoaded()) {
                         account.sendGlobal("§aEnviando para " + arena.id() + "...");
 
@@ -289,8 +289,8 @@ public class RedisListener implements Listener {
 
                 if (!Engine.getServerType().equals(route.getArcade().getServer())) return;
 
-                Account sender = Engine.getProfileData().of(message.getSender()),
-                        receiver = Engine.getProfileData().of(message.getReceiver());
+                Account sender = Engine.getAccountData().of(message.getSender()),
+                        receiver = Engine.getAccountData().of(message.getReceiver());
 
                 if (sender == null || receiver == null) return;
 
@@ -317,7 +317,7 @@ public class RedisListener implements Listener {
 
                 arena.setReserved(true);
 
-                Engine.getExecutor().runTask(() -> {
+                Engine.getExecutor().sync(() -> {
                     if (arena.isLoaded()) {
                         sender.sendGlobal("§aEnviando para " + arena.id() + "...");
                         receiver.sendGlobal("§aEnviando para " + arena.id() + "...");
@@ -361,7 +361,7 @@ public class RedisListener implements Listener {
 
                 model.setOnlyState(route.getState());
 
-                Engine.getExecutor().runTask(() -> arena.onEnter(model.getPlayer()));
+                Engine.getExecutor().sync(() -> arena.onEnter(model.getPlayer()));
             }
 
             case ACCOUNT_TELEPORT_REQUEST -> {
@@ -431,7 +431,7 @@ public class RedisListener implements Listener {
 
                 if (message == null || !message.isSameServer()) return;
 
-                Account account = Engine.getProfileController().of(message.getSender());
+                Account account = Engine.getAccountController().of(message.getSender());
 
                 if (account == null || account.player() == null) {
                     Engine.getLogger().warning("[Nick-Change] Erro ao alterar nome. O jogador " + message.getSender() + " não foi encontrado.");
@@ -479,7 +479,7 @@ public class RedisListener implements Listener {
 
                 if (Engine.getServerType().hasFlag(ServerFlag.NON_CHANGE_TAG)) return;
 
-                Account account = Engine.getProfileController().of(message.getId());
+                Account account = Engine.getAccountController().of(message.getId());
 
                 if (account == null || account.player() == null) return;
 
@@ -493,7 +493,7 @@ public class RedisListener implements Listener {
 
                 if (message == null) return;
 
-                Account account = Engine.getProfileController().of(message.getId());
+                Account account = Engine.getAccountController().of(message.getId());
 
                 if (account == null) return;
 
@@ -567,7 +567,7 @@ public class RedisListener implements Listener {
 
                 if (requester == null) return;
 
-                Account target = Engine.getProfileData().of(message.getTarget());
+                Account target = Engine.getAccountData().of(message.getTarget());
 
                 if (target == null) {
                     requester.sendMessage("§cA conta do jogador solicitado não foi encontrada.");

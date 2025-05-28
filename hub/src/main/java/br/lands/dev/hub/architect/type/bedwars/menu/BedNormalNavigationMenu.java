@@ -29,7 +29,7 @@ public class BedNormalNavigationMenu extends Menu {
     public void build() {
         clear();
 
-        Account account = Engine.getProfileController().of(getPlayer().getUniqueId());
+        Account account = Engine.getAccountController().of(getPlayer().getUniqueId());
 
         add(11, Item.of(Material.FIREWORK, "§aProcurar partida",
                         "§7" + Util.formatNumber(Engine.getArcadeData().getCurrentPlayers(arcade)) + " jogando agora.",

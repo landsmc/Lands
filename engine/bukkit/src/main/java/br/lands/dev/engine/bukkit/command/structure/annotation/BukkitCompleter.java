@@ -19,7 +19,7 @@ public class BukkitCompleter implements TabCompleter {
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String label, String[] args) {
-        Account account = Engine.getProfileController().of(sender.getName());
+        Account account = Engine.getAccountController().of(sender.getName());
         if (account == null) return Collections.emptyList();
 
         Map<String, Map.Entry<Method, Object>> cache = BukkitCommandHandler.getCompleterCache();

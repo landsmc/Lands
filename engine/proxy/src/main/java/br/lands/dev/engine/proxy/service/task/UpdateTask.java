@@ -34,7 +34,7 @@ public class UpdateTask implements Runnable {
         if (time <= 0) {
             String message = messages.get(index);
 
-            Engine.getProfileController().send(Constant.SERVER_PREFIX + Util.color(message));
+            Engine.getAccountController().send(Constant.SERVER_PREFIX + Util.color(message));
 
             time = AUTO_MESSAGE_DELAY;
             index++;

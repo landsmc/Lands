@@ -18,14 +18,14 @@ public class VanishListener implements Listener {
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
 
-        Account account = Engine.getProfileController().of(player.getUniqueId());
+        Account account = Engine.getAccountController().of(player.getUniqueId());
 
         if (account.isStaffer() && account.getToggle().isAutoVanishEnabled() && !Engine.isArcadeServer())
             VanishHandler.handle(player);
 
         // Filtrar admins ativos
         VanishHandler.getVanishList().forEach(target -> {
-            Account vanisher = Engine.getProfileController().of(target.getUniqueId());
+            Account vanisher = Engine.getAccountController().of(target.getUniqueId());
 
             if (vanisher != null && !account.hasGroup(vanisher.getGroup().getType()))
                 target.hidePlayer(player);

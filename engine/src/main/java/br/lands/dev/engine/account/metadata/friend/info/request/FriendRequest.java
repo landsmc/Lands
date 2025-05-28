@@ -18,7 +18,7 @@ public class FriendRequest {
             expiresAt = System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(15);
 
     public Account getProfile() {
-        return Engine.getProfileData().of(author);
+        return Engine.getAccountData().of(author);
     }
 
     public boolean hasExpired() {

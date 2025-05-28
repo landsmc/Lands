@@ -13,7 +13,7 @@ import java.util.Map;
 public class PermissionManager {
 
     public static void loadPermissions(Player player) {
-        Account account = Engine.getProfileController().of(player.getUniqueId());
+        Account account = Engine.getAccountController().of(player.getUniqueId());
 
         if (account == null) return;
 

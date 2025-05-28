@@ -17,7 +17,7 @@ public class SkinMenu extends Menu {
     public SkinMenu(Player player, Menu last) {
         super(player, "Sua skin", last, 6);
 
-        this.account = Engine.getProfileController().of(player.getUniqueId());
+        this.account = Engine.getAccountController().of(player.getUniqueId());
     }
 
     @Override

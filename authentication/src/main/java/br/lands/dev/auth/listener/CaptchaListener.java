@@ -55,7 +55,7 @@ public class CaptchaListener implements Listener {
         User user = (User) User.of(player.getUniqueId());
 
         if (menu instanceof CaptchaMenu && user.isCaptcha())
-            Engine.getExecutor().runTask(menu::build, 10);
+            Engine.getExecutor().sync(menu::build, 10);
     }
 
     @EventHandler

@@ -63,7 +63,7 @@ public abstract class CommandContext {
     }
 
     public Account getAccount(UUID id) {
-        return Engine.getProfileData().of(id, false);
+        return Engine.getAccountData().of(id, false);
     }
 
     public Account getAccount(String name) {
@@ -71,6 +71,6 @@ public abstract class CommandContext {
     }
 
     public Account getAccount(String name, boolean cache) {
-        return Engine.getProfileData().of(name, cache);
+        return Engine.getAccountData().of(name, cache);
     }
 }

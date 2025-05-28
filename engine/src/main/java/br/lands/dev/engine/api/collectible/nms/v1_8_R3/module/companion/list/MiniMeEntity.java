@@ -21,7 +21,7 @@ public class MiniMeEntity extends CompanionSlime {
         this.maxFrames = collectible.getFrames().isEmpty() ? 0 : collectible.getFrames().get(0).size();
         this.maxIdleFrames = collectible.getIdleFrames().isEmpty() ? 0 : collectible.getIdleFrames().get(0).size();
 
-        Account account = Engine.getProfileController().of(companion.getHost().getUniqueId());
+        Account account = Engine.getAccountController().of(companion.getHost().getUniqueId());
 
         CompanionModel body = this.buildPart("body", new RelativeLocation(0.0, 0.0, 0.0), true);
 

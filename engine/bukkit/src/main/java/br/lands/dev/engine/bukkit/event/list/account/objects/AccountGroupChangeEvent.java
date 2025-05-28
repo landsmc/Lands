@@ -31,6 +31,6 @@ public class AccountGroupChangeEvent extends AccountEvent {
     }
 
     public TagBuilder getTag() {
-        return TagCacheLoader.from(tag -> tag.getGroup().equals(group.getType()));
+        return TagCacheLoader.find(tag -> tag.getGroup().equals(group.getType()));
     }
 }

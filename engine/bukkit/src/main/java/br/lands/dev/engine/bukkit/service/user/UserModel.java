@@ -40,7 +40,7 @@ public abstract class UserModel {
     private PlayerState state;
 
     public UserModel(UUID id, PlayerState state) {
-        this.account = Engine.getProfileController().of(id);
+        this.account = Engine.getAccountController().of(id);
 
         this.tag = account.getTag();
         this.state = state;

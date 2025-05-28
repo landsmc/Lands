@@ -26,8 +26,8 @@ public class Auth extends BukkitEngine {
     public void onEnable() {
         super.onEnable();
 
-        new BukkitCommandHandler(this).handle(Constant.SOURCE_DIR + ".authentication.command");
-        new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".authentication");
+        new BukkitCommandHandler(this).handle(Constant.SOURCE_DIR + ".auth.command");
+        new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".auth");
 
         getLogger().info("Plugin iniciado com sucesso.");
     }

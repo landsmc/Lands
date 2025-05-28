@@ -369,7 +369,7 @@ public abstract class Arcade extends ArcadeHandler {
 
         if (!user.isState(PlayerState.RESPAWNING))
             inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar").interact(event -> {
-                Account account = Engine.getProfileController().of(event.getPlayer().getUniqueId());
+                Account account = Engine.getAccountController().of(event.getPlayer().getUniqueId());
 
                 if (account != null)
                     account.redirectToLobby();

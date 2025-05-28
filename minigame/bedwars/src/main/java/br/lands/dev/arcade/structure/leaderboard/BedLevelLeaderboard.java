@@ -32,7 +32,7 @@ public class BedLevelLeaderboard extends LeaderboardHologram {
 
         Stream<BedMember> stream = Engine.getBedData().ranking("info.level", 100).stream();
 
-        stream = stream.filter(member -> Engine.getProfileData().of(member.getId()) != null);
+        stream = stream.filter(member -> Engine.getAccountData().of(member.getId()) != null);
 
         List<BedMember> members = stream
                 .sorted(Comparator.comparingInt(Member::getInfoLevel).reversed())
@@ -53,7 +53,7 @@ public class BedLevelLeaderboard extends LeaderboardHologram {
             if (i < memberList.size()) {
                 BedMember member = memberList.get(i);
 
-                Account account = Engine.getProfileData().of(member.getId());
+                Account account = Engine.getAccountData().of(member.getId());
 
                 lines.add(String.format("§e%s. %s §7- %s",
                         i + 1,
@@ -92,7 +92,7 @@ public class BedLevelLeaderboard extends LeaderboardHologram {
             if (i < memberList.size()) {
                 BedMember member = memberList.get(i);
 
-                Account account = Engine.getProfileData().of(member.getId());
+                Account account = Engine.getAccountData().of(member.getId());
 
                 if (account == null) {
                     newLines.add(String.format("§e%s. ...", i + 1));

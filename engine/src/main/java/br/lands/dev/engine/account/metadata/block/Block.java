@@ -15,7 +15,7 @@ public class Block {
     private final long createdAt = System.currentTimeMillis();
 
     public String getName() {
-        Account account = Engine.getProfileData().of(id);
+        Account account = Engine.getAccountData().of(id);
 
         return account != null ? account.getName() : "...";
     }

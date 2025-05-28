@@ -114,7 +114,7 @@ public class Arena extends Room {
         player.setHealth(player.getMaxHealth());
 
         if (player.getFireTicks() > 0)
-            Engine.getExecutor().runTask(() -> player.setFireTicks(0), 5L);
+            Engine.getExecutor().sync(() -> player.setFireTicks(0), 5L);
 
         player.teleport(getLocation("spawn"));
 

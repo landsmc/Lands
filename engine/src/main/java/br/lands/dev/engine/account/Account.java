@@ -104,9 +104,8 @@ public class Account {
         this.metadata = metadata;
     }
 
-    protected void save(String... fields) {
-        for (String field : fields)
-            Engine.getProfileData().update(this, field);
+    protected void save(String field) {
+        Engine.getExecutor().async(() -> Engine.getAccountData().update(this, field));
     }
 
     public void setName(String name) {
@@ -407,15 +406,15 @@ public class Account {
     }
 
     public TagBuilder getOldTag() {
-        return TagCacheLoader.from(getTagData().getLastId());
+        return TagCacheLoader.find(getTagData().getLastId());
     }
 
     public TagBuilder getTag() {
-        return TagCacheLoader.from(getTagData().getId());
+        return TagCacheLoader.find(getTagData().getId());
     }
 
     public TagBuilder getMainTag() {
-        TagBuilder tag = TagCacheLoader.from(builder -> builder.getGroup().equals(getGroup().getType()));
+        TagBuilder tag = TagCacheLoader.find(builder -> builder.getGroup().equals(getGroup().getType()));
 
         if (tag == null)
             tag = Tag.DEFAULT.getBuilder();
@@ -450,6 +449,9 @@ public class Account {
         updateMetadata(metadata);
 
         // Enviando atualização de tag
+
+        System.out.println("Old: " + (old != null ? old.getId() : "NULL") + " | New: " + tag.getId() + " | Player: " + id);
+
         new AccountTagChangeMessage(id, old, tag).submit();
     }
 
@@ -459,7 +461,7 @@ public class Account {
     }
 
     public Medal getMedal() {
-        Medal medal =  MedalCacheLoader.fromName(getMedalData().getId());
+        Medal medal = MedalCacheLoader.find(getMedalData().getId());
 
         // Não tem mais acesso à medalha que está usando
         if (!medal.has(this)) {
@@ -472,7 +474,7 @@ public class Account {
     }
 
     public Medal getLastMedal() {
-        return MedalCacheLoader.fromName(getMedalData().getLastId());
+        return MedalCacheLoader.find(getMedalData().getLastId());
     }
 
     public Set<Medal> getMedals() {
@@ -935,7 +937,7 @@ public class Account {
     public List<Friend> getOnlineFriends() {
         return getFriends().stream()
                 .filter(friend -> {
-                    Account account = Engine.getProfileData().of(friend.getId());
+                    Account account = Engine.getAccountData().of(friend.getId());
 
                     return account != null && account.isOnline();
                 })
@@ -949,7 +951,7 @@ public class Account {
             onlines = onlines.subList(0, 5);
 
         for (Friend online : onlines) {
-            Account account = Engine.getProfileData().of(online.getId());
+            Account account = Engine.getAccountData().of(online.getId());
 
             sendGlobal("§6(AMIGOS) " + account.getColoredName() + "§e está online.");
         }
@@ -959,7 +961,7 @@ public class Account {
 
     protected void sendFriendJoinMessage() {
         for (Friend friend : getFriends()) {
-            Account account = Engine.getProfileData().of(friend.getId());
+            Account account = Engine.getAccountData().of(friend.getId());
 
             if (account == null || !account.isOnline()) continue;
 
@@ -969,7 +971,7 @@ public class Account {
 
     public void sendFriendQuitMessage() {
         for (Friend friend : getFriends()) {
-            Account account = Engine.getProfileData().of(friend.getId());
+            Account account = Engine.getAccountData().of(friend.getId());
 
             if (account == null || !account.isOnline()) continue;
 
@@ -1007,10 +1009,14 @@ public class Account {
         updateMetadata(metadata);
 
         new AccountClanModifyMessage(this, clanId).submit();
+
+        Engine.getExecutor().sync(() -> new AccountTagChangeMessage(id, getOldTag(), getTag()).submit(), 20);
     }
 
     public String getClanTagDisplay() {
         Clan clan = getClan();
+
+        if (clan == null) return "";
 
         return clan.getToggle().getStyle().equals(ClanTagStyle.FIXED)
                 ? clan.getTagDisplay()
@@ -1052,7 +1058,7 @@ public class Account {
     }
 
     public ClanTagBuilder getClanTagBuilder() {
-        return ClanTagCacheLoader.fromName(getClanTag().getTag());
+        return ClanTagCacheLoader.find(getClanTag().getTag());
     }
 
     public boolean isUsingClanTag(String name) {
@@ -1083,7 +1089,7 @@ public class Account {
 
     // Topic: Last Message
     public Account getLastMessage() {
-        return Engine.getProfileController().of(metadata.getLastMessage());
+        return Engine.getAccountController().of(metadata.getLastMessage());
     }
 
     public boolean hasLastMessage() {

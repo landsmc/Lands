@@ -27,7 +27,7 @@ public class Group {
     private final long expiresAt = -1L, createdAt = System.currentTimeMillis();
 
     public GroupType getType() {
-        return GroupType.fromName(id);
+        return GroupType.find(id);
     }
 
     public String getName() {
@@ -37,7 +37,7 @@ public class Group {
     public String getAuthorName() {
         if (author.equals(Constant.CONSOLE_ID)) return "CONSOLE";
 
-        Account account = Engine.getProfileData().of(author, false);
+        Account account = Engine.getAccountData().of(author, false);
 
         return account != null ? account.getName() : "...";
     }

@@ -22,7 +22,7 @@ public class ReportReview {
     private final boolean valid = false;
 
     public String getAuthorName() {
-        Account account = Engine.getProfileData().of(author, false);
+        Account account = Engine.getAccountData().of(author, false);
 
         return account != null ? account.getName() : "???";
     }

@@ -91,7 +91,7 @@ public class Server {
     public boolean isWhitelistAndUnlist(UUID sender) {
         if (!whitelist.isEnabled()) return false;
 
-        Account account = Engine.getProfileController().of(sender);
+        Account account = Engine.getAccountController().of(sender);
 
         if (account == null) return false;
 

@@ -62,7 +62,7 @@ public class Payment {
         // Enviar produto para jogador
         PaymentProduct product = getProduct();
 
-        Account account = Engine.getProfileData().of(this.payerId);
+        Account account = Engine.getAccountData().of(this.payerId);
 
         if (product != null && account != null)
             product.getCommands().forEach(command -> {

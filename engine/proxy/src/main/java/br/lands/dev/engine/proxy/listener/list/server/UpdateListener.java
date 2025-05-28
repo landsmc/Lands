@@ -18,7 +18,7 @@ public class UpdateListener implements Listener {
 
             Engine.getPartyData().checkReconnections();
 
-            Engine.getProfileController().list().forEach(Account::check);
+            Engine.getAccountController().list().forEach(Account::check);
         });
     }
 }

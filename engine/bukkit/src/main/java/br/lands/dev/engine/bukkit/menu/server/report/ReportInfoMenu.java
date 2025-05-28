@@ -25,7 +25,7 @@ public class ReportInfoMenu extends Menu {
     public void build() {
         clear();
 
-        Account account = Engine.getProfileData().of(report.getSuspect(), false);
+        Account account = Engine.getAccountData().of(report.getSuspect(), false);
 
         if (account == null) {
             report.cancel();

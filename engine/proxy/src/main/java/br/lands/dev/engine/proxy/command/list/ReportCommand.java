@@ -99,6 +99,6 @@ public class ReportCommand implements CommandInheritor {
         message.addExtra("§e para teleportar-se.");
         message.addExtra("\n");
 
-        Engine.getProfileController().send(profile -> profile.isStaffer() && profile.getToggle().isReportNotifyEnabled(), message);
+        Engine.getAccountController().send(profile -> profile.isStaffer() && profile.getToggle().isReportNotifyEnabled(), message);
     }
 }

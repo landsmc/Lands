@@ -32,7 +32,7 @@ public class ApiListener implements Listener {
     public void onAsyncPlayerChat(AsyncPlayerChatEvent event) {
         Player player = event.getPlayer();
 
-        Account account = Engine.getProfileController().of(player.getUniqueId());
+        Account account = Engine.getAccountController().of(player.getUniqueId());
 
         event.setCancelled(true);
 
@@ -131,7 +131,7 @@ public class ApiListener implements Listener {
 
         TagBuilder tag = Engine.isArcadeServer() && UserModel.has(account.getId())
                 ? UserModel.of(account.getId()).getTag()
-                : account.getTag();
+                : event.getTag();
 
         if (tag == null) return;
 
@@ -143,7 +143,7 @@ public class ApiListener implements Listener {
         Clan clan = event.getClan();
 
         clan.getUsers().keySet().forEach(id -> {
-            Account account = Engine.getProfileController().of(id);
+            Account account = Engine.getAccountController().of(id);
 
             if (account != null)
                 new AccountTagChangeEvent(account, account.getOldTag(), account.getTag()).call();

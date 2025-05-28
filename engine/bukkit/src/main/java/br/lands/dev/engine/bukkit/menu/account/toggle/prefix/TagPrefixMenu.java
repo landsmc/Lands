@@ -49,7 +49,7 @@ public class TagPrefixMenu extends Menu {
             for (Group group : account.getGroups()) {
                 if (group.getType().equals(GroupType.DEFAULT)) continue;
 
-                TagBuilder tag = TagCacheLoader.from(group.getType());
+                TagBuilder tag = TagCacheLoader.find(group.getType());
 
                 lore.add(tag.getByPrefix(prefix) + account.getNickname());
             }

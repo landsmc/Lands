@@ -52,7 +52,7 @@ public class ClanTagCacheLoader {
                         .findFirst()
                         .orElse(ChatColor.WHITE);
 
-                GroupType group = json.has("group") ? GroupType.fromName(getAsString(json, "group")) : GroupType.DEFAULT;
+                GroupType group = json.has("group") ? GroupType.find(getAsString(json, "group")) : GroupType.DEFAULT;
 
                 if (group == null)
                     group = GroupType.DEFAULT;
@@ -97,7 +97,7 @@ public class ClanTagCacheLoader {
         return cache.stream().filter(builderPredicate).collect(Collectors.toList());
     }
 
-    public static ClanTagBuilder fromName(String name) {
+    public static ClanTagBuilder find(String name) {
         return cache.stream()
                 .filter(tag -> tag.getName().equalsIgnoreCase(name))
                 .findFirst()
@@ -105,6 +105,6 @@ public class ClanTagCacheLoader {
     }
 
     public static ClanTagBuilder normal() {
-        return fromName(ClanTagBuilder.normal().id());
+        return find(ClanTagBuilder.normal().id());
     }
 }

@@ -73,7 +73,7 @@ public class TrampolineArtifact extends ArtifactCollectible {
 
             host.teleport(location.clone().add(0, 5.0, 0));
 
-            Engine.getExecutor().runTask(() -> {
+            Engine.getExecutor().sync(() -> {
                 blocks.forEach((block, data) -> {
                     block.setType(Material.AIR);
                     block.removeMetadata(BLOCK_METADATA, Engine.getJavaPlugin());

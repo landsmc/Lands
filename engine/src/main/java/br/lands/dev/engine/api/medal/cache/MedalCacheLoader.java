@@ -45,7 +45,7 @@ public class MedalCacheLoader {
             GroupType group = GroupType.DEFAULT;
 
             if (json.has("group")) {
-                GroupType find = GroupType.fromName(getAsString(json, "group"));
+                GroupType find = GroupType.find(getAsString(json, "group"));
 
                 if (find != null)
                     group = find;
@@ -59,7 +59,7 @@ public class MedalCacheLoader {
 
                 if (groups != null) {
                     groups.forEach(type -> {
-                        GroupType find = GroupType.fromName(type.getAsString());
+                        GroupType find = GroupType.find(type.getAsString());
 
                         if (find != null)
                             onlyGroups.add(find);
@@ -93,7 +93,7 @@ public class MedalCacheLoader {
         });
     }
 
-    public static Medal fromName(String name) {
+    public static Medal find(String name) {
         return medalList.stream()
                 .filter(medal -> medal.getName().equalsIgnoreCase(name))
                 .findFirst()
@@ -101,6 +101,6 @@ public class MedalCacheLoader {
     }
 
     public static Medal none() {
-        return fromName(Medal.none().getName());
+        return find(Medal.none().getName());
     }
 }

@@ -40,7 +40,7 @@ public abstract class ArtifactCollectible extends Collectible implements Listene
     }
 
     public boolean hasCooldown(Player player) {
-        Account account = Engine.getProfileController().of(player.getUniqueId());
+        Account account = Engine.getAccountController().of(player.getUniqueId());
 
         if (account == null) return false;
 
@@ -53,7 +53,7 @@ public abstract class ArtifactCollectible extends Collectible implements Listene
     }
 
     public void setCooldown(Player player, long time) {
-        Account account = Engine.getProfileController().of(player.getUniqueId());
+        Account account = Engine.getAccountController().of(player.getUniqueId());
 
         if (account == null) return;
 

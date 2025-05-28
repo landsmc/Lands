@@ -68,7 +68,7 @@ public class Clan {
 
     public void disband() {
         for (UUID uuid : getUsers().keySet()) {
-            Account account = Engine.getProfileData().of(uuid);
+            Account account = Engine.getAccountData().of(uuid);
 
             if (account == null) continue;
 
@@ -162,7 +162,7 @@ public class Clan {
 
     public void send(String message) {
         getUserList().forEach(user -> {
-            Account account = Engine.getProfileController().of(user.getId());
+            Account account = Engine.getAccountController().of(user.getId());
 
             if (account != null && account.getToggle().isClanChatEnabled())
                 account.send(Constant.CLAN_CHAT_PREFIX + message);
@@ -214,7 +214,7 @@ public class Clan {
     }
 
     public ClanTagBuilder getClanTagBuilder() {
-        return ClanTagCacheLoader.fromName(getClanTag().getTag());
+        return ClanTagCacheLoader.find(getClanTag().getTag());
     }
 
     public boolean isUsingClanTag(String name) {
@@ -225,7 +225,7 @@ public class Clan {
         List<ClanTagBuilder> list = new ArrayList<>();
 
         for (String clanTag : getClanTag().getClanTags()) {
-            ClanTagBuilder builder = ClanTagCacheLoader.fromName(clanTag);
+            ClanTagBuilder builder = ClanTagCacheLoader.find(clanTag);
 
             if (builder != null)
                 list.add(builder);

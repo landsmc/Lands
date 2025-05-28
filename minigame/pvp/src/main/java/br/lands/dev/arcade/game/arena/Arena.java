@@ -78,7 +78,7 @@ public class Arena extends Room {
 
     @Override
     public void hideAndShow(Player player) {
-        Engine.getExecutor().runTask(() -> {
+        Engine.getExecutor().sync(() -> {
             for (Player target : Bukkit.getOnlinePlayers()) {
                 if (player.equals(target)) continue;
 

@@ -73,7 +73,7 @@ public abstract class Team {
     }
 
     public TagBuilder getTag() {
-        TagBuilder tag = TagCacheLoader.from(name);
+        TagBuilder tag = TagCacheLoader.find(name);
 
         if (tag == null)
             tag = Tag.SPECTATOR.getBuilder();

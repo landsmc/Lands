@@ -25,7 +25,7 @@ public class ParticleApi {
 
         Location finalCenter = center;
 
-        Engine.getExecutor().runTask(() -> {
+        Engine.getExecutor().sync(() -> {
             Location[] relatives = Cuboid.getRelativeLocations(finalCenter);
 
             Location[] frontRelatives = Cuboid.getRelativeLocations(relatives[0]);

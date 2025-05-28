@@ -102,7 +102,7 @@ public abstract class Architect implements Listener {
             if (!tag.isCategory(TagCategory.STAFF) && !tag.isCategory(TagCategory.NONE)) {
                 String message = VIP_WELCOME_MESSAGE.get(Engine.getRandom().nextInt(VIP_WELCOME_MESSAGE.size()));
 
-                Engine.getProfileController().list().forEach(target -> target.send(tag.getPrefix() + account.getNickname() + "§6 " + message));
+                Engine.getAccountController().list().forEach(target -> target.send(tag.getPrefix() + account.getNickname() + "§6 " + message));
             }
         }
 

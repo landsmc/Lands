@@ -75,15 +75,15 @@ public class TagCacheLoader {
 
     }
 
-    public static TagBuilder from(String name) {
-        return from(builder -> builder.getName().equalsIgnoreCase(name) || builder.getAliases().stream().anyMatch(name::equalsIgnoreCase));
+    public static TagBuilder find(String name) {
+        return find(builder -> builder.getName().equalsIgnoreCase(name) || builder.getAliases().stream().anyMatch(name::equalsIgnoreCase));
     }
 
-    public static TagBuilder from(GroupType group) {
+    public static TagBuilder find(GroupType group) {
         return builders.stream().filter(builder -> builder.getGroup().equals(group)).findFirst().orElse(Tag.DEFAULT.getBuilder());
     }
 
-    public static TagBuilder from(Predicate<TagBuilder> tag) {
+    public static TagBuilder find(Predicate<TagBuilder> tag) {
         return builders.stream()
                 .filter(tag)
                 .findFirst()
@@ -108,6 +108,6 @@ public class TagCacheLoader {
     }
 
     public static boolean hasBuilder(String name) {
-        return from(name) != null;
+        return find(name) != null;
     }
 }

@@ -74,7 +74,7 @@ public class ServerListener implements Listener {
     public void onPlayerChat(PlayerChatEvent event) {
         Player player = event.getSender();
 
-        Account account = Engine.getProfileController().of(player.getUniqueId());
+        Account account = Engine.getAccountController().of(player.getUniqueId());
 
         if (account != null) {
 
@@ -168,7 +168,7 @@ public class ServerListener implements Listener {
     }
 
     protected boolean cancelBuild(Player player) {
-        Account account = Engine.getProfileController().of(player.getUniqueId());
+        Account account = Engine.getAccountController().of(player.getUniqueId());
 
         if (account == null) return true;
 
@@ -219,7 +219,7 @@ public class ServerListener implements Listener {
     public void command(PlayerCommandPreprocessEvent event) {
         Player player = event.getPlayer();
 
-        Account account = Engine.getProfileController().of(player.getUniqueId());
+        Account account = Engine.getAccountController().of(player.getUniqueId());
 
         if (account == null) {
             player.sendMessage("§cOcorreu um problema ao carregar a sua conta! Contate um administrador!");

@@ -60,7 +60,7 @@ public class TagCommand implements CommandInheritor {
             return;
         }
 
-        TagBuilder tag = TagCacheLoader.from(args[0]);
+        TagBuilder tag = TagCacheLoader.find(args[0]);
 
         if (tag == null || !tag.has(account)) {
             account.send("§cA tag solicitada não foi encontrada ou você não a possui.");

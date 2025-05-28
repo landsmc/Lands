@@ -357,7 +357,7 @@ public class ArcadeListener implements Listener {
             destroy.execute(event.getLocation());
         }
 
-        Engine.getExecutor().runTask(() -> arena.getUsers().forEach(arena::updateSidebarTeams), 2L);
+        Engine.getExecutor().sync(() -> arena.getUsers().forEach(arena::updateSidebarTeams), 2L);
 
         bedTeam.destructBed();
 

@@ -41,7 +41,7 @@ public class TitleCacheLoader {
             GroupType group = GroupType.DEFAULT;
 
             if (json.has("group")) {
-                GroupType find = GroupType.fromName(getAsString(json, "group"));
+                GroupType find = GroupType.find(getAsString(json, "group"));
 
                 if (find != null)
                     group = find;

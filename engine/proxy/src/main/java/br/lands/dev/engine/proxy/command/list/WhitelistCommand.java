@@ -67,7 +67,7 @@ public class WhitelistCommand implements CommandInheritor {
                             return;
                         }
 
-                        GroupType group = GroupType.fromName(args[3]);
+                        GroupType group = GroupType.find(args[3]);
 
                         if (group == null) {
                             sender.send("§cO grupo '" + args[3] + "' não foi encontrado.");
@@ -92,7 +92,7 @@ public class WhitelistCommand implements CommandInheritor {
                             return;
                         }
 
-                        GroupType group = GroupType.fromName(args[3]);
+                        GroupType group = GroupType.find(args[3]);
 
                         if (group == null) {
                             sender.send("§cO grupo '" + args[3] + "' não foi encontrado.");

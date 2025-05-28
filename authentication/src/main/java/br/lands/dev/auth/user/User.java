@@ -59,7 +59,7 @@ public class User extends UserModel {
             sidebar.display();
             TagHandler.updateTag(player);
 
-            Engine.getExecutor().runTask(() -> new CaptchaMenu(player).build(), 10L);
+            Engine.getExecutor().sync(() -> new CaptchaMenu(player).build(), 10L);
 
             account.send("§eResolva a verificação de segurança para acessar o servidor.");
 

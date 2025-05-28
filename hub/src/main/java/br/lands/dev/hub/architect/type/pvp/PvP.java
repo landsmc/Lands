@@ -119,7 +119,7 @@ public class PvP extends Architect {
         npc.setContact(true);
 
         npc.setTouch((player, type) -> {
-            Account account = Engine.getProfileController().of(player.getUniqueId());
+            Account account = Engine.getAccountController().of(player.getUniqueId());
 
             if (account != null)
                 account.redirectTo(arcade);
@@ -145,7 +145,7 @@ public class PvP extends Architect {
 
         Medal medal = account.getMedal();
 
-        Engine.getProfileController().listUnblocked(account).forEach(target -> {
+        Engine.getAccountController().listUnblocked(account).forEach(target -> {
             String builder = (!medal.isNone() ? medal.getColoredSymbol() + " " : "")
                              + "§7[" + member.getLeagueColoredSymbol() + "§7] "
                              + account.getTag().getByPrefix(target.getTagPrefix()) + account.getNickname() + ": "

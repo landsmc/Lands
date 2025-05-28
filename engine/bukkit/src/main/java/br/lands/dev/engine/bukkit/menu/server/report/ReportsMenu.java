@@ -29,7 +29,7 @@ public class  ReportsMenu extends Menu {
             addErrorButton("§cNão há denúncias...");
         else {
             page(list, 10, (report, slot) -> {
-                Account account = Engine.getProfileData().of(report.getSuspect());
+                Account account = Engine.getAccountData().of(report.getSuspect());
 
                 if (account == null) return;
 

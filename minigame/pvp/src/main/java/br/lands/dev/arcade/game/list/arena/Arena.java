@@ -169,7 +169,7 @@ public class Arena extends Arcade {
         member.updateStats(user.getStats());
 
         if (player.getFireTicks() > 0)
-            Engine.getExecutor().runTask(() -> player.setFireTicks(0), 5L);
+            Engine.getExecutor().sync(() -> player.setFireTicks(0), 5L);
 
         /* Drop Itens do Inventário */
         for (ItemStack content : player.getInventory().getContents()) {
@@ -264,7 +264,7 @@ public class Arena extends Arcade {
                     .interact(event -> {
                         Player target = event.getPlayer();
 
-                        Account account = Engine.getProfileController().of(target.getUniqueId());
+                        Account account = Engine.getAccountController().of(target.getUniqueId());
 
                         if (account.hasCooldown(DAILY_KIT_COOLDOWN)) {
                             Permission permission = account.getPermissions().stream()

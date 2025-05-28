@@ -30,7 +30,7 @@ public class Anchor extends Kit {
     }
 
     private void sendKnockback(Player entity) {
-        Engine.getExecutor().runTask(() -> {
+        Engine.getExecutor().sync(() -> {
             entity.setVelocity(new Vector(0, -1, 0));
             entity.playSound(Sound.ANVIL_USE);
         }, 1L);

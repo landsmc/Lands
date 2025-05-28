@@ -345,7 +345,7 @@ public class BedWars extends Architect {
 
         Elo elo = member.getElo();
 
-        Engine.getProfileController().list().forEach(target -> {
+        Engine.getAccountController().list().forEach(target -> {
             TextComponent text = new TextComponent(
                     (member.isProfile(ProfileType.NORMAL)
                             ? member.getLevelId()

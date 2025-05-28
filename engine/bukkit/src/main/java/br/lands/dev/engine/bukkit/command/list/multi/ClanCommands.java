@@ -39,7 +39,7 @@ public class ClanCommands implements CommandInheritor {
             return;
         }
 
-        ClanTagBuilder tag = ClanTagCacheLoader.fromName(args[0]);
+        ClanTagBuilder tag = ClanTagCacheLoader.find(args[0]);
 
         if (tag == null || !tag.has(account)) {
             account.send("§cA clã tag não foi encontrada ou você não a possui.");
