@@ -9,7 +9,7 @@ import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.engine.account.metadata.tag.Tag;
 import br.lands.dev.engine.account.metadata.tag.builder.TagBuilder;
 import br.lands.dev.engine.account.metadata.tag.builder.enums.TagCategory;
-import br.lands.dev.engine.util.list.JsonLoader;
+import br.lands.dev.engine.util.list.JsonAPI;
 import br.lands.dev.engine.util.list.TimeUtil;
 
 import java.util.*;
@@ -36,7 +36,7 @@ public class TagCacheLoader {
     }
 
     private static void handleExclusives() {
-        JsonArray elements = JsonLoader.getArrayFromResource("/tags.json");
+        JsonArray elements = JsonAPI.getArrayFromResource("/tags.json");
         if (elements == null) return;
 
         elements.forEach(element -> {

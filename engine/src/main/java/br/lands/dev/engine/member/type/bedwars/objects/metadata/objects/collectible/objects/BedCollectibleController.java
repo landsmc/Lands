@@ -45,12 +45,12 @@ public class BedCollectibleController {
         List<Class<? extends BedCollectible>> prohibitedClasses = Arrays.asList(SellerCollectible.class, BedDestroyCollectible.class);
 
         for (Class<?> collectibleClass : ClassLoader.getClassesForPackage(plugin,
-                Constant.SOURCE_DIR + ".engine.profile.member.type.bedwars.objects.metadata.objects.collectible.objects.list")) {
+                Constant.SOURCE_DIR + ".engine.member.type.bedwars.objects.metadata.objects.collectible.objects.list")) {
             if (prohibitedClasses.contains(collectibleClass)) continue;
 
             if (BedCollectible.class.isAssignableFrom(collectibleClass)) {
                 try {
-                    BedCollectible collectible = (BedCollectible) collectibleClass.newInstance();
+                    BedCollectible collectible = (BedCollectible) collectibleClass.getDeclaredConstructor().newInstance();
 
                     if (!contains(collectible))
                         list.add(collectible);

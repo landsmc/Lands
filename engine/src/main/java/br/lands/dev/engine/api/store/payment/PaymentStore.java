@@ -6,7 +6,7 @@ import br.lands.dev.engine.api.store.payment.objects.category.PaymentCategory;
 import br.lands.dev.engine.api.store.payment.objects.coupon.PaymentCoupon;
 import br.lands.dev.engine.api.store.payment.objects.plan.PaymentPlan;
 import br.lands.dev.engine.api.store.payment.objects.product.PaymentProduct;
-import br.lands.dev.engine.util.list.JsonLoader;
+import br.lands.dev.engine.util.list.JsonAPI;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -25,7 +25,7 @@ public class PaymentStore {
     private final static Map<String, PaymentCoupon> couponMap = new HashMap<>();
 
     static {
-        json = JsonLoader.getObjectFromResource("/store.json");
+        json = JsonAPI.getObjectFromResource("/store.json");
         if (json == null) {
             json = createDefaultJson();
         }

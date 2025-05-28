@@ -1,5 +1,8 @@
 package br.lands.dev.hub.architect.loader;
 
+import br.lands.dev.engine.util.Util;
+import br.lands.dev.engine.util.list.JsonAPI;
+import br.lands.dev.hub.architect.objects.JoinMessage;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -11,13 +14,8 @@ import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.server.enums.ServerType;
 import br.lands.dev.engine.util.list.loader.ClassLoader;
-import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.io.File;
-import java.io.FileReader;
-import java.io.InputStream;
-import java.nio.file.Files;
 import java.util.*;
 import java.util.logging.Level;
 
@@ -34,7 +32,7 @@ public class ArchitectLoader {
         for (Class<?> architectClass : ClassLoader.getClassesForPackage(Hub.getInstance(), Constant.SOURCE_DIR + ".hub.architect.type")) {
             if (Architect.class.isAssignableFrom(architectClass)) {
                 try {
-                    Architect architect = (Architect) architectClass.newInstance();
+                    Architect architect = (Architect) architectClass.getDeclaredConstructor().newInstance();
 
                     architects.add(architect);
                 } catch (Exception e) {
@@ -44,70 +42,107 @@ public class ArchitectLoader {
         }
     }
 
-    public ArchitectLoader(JavaPlugin plugin) {
-        File configFile = new File(plugin.getDataFolder(), "config.json");
+    public void handle(JavaPlugin plugin) {
 
-        Engine.getLogger().info("Iniciando configuração...");
+        JsonObject config = JsonAPI.getObjectFromResource(plugin, "config.json");
 
-        List<SignedLocation> locationList = new ArrayList<>();
+        plugin.getLogger().info("Configurando...");
 
-        try {
-            if (!configFile.exists()) {
-                Engine.getLogger().warning("O arquivo config.json não foi encontrado. Gerando um padrão...");
+        if (config != null) {
 
-                plugin.getDataFolder().mkdirs();
-
-                InputStream configStream = plugin.getResource("config.json");
-
-                if (configStream != null) {
-                    Files.copy(configStream, configFile.toPath());
-
-                    Engine.getLogger().info("O arquivo config.json foi gerado na pasta do plug-in.");
-                } else {
-                    Engine.getLogger().severe("Não foi possível encontrar o arquivo config.json.");
-
-                    Bukkit.shutdown();
-                    return;
-                }
-            }
-
-            JsonObject json = Engine.getParser().parse(new FileReader(configFile)).getAsJsonObject();
-
-            ServerType server = ServerType.fromName(json.get("server").getAsString());
+            ServerType server = ServerType.fromName(config.get("server").getAsString());
 
             if (server == null) {
                 server = ServerType.HUB;
 
-                Engine.getLogger().warning("Nenhum servidor encontrado, definindo padrão...");
+                plugin.getLogger().warning("Nenhum tipo de Lobby encontrado, definindo HUB como padrão!");
             }
 
-            JsonArray locations = json.getAsJsonArray("locations");
+            // Carregando localizações
+            List<SignedLocation> locations = loadLocations(config);
 
-            for (JsonElement location : locations) {
-                SignedLocation signed = getSignedLocation(location);
+            // Carregando mensagens de entrada
+            List<JoinMessage> joinMessages = loadJoinMessages(config);
 
-                locationList.add(signed);
-            }
-
-            Architect architect = fromServer(server);
+            Architect architect = find(server);
 
             if (architect != null) {
-                architect.getLocations().addAll(locationList);
+
+                architect.getLocations().clear();
+                architect.getLocations().addAll(locations);
+
+                architect.getJoinMessages().clear();
+                architect.getJoinMessages().addAll(joinMessages);
 
                 this.architect = architect;
             } else {
                 throw new IllegalArgumentException("Erro ao registrar a arquitetura. A arquitetura " + server + " não foi encontrada!");
             }
 
-            Engine.getLogger().info("Configuração estabelecida com sucesso.");
-        } catch (Exception e) {
-            Engine.getLogger().severe("Erro ao carregar o arquivo config.json: " + e.getMessage());
-
-            e.printStackTrace();
+            plugin.getLogger().info("A configuração de arquitetura foi finalizada com sucesso!");
         }
     }
 
-    public static Architect fromServer(ServerType server) {
+    private static List<SignedLocation> loadLocations(JsonObject config) {
+        List<SignedLocation> locations = new ArrayList<>();
+
+        JsonArray array = config.getAsJsonArray("locations");
+
+        if (array != null) {
+            for (JsonElement element : array) {
+
+                if (!element.isJsonObject()) continue;
+
+                SignedLocation signed = getSignedLocation(element);
+
+                locations.add(signed);
+            }
+        }
+
+        return locations;
+    }
+
+    private static List<JoinMessage> loadJoinMessages(JsonObject config) {
+        List<JoinMessage> joinMessages = new ArrayList<>();
+
+        JsonArray joinMessagesArray = config.getAsJsonArray("join_messages");
+
+        if (joinMessagesArray != null) {
+            for (JsonElement element : joinMessagesArray) {
+
+                if (!element.isJsonObject()) continue;
+
+                JsonObject data = element.getAsJsonObject();
+
+                if (!data.has("content")) continue;
+
+                JsonArray contentArray = data.getAsJsonArray("content");
+
+                if (contentArray == null || !contentArray.isJsonArray()) continue;
+
+                List<String> content = new ArrayList<>();
+
+                contentArray.forEach(contentElement -> {
+                    if (!contentElement.isJsonPrimitive()) return;
+
+                    String text = contentElement.getAsString();
+
+                    content.add(Util.color(text));
+                });
+
+                boolean enabled = data.has("enabled") && data.get("enabled").getAsBoolean();
+
+                joinMessages.add(new JoinMessage(
+                        String.join("\n", content),
+                        enabled
+                ));
+            }
+        }
+
+        return joinMessages;
+    }
+
+    public static Architect find(ServerType server) {
         return architects.stream()
                 .filter(search -> search.getServer().equals(server))
                 .findFirst()

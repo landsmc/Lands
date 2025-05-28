@@ -4,7 +4,7 @@ import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
 import br.lands.dev.engine.api.clan.metadata.tag.enums.ClanTagCategory;
 import br.lands.dev.engine.account.metadata.group.type.GroupType;
-import br.lands.dev.engine.util.list.JsonLoader;
+import br.lands.dev.engine.util.list.JsonAPI;
 import br.lands.dev.engine.util.list.TimeUtil;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -31,7 +31,7 @@ public class ClanTagCacheLoader {
     }
 
     private static void handle() {
-        JsonArray elements = JsonLoader.getArrayFromResource("/clan_tags.json");
+        JsonArray elements = JsonAPI.getArrayFromResource("/clan_tags.json");
 
         if (elements == null || elements.isJsonNull()) return;
 

@@ -7,7 +7,7 @@ import net.md_5.bungee.api.ChatColor;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.api.packet.PacketBuilder;
 import br.lands.dev.engine.api.packet.benefits.PacketBenefits;
-import br.lands.dev.engine.util.list.JsonLoader;
+import br.lands.dev.engine.util.list.JsonAPI;
 import br.lands.dev.engine.util.list.TimeUtil;
 
 import java.util.*;
@@ -26,7 +26,7 @@ public class PacketCacheLoader {
 
     private static void handle() {
         try {
-            JsonArray packetsArray = JsonLoader.getArrayFromResource("/packets.json");
+            JsonArray packetsArray = JsonAPI.getArrayFromResource("/packets.json");
 
             if (packetsArray == null || packetsArray.size() == 0) return;
 

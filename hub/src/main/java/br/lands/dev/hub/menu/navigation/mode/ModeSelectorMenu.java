@@ -3,6 +3,7 @@ package br.lands.dev.hub.menu.navigation.mode;
 import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.api.item.Item;
+import br.lands.dev.engine.backend.database.type.redis.message.list.server.ServerSendRequesterMessage;
 import br.lands.dev.engine.bukkit.api.menu.Menu;
 import br.lands.dev.engine.bukkit.api.menu.sound.MenuSound;
 import br.lands.dev.engine.account.Account;
@@ -34,32 +35,7 @@ public class ModeSelectorMenu extends Menu {
     public void build() {
         clear();
 
-//        add(10, Item.of(Material.ACACIA_DOOR_ITEM, "§eLobby Principal",
-//                        "§7Visite o Lobby Principal",
-//                        "§7do servidor.",
-//                        "",
-//                        "§aClique para ir.")
-//                .click(event -> {
-//                    close();
-//                    sound(MenuSound.SUCCESS);
-//
-//                    new ProfileCommandProcessMessage(getPlayer().getUniqueId(), "lobby", ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
-//                }));
-//
-//        add(19, Item.of(Material.SKULL_ITEM, 3, "§aSeu Manoel",
-//                        "§7Quando o assunto é vender,",
-//                        "§7pode contar com o Manoel!",
-//                        "",
-//                        "§7Deseja ter §aVIPs§7, §6Medalhas§7 ou §cTags",
-//                        "§7exclusivas? Visite nosso site em:",
-//                        "§b" + Constant.SERVER_STORE,
-//                        "",
-//                        "§eClique para ver a loja.")
-//                .skullByBase64(Constant.MANOEL_SKIN_VALUE)
-//                .click(event -> {
-//                    sound(MenuSound.PAGINATED);
-//                    new StoreMenu(getPlayer(), PaymentCategory.normal()).build();
-//                }));
+        Account account = user.getAccount();
 
         buildComponent(10, ServerType.BEDWARS,
                 "§7Destrua as camas inimigas,",
@@ -82,8 +58,24 @@ public class ModeSelectorMenu extends Menu {
                         "§7Upe o seu Rank",
                         "§7e torne-se o melhor.",
                         "",
-                        "§cEm breve.")
-                .click(event -> sound(MenuSound.ERROR)));
+                        "§a" + Constant.ARROW_SYMBOL + " Clique para jogar!")
+                .flags(ItemFlag.values())
+                .click(event -> {
+                    close();
+
+                    if (account.hasCooldown(CooldownType.PLAY_GAME)) {
+                        sound(MenuSound.ERROR);
+                        account.send("§cAguarde " + account.getCooldownTime(CooldownType.PLAY_GAME) + " para se conectar novamente.");
+                        return;
+                    }
+
+                    sound(MenuSound.DONE);
+
+                    new ServerSendRequesterMessage(
+                            account.getId(),
+                            "rankup"
+                    ).submit();
+                }));
 
         show();
     }
@@ -102,9 +94,9 @@ public class ModeSelectorMenu extends Menu {
 
         List<String> itemLore = new ArrayList<>(Collections.singletonList(""));
 
-        itemLore.addAll(Arrays.asList(lore));
+        itemLore.addAll(List.of(lore));
 
-        itemLore.addAll(Arrays.asList(
+        itemLore.addAll(List.of(
                 "",
                 "§a" + Constant.ARROW_SYMBOL + " Clique para jogar!",
                 "§e" + Util.formatNumber(online) + " jogando."

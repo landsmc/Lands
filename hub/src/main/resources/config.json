@@ -1,5 +1,6 @@
 {
   "server": "HUB",
+  "join_messages": [],
   "locations": [
     {
       "name": "spawn",

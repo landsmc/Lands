@@ -9,7 +9,7 @@ import br.lands.dev.engine.api.skin.Skin;
 import br.lands.dev.engine.api.skin.enums.SkinGender;
 import br.lands.dev.engine.api.skin.library.SkinLibrary;
 import br.lands.dev.engine.api.skin.library.collection.SkinCollection;
-import br.lands.dev.engine.util.list.JsonLoader;
+import br.lands.dev.engine.util.list.JsonAPI;
 import br.lands.dev.engine.util.list.TimeUtil;
 
 import java.util.*;
@@ -29,7 +29,7 @@ public class SkinCollectionCacheLoader {
     }
 
     private static void handle() {
-        JsonArray collectionsArray = JsonLoader.getArrayFromResource("/skins.json");
+        JsonArray collectionsArray = JsonAPI.getArrayFromResource("/skins.json");
 
         if (collectionsArray == null || collectionsArray.size() == 0) return;
 

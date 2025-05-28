@@ -6,7 +6,7 @@ import lombok.Getter;
 import net.md_5.bungee.api.ChatColor;
 import br.lands.dev.engine.api.medal.Medal;
 import br.lands.dev.engine.account.metadata.group.type.GroupType;
-import br.lands.dev.engine.util.list.JsonLoader;
+import br.lands.dev.engine.util.list.JsonAPI;
 import br.lands.dev.engine.util.list.TimeUtil;
 
 import java.util.*;
@@ -25,7 +25,7 @@ public class MedalCacheLoader {
     }
 
     private static void handle() {
-        JsonArray medals = JsonLoader.getArrayFromResource("/medals.json");
+        JsonArray medals = JsonAPI.getArrayFromResource("/medals.json");
 
         if (medals == null || medals.size() == 0) return;
 

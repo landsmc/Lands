@@ -1,8 +1,7 @@
 package br.lands.dev.hub.architect;
 
 import br.lands.dev.engine.bukkit.api.bossbar.BossBarAPI;
-import br.lands.dev.engine.bukkit.event.list.update.type.UpdateType;
-import br.lands.dev.engine.bukkit.event.list.update.type.list.AsyncUpdateEvent;
+import br.lands.dev.hub.architect.objects.JoinMessage;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import br.lands.dev.engine.Constant;
@@ -35,7 +34,6 @@ import br.lands.dev.engine.util.list.StringUtil;
 import br.lands.dev.engine.util.list.WorldUtil;
 import org.bukkit.*;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.util.Vector;
@@ -54,11 +52,12 @@ public abstract class Architect implements Listener {
     private final String id = StringUtil.generateLetterCode(4) + Engine.getServerId();
     private final ServerType server;
 
-    private final List<SignedLocation> locations = new ArrayList<>();
+    private final List<JoinMessage> joinMessages = new ArrayList<>();
 
+    private final List<SignedLocation> locations = new ArrayList<>();
     private final List<Location> slimeLocations = new ArrayList<>();
 
-    private static final List<String> JOIN_MESSAGES = Arrays.asList(
+    private static final List<String> VIP_WELCOME_MESSAGE = Arrays.asList(
             "entrou no lobby!",
             "se conectou!",
             "chegou chegando!",
@@ -75,13 +74,12 @@ public abstract class Architect implements Listener {
     );
 
     public void load() {
-        handleEntities();
-
         WorldUtil.setup(getWorld());
 
-        Bukkit.getPluginManager().registerEvents(this, Hub.getInstance());
+        handleEntities();
+        handleSlimeEffects();
 
-        this.handleSlimeEffects();
+        Bukkit.getPluginManager().registerEvents(this, Hub.getInstance());
     }
 
     public void unload() {
@@ -102,7 +100,7 @@ public abstract class Architect implements Listener {
             TagBuilder tag = account.getTag();
 
             if (!tag.isCategory(TagCategory.STAFF) && !tag.isCategory(TagCategory.NONE)) {
-                String message = JOIN_MESSAGES.get(Engine.getRandom().nextInt(JOIN_MESSAGES.size()));
+                String message = VIP_WELCOME_MESSAGE.get(Engine.getRandom().nextInt(VIP_WELCOME_MESSAGE.size()));
 
                 Engine.getProfileController().list().forEach(target -> target.send(tag.getPrefix() + account.getNickname() + "§6 " + message));
             }
@@ -114,6 +112,8 @@ public abstract class Architect implements Listener {
         account.title(Constant.SERVER_TITLE, welcomeSubTitle);
 
         BossBarAPI.setInfiniteBar(player, "§dAdquira ranks e tags em §7» §b" + Constant.SERVER_WEBSITE);
+
+        joinMessages.stream().filter(JoinMessage::isEnabled).forEach(message -> account.send(Util.color(message.getContent())));
 
         Location location = getLocation("npc_stats");
 
@@ -286,7 +286,7 @@ public abstract class Architect implements Listener {
         ));
     }
 
-    public void handleServerNpc(ServerType server, Location location, String value, String signature) {
+    public NpcServer handleServerNpc(ServerType server, Location location, String value, String signature) {
         NpcServer npc = BukkitEngine.getManager().getNpc().spawnServer(location, value, signature);
 
         npc.setTouch((player, action) -> {
@@ -306,6 +306,8 @@ public abstract class Architect implements Listener {
                 "§6§l" + server.getName().toUpperCase(),
                 "§e" + Util.formatNumber(Engine.getServerData().getOnlinePlayers(server)) + " jogando."
         ));
+
+        return npc;
     }
 
     public void handleArcadeNpc(ArcadeType arcade, Location location, Touch action, String value, String signature) {

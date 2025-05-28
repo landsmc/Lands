@@ -5,7 +5,7 @@ import com.google.gson.JsonObject;
 import lombok.Getter;
 import br.lands.dev.engine.api.title.Title;
 import br.lands.dev.engine.account.metadata.group.type.GroupType;
-import br.lands.dev.engine.util.list.JsonLoader;
+import br.lands.dev.engine.util.list.JsonAPI;
 import br.lands.dev.engine.util.list.TimeUtil;
 
 import java.util.LinkedHashSet;
@@ -25,7 +25,7 @@ public class TitleCacheLoader {
     }
 
     protected static void handle() {
-        JsonArray titles = JsonLoader.getArrayFromResource("/titles.json");
+        JsonArray titles = JsonAPI.getArrayFromResource("/titles.json");
 
         if (titles == null || titles.size() == 0) return;
 

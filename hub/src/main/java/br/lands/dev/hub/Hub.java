@@ -21,7 +21,8 @@ public class Hub extends BukkitEngine {
 
         getLogger().info("Iniciando Hub...");
 
-        loader = new ArchitectLoader(this);
+        loader = new ArchitectLoader();
+        loader.handle(this);
 
         Engine.setServerType(loader.getArchitect().getServer());
 

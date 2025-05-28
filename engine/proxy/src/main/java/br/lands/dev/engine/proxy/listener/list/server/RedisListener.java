@@ -1,7 +1,9 @@
 package br.lands.dev.engine.proxy.listener.list.server;
 
+import br.lands.dev.engine.backend.database.type.redis.message.list.server.ServerSendRequesterMessage;
 import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.chat.TextComponent;
+import net.md_5.bungee.api.config.ServerInfo;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Listener;
 import net.md_5.bungee.event.EventHandler;
@@ -40,7 +42,7 @@ public class RedisListener implements Listener {
 
         if (channel != null) {
             switch (channel) {
-                case EXPIRATION: {
+                case EXPIRATION -> {
                     String key = event.getMessage();
 
                     if (key.toLowerCase().startsWith(Constant.REDIS_PROFILE_BACKUP_KEY)) {
@@ -53,10 +55,9 @@ public class RedisListener implements Listener {
                         }
                     }
 
-                    break;
                 }
 
-                case PAYMENT_GENERATE: {
+                case PAYMENT_GENERATE -> {
                     // Chamado quando vai gerar um novo pagamento
 
                     PaymentGenerateMessage message = event.getRedisMessage(PaymentGenerateMessage.class);
@@ -93,10 +94,9 @@ public class RedisListener implements Listener {
 
                     Engine.getPaymentData().save(payment);
 
-                    break;
                 }
 
-                case ACCOUNT_UPDATE_FIELD: {
+                case ACCOUNT_UPDATE_FIELD -> {
                     AccountUpdateFieldMessage message = event.getRedisMessage(AccountUpdateFieldMessage.class);
 
                     if (message == null) {
@@ -120,10 +120,9 @@ public class RedisListener implements Listener {
                         Engine.getLogger().log(Level.SEVERE, "[Redis] Erro ao realizar atualização de perfíl.", e);
                     }
 
-                    break;
                 }
 
-                case SERVER_COMMAND: {
+                case SERVER_COMMAND -> {
                     ServerCommandMessage message = event.getRedisMessage(ServerCommandMessage.class);
 
                     if (message == null) return;
@@ -132,10 +131,35 @@ public class RedisListener implements Listener {
                     String command = message.getCommand().replace("/", "");
 
                     ProxyServer.getInstance().getPluginManager().dispatchCommand(ProxyServer.getInstance().getConsole(), command);
-                    break;
                 }
 
-                case ACCOUNT_ROUTE_SEND: {
+                case SERVER_SEND_REQUESTER -> {
+                    ServerSendRequesterMessage message = event.getRedisMessage(ServerSendRequesterMessage.class);
+
+                    if (message == null) return;
+
+                    ProxiedPlayer requester = ProxyServer.getInstance().getPlayer(message.getRequester());
+
+                    if (requester == null) return;
+
+                    String name = message.getServerName();
+
+                    if (name == null || name.isBlank()) {
+                        requester.sendMessage(TextComponent.fromLegacyText("§cO servidor solicitado não pode ser nulo ou vázio."));
+                        return;
+                    }
+
+                    ServerInfo info = ProxyServer.getInstance().getServerInfo(name);
+
+                    if (info == null) {
+                        requester.sendMessage(TextComponent.fromLegacyText(Constant.SERVER_NOT_FOUND_MESSAGE.formatted(name)));
+                        return;
+                    }
+
+                    requester.connect(info);
+                }
+
+                case ACCOUNT_ROUTE_SEND -> {
                     AccountRouteSendMessage message = event.getRedisMessage(AccountRouteSendMessage.class);
 
                     if (message == null) {
@@ -176,10 +200,9 @@ public class RedisListener implements Listener {
                     player.connect(server.getServerInfo());
 
                     Engine.getLogger().info("[Route-Search] Busca realizada. Enviando " + player.getName() + " para " + server.getName() + " (" + server.getPort() + ")");
-                    break;
                 }
 
-                case ACCOUNT_COMMAND_PROCESS: {
+                case ACCOUNT_COMMAND_PROCESS -> {
                     // Chamado quando um jogador tenta executar um comando
 
                     AccountCommandProcessMessage message = event.getRedisMessage(AccountCommandProcessMessage.class);
@@ -194,10 +217,9 @@ public class RedisListener implements Listener {
                     String command = message.getCommand().replace("/", "");
 
                     ProxyServer.getInstance().getPluginManager().dispatchCommand(player, command);
-                    break;
                 }
 
-                case ACCOUNT_SEND_GLOBAL: {
+                case ACCOUNT_SEND_GLOBAL -> {
                     // Chamado quando é para enviar uma mensagem para o jogador
 
                     AccountSendGlobalMessage message = event.getRedisMessage(AccountSendGlobalMessage.class);
@@ -209,7 +231,6 @@ public class RedisListener implements Listener {
                     if (player != null)
                         player.sendMessage(TextComponent.fromLegacyText(message.getMessage()));
 
-                    break;
                 }
             }
         }

@@ -12,7 +12,6 @@ import java.util.stream.Collectors;
 public enum RedisChannel {
 
     EXPIRATION("__keyevent@0__:expired"),
-    SERVER_COMMAND,
 
     // Sound Arrow
     ARROW_SOUND_GLOBAL,
@@ -31,6 +30,10 @@ public enum RedisChannel {
     ACCOUNT_CLAN_INFO,
     ACCOUNT_COMMAND_PROCESS,
     ACCOUNT_VIEW_PUNISHMENT,
+
+    // Server
+    SERVER_COMMAND,
+    SERVER_SEND_REQUESTER,
 
     // Arcade Messages
     ARCADE_DUEL,
