@@ -105,8 +105,26 @@ public class HologramRow {
 
         ((CraftPlayer) player).getHandle().playerConnection.sendPacket(destroy);
 
+        this.stand.die();
+        this.stand.dead = true;
+
         if (hologram.isEntityId(getId()))
             hologram.getEntityIds().remove(getId());
+
+        this.update(player, this.getId());
+    }
+
+    public void update(Player player, int entityId) {
+        // Apenas para obter o DataWatcher padrão
+        DataWatcher watcher = stand.getDataWatcher();
+
+        PacketPlayOutEntityMetadata metadataPacket = new PacketPlayOutEntityMetadata(
+                entityId,
+                watcher,
+                true
+        );
+
+        ((CraftPlayer) player).getHandle().playerConnection.sendPacket(metadataPacket);
     }
 
     public void respawn(Player player) {

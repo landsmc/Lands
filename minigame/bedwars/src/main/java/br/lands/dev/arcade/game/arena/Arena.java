@@ -362,7 +362,7 @@ public class Arena extends Room {
             /* Verificar camas */
             checkTeamBeds();
 
-            if (getTotalPlayers() > 1) {
+            if (getTotalPlayers() >= 1) {
                 /* Atualizar geradores */
                 updateGenerators();
 

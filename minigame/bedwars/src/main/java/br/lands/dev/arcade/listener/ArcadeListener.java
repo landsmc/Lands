@@ -81,42 +81,6 @@ public class ArcadeListener implements Listener {
     }
 
     @EventHandler
-    public void onChestInteract(PlayerInteractEvent event) {
-        Player player = event.getPlayer();
-
-        User user = (User) User.of(player.getUniqueId());
-
-        if (user == null) return;
-
-        Arena arena = user.getArena();
-
-        Team team = user.getTeam();
-
-        Block clicked = event.getClickedBlock();
-
-        if (event.hasBlock()) {
-
-            if (!user.isPlayer() || !user.isState(PlayerState.PLAYING)) {
-                event.setCancelled(true);
-                return;
-            }
-
-            if (clicked.getType().equals(Material.CHEST) && !team.inIsland(clicked.getLocation())) {
-                Team chestTeam = arena.getTeamList()
-                        .stream()
-                        .filter(search -> search.inIsland(clicked.getLocation()))
-                        .findFirst().orElse(null);
-
-                if (chestTeam != null && !chestTeam.isDead()) {
-                    event.setCancelled(true);
-
-                    player.sendMessage("§cVocê não pode abrir o baú de outro time enquanto ele está vivo.");
-                }
-            }
-        }
-    }
-
-    @EventHandler
     public void onDrop(PlayerDropItemEvent event) {
         Player player = event.getPlayer();
 

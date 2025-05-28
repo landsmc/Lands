@@ -161,6 +161,8 @@ public abstract class Arcade extends ArcadeHandler {
         root.getGenerators().clear();
         root.getTeams().clear();
 
+        root.getTeamList().forEach(Team::removeChestsHologram);
+
         getArenas().remove(root);
     }
 
@@ -199,7 +201,11 @@ public abstract class Arcade extends ArcadeHandler {
                             ? arena.buildTeams(ChatColor.RED, ChatColor.BLUE, ChatColor.GREEN, ChatColor.YELLOW)
                             : arena.buildTeams());
 
-                    teamList.forEach(team -> team.setMaxPlayers(slot.ordinal()));
+                    teamList.forEach(team -> {
+                        team.setMaxPlayers(slot.ordinal());
+
+                        team.handleChests();
+                    });
 
                     int minPlayers;
                     if (competitive) {

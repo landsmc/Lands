@@ -1,0 +1,112 @@
+package br.lands.dev.arcade.listener;
+
+import br.lands.dev.arcade.game.arena.Arena;
+import br.lands.dev.arcade.structure.team.Team;
+import br.lands.dev.arcade.user.User;
+import br.lands.dev.engine.util.list.bukkit.BukkitUtil;
+import org.bukkit.Material;
+import org.bukkit.block.Block;
+import org.bukkit.block.Chest;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemStack;
+
+public class ChestListener implements Listener {
+
+    @EventHandler
+    public void onChestInteract(PlayerInteractEvent event) {
+        Player player = event.getPlayer();
+
+        User user = (User) User.of(player.getUniqueId());
+
+        if (user == null) return;
+
+        Arena arena = user.getArena();
+
+        Team team = user.getTeam();
+
+        Block clicked = event.getClickedBlock();
+
+        if (event.hasBlock()) {
+
+            if (!user.isPlayer()) {
+                event.setCancelled(true);
+                return;
+            }
+
+            if (clicked == null || !clicked.getType().name().contains("CHEST")) return;
+
+            boolean isEnder = clicked.getType().equals(Material.ENDER_CHEST);
+
+            Team chestTeam = arena.getTeamList()
+                    .stream()
+                    .filter(search -> search.inIsland(clicked.getLocation()))
+                    .findFirst().orElse(null);
+
+            // Tentando colocar 'item'
+            if (event.getAction().equals(Action.LEFT_CLICK_BLOCK)) {
+
+                ItemStack hand = player.getItemInHand();
+
+                if (hand == null || hand.isType(Material.AIR)) return;
+
+                if (!isEnder) {
+
+                    Chest chest = (Chest) clicked.getState();
+
+                    if (!team.inIsland(clicked.getLocation())) {
+
+                        if (chestTeam != null && !chestTeam.isDead()) {
+                            event.setCancelled(true);
+
+                            player.sendMessage("§cO " + chestTeam.getColor() + "Time " + chestTeam.getName() + "§c ainda está vivo.");
+                        } else {
+                            depositChest(chest.getInventory(), player);
+                        }
+
+                        return;
+                    } else
+                        depositChest(chest.getInventory(), player);
+
+                } else
+                    depositChest(player.getEnderChest(), player);
+
+                return;
+            }
+
+            // Tentando abrir
+            if (event.getAction().equals(Action.RIGHT_CLICK_BLOCK) && !isEnder) {
+                if (!team.inIsland(clicked.getLocation())) {
+                    if (chestTeam != null && !chestTeam.isDead()) {
+                        event.setCancelled(true);
+
+                        player.sendMessage("§cO " + chestTeam.getColor() + "Time " + chestTeam.getName() + "§c ainda está vivo.");
+                    }
+                }
+            }
+
+        }
+    }
+
+    protected void depositChest(Inventory inventory, Player player) {
+
+        ItemStack hand = player.getItemInHand();
+
+        if (hand == null || hand.isType(Material.AIR)) return;
+
+        if (BukkitUtil.isInventoryFull(inventory)) {
+            player.sendMessage("§cO baú está cheio.");
+            return;
+        }
+
+        inventory.addItem(hand);
+
+        player.setItemInHand(null);
+
+        player.sendMessage("§aVocê guardou um item no baú.");
+    }
+}

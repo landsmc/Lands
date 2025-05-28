@@ -68,22 +68,22 @@ public enum BedWarsItem {
     /* Tools Item List */
     TOOLS_SHEARS("Tesoura", BedShop.TOOLS, BedOre.IRON, Item.of(Material.SHEARS),
             20, singletonList("§7Você não perde ao morrer.")),
-    TOOLS_WOOD_PICKAXE("Picareta de Madeira", BedShop.TOOLS, BedOre.IRON, Item.of(Material.WOOD_PICKAXE).enchantment(Enchantment.DIG_SPEED, 1),
-            10, singletonList("§7Ao morrer sua picareta sofrerá um downgrade.")),
-    TOOLS_IRON_PICKAXE("Picareta de Ferro", BedShop.TOOLS, BedOre.IRON, Item.of(Material.IRON_PICKAXE).enchantment(Enchantment.DIG_SPEED, 2),
-            20, singletonList("§7Ao morrer sua picareta sofrerá um downgrade.")),
-    TOOLS_GOLD_PICKAXE("Picareta de Ouro", BedShop.TOOLS, BedOre.GOLD, Item.of(Material.GOLD_PICKAXE).enchantment(Enchantment.DIG_SPEED, 3),
-            8, singletonList("§7Ao morrer sua picareta sofrerá um downgrade.")),
-    TOOLS_DIAMOND_PICKAXE("Picareta de Diamante", BedShop.TOOLS, BedOre.GOLD, Item.of(Material.DIAMOND_PICKAXE).enchantment(Enchantment.DIG_SPEED, 3),
-            16, singletonList("§7Ao morrer sua picareta sofrerá um downgrade.")),
-    TOOLS_WOOD_AXE("Machado de Madeira", BedShop.TOOLS, BedOre.IRON, Item.of(Material.WOOD_AXE).enchantment(Enchantment.DIG_SPEED, 1),
-            10, singletonList("§7Ao morrer seu machado sofrerá um downgrade.")),
-    TOOLS_IRON_AXE("Machado de Ferro", BedShop.TOOLS, BedOre.IRON, Item.of(Material.IRON_AXE).enchantment(Enchantment.DIG_SPEED, 2),
-            20, singletonList("§7Ao morrer seu machado sofrerá um downgrade.")),
-    TOOLS_GOLD_AXE("Machado de Ouro", BedShop.TOOLS, BedOre.GOLD, Item.of(Material.GOLD_AXE).enchantment(Enchantment.DIG_SPEED, 3),
-            8, singletonList("§7Ao morrer seu machado sofrerá um downgrade.")),
-    TOOLS_DIAMOND_AXE("Machado de Diamante", BedShop.TOOLS, BedOre.GOLD, Item.of(Material.DIAMOND_AXE).enchantment(Enchantment.DIG_SPEED, 3),
-            16, singletonList("§7Ao morrer seu machado sofrerá um downgrade.")),
+    TOOLS_WOOD_PICKAXE("Picareta de Madeira (Eficiência I)", BedShop.TOOLS, BedOre.IRON, Item.of(Material.WOOD_PICKAXE).enchantment(Enchantment.DIG_SPEED, 1),
+            10, List.of("§7Você sempre renascerá com", "§7pelo menos o último nível.")),
+    TOOLS_IRON_PICKAXE("Picareta de Ferro (Eficiência II)", BedShop.TOOLS, BedOre.IRON, Item.of(Material.IRON_PICKAXE).enchantment(Enchantment.DIG_SPEED, 2),
+            20, List.of("§7Você sempre renascerá com", "§7pelo menos o último nível.")),
+    TOOLS_GOLD_PICKAXE("Picareta de Ouro (Eficiência III)", BedShop.TOOLS, BedOre.GOLD, Item.of(Material.GOLD_PICKAXE).enchantment(Enchantment.DIG_SPEED, 3),
+            8, List.of("§7Você sempre renascerá com", "§7pelo menos o último nível.")),
+    TOOLS_DIAMOND_PICKAXE("Picareta de Diamante (Eficiência IV)", BedShop.TOOLS, BedOre.GOLD, Item.of(Material.DIAMOND_PICKAXE).enchantment(Enchantment.DIG_SPEED, 3),
+            16, List.of("§7Você sempre renascerá com", "§7pelo menos o último nível.")),
+    TOOLS_WOOD_AXE("Machado de Madeira (Eficiência I)", BedShop.TOOLS, BedOre.IRON, Item.of(Material.WOOD_AXE).enchantment(Enchantment.DIG_SPEED, 1),
+            10, List.of("§7Você sempre renascerá com", "§7pelo menos o último nível.")),
+    TOOLS_IRON_AXE("Machado de Ferro (Eficiência II)", BedShop.TOOLS, BedOre.IRON, Item.of(Material.IRON_AXE).enchantment(Enchantment.DIG_SPEED, 2),
+            20, List.of("§7Você sempre renascerá com", "§7pelo menos o último nível.")),
+    TOOLS_GOLD_AXE("Machado de Ouro (Eficiência III)", BedShop.TOOLS, BedOre.GOLD, Item.of(Material.GOLD_AXE).enchantment(Enchantment.DIG_SPEED, 3),
+            8, List.of("§7Você sempre renascerá com", "§7pelo menos o último nível.")),
+    TOOLS_DIAMOND_AXE("Machado de Diamante (Eficiência IV)", BedShop.TOOLS, BedOre.GOLD, Item.of(Material.DIAMOND_AXE).enchantment(Enchantment.DIG_SPEED, 3),
+            16, List.of("§7Você sempre renascerá com", "§7pelo menos o último nível.")),
 
     /* Artillery Item List */
     ARTILLERY_ARROW("Flechas", BedShop.ARTILLERY, BedOre.GOLD, new Item(Material.ARROW, 8), 2, singletonList(RoomType.CASUAL), new ArrayList<>()),
@@ -172,6 +172,39 @@ public enum BedWarsItem {
 
     BedWarsItem(String name, BedShop shop, BedOre ore, ItemStack stack, int price, List<RoomType> types, List<String> lore) {
         this(name, shop, ore, stack, price, types, lore, new ArrayList<>());
+    }
+
+    private static final List<BedWarsItem> PICKAXES = List.of(
+            TOOLS_WOOD_PICKAXE, TOOLS_IRON_PICKAXE, TOOLS_GOLD_PICKAXE, TOOLS_DIAMOND_PICKAXE);
+
+    private static final List<BedWarsItem> AXES = List.of(
+            TOOLS_WOOD_AXE, TOOLS_IRON_AXE, TOOLS_GOLD_AXE, TOOLS_DIAMOND_AXE);
+
+    public boolean isPickaxe() {
+        return PICKAXES.contains(this);
+    }
+
+    public boolean isAxe() {
+        return AXES.contains(this);
+    }
+
+    public int level() {
+        if (isPickaxe()) return PICKAXES.indexOf(this);
+        if (isAxe()) return AXES.indexOf(this);
+
+        return -1;
+    }
+
+    public BedWarsItem nextLevel() {
+        if (isPickaxe()) {
+            int i = level();
+            return (i + 1 < PICKAXES.size()) ? PICKAXES.get(i + 1) : null;
+        }
+        if (isAxe()) {
+            int i = level();
+            return (i + 1 < AXES.size()) ? AXES.get(i + 1) : null;
+        }
+        return null;
     }
 
     public static List<BedWarsItem> list() {

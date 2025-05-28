@@ -105,11 +105,28 @@ public class ShopMenu extends Menu {
 
     protected void handleItemList() {
         if (!shop.equals(BedShop.FAVORITE)) {
-            // Renderizar inventário da loja
 
-            List<BedWarsItem> list = BedWarsItem.list(shop)
-                    .stream().filter(item -> item.isAvailableForMode(arena.getType()))
-                    .collect(Collectors.toList());
+            List<BedWarsItem> raw = BedWarsItem.list(shop)
+                    .stream()
+                    .filter(it -> it.isAvailableForMode(arena.getType()))
+                    .toList();
+
+            BedWarsItem currentPick = user.getContext().getPickaxeItem();
+            BedWarsItem currentAxe = user.getContext().getAxeItem();
+
+            BedWarsItem targetPick = currentPick == null
+                    ? BedWarsItem.TOOLS_WOOD_PICKAXE
+                    : (currentPick.nextLevel() != null ? currentPick.nextLevel() : currentPick);
+
+            BedWarsItem targetAxe = currentAxe == null
+                    ? BedWarsItem.TOOLS_WOOD_AXE
+                    : (currentAxe.nextLevel() != null ? currentAxe.nextLevel() : currentAxe);
+
+            List<BedWarsItem> list = raw.stream().filter(it -> {
+                if (it.isPickaxe()) return it == targetPick;
+                if (it.isAxe()) return it == targetAxe;
+                return true;
+            }).toList();
 
             if (list.isEmpty())
                 addErrorButton(31, "§cNão há itens disponíveis...");
@@ -160,19 +177,55 @@ public class ShopMenu extends Menu {
         Item model = Item.fromStack(item.getStack())
                 .flags(ItemFlag.values());
 
-        List<String> lore = new ArrayList<>(Collections.singletonList(
-                "§7Preço: " + ore.getValue(item.getPrice())
-        ));
+        List<String> lore = new ArrayList<>();
 
-        if (!item.getLore().isEmpty()) {
-            lore.add("");
+        String titleColor = "", stateLore;
+
+        if (item.isPickaxe() || item.isAxe()) {
+            BedWarsItem current = item.isPickaxe()
+                    ? user.getContext().getPickaxeItem()
+                    : user.getContext().getAxeItem();
+
+            String price = "";
+
+            if (current != null)
+                price = "§7Preço: " + current.getOre().getValue(current.getPrice());
+            else
+                current = item;
+
+            BedWarsItem next = current.nextLevel() == null ? null : current.nextLevel();
+
+            if (next != null)
+                price = "§7Preço: " + next.getOre().getValue(next.getPrice());
+
+            int level = current.level() + 1;
+
+            String roman = switch (level) {
+                case 1 -> "I";
+                case 2 -> "II";
+                case 3 -> "III";
+                case 4 -> "IV";
+                default -> "???";
+            };
+
+            lore.addAll(List.of(
+                    price,
+                    "§7Nível: §e" + roman,
+                    ""
+            ));
+
             lore.addAll(item.getLore());
+        } else {
+            lore.add("§7Preço: " + ore.getValue(item.getPrice()));
+
+            if (!item.getLore().isEmpty()) {
+                lore.add("");
+                lore.addAll(item.getLore());
+            }
         }
 
         lore.add("");
         lore.add("§eClique com §bShift§e para " + (member.isFavoriteItem(item) ? "desfavoritar" : "favoritar") + "!");
-
-        String titleColor, stateLore;
 
         if (item.hasFlag(BedItemFlag.CAN_BUY_AFTER_BED_BREAK) && arena.hasTeamsWithBed()) {
             titleColor = "§c";
@@ -259,9 +312,16 @@ public class ShopMenu extends Menu {
                     if (item.isType(BedShop.ARMOR)) {
                         if (!handleArmorPurchase(inv, item))
                             return;
-                    } else if (item.isToolPickaxe() || item.isToolAxe())
+                    } else if (item.isToolPickaxe() || item.isToolAxe()) {
+                        if ((item.isPickaxe() && context.getPickaxeItem() != null && context.getPickaxeItem().equals(BedWarsItem.TOOLS_DIAMOND_PICKAXE)
+                                || item.isAxe() && context.getAxeItem() != null && context.getAxeItem().equals(BedWarsItem.TOOLS_DIAMOND_AXE))) {
+                            sound(MenuSound.ERROR);
+                            getPlayer().sendMessage("§cSua ferramenta já está no nível máximo!");
+                            return;
+                        }
+
                         handleToolPurchase(item);
-                    else if (stack.isSword()) {
+                    } else if (stack.isSword()) {
                         // Substituir a espada do inventário
                         if (BukkitUtil.hasItemInInventory(getPlayer(), Material.WOOD_SWORD))
                             BukkitUtil.replaceItemByType(getPlayer(), Material.WOOD_SWORD, stack);
@@ -333,26 +393,12 @@ public class ShopMenu extends Menu {
 
     protected void handleToolPurchase(BedWarsItem item) {
         if (item.isToolPickaxe()) {
-            if (item.isInferior(user.getContext().getPickaxeItem())) {
-                sound(MenuSound.ERROR);
-
-                getPlayer().sendMessage("§cVocê já possui uma picareta superior!");
-                return;
-            }
-
             Material pickaxe = user.getContext().getPickaxeItem() == null ? Material.WOOD_PICKAXE : user.getContext().getPickaxeItem().getStack().getType();
 
             BukkitUtil.replaceItemByType(getPlayer(), pickaxe, Item.fromStack(item.getStack()).unbreakable());
 
             user.getContext().setPickaxeItem(item);
         } else if (item.isToolAxe()) {
-            if (item.isInferior(user.getContext().getAxeItem())) {
-                sound(MenuSound.ERROR);
-
-                getPlayer().sendMessage("§cVocê já possui um machado superior!");
-                return;
-            }
-
             Material axe = user.getContext().getAxeItem() == null ? Material.WOOD_AXE : user.getContext().getAxeItem().getStack().getType();
 
             BukkitUtil.replaceItemByType(getPlayer(), axe, Item.fromStack(item.getStack()).unbreakable());

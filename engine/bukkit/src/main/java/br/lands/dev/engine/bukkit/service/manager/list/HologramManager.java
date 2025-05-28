@@ -39,10 +39,27 @@ public class HologramManager {
                 .orElse(null);
     }
 
+    public void removeServer(HologramServer server) {
+        HologramServer hologramServer = getServer(server.getTag());
+
+        if (hologramServer != null) {
+            Bukkit.getOnlinePlayers().forEach(hologramServer::despawnTo);
+
+            holograms.remove(hologramServer.getId());
+        }
+    }
+
+    public void removeServer(String tag) {
+        HologramServer server = getServer(tag);
+
+        if (server != null)
+            removeServer(server);
+    }
+
     public List<HologramClient> getClients() {
         List<Hologram> holograms = getHolograms().values().stream()
                 .filter(hologram -> hologram instanceof HologramClient)
-                .collect(Collectors.toList());
+                .toList();
 
         List<HologramClient> clients = new ArrayList<>();
 
@@ -58,7 +75,7 @@ public class HologramManager {
     public List<HologramServer> getServers(String tag) {
         List<Hologram> holograms = getHolograms().values().stream()
                 .filter(hologram -> hologram instanceof HologramServer && hologram.getTag().equalsIgnoreCase(tag))
-                .collect(Collectors.toList());
+                .toList();
 
         List<HologramServer> servers = new ArrayList<>();
 
@@ -103,11 +120,29 @@ public class HologramManager {
         holograms.remove(client.getId());
     }
 
+    public void removeClient(Player player, String tag) {
+        HologramClient client = getClient(player, tag);
+
+        if (client != null) {
+            client.despawnTo(player);
+
+            holograms.remove(client.getId());
+        }
+    }
+
+    public void removeClientsStartWith(Player player, String tag) {
+        List<HologramClient> clients = getClients(player);
+
+        for (HologramClient client : clients) {
+
+            if (client.getTag() != null && client.getTag().toLowerCase().startsWith(tag.toLowerCase()))
+                removeClient(client);
+        }
+    }
+
     public void removeClients(Player player) {
         for (Hologram hologram : holograms.values()) {
-            if (!(hologram instanceof HologramClient)) continue;
-
-            HologramClient client = (HologramClient) hologram;
+            if (!(hologram instanceof HologramClient client)) continue;
 
             if (client.getReceiver().equals(player)) {
                 client.despawnTo(player);

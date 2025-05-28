@@ -1,5 +1,6 @@
 package br.lands.dev.engine.bukkit.api.hologram.type.client;
 
+import br.lands.dev.engine.bukkit.BukkitEngine;
 import lombok.Getter;
 import br.lands.dev.engine.bukkit.api.hologram.Hologram;
 import br.lands.dev.engine.bukkit.api.hologram.row.HologramRow;
@@ -25,6 +26,10 @@ public class HologramClient extends Hologram {
         super(tag, location, expiresAt);
 
         this.receiver = receiver;
+    }
+
+    public void destroy() {
+        BukkitEngine.getManager().getHologram().removeClient(this);
     }
 
     public synchronized void setTextRows(List<HologramRow> lines) {

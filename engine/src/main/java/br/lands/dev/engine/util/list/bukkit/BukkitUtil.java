@@ -8,6 +8,7 @@ import org.bukkit.command.CommandMap;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.FireworkMeta;
@@ -33,6 +34,10 @@ public class BukkitUtil {
 
         player.setExp(percentLeft);
         player.setLevel(timeLeft / 1_000);
+    }
+
+    public static boolean isInventoryFull(Inventory inventory) {
+        return inventory.firstEmpty() == -1;
     }
 
     public static void removeItemInHand(Player player) {

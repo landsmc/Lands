@@ -8,7 +8,6 @@ import br.lands.dev.engine.bukkit.command.structure.BukkitCommandContext;
 import br.lands.dev.engine.command.CommandInheritor;
 import br.lands.dev.engine.command.annotation.Command;
 import br.lands.dev.engine.account.metadata.group.type.GroupType;
-import br.lands.dev.engine.util.Util;
 import br.lands.dev.engine.util.list.serialization.Serialization;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -19,6 +18,8 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.HashSet;
+
+import static br.lands.dev.engine.util.Util.formatDouble;
 
 public class DevCommands implements CommandInheritor {
 
@@ -51,7 +52,11 @@ public class DevCommands implements CommandInheritor {
         player.sendMessage("§aO item " + hand.getType().name() + " se tornou inquebrável.");
     }
 
-    @Command(name = "cmloc", group = GroupType.MOD_PLUS)
+    @Command(
+            name = "cmloc",
+            aliases = {"cm"},
+            group = GroupType.MOD_PLUS
+    )
     public void customLocation(BukkitCommandContext context) {
         Player player = context.getPlayer();
 
@@ -60,8 +65,8 @@ public class DevCommands implements CommandInheritor {
         String[] args = context.getArgs();
 
         TextComponent message = new TextComponent(String.format("§8[§aX: §f%s §aY: §f%s §aZ: §f%s §aYaw: §f%s §aPitch: §f%s§8]",
-                Util.formatDouble(location.getX()), Util.formatDouble(location.getY()), Util.formatDouble(location.getZ()), Util.formatDouble(location.getYaw()),
-                Util.formatDouble(location.getPitch())));
+                formatDouble(location.getX()), formatDouble(location.getY()), formatDouble(location.getZ()), formatDouble(location.getYaw()),
+                formatDouble(location.getPitch())));
 
         if (args.length == 0) {
             player.sendMessage(message);
@@ -76,15 +81,19 @@ public class DevCommands implements CommandInheritor {
 
         copy.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, TextComponent.fromLegacyText("Clique para copiar o Json.")));
         copy.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, String.format(jsonFormat,
-                name, Util.formatDouble(location.getX()), Util.formatDouble(location.getY()), Util.formatDouble(location.getZ()), Util.formatDouble(location.getYaw()),
-                Util.formatDouble(location.getPitch()))));
+                name, formatDouble(location.getX()), formatDouble(location.getY()), formatDouble(location.getZ()), formatDouble(location.getYaw()),
+                formatDouble(location.getPitch()))));
 
         message.addExtra(copy);
 
         player.sendMessage(message);
     }
 
-    @Command(name = "vblock", group = GroupType.MOD_PLUS)
+    @Command(
+            name = "vblock",
+            aliases = {"vb"},
+            group = GroupType.MOD_PLUS
+    )
     public void visionBlockLocation(BukkitCommandContext context) {
         Player player = context.getPlayer();
 
@@ -104,13 +113,15 @@ public class DevCommands implements CommandInheritor {
         TextComponent message = new TextComponent("§aTipo de bloco: §f" + viewBlock.getType());
 
         message.addExtra("\n");
-        message.addExtra(String.format("§aLocalização: §f%s, %s, %s, %s, %s, %s",
-                Util.formatDouble(location.getX()),
-                Util.formatDouble(location.getY()),
-                Util.formatDouble(location.getZ()),
-                Util.formatDouble(location.getYaw()),
-                Util.formatDouble(location.getPitch()),
-                face.name()));
+
+        message.addExtra("§aLocalização: §f%s, %s, %s, %s, %s"
+                .formatted(
+                        formatDouble(location.getX()),
+                        formatDouble(location.getY()),
+                        formatDouble(location.getZ()),
+                        formatDouble(location.getYaw()),
+                        formatDouble(location.getPitch())
+                ));
 
         if (args.length == 0) {
             player.sendMessage(message);
@@ -119,19 +130,18 @@ public class DevCommands implements CommandInheritor {
 
         String name = args[0];
 
-        String jsonFormat = "{ \"name\": \"%s\", \"x\": %s, \"y\": %s, \"z\": %s, \"yaw\": %s, \"pitch\": %s, \"face\": %s" + " }";
+        String jsonFormat = "{ \"name\": \"%s\", \"x\": %s, \"y\": %s, \"z\": %s, \"yaw\": %s, \"pitch\": %s }";
 
         TextComponent copy = new TextComponent(" §eClique para copiar.");
 
-        copy.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, TextComponent.fromLegacyText("Clique para copiar o Json.")));
-        copy.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, String.format(jsonFormat,
-                name,
-                Util.formatDouble(location.getX()),
-                Util.formatDouble(location.getY()),
-                Util.formatDouble(location.getZ()),
-                Util.formatDouble(location.getYaw()),
-                Util.formatDouble(location.getPitch()),
-                face.name())));
+        copy.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, TextComponent.fromLegacyText("§7Copie.")));
+        copy.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, jsonFormat.formatted(
+                formatDouble(location.getX()),
+                formatDouble(location.getY()),
+                formatDouble(location.getZ()),
+                formatDouble(location.getYaw()),
+                formatDouble(location.getPitch())
+        )));
 
         message.addExtra(copy);
 

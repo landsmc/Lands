@@ -1,5 +1,10 @@
 package br.lands.dev.arcade.structure.team;
 
+import br.lands.dev.engine.Engine;
+import br.lands.dev.engine.bukkit.BukkitEngine;
+import br.lands.dev.engine.bukkit.api.hologram.type.server.HologramServer;
+import br.lands.dev.engine.util.Util;
+import br.lands.dev.engine.util.list.StringUtil;
 import com.google.gson.JsonObject;
 import lombok.Getter;
 import lombok.Setter;
@@ -27,6 +32,7 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import org.bukkit.material.Bed;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
@@ -45,6 +51,10 @@ public class Team extends TeamPreset {
     private final Map<UUID, Long> invaders;
 
     private TeamUpgrade upgrade;
+
+    private Location chest, enderChest;
+
+    private String chestHologramId, enderHologramId;
 
     private long bedExpiresAt = -1L;
 
@@ -79,6 +89,62 @@ public class Team extends TeamPreset {
     @Override
     public String getBedName(int aliveUsers) {
         return hasBed() ? (bedExpiresAt > -1L ? "§e" : "§a") + "✓" : aliveUsers > 0 ? "§a" + aliveUsers : "§c✘";
+    }
+
+    public void handleChests() {
+
+        Location base = getSpawn();
+
+        if (!base.getChunk().isLoaded())
+            base.getChunk().load();
+
+        for (Block block : Cuboid.getBlocksFromCenterWithFixedY(base, area.getFrontAndBack() + 5, block -> block.getType().name().contains("CHEST"))) {
+
+            if (chest == null && block.getType() == Material.CHEST) {
+                chest = block.getLocation();
+            } else if (enderChest == null && block.getType() == Material.ENDER_CHEST) {
+                enderChest = block.getLocation();
+            }
+
+            if (chest != null && enderChest != null) break;
+        }
+
+        if (chest != null) {
+            chest = chest.clone().add(0.5, -1, 0.5);
+
+            chest.getChunk().load();
+
+            chestHologramId = StringUtil.generateExclusiveCode(24);
+
+            handleChestHologram(chestHologramId, chest);
+        }
+
+        if (enderChest != null) {
+            enderChest = enderChest.clone().add(0.5, -1, 0.5);
+
+            enderChest.getChunk().load();
+
+            enderHologramId = StringUtil.generateExclusiveCode(24);
+
+            handleChestHologram(enderHologramId, enderChest);
+        }
+    }
+
+    private void handleChestHologram(String id, Location location) {
+        HologramServer hologram = BukkitEngine.getManager().getHologram().spawnServer(id, location);
+
+        hologram.setText(List.of(
+                "§eBata no baú",
+                "§epara depositar."
+        ));
+    }
+
+    public void removeChestsHologram() {
+        if (enderHologramId != null)
+            BukkitEngine.getManager().getHologram().removeServer(enderHologramId);
+
+        if (chestHologramId != null)
+            BukkitEngine.getManager().getHologram().removeServer(chestHologramId);
     }
 
     public ForgeGenerator getForge(BedOre ore) {

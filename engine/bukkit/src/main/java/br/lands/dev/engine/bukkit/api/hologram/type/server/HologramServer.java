@@ -1,5 +1,6 @@
 package br.lands.dev.engine.bukkit.api.hologram.type.server;
 
+import br.lands.dev.engine.bukkit.BukkitEngine;
 import br.lands.dev.engine.bukkit.api.hologram.Hologram;
 import br.lands.dev.engine.bukkit.api.hologram.row.HologramRow;
 import org.bukkit.Location;
@@ -17,6 +18,10 @@ public class HologramServer extends Hologram {
         super(tag, location, expiresAt);
     }
 
+    public void destroy() {
+        BukkitEngine.getManager().getHologram().removeServer(this);
+
+    }
     @Override
     public void teleport(Location location) {
         super.teleport(location);
