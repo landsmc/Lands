@@ -14,7 +14,6 @@ import br.lands.dev.engine.controller.list.ProfileController;
 import br.lands.dev.engine.server.Server;
 import br.lands.dev.engine.server.whitelist.ServerWhitelist;
 import br.lands.dev.engine.util.Util;
-import org.bukkit.Achievement;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -166,12 +165,6 @@ public class AccountListener implements Listener {
 
         if (!Engine.isArcadeServer())
             account.setRoute(Engine.getLocalServer());
-
-        // Adicionar conquistas, se não tiver
-        for (Achievement achievement : Achievement.values()) {
-            if (!player.hasAchievement(achievement))
-                player.awardAchievement(achievement);
-        }
 
         PermissionManager.loadPermissions(player);
     }

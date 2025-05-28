@@ -28,7 +28,7 @@ import br.lands.dev.engine.api.arcade.objects.route.ArcadeRoute;
 import br.lands.dev.engine.api.arcade.objects.type.ArcadeType;
 import br.lands.dev.engine.api.arcade.slime.SlimeWorldApi;
 import br.lands.dev.engine.api.item.Item;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.command.AccountCommandProcessMessage;
 import br.lands.dev.engine.bukkit.BukkitEngine;
 import br.lands.dev.engine.bukkit.api.hologram.type.server.HologramServer;
 import br.lands.dev.engine.bukkit.api.sidebar.Sidebar;
@@ -400,7 +400,7 @@ public abstract class Arcade extends ArcadeHandler {
                 }
 
                 inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar ao lobby")
-                        .interact(event -> new ProfileCommandProcessMessage(event.getPlayer().getUniqueId(), "lobby", ProfileCommandProcessMessage.CommandServerType.PROXY).submit()));
+                        .interact(event -> new AccountCommandProcessMessage(event.getPlayer().getUniqueId(), "lobby", AccountCommandProcessMessage.CommandServerType.PROXY).submit()));
 
             } else if (arena.isState(RoomState.ENDING))
                 sendDeathHotbar(player, arena);
@@ -418,7 +418,7 @@ public abstract class Arcade extends ArcadeHandler {
                 .interact(event -> new PlayAgainMenu(event.getPlayer()).build()));
 
         inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar ao lobby")
-                .interact(event -> new ProfileCommandProcessMessage(event.getPlayer().getUniqueId(), "lobby", ProfileCommandProcessMessage.CommandServerType.PROXY).submit()));
+                .interact(event -> new AccountCommandProcessMessage(event.getPlayer().getUniqueId(), "lobby", AccountCommandProcessMessage.CommandServerType.PROXY).submit()));
     }
 
     public void handleDeath(Arena arena, User user, User killer, DeathCause cause) {

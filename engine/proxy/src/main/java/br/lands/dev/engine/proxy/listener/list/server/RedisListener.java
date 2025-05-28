@@ -13,10 +13,10 @@ import br.lands.dev.engine.http.mercadopago.MercadoPagoCheckout;
 import br.lands.dev.engine.api.store.payment.Payment;
 import br.lands.dev.engine.backend.database.type.redis.message.channel.RedisChannel;
 import br.lands.dev.engine.backend.database.type.redis.message.list.payment.PaymentGenerateMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.ProfileUpdateFieldMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.message.ProfileSendGlobalMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.route.ProfileRouteSendMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.AccountUpdateFieldMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.command.AccountCommandProcessMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.message.AccountSendGlobalMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.route.AccountRouteSendMessage;
 import br.lands.dev.engine.backend.database.type.redis.message.list.server.ServerCommandMessage;
 import br.lands.dev.engine.account.metadata.route.Route;
 import br.lands.dev.engine.proxy.service.event.list.account.AccountUpdateFieldEvent;
@@ -96,8 +96,8 @@ public class RedisListener implements Listener {
                     break;
                 }
 
-                case PROFILE_UPDATE_FIELD: {
-                    ProfileUpdateFieldMessage message = event.getRedisMessage(ProfileUpdateFieldMessage.class);
+                case ACCOUNT_UPDATE_FIELD: {
+                    AccountUpdateFieldMessage message = event.getRedisMessage(AccountUpdateFieldMessage.class);
 
                     if (message == null) {
                         Engine.getLogger().warning("[Redis] Canal: " + channel + " - Mensagem nula.");
@@ -127,7 +127,7 @@ public class RedisListener implements Listener {
                     ServerCommandMessage message = event.getRedisMessage(ServerCommandMessage.class);
 
                     if (message == null) return;
-                    if (!message.getServer().equals(ProfileCommandProcessMessage.CommandServerType.PROXY)) return;
+                    if (!message.getServer().equals(AccountCommandProcessMessage.CommandServerType.PROXY)) return;
 
                     String command = message.getCommand().replace("/", "");
 
@@ -135,8 +135,8 @@ public class RedisListener implements Listener {
                     break;
                 }
 
-                case PROFILE_ROUTE_SEND: {
-                    ProfileRouteSendMessage message = event.getRedisMessage(ProfileRouteSendMessage.class);
+                case ACCOUNT_ROUTE_SEND: {
+                    AccountRouteSendMessage message = event.getRedisMessage(AccountRouteSendMessage.class);
 
                     if (message == null) {
                         Engine.getLogger().warning("[Route-Search] Busca inválida. O conteúdo é vázio.");
@@ -179,12 +179,12 @@ public class RedisListener implements Listener {
                     break;
                 }
 
-                case PROFILE_COMMAND_PROCESS: {
+                case ACCOUNT_COMMAND_PROCESS: {
                     // Chamado quando um jogador tenta executar um comando
 
-                    ProfileCommandProcessMessage message = event.getRedisMessage(ProfileCommandProcessMessage.class);
+                    AccountCommandProcessMessage message = event.getRedisMessage(AccountCommandProcessMessage.class);
 
-                    if (message == null || !message.isServer(ProfileCommandProcessMessage.CommandServerType.PROXY))
+                    if (message == null || !message.isServer(AccountCommandProcessMessage.CommandServerType.PROXY))
                         return;
 
                     ProxiedPlayer player = ProxyServer.getInstance().getPlayer(message.getSender());
@@ -197,10 +197,10 @@ public class RedisListener implements Listener {
                     break;
                 }
 
-                case PROFILE_SEND_GLOBAL: {
+                case ACCOUNT_SEND_GLOBAL: {
                     // Chamado quando é para enviar uma mensagem para o jogador
 
-                    ProfileSendGlobalMessage message = event.getRedisMessage(ProfileSendGlobalMessage.class);
+                    AccountSendGlobalMessage message = event.getRedisMessage(AccountSendGlobalMessage.class);
 
                     if (message == null) return;
 

@@ -6,7 +6,7 @@ import br.lands.dev.engine.api.item.Item;
 import br.lands.dev.engine.bukkit.api.menu.Menu;
 import br.lands.dev.engine.bukkit.api.menu.sound.MenuSound;
 import br.lands.dev.engine.bukkit.menu.arcade.type.aquatic.level.AquaticLevelMenu;
-import br.lands.dev.engine.bukkit.menu.profile.stats.StatsViewMenu;
+import br.lands.dev.engine.bukkit.menu.account.stats.StatsViewMenu;
 import br.lands.dev.engine.member.objects.arcade.level.ArcadeLevel;
 import br.lands.dev.engine.member.type.aquatic.AquaticMember;
 import br.lands.dev.engine.server.enums.ServerType;

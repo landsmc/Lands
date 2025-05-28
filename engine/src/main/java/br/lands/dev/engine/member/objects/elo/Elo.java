@@ -4,6 +4,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import net.md_5.bungee.api.ChatColor;
 
+import java.util.Set;
+
 @Getter
 @AllArgsConstructor
 public enum Elo {
@@ -24,6 +26,10 @@ public enum Elo {
     private final ChatColor color;
 
     private final int minXp;
+
+    public static Set<Elo> find() {
+        return Set.of(values());
+    }
 
     public boolean isHighest() {
         return this == IMMORTAL;

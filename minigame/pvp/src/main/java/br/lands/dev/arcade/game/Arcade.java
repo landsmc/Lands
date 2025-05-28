@@ -12,7 +12,7 @@ import br.lands.dev.engine.api.arcade.objects.route.ArcadeRoute;
 import br.lands.dev.engine.api.arcade.objects.type.ArcadeType;
 import br.lands.dev.engine.api.arcade.slime.SlimeWorldApi;
 import br.lands.dev.engine.api.item.Item;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.command.AccountCommandProcessMessage;
 import br.lands.dev.engine.bukkit.BukkitEngine;
 import br.lands.dev.engine.bukkit.api.hologram.type.server.HologramServer;
 import br.lands.dev.engine.bukkit.api.npc.list.server.NpcServer;
@@ -155,7 +155,7 @@ public abstract class Arcade extends ArcadeHandler {
                 "ewogICJ0aW1lc3RhbXAiIDogMTYwNzk2NzUxMzk2OCwKICAicHJvZmlsZUlkIiA6ICI5ZDEzZjcyMTcxM2E0N2U0OTAwZTMyZGVkNjBjNDY3MyIsCiAgInByb2ZpbGVOYW1lIiA6ICJUYWxvZGFvIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzExMzA4NmQzZGE5YjM2MmM2YjVkMzUwMzBjYmZhODVkYzVhZTZhMzIzZmFmZjg0NmIwM2UwMjcyODM3ZThjOTIiCiAgICB9CiAgfQp9",
                 "iLNUhkwBQoPF/SXKMc1H0xApIBt6zJLh9doS59OXHoyoeBu83eUYqLM8yYjx2mn2b1HwSKWP3Zzrf0VqBkaHAm52plnpaUWHD3028W7VHzCLRgePDJlv4fhHfBl3o3zQPDkplIWiLoeeK1ipxqdcEnJj3dawe0+W2iHXDQ1xXDJu83VzpzB1tuVcvcw8bmP5LmWh2DuF0SniGgAfuRFL+8OcYMUU68MzMuSgZJj/aN1Ihmfav5GZusTpDqJFxarqRwcFeQtng7Kpfd3WxGAP6nUmeqTOjRQ2MOP0OLRmVr3WfkfN9YvIepLTSv3QjgRU4rAnC88Hhu8gdLBH+9cf2LH6WcpNKTuW/e33T94ji6PMXiZbqHMNS7XQWDuTmaxBkc2Zgecv4rNc1/6jjb7vqjVH48jELlnMTJtOpAFaPxXmzAAReo4iTLD3Q6KzdRNY/4xzp9id5VqDfvkKbySZ2I5KrAlaAs0zU2sKf+lGWeh7CSrILmbgUZmh7t8oxwTiHxsxtCR2hktkKsK7KAZM2PhAOH23n2Ltf4Fnmp6m7rWdsYJKUx3aSOFUNTeV/qbIzkGfSBrrqBjEKNIOKAFuYBh+3Ozu2QuPD66ZaAWFx86mmiO43eDuPcpl+AmwAB00SmbW05XzADoSZqt1fzIuXQphPid/+f0GKO4Fuj6uq50=");
 
-        hub.setTouch((player, action) -> new ProfileCommandProcessMessage(player.getUniqueId(), "lobby", ProfileCommandProcessMessage.CommandServerType.PROXY).submit());
+        hub.setTouch((player, action) -> new AccountCommandProcessMessage(player.getUniqueId(), "lobby", AccountCommandProcessMessage.CommandServerType.PROXY).submit());
         hub.setHand(Item.of(Material.ACACIA_DOOR_ITEM));
 
         hub.setContact(true);

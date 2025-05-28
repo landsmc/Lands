@@ -2,7 +2,7 @@ package br.lands.dev.engine.bukkit.menu.server.report;
 
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.api.report.Report;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.command.AccountCommandProcessMessage;
 import br.lands.dev.engine.bukkit.api.menu.Menu;
 import br.lands.dev.engine.api.item.Item;
 import br.lands.dev.engine.bukkit.api.menu.sound.MenuSound;
@@ -43,9 +43,9 @@ public class ReportInfoMenu extends Menu {
                         close();
                         sound(MenuSound.DONE);
 
-                        new ProfileCommandProcessMessage(getPlayer().getUniqueId(),
+                        new AccountCommandProcessMessage(getPlayer().getUniqueId(),
                                 "go " + account.getName(),
-                                ProfileCommandProcessMessage.CommandServerType.PROXY)
+                                AccountCommandProcessMessage.CommandServerType.PROXY)
                                 .submit();
                     }));
         }

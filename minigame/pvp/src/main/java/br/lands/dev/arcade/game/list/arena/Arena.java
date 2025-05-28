@@ -12,7 +12,7 @@ import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.api.arcade.objects.type.ArcadeType;
 import br.lands.dev.engine.api.item.Item;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.command.AccountCommandProcessMessage;
 import br.lands.dev.engine.bukkit.BukkitEngine;
 import br.lands.dev.engine.bukkit.api.hologram.type.server.HologramServer;
 import br.lands.dev.engine.bukkit.api.sidebar.Sidebar;
@@ -298,7 +298,7 @@ public class Arena extends Arcade {
                     .interact(event -> new ShopMenu(event.getPlayer()).build()));
 
             menu.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar")
-                    .interact(event -> new ProfileCommandProcessMessage(event.getPlayer().getUniqueId(), "lobby", ProfileCommandProcessMessage.CommandServerType.PROXY).submit()));
+                    .interact(event -> new AccountCommandProcessMessage(event.getPlayer().getUniqueId(), "lobby", AccountCommandProcessMessage.CommandServerType.PROXY).submit()));
         } else {
 
             BukkitUtil.sendRecraft(player, 20);

@@ -64,6 +64,8 @@ public class BukkitEngine extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        WorldUtil.removeWorldsData(this);
+
         manager = new Manager();
 
         Bukkit.getWorlds().forEach(WorldUtil::setup);

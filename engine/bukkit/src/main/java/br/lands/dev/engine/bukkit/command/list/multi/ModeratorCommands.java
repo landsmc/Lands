@@ -22,7 +22,10 @@ import java.util.concurrent.TimeUnit;
 
 public class ModeratorCommands implements CommandInheritor {
 
-    @Command(name = "build", group = GroupType.BUILDER)
+    @Command(
+            name = "build",
+            group = GroupType.MOD_PLUS
+    )
     public void builder(BukkitCommandContext context) {
         Account account = context.getAccount();
 

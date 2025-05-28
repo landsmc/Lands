@@ -9,7 +9,7 @@ import br.lands.dev.engine.api.store.payment.objects.product.PaymentProduct;
 import br.lands.dev.engine.api.store.payment.objects.state.PaymentState;
 import br.lands.dev.engine.backend.database.type.redis.message.list.payment.PaymentCancelledMessage;
 import br.lands.dev.engine.backend.database.type.redis.message.list.payment.PaymentReceivedMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.command.AccountCommandProcessMessage;
 import br.lands.dev.engine.backend.database.type.redis.message.list.server.ServerCommandMessage;
 import br.lands.dev.engine.util.list.StringUtil;
 
@@ -68,7 +68,7 @@ public class Payment {
             product.getCommands().forEach(command -> {
                 command = command.replace("{player}", account.getName());
 
-                new ServerCommandMessage(command, ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
+                new ServerCommandMessage(command, AccountCommandProcessMessage.CommandServerType.PROXY).submit();
             });
 
         new PaymentReceivedMessage(this).submit();

@@ -2,8 +2,8 @@ package br.lands.dev.engine.bukkit.command.list.multi;
 
 import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.bukkit.command.structure.BukkitCommandContext;
-import br.lands.dev.engine.bukkit.menu.profile.stats.StatsMenu;
-import br.lands.dev.engine.bukkit.menu.profile.toggle.ToggleMenu;
+import br.lands.dev.engine.bukkit.menu.account.stats.StatsMenu;
+import br.lands.dev.engine.bukkit.menu.account.toggle.ToggleMenu;
 import br.lands.dev.engine.command.CommandInheritor;
 import br.lands.dev.engine.command.annotation.Command;
 import br.lands.dev.engine.account.Account;

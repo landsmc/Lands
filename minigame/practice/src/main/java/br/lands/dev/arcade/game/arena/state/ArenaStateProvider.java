@@ -9,7 +9,7 @@ import br.lands.dev.engine.api.arcade.objects.room.enums.Slot;
 import br.lands.dev.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import br.lands.dev.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import br.lands.dev.engine.api.arcade.slime.SlimeWorldApi;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.command.AccountCommandProcessMessage;
 import br.lands.dev.engine.bukkit.BukkitEngine;
 import br.lands.dev.engine.bukkit.util.player.PlayerUtil;
 import br.lands.dev.engine.bukkit.util.title.TitleAnimation;
@@ -123,7 +123,7 @@ public class ArenaStateProvider {
                     User user = (User) User.of(player.getUniqueId());
 
                     if (user == null) {
-                        new ProfileCommandProcessMessage(player.getUniqueId(), "lobby", ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
+                        new AccountCommandProcessMessage(player.getUniqueId(), "lobby", AccountCommandProcessMessage.CommandServerType.PROXY).submit();
                         return;
                     }
 

@@ -15,7 +15,6 @@ import br.lands.dev.engine.api.arcade.objects.type.ArcadeType;
 import br.lands.dev.engine.api.item.Item;
 import br.lands.dev.engine.api.medal.Medal;
 import br.lands.dev.engine.bukkit.BukkitEngine;
-import br.lands.dev.engine.bukkit.api.bossbar.BossBarTest;
 import br.lands.dev.engine.bukkit.api.hologram.type.client.HologramClient;
 import br.lands.dev.engine.bukkit.api.hologram.type.server.HologramServer;
 import br.lands.dev.engine.bukkit.api.npc.list.server.NpcServer;
@@ -33,7 +32,6 @@ import br.lands.dev.engine.util.Util;
 import br.lands.dev.engine.util.list.StringUtil;
 import br.lands.dev.hub.Hub;
 import br.lands.dev.hub.architect.Architect;
-import net.server.lands.hub.architect.type.bedwars.leaderboard.*;
 import br.lands.dev.hub.architect.type.bedwars.menu.BedRankedMenu;
 import br.lands.dev.hub.architect.type.bedwars.menu.BedNormalNavigationMenu;
 import br.lands.dev.hub.architect.type.bedwars.menu.BedVersusMenu;
@@ -83,8 +81,6 @@ public class BedWars extends Architect {
 
         // Renderizar tabelas de classificações
         super.join(player);
-
-        BossBarTest.setBar(player, "§b§lBED WARS NO LANDS", 100);
 
         CompletableFuture.runAsync(() -> handleLeaderboards(user));
     }

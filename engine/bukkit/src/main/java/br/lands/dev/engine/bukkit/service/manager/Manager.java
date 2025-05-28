@@ -4,7 +4,6 @@ import br.lands.dev.engine.bukkit.service.manager.list.*;
 import com.comphenix.protocol.ProtocolLibrary;
 import com.comphenix.protocol.ProtocolManager;
 import lombok.Getter;
-import net.server.lands.engine.bukkit.service.manager.list.*;
 
 @Getter
 public class Manager {

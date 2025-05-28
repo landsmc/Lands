@@ -6,7 +6,7 @@ import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.http.minecraft.MinecraftAccountService;
 import br.lands.dev.engine.http.minecraft.objects.MinecraftStatus;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.nick.ProfileNickChangeMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.nick.AccountNickChangeMessage;
 import br.lands.dev.engine.command.CommandInheritor;
 import br.lands.dev.engine.command.annotation.Command;
 import br.lands.dev.engine.account.metadata.group.type.GroupType;
@@ -105,7 +105,7 @@ public class NickCommand implements CommandInheritor {
 
             account.setFake("");
 
-            new ProfileNickChangeMessage(account, account.getNickname(), server).submit();
+            new AccountNickChangeMessage(account, account.getNickname(), server).submit();
             return;
         }
 
@@ -124,7 +124,7 @@ public class NickCommand implements CommandInheritor {
         account.setCooldown(CooldownType.NICK_CHANGE, TimeUnit.MINUTES.toMillis(1));
         account.setFake(name);
 
-        new ProfileNickChangeMessage(account, name, server).submit();
+        new AccountNickChangeMessage(account, name, server).submit();
     }
 
     protected boolean isNotValidName(String name) {

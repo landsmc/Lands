@@ -1,5 +1,6 @@
 plugins {
     id("java")
+    id("net.minecrell.plugin-yml.bukkit") version "0.6.0"
 }
 
 dependencies {
@@ -12,6 +13,15 @@ dependencies {
             "${rootProject.projectDir}/libs/slime.jar"
         )
     )
+}
+
+bukkit {
+    name = "Arcade"
+    main = "br.lands.dev.arcade.PvP"
+    author = "Cássio Martim"
+    version = project.version as String
+    apiVersion = "1.8.8"
+    depend = listOf("SlimeWorldManager")
 }
 
 tasks.jar {

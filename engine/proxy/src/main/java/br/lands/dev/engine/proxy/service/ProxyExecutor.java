@@ -5,7 +5,7 @@ import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.command.AccountCommandProcessMessage;
 import br.lands.dev.engine.backend.database.type.redis.message.list.server.ServerCommandMessage;
 import br.lands.dev.engine.proxy.ProxyEngine;
 import br.lands.dev.engine.proxy.command.structure.ProxyCommandHandler;
@@ -49,7 +49,7 @@ public class ProxyExecutor implements Executor {
         if (ProxyCommandHandler.getCommandCache().containsKey(command.toLowerCase()))
             ProxyServer.getInstance().getPluginManager().dispatchCommand(ProxyServer.getInstance().getConsole(), command);
         else
-            new ServerCommandMessage(command, ProfileCommandProcessMessage.CommandServerType.BUKKIT).submit();
+            new ServerCommandMessage(command, AccountCommandProcessMessage.CommandServerType.BUKKIT).submit();
     }
 
     @Override

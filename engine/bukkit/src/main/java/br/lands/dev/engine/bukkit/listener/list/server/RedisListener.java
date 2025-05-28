@@ -1,6 +1,8 @@
 package br.lands.dev.engine.bukkit.listener.list.server;
 
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.punishment.AccountViewPunishmentMessage;
 import br.lands.dev.engine.bukkit.event.list.account.objects.*;
+import br.lands.dev.engine.bukkit.menu.account.punishment.PunishmentMenu;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import br.lands.dev.engine.Constant;
@@ -20,24 +22,23 @@ import br.lands.dev.engine.backend.database.type.redis.message.list.arcade.Arcad
 import br.lands.dev.engine.backend.database.type.redis.message.list.payment.PaymentCancelledMessage;
 import br.lands.dev.engine.backend.database.type.redis.message.list.payment.PaymentGeneratedMessage;
 import br.lands.dev.engine.backend.database.type.redis.message.list.payment.PaymentReceivedMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.ProfileUpdateFieldMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanInfoMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanModifyMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.friend.ProfileFriendSeeMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.group.ProfileGroupChangeMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.nick.ProfileNickChangeMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.route.ProfileRouteArcadeSendMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.tag.ProfileTagChangeMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.teleport.ProfileTeleportRequestMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.AccountUpdateFieldMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.clan.AccountClanInfoMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.clan.AccountClanModifyMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.command.AccountCommandProcessMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.friend.AccountFriendSeeMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.group.AccountGroupChangeMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.nick.AccountNickChangeMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.route.AccountRouteArcadeSendMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.tag.AccountTagChangeMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.teleport.AccountTeleportRequestMessage;
 import br.lands.dev.engine.backend.database.type.redis.message.list.server.ServerCommandMessage;
 import br.lands.dev.engine.bukkit.BukkitEngine;
-import net.server.lands.engine.bukkit.event.list.profile.objects.*;
 import br.lands.dev.engine.bukkit.util.option.ServerOptions;
 import br.lands.dev.engine.bukkit.util.protocol.ProtocolHandler;
 import br.lands.dev.engine.bukkit.util.tag.TagHandler;
 import br.lands.dev.engine.bukkit.event.list.redis.RedisMessageEvent;
-import br.lands.dev.engine.bukkit.menu.profile.friend.FriendMenu;
+import br.lands.dev.engine.bukkit.menu.account.friend.FriendMenu;
 import br.lands.dev.engine.bukkit.service.user.UserModel;
 import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.account.metadata.tag.Tag;
@@ -68,7 +69,7 @@ public class RedisListener implements Listener {
     @EventHandler
     public void onRedisMessage(RedisMessageEvent event) {
         switch (event.getChannel()) {
-            case PAYMENT_GENERATED: {
+            case PAYMENT_GENERATED -> {
                 // Chamado quando um pagamento foi gerado
 
                 PaymentGeneratedMessage message = event.getRedisMessage(PaymentGeneratedMessage.class);
@@ -135,10 +136,9 @@ public class RedisListener implements Listener {
 
                 }
 
-                break;
             }
 
-            case PAYMENT_RECEIVED: {
+            case PAYMENT_RECEIVED -> {
                 // Chamado quando um pagamento é concluído
 
                 PaymentReceivedMessage message = event.getRedisMessage(PaymentReceivedMessage.class);
@@ -175,10 +175,9 @@ public class RedisListener implements Listener {
 
                 account.sound(Sound.LEVEL_UP);
 
-                break;
             }
 
-            case PAYMENT_CANCELLED: {
+            case PAYMENT_CANCELLED -> {
                 // Chamado quando um pagamento é cancelado
 
                 PaymentCancelledMessage message = event.getRedisMessage(PaymentCancelledMessage.class);
@@ -198,16 +197,11 @@ public class RedisListener implements Listener {
                 account.send("§cO seu pedido para o produto " + payment.getProduct().getName() + " foi cancelado!");
                 account.sound(Sound.ANVIL_BREAK);
 
-                break;
             }
 
-            case ARROW_SOUND_GLOBAL: {
+            case ARROW_SOUND_GLOBAL -> Bukkit.getOnlinePlayers().forEach(player -> player.playSound(player.getLocation(), Sound.ARROW_HIT, 2f, 2f));
 
-                Bukkit.getOnlinePlayers().forEach(player -> player.playSound(player.getLocation(), Sound.ARROW_HIT, 2f, 2f));
-                break;
-            }
-
-            case ARCADE_ROUTE_SEARCH: {
+            case ARCADE_ROUTE_SEARCH -> {
                 // Chamado quando o jogador busca uma partida 'arcade'
 
                 ArcadeRouteSearchMessage message = event.getRedisMessage(ArcadeRouteSearchMessage.class);
@@ -269,7 +263,7 @@ public class RedisListener implements Listener {
 
                     if (!arena.getReserves().isEmpty() && totalReserves > 0)
                         Engine.getLogger().info("[" + arena.id() + "/" + arcade.getType().getName() + "] "
-                                + totalReserves + " reservas foram alocadas para a party '" + party.getId() + "'.");
+                                                + totalReserves + " reservas foram alocadas para a party '" + party.getId() + "'.");
                 }
 
                 Engine.getExecutor().runTask(() -> {
@@ -282,10 +276,9 @@ public class RedisListener implements Listener {
                     }
                 }, 3L);
 
-                break;
             }
 
-            case ARCADE_DUEL: {
+            case ARCADE_DUEL -> {
                 // Chamado quando 2 jogadores querem duelar
 
                 ArcadeDuelMessage message = event.getRedisMessage(ArcadeDuelMessage.class);
@@ -337,13 +330,12 @@ public class RedisListener implements Listener {
                     }
                 }, 3L);
 
-                break;
             }
 
-            case PROFILE_ARCADE_SEND: {
+            case ACCOUNT_ARCADE_SEND -> {
                 // Chamado quando precisa enviar o jogador para uma arena por /go, ou /spec;
 
-                ProfileRouteArcadeSendMessage message = event.getRedisMessage(ProfileRouteArcadeSendMessage.class);
+                AccountRouteArcadeSendMessage message = event.getRedisMessage(AccountRouteArcadeSendMessage.class);
 
                 if (message == null || !UserModel.has(message.getSender())) return;
 
@@ -370,13 +362,12 @@ public class RedisListener implements Listener {
                 model.setOnlyState(route.getState());
 
                 Engine.getExecutor().runTask(() -> arena.onEnter(model.getPlayer()));
-                break;
             }
 
-            case PROFILE_TELEPORT_REQUEST: {
+            case ACCOUNT_TELEPORT_REQUEST -> {
                 // Chamado quando o jogador tenta teleportar até outro
 
-                ProfileTeleportRequestMessage message = event.getRedisMessage(ProfileTeleportRequestMessage.class);
+                AccountTeleportRequestMessage message = event.getRedisMessage(AccountTeleportRequestMessage.class);
 
                 if (message == null) return;
 
@@ -393,13 +384,12 @@ public class RedisListener implements Listener {
                 sender.teleport(receiver);
 
                 sender.sendMessage("§aEnviado para '" + sender.getName() + "'");
-                break;
             }
 
-            case PROFILE_UPDATE_FIELD: {
+            case ACCOUNT_UPDATE_FIELD -> {
                 // Chamado quando o jogador atualiza um campo da sua conta
 
-                ProfileUpdateFieldMessage message = event.getRedisMessage(ProfileUpdateFieldMessage.class);
+                AccountUpdateFieldMessage message = event.getRedisMessage(AccountUpdateFieldMessage.class);
 
                 if (message == null) return;
 
@@ -419,27 +409,25 @@ public class RedisListener implements Listener {
                     Engine.getLogger().log(Level.SEVERE, "[Redis] Erro ao realizar atualização de perfíl.", e);
                 }
 
-                break;
             }
 
-            case SERVER_COMMAND: {
+            case SERVER_COMMAND -> {
                 // Chamado quando o servidor tenta executar um comando
 
                 ServerCommandMessage message = event.getRedisMessage(ServerCommandMessage.class);
 
                 if (message == null) return;
-                if (!message.getServer().equals(ProfileCommandProcessMessage.CommandServerType.BUKKIT)) return;
+                if (!message.getServer().equals(AccountCommandProcessMessage.CommandServerType.BUKKIT)) return;
 
                 String command = message.getCommand().replace("/", "");
 
                 Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
-                break;
             }
 
-            case PROFILE_NICK_CHANGE: {
+            case ACCOUNT_NICK_CHANGE -> {
                 // Chamado quando um jogador troca de nome
 
-                ProfileNickChangeMessage message = event.getRedisMessage(ProfileNickChangeMessage.class);
+                AccountNickChangeMessage message = event.getRedisMessage(AccountNickChangeMessage.class);
 
                 if (message == null || !message.isSameServer()) return;
 
@@ -480,13 +468,12 @@ public class RedisListener implements Listener {
                 Engine.getLogger().info("[Nick-Change] " + account.getName() + " trocou o nome para " + name + ".");
 
                 new AccountNickChangeEvent(account, account.getFake().getLastNickname(), name).call();
-                break;
             }
 
-            case PROFILE_TAG_CHANGE: {
+            case ACCOUNT_TAG_CHANGE -> {
                 // Chamado quando um jogador troca de tag
 
-                ProfileTagChangeMessage message = event.getRedisMessage(ProfileTagChangeMessage.class);
+                AccountTagChangeMessage message = event.getRedisMessage(AccountTagChangeMessage.class);
 
                 if (message == null) return;
 
@@ -497,13 +484,12 @@ public class RedisListener implements Listener {
                 if (account == null || account.player() == null) return;
 
                 new AccountTagChangeEvent(account, message.getOldTag(), message.getTag()).call();
-                break;
             }
 
-            case PROFILE_GROUP_CHANGE: {
+            case ACCOUNT_GROUP_CHANGE -> {
                 // Chamado quando um jogador tem um grupo alterado em sua conta
 
-                ProfileGroupChangeMessage message = event.getRedisMessage(ProfileGroupChangeMessage.class);
+                AccountGroupChangeMessage message = event.getRedisMessage(AccountGroupChangeMessage.class);
 
                 if (message == null) return;
 
@@ -512,15 +498,14 @@ public class RedisListener implements Listener {
                 if (account == null) return;
 
                 new AccountGroupChangeEvent(account, message.getChange(), message.getGroup(), message.isRefresh()).call();
-                break;
             }
 
-            case PROFILE_COMMAND_PROCESS: {
+            case ACCOUNT_COMMAND_PROCESS -> {
                 // Chamado quando um jogador tenta executar um comando
 
-                ProfileCommandProcessMessage message = event.getRedisMessage(ProfileCommandProcessMessage.class);
+                AccountCommandProcessMessage message = event.getRedisMessage(AccountCommandProcessMessage.class);
 
-                if (message == null || !message.isServer(ProfileCommandProcessMessage.CommandServerType.BUKKIT)) return;
+                if (message == null || !message.isServer(AccountCommandProcessMessage.CommandServerType.BUKKIT)) return;
 
                 Player player = Bukkit.getPlayer(message.getSender());
 
@@ -529,14 +514,13 @@ public class RedisListener implements Listener {
                 String command = message.getCommand().replace("/", "");
 
                 player.performCommand(command);
-                break;
             }
 
             /* Mensagens do clan */
-            case PROFILE_CLAN_MODIFY: {
+            case ACCOUNT_CLAN_MODIFY -> {
                 // Chamado sempre quando o usuário muda o seu clanId do "metadata"
 
-                ProfileClanModifyMessage message = event.getRedisMessage(ProfileClanModifyMessage.class);
+                AccountClanModifyMessage message = event.getRedisMessage(AccountClanModifyMessage.class);
 
                 if (message == null) return;
 
@@ -544,14 +528,12 @@ public class RedisListener implements Listener {
 
                 if (account != null && Engine.getExecutor().isOnlinePlayer(account.getId()))
                     new AccountClanModifyEvent(account, message.getClanId()).call();
-
-                break;
             }
 
-            case PROFILE_CLAN_INFO: {
+            case ACCOUNT_CLAN_INFO -> {
                 // Chamado sempre quando o usuário requisita informações de um clan
 
-                ProfileClanInfoMessage message = event.getRedisMessage(ProfileClanInfoMessage.class);
+                AccountClanInfoMessage message = event.getRedisMessage(AccountClanInfoMessage.class);
 
                 if (message == null) return;
 
@@ -559,14 +541,12 @@ public class RedisListener implements Listener {
 
                 if (account != null && Engine.getExecutor().isOnlinePlayer(account.getId()))
                     new AccountClanInfoEvent(account, message.getClan(), message.getInfo()).call();
-
-                break;
             }
 
-            case PROFILE_FRIEND_SEE: {
+            case ACCOUNT_FRIEND_SEE -> {
                 // Chamado para abrir inventário de amigos
 
-                ProfileFriendSeeMessage message = event.getRedisMessage(ProfileFriendSeeMessage.class);
+                AccountFriendSeeMessage message = event.getRedisMessage(AccountFriendSeeMessage.class);
 
                 if (message == null) return;
 
@@ -574,8 +554,27 @@ public class RedisListener implements Listener {
 
                 if (player != null)
                     new FriendMenu(player, null).build();
+            }
 
-                break;
+            case ACCOUNT_VIEW_PUNISHMENT -> {
+                // Chamado para abrir a lista de punishments de um jogador
+
+                AccountViewPunishmentMessage message = event.getRedisMessage(AccountViewPunishmentMessage.class);
+
+                if (message == null) return;
+
+                Player requester = Bukkit.getPlayer(message.getRequester());
+
+                if (requester == null) return;
+
+                Account target = Engine.getProfileData().of(message.getTarget());
+
+                if (target == null) {
+                    requester.sendMessage("§cA conta do jogador solicitado não foi encontrada.");
+                    return;
+                }
+
+                new PunishmentMenu(requester, target, message.getCategory(), null).build();
             }
         }
     }

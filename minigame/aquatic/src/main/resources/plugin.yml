@@ -1,6 +1,0 @@
-name: Arcade
-author: Cássio Martim
-version: 0.0.1
-main: net.server.lands.arcade.Aquatic
-depend:
-  - SlimeWorldManager

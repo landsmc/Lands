@@ -1,5 +1,6 @@
 plugins {
     id("java")
+    id("net.minecrell.plugin-yml.bukkit") version "0.6.0"
 }
 
 dependencies {
@@ -21,6 +22,15 @@ dependencies {
             "${rootProject.projectDir}/libs/viaversion.jar"
         )
     )
+}
+
+bukkit {
+    name = "engine-bukkit"
+    main = "br.lands.dev.engine.bukkit.BukkitEngine"
+    author = "Cássio Martim"
+    version = project.version as String
+    apiVersion = "1.8.8"
+    depend = listOf("ProtocolLib")
 }
 
 tasks.jar {

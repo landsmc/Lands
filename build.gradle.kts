@@ -1,7 +1,7 @@
 subprojects {
     apply(plugin = "java")
 
-    group = "net.server.lands"
+    group = "br.lands.dev"
     version = "1.0.0-SNAPSHOT"
 
     extensions.configure<JavaPluginExtension> {

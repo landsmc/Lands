@@ -7,7 +7,7 @@ import br.lands.dev.arcade.user.provider.types.FpsUser;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.api.arcade.objects.type.ArcadeType;
 import br.lands.dev.engine.api.item.Item;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.command.AccountCommandProcessMessage;
 import br.lands.dev.engine.bukkit.api.sidebar.Sidebar;
 import br.lands.dev.engine.bukkit.util.tag.TagHandler;
 import br.lands.dev.engine.bukkit.event.list.player.objects.PlayerDamageEvent;
@@ -62,7 +62,7 @@ public class FPS extends Arcade {
 
         if (user.isProtected())
             menu.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar")
-                    .interact(event -> new ProfileCommandProcessMessage(event.getPlayer().getUniqueId(), "lobby", ProfileCommandProcessMessage.CommandServerType.PROXY).submit()));
+                    .interact(event -> new AccountCommandProcessMessage(event.getPlayer().getUniqueId(), "lobby", AccountCommandProcessMessage.CommandServerType.PROXY).submit()));
         else {
 
             BukkitUtil.sendRecraft(player);

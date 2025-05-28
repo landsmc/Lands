@@ -4,7 +4,7 @@ import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.api.arcade.objects.room.enums.RoomType;
 import br.lands.dev.engine.api.arcade.objects.type.ArcadeType;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.group.ProfileGroupChangeMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.group.AccountGroupChangeMessage;
 import br.lands.dev.engine.api.item.Item;
 import br.lands.dev.engine.bukkit.BukkitEngine;
 import br.lands.dev.engine.bukkit.api.hologram.type.server.HologramServer;
@@ -39,8 +39,14 @@ public class ServerListener implements Listener {
 
     @EventHandler
     public void onSidebarUpdate(AsyncUpdateEvent event) {
-        if (event.isType(UpdateType.SECOND)) {
 
+        if (event.isType(UpdateType.TICK)) {
+
+            if (event.getTicks() % 41 == 0)
+                architect.handleSlimeEffects();
+        }
+
+        if (event.isType(UpdateType.SECOND)) {
             ServerType realServer = architect.getServer().getRealServer();
 
             if (realServer != null) {
@@ -81,7 +87,7 @@ public class ServerListener implements Listener {
 
         User user = (User) User.of(account.getId());
 
-        Group group = event.isChange(ProfileGroupChangeMessage.ChangeType.ASSIGNMENT) ? event.getGroup() : account.getGroup();
+        Group group = event.isChange(AccountGroupChangeMessage.ChangeType.ASSIGNMENT) ? event.getGroup() : account.getGroup();
 
         if (user != null && event.isRefresh())
             user.getSidebar().updateRow("rank", "Rank: " + group.getColoredName());

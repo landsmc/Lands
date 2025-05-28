@@ -89,7 +89,8 @@ public class ModeSelectorMenu extends Menu {
     }
 
     protected void buildComponent(int slot, ServerType server, String... lore) {
-        Item item = Item.of(Material.getMaterial(server.getIcon()), "§a" + server.getName())
+        Item item = Item.deserialize(server.getIcon())
+                .name("§a" + server.getName())
                 .flags(ItemFlag.values());
 
         Account account = user.getAccount();

@@ -3,7 +3,7 @@ package br.lands.dev.engine.bukkit.service;
 import lombok.RequiredArgsConstructor;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.minecraft.server.v1_8_R3.MinecraftServer;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.command.AccountCommandProcessMessage;
 import br.lands.dev.engine.backend.database.type.redis.message.list.server.ServerCommandMessage;
 import br.lands.dev.engine.bukkit.BukkitEngine;
 import br.lands.dev.engine.bukkit.command.structure.BukkitCommandHandler;
@@ -66,7 +66,7 @@ public class BukkitExecutor implements Executor {
         if (BukkitCommandHandler.getCommandCache().containsKey(command.toLowerCase()))
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
         else
-            new ServerCommandMessage(command, ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
+            new ServerCommandMessage(command, AccountCommandProcessMessage.CommandServerType.PROXY).submit();
     }
 
     @Override

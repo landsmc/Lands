@@ -1,13 +1,12 @@
 package br.lands.dev.engine.util.list;
 
 import com.grinderwolf.swm.plugin.SWMPlugin;
-import org.bukkit.Chunk;
-import org.bukkit.Difficulty;
-import org.bukkit.Location;
-import org.bukkit.World;
+import org.bukkit.*;
 import org.bukkit.entity.Entity;
+import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,6 +34,16 @@ public class WorldUtil {
         world.setTime(6000);
 
         world.getEntities().forEach(Entity::remove);
+    }
+
+    public static void removeWorldsData(JavaPlugin plugin) {
+
+        for (World world : plugin.getServer().getWorlds()) {
+            Path worldFolder = world.getWorldFolder().toPath();
+
+            FileUtil.deleteIfExists(worldFolder.resolve("stats"));
+            FileUtil.deleteIfExists(worldFolder.resolve("playerdata"));
+        }
     }
 
     public static void loadChunksAsync(World world, Location center, int radius, Runnable whenDone) {

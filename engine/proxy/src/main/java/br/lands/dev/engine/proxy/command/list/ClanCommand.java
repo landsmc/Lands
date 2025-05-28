@@ -10,7 +10,7 @@ import br.lands.dev.engine.api.clan.metadata.invite.ClanInvite;
 import br.lands.dev.engine.api.clan.metadata.user.ClanUser;
 import br.lands.dev.engine.api.clan.metadata.user.role.ClanRole;
 import br.lands.dev.engine.backend.data.list.api.ClanData;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanInfoMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.clan.AccountClanInfoMessage;
 import br.lands.dev.engine.command.CommandInheritor;
 import br.lands.dev.engine.command.annotation.Command;
 import br.lands.dev.engine.command.annotation.Completer;
@@ -468,7 +468,7 @@ public class ClanCommand implements CommandInheritor {
             }
         }
 
-        new ProfileClanInfoMessage(account, clan, ProfileClanInfoMessage.InfoType.GENERAL).submit();
+        new AccountClanInfoMessage(account, clan, AccountClanInfoMessage.InfoType.GENERAL).submit();
     }
 
     @Command(name = "clan.membros")
@@ -482,7 +482,7 @@ public class ClanCommand implements CommandInheritor {
 
         Clan clan = account.getClan();
 
-        new ProfileClanInfoMessage(account, clan, ProfileClanInfoMessage.InfoType.MEMBERS).submit();
+        new AccountClanInfoMessage(account, clan, AccountClanInfoMessage.InfoType.MEMBERS).submit();
     }
 
     @Command(name = "clan.tag")
@@ -501,7 +501,7 @@ public class ClanCommand implements CommandInheritor {
             return;
         }
 
-        new ProfileClanInfoMessage(account, clan, ProfileClanInfoMessage.InfoType.TAG).submit();
+        new AccountClanInfoMessage(account, clan, AccountClanInfoMessage.InfoType.TAG).submit();
     }
 
     @Command(name = "clan.chat")

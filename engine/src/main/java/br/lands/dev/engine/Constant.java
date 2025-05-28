@@ -33,7 +33,7 @@ public class Constant {
     public static final String SERVER_WEBSITE = System.getProperty("server_website", "www." + SERVER_DOMAIN);
 
     public static final String SERVER_STORE = System.getProperty("server_store", SERVER_WEBSITE + "/loja");
-    public static final String SERVER_DISCORD = System.getProperty("server_discord", "dc." + SERVER_NAME.toLowerCase() + "mc.com");
+    public static final String SERVER_DISCORD = System.getProperty("server_discord", "discord.gg/" + SERVER_NAME.toLowerCase() + "mc");
 
     public static final String SERVER_TAB_HEADER = "\n " + SERVER_TITLE + " \n §e" + SERVER_WEBSITE + " \n";
     public static final String SERVER_TAB_FOOTER = "\n §bLoja: §e" + SERVER_STORE + " \n§bDiscord: §e" + SERVER_DISCORD + " \n";

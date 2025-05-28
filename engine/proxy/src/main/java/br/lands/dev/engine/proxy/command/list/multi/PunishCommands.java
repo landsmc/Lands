@@ -1,5 +1,6 @@
 package br.lands.dev.engine.proxy.command.list.multi;
 
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.punishment.AccountViewPunishmentMessage;
 import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.chat.TextComponent;
 import br.lands.dev.engine.Constant;
@@ -20,11 +21,39 @@ public class PunishCommands implements CommandInheritor {
 
     private final PunishmentData data = Engine.getPunishmentData();
 
-    @Command(name = "punish", aliases = {"p"}, group = GroupType.PRIME, onlyPlayer = false)
+    @Command(
+            name = "punish",
+            aliases = {"p"},
+            group = GroupType.PRIME,
+            onlyPlayer = false
+    )
     public void punish(ProxyCommandContext context) {
         CommandSender sender = context.getSender();
 
         String[] args = context.getArgs();
+
+        if (sender.isPlayer() && args.length >= 1 && args[0].equalsIgnoreCase("history")) {
+
+            if (args.length == 1) {
+                sender.send("§cUso: /" + context.getLabel() + " history <jogador>.");
+                return;
+            }
+
+            Account target = context.getAccount(args[1]);
+
+            if (target == null) {
+                sender.send(TARGET_NOT_FOUND);
+                return;
+            }
+
+            new AccountViewPunishmentMessage(
+                    sender.getId(),
+                    target.getId(),
+                    null
+            ).submit();
+
+            return;
+        }
 
         if (args.length <= 4) {
             sender.send("§cUso: /" + context.getLabel() + " <categoria> <razão> <tempo> <jogador> <motivo>.");
@@ -102,20 +131,26 @@ public class PunishCommands implements CommandInheritor {
 
         String[] args = context.getArgs();
 
-        if (args.length <= 2) {
+        if (args.length == 0) {
             sender.send("§cUso: /" + context.getLabel() + " <jogador> <motivo>");
             return;
         }
 
-        String nickname = args[0],
-                reason = context.getMessage(1, args);
+        String nickname = args[0];
+
+        String reason = args.length > 1 ? context.getMessage(1, args) : PunishmentReason.CHEATING.getName();
 
         ProxyServer.getInstance().getPluginManager().dispatchCommand(sender.isPlayer() ? context.getPlayer() : ProxyServer.getInstance().getConsole(),
                 String.format("punish ban cheating never %s %s", nickname, reason));
     }
 
-    @Command(name = "unpunish", aliases = {"up", "pardon"}, group = GroupType.PRIME, onlyPlayer = false)
-    public void unpunish(ProxyCommandContext context) {
+    @Command(
+            name = "unpunish",
+            aliases = {"up", "pardon"},
+            group = GroupType.PRIME,
+            onlyPlayer = false
+    )
+    public void unPunish(ProxyCommandContext context) {
         CommandSender sender = context.getSender();
 
         String[] args = context.getArgs();

@@ -3,7 +3,7 @@ package br.lands.dev.engine.proxy.command.list.multi;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.api.arcade.objects.room.enums.PlayerState;
 import br.lands.dev.engine.api.arcade.objects.route.ArcadeRoute;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.route.ProfileRouteArcadeSendMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.route.AccountRouteArcadeSendMessage;
 import br.lands.dev.engine.command.CommandInheritor;
 import br.lands.dev.engine.command.annotation.Command;
 import br.lands.dev.engine.command.annotation.Completer;
@@ -93,7 +93,7 @@ public class NetworkCommands implements CommandInheritor {
 
             // Está no mesmo servidor, enviar para a sala dele
             if (account.inServer(server.getType())) {
-                new ProfileRouteArcadeSendMessage(account.getId(), route).submit();
+                new AccountRouteArcadeSendMessage(account.getId(), route).submit();
             } else {
                 account.buildRedirect(target.getId());
 

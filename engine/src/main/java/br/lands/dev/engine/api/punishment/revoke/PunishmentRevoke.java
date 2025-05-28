@@ -1,6 +1,8 @@
 package br.lands.dev.engine.api.punishment.revoke;
 
 import br.lands.dev.engine.Constant;
+import br.lands.dev.engine.Engine;
+import br.lands.dev.engine.account.Account;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -18,4 +20,12 @@ public class PunishmentRevoke {
 
     @Builder.Default
     private final boolean valid = true;
+
+    public String getAuthorName() {
+        if (author.equals(Constant.CONSOLE_ID)) return "CONSOLE";
+
+        Account author = Engine.getProfileData().of(this.author, false);
+
+        return author != null ? author.getName() : "CONSOLE";
+    }
 }

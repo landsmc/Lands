@@ -2,6 +2,7 @@ package br.lands.dev.engine.proxy.command.list.multi;
 
 import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.Engine;
+import br.lands.dev.engine.api.punishment.enums.PunishmentCategory;
 import br.lands.dev.engine.command.CommandInheritor;
 import br.lands.dev.engine.command.CommandSender;
 import br.lands.dev.engine.command.annotation.Command;
@@ -26,6 +27,57 @@ public class ModeratorCommands implements CommandInheritor {
             sender.send("§aA configuração foi reiniciada com sucesso.");
         else
             sender.send("§cNão foi possível reiniciar a configuração do servidor.");
+    }
+
+    @Command(
+            name = "playerfinder",
+            aliases = {"pf"},
+            group = GroupType.MOD,
+            onlyPlayer = false
+    )
+    public void playerFinder(ProxyCommandContext context) {
+
+        CommandSender sender = context.getSender();
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            sender.send("§cUso: /" + context.getLabel() + " (jogador).");
+            return;
+        }
+
+        Account target = context.getAccount(args[0]);
+
+        if (target == null) {
+            sender.send(TARGET_NOT_FOUND);
+            return;
+        }
+
+        List<Account> accountsSameAddress = Engine.getProfileData().getAlternatives(target.getAddress());
+
+        if (accountsSameAddress.isEmpty()) {
+            sender.send("§cEste jogador não possui contas alternativas.");
+            return;
+        }
+
+        StringBuilder message = new StringBuilder("§aContas alternativas: ");
+
+        int index = 1;
+        boolean end = false;
+        for (Account account : accountsSameAddress) {
+
+            if (index >= accountsSameAddress.size())
+                end = true;
+
+            message.append((account.hasPunishment(PunishmentCategory.BAN) ? "§c" : "§f"))
+                    .append(account.getName())
+                    .append("§f")
+                    .append(end ? "." : ", ");
+
+            index++;
+        }
+
+        sender.send(message.toString());
     }
 
     @Command(name = "sclist", aliases = {"stafflist"}, group = GroupType.ADMIN, runAsync = true, onlyPlayer = false)

@@ -4,10 +4,9 @@ import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.api.clan.Clan;
 import br.lands.dev.engine.backend.data.list.api.RedirectData;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanInfoMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.clan.AccountClanInfoMessage;
 import br.lands.dev.engine.bukkit.event.list.clan.ClanTagChangeEvent;
 import br.lands.dev.engine.bukkit.event.list.account.objects.*;
-import net.server.lands.engine.bukkit.event.list.profile.objects.*;
 import br.lands.dev.engine.bukkit.service.manager.list.PermissionManager;
 import br.lands.dev.engine.bukkit.service.user.UserModel;
 import br.lands.dev.engine.bukkit.util.option.ServerOptions;
@@ -60,7 +59,7 @@ public class ApiListener implements Listener {
 
         Player player = Bukkit.getPlayer(account.getId());
 
-        ProfileClanInfoMessage.InfoType info = event.getInfo();
+        AccountClanInfoMessage.InfoType info = event.getInfo();
 
         switch (info) {
             case TAG: {

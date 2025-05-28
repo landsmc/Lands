@@ -3,7 +3,7 @@ package br.lands.dev.engine.proxy.command.list;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import br.lands.dev.engine.account.Account;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.friend.ProfileFriendSeeMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.friend.AccountFriendSeeMessage;
 import br.lands.dev.engine.command.CommandInheritor;
 import br.lands.dev.engine.command.annotation.Command;
 import br.lands.dev.engine.command.annotation.Completer;
@@ -60,7 +60,7 @@ public class FriendCommand implements CommandInheritor {
 
     @Command(name = "amigo.ver", aliases = {"friend.ver"})
     public void friendSee(ProxyCommandContext context) {
-        new ProfileFriendSeeMessage(context.getPlayer().getUniqueId()).submit();
+        new AccountFriendSeeMessage(context.getPlayer().getUniqueId()).submit();
     }
 
     @Command(name = "amigo.adicionar", aliases = {"friend.adicionar"})

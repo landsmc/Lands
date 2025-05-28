@@ -5,7 +5,7 @@ import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.api.clan.Clan;
 import br.lands.dev.engine.api.clan.metadata.user.ClanUser;
 import br.lands.dev.engine.api.clan.metadata.user.role.ClanRole;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.command.AccountCommandProcessMessage;
 import br.lands.dev.engine.bukkit.api.menu.Menu;
 import br.lands.dev.engine.api.item.Item;
 import br.lands.dev.engine.bukkit.api.menu.sound.MenuSound;
@@ -63,9 +63,9 @@ public class ClanUserManagerMenu extends Menu {
 
                         sound(MenuSound.DONE);
 
-                        new ProfileCommandProcessMessage(manager.getId(),
+                        new AccountCommandProcessMessage(manager.getId(),
                                 "clan expulsar " + user.getName(),
-                                ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
+                                AccountCommandProcessMessage.CommandServerType.PROXY).submit();
 
                         if (isReturnable())
                             getLast().build();

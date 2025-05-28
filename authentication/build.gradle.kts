@@ -1,5 +1,6 @@
 plugins {
     id("java")
+    id("net.minecrell.plugin-yml.bukkit") version "0.6.0"
 }
 
 dependencies {
@@ -13,6 +14,14 @@ dependencies {
             "${rootProject.projectDir}/libs/spigot.jar"
         )
     )
+}
+
+bukkit {
+    name = "auth"
+    main = "br.lands.dev.auth.Auth"
+    author = "Cássio Martim"
+    version = project.version as String
+    apiVersion = "1.8.8"
 }
 
 tasks.register<Copy>("copyJar") {

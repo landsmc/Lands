@@ -2,6 +2,7 @@ package br.lands.dev.engine.api.punishment;
 
 import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.Engine;
+import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.api.punishment.enums.PunishmentCategory;
 import br.lands.dev.engine.api.punishment.enums.PunishmentReason;
 import br.lands.dev.engine.api.punishment.revoke.PunishmentRevoke;
@@ -58,6 +59,14 @@ public class Punishment {
                 .build();
 
         save("revoke");
+    }
+
+    public String getAuthorName() {
+        if (author.equals(Constant.CONSOLE_ID)) return "CONSOLE";
+
+        Account author = Engine.getProfileData().of(this.author, false);
+
+        return author != null ? author.getName() : "...";
     }
 
     public boolean isTemporary() {

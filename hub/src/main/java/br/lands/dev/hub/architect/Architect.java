@@ -1,5 +1,8 @@
 package br.lands.dev.hub.architect;
 
+import br.lands.dev.engine.bukkit.api.bossbar.BossBarAPI;
+import br.lands.dev.engine.bukkit.event.list.update.type.UpdateType;
+import br.lands.dev.engine.bukkit.event.list.update.type.list.AsyncUpdateEvent;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import br.lands.dev.engine.Constant;
@@ -8,8 +11,8 @@ import br.lands.dev.engine.api.arcade.objects.room.map.location.SignedLocation;
 import br.lands.dev.engine.api.arcade.objects.type.ArcadeType;
 import br.lands.dev.engine.api.item.Item;
 import br.lands.dev.engine.bukkit.menu.arcade.type.bedwars.stats.BedWarsStatsMenu;
-import br.lands.dev.engine.bukkit.menu.profile.ProfileMenu;
-import br.lands.dev.engine.bukkit.menu.profile.stats.StatsViewMenu;
+import br.lands.dev.engine.bukkit.menu.account.AccountMenu;
+import br.lands.dev.engine.bukkit.menu.account.stats.StatsViewMenu;
 import br.lands.dev.engine.member.type.hub.HubMember;
 import br.lands.dev.hub.Hub;
 import br.lands.dev.hub.menu.collectible.CollectibleMenu;
@@ -30,11 +33,9 @@ import br.lands.dev.engine.server.enums.ServerType;
 import br.lands.dev.engine.util.Util;
 import br.lands.dev.engine.util.list.StringUtil;
 import br.lands.dev.engine.util.list.WorldUtil;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.World;
+import org.bukkit.*;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.util.Vector;
@@ -54,6 +55,8 @@ public abstract class Architect implements Listener {
     private final ServerType server;
 
     private final List<SignedLocation> locations = new ArrayList<>();
+
+    private final List<Location> slimeLocations = new ArrayList<>();
 
     private static final List<String> JOIN_MESSAGES = Arrays.asList(
             "entrou no lobby!",
@@ -77,6 +80,8 @@ public abstract class Architect implements Listener {
         WorldUtil.setup(getWorld());
 
         Bukkit.getPluginManager().registerEvents(this, Hub.getInstance());
+
+        this.handleSlimeEffects();
     }
 
     public void unload() {
@@ -107,6 +112,8 @@ public abstract class Architect implements Listener {
         String welcomeSubTitle = WELCOME_SUBTITLE.get(Engine.getRandom().nextInt(WELCOME_SUBTITLE.size()));
 
         account.title(Constant.SERVER_TITLE, welcomeSubTitle);
+
+        BossBarAPI.setInfiniteBar(player, "§dAdquira ranks e tags em §7» §b" + Constant.SERVER_WEBSITE);
 
         Location location = getLocation("npc_stats");
 
@@ -196,7 +203,7 @@ public abstract class Architect implements Listener {
 
         inv.setItem(1, Item.of(Material.SKULL_ITEM, 3, "§aMeus dados")
                 .skullByBase64(account.getSkin().getValue())
-                .interact(event -> new ProfileMenu(event.getPlayer()).build()));
+                .interact(event -> new AccountMenu(event.getPlayer()).build()));
 
         inv.setItem(4, Item.of(Material.CHEST, "§aColecionáveis")
                 .interact(event -> new CollectibleMenu(event.getPlayer()).build()));
@@ -319,5 +326,44 @@ public abstract class Architect implements Listener {
 
     public void handleArcadeNpc(ArcadeType arcade, Location location, String value, String signature) {
         handleArcadeNpc(arcade, location, (player, action) -> new ArcadeMenu(player, arcade, null, null).build(), value, signature);
+    }
+
+    public void handleSlimeEffects() {
+        if (slimeLocations.isEmpty()) {
+            Location base = getLocation("slime_location");
+
+            if (base == null) return;
+
+            int radius = 5;
+            int count = 0;
+
+            for (int x = -radius; x <= radius; x++) {
+                for (int z = -radius; z <= radius; z++) {
+                    Location blockLoc = base.clone().add(x, 0, z);
+
+                    if (blockLoc.getBlock().getType() != Material.SLIME_BLOCK) continue;
+
+                    Location slime = blockLoc.clone().add(0.5, 0.9, 0.5);
+                    slimeLocations.add(slime);
+                    count++;
+                }
+            }
+
+            Engine.getLogger().info(count + " blocos de slime registrados para efeito.");
+        }
+
+        slimeLocations.forEach(this::handleSlimeEffect);
+    }
+
+    protected void handleSlimeEffect(Location loc) {
+        if (loc == null || loc.getWorld() == null) return;
+
+        loc.getWorld().spigot().playEffect(
+                loc,
+                Effect.HAPPY_VILLAGER,
+                0, 0,
+                0f, 0f, 0f, 0f,
+                10, 30
+        );
     }
 }

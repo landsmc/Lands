@@ -32,12 +32,12 @@ import br.lands.dev.engine.api.skin.Skin;
 import br.lands.dev.engine.api.skin.enums.SkinCategory;
 import br.lands.dev.engine.api.skin.texture.SkinTexture;
 import br.lands.dev.engine.backend.database.type.redis.message.list.arcade.ArcadeRouteSearchMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.clan.ProfileClanModifyMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.group.ProfileGroupChangeMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.message.ProfileSendGlobalMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.route.ProfileRouteSendMessage;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.tag.ProfileTagChangeMessage;
-import br.lands.dev.engine.account.metadata.ProfileMetadata;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.clan.AccountClanModifyMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.group.AccountGroupChangeMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.message.AccountSendGlobalMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.route.AccountRouteSendMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.tag.AccountTagChangeMessage;
+import br.lands.dev.engine.account.metadata.AccountMetadata;
 import br.lands.dev.engine.account.metadata.block.Block;
 import br.lands.dev.engine.account.metadata.clan.ClanInfo;
 import br.lands.dev.engine.account.metadata.clan.display.ClanDisplay;
@@ -79,14 +79,14 @@ public class Account {
     private final UUID id;
     private String name;
 
-    private ProfileMetadata metadata;
+    private AccountMetadata metadata;
 
     public Account(UUID id, String name, boolean original) {
         this.id = id;
         this.name = name;
 
         // Configurando dados
-        ProfileMetadata metadata = new ProfileMetadata();
+        AccountMetadata metadata = new AccountMetadata();
 
         metadata.setOriginal(original);
 
@@ -185,7 +185,7 @@ public class Account {
     }
 
     public void sendGlobal(String message) {
-        new ProfileSendGlobalMessage(id, message).submit();
+        new AccountSendGlobalMessage(id, message).submit();
     }
 
     public void title(String title, String subTitle) {
@@ -205,7 +205,7 @@ public class Account {
     }
 
     /* Managing metadata */
-    public void updateMetadata(ProfileMetadata metadata) {
+    public void updateMetadata(AccountMetadata metadata) {
         this.metadata = metadata;
         save("metadata");
     }
@@ -261,7 +261,7 @@ public class Account {
         metadata.setGroupData(data);
         updateMetadata(metadata);
 
-        new ProfileGroupChangeMessage(this, ProfileGroupChangeMessage.ChangeType.ASSIGNMENT, mainGroup, group,
+        new AccountGroupChangeMessage(this, AccountGroupChangeMessage.ChangeType.ASSIGNMENT, mainGroup, group,
                 group.getType().ordinal() > mainGroup.getType().ordinal()).submit();
     }
 
@@ -278,7 +278,7 @@ public class Account {
         metadata.setGroupData(data);
         updateMetadata(metadata);
 
-        new ProfileGroupChangeMessage(this, ProfileGroupChangeMessage.ChangeType.REMOVAL, mainGroup, null,
+        new AccountGroupChangeMessage(this, AccountGroupChangeMessage.ChangeType.REMOVAL, mainGroup, null,
                 id.equalsIgnoreCase(mainGroup.getId())).submit();
     }
 
@@ -450,7 +450,7 @@ public class Account {
         updateMetadata(metadata);
 
         // Enviando atualização de tag
-        new ProfileTagChangeMessage(id, old, tag).submit();
+        new AccountTagChangeMessage(id, old, tag).submit();
     }
 
     // Topic: Medal
@@ -614,7 +614,7 @@ public class Account {
 
         Engine.getRouteData().save(id, route);
 
-        new ProfileRouteSendMessage(this, route).submit();
+        new AccountRouteSendMessage(this, route).submit();
     }
 
     public void redirectTo(ServerType server) {
@@ -1006,7 +1006,7 @@ public class Account {
         getClanInfo().setClanId(clanId);
         updateMetadata(metadata);
 
-        new ProfileClanModifyMessage(this, clanId).submit();
+        new AccountClanModifyMessage(this, clanId).submit();
     }
 
     public String getClanTagDisplay() {

@@ -9,7 +9,7 @@ import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.backend.data.template.EntityTemplate;
 import br.lands.dev.engine.backend.database.type.mongo.MongoDatabase;
 import br.lands.dev.engine.backend.database.type.redis.RedisDatabase;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.ProfileUpdateFieldMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.AccountUpdateFieldMessage;
 import br.lands.dev.engine.controller.list.ProfileController;
 import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.util.list.JsonUtil;
@@ -77,7 +77,7 @@ public class ProfileData implements EntityTemplate<Account> {
             redis.saveDefault(Constant.REDIS_PROFILE_BACKUP_KEY + account.getId(), account.getId(), 60);
 
             // Enviar mensagem para o Redis
-            new ProfileUpdateFieldMessage(account, field, tree.get(field)).submit();
+            new AccountUpdateFieldMessage(account, field, tree.get(field)).submit();
         } catch (Exception e) {
             Engine.getLogger().log(Level.SEVERE, "Não foi possível atualizar o campo \"" + field + "\" na conta de " + account.getNickname(), e);
         }

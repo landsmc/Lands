@@ -1,7 +1,7 @@
 package br.lands.dev.engine.bukkit.event.list.account.objects;
 
 import lombok.Getter;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.group.ProfileGroupChangeMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.group.AccountGroupChangeMessage;
 import br.lands.dev.engine.bukkit.event.list.account.AccountEvent;
 import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.account.metadata.group.Group;
@@ -11,13 +11,13 @@ import br.lands.dev.engine.account.metadata.tag.cache.TagCacheLoader;
 @Getter
 public class AccountGroupChangeEvent extends AccountEvent {
 
-    private final ProfileGroupChangeMessage.ChangeType change;
+    private final AccountGroupChangeMessage.ChangeType change;
 
     private final Group group;
 
     private final boolean refresh;
 
-    public AccountGroupChangeEvent(Account account, ProfileGroupChangeMessage.ChangeType change, Group group, boolean refresh) {
+    public AccountGroupChangeEvent(Account account, AccountGroupChangeMessage.ChangeType change, Group group, boolean refresh) {
         super(account);
 
         this.change = change;
@@ -26,7 +26,7 @@ public class AccountGroupChangeEvent extends AccountEvent {
         this.refresh = refresh;
     }
 
-    public boolean isChange(ProfileGroupChangeMessage.ChangeType change) {
+    public boolean isChange(AccountGroupChangeMessage.ChangeType change) {
         return this.change == change;
     }
 

@@ -12,6 +12,8 @@ import static java.util.Collections.singletonList;
 @AllArgsConstructor
 public enum PunishmentReason {
 
+    NONE("Não informado"),
+    BLACKLIST("Blacklist"),
     COMMUNITY("Diretrizes da Comunidade"),
 
     /* Ban Reasons */

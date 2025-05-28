@@ -3,11 +3,9 @@ package br.lands.dev.engine;
 import br.lands.dev.engine.backend.data.list.api.*;
 import br.lands.dev.engine.backend.data.list.member.list.*;
 import com.google.gson.*;
-import net.server.lands.engine.backend.data.list.api.*;
 import lombok.Getter;
 import lombok.Setter;
 import br.lands.dev.engine.api.geography.GeographyApi;
-import net.server.lands.engine.backend.data.list.member.list.*;
 import br.lands.dev.engine.backend.data.list.profile.ProfileData;
 import br.lands.dev.engine.backend.data.list.server.RouteData;
 import br.lands.dev.engine.backend.data.list.server.ServerData;
@@ -29,7 +27,7 @@ import java.util.UUID;
 import java.util.logging.Logger;
 
 /**
- * Copyright (c) 2025, Cássio Martim
+ * Copyright © 2025, Cássio Martim
  * Todos os direitos reservados.
  * <p>
  * Este código-fonte é de uso restrito e está protegido pelas leis de direitos autorais.

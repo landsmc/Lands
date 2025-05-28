@@ -2,7 +2,6 @@ package br.lands.dev.engine.api.collectible.type.companion.type;
 
 import br.lands.dev.engine.api.collectible.type.companion.CompanionCollectible;
 import br.lands.dev.engine.api.collectible.type.companion.list.*;
-import net.server.lands.engine.api.collectible.type.companion.list.*;
 import lombok.Getter;
 
 @Getter

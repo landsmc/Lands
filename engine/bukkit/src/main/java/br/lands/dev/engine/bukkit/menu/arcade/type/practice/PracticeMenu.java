@@ -8,7 +8,7 @@ import br.lands.dev.engine.bukkit.api.menu.sound.MenuSound;
 import br.lands.dev.engine.bukkit.menu.arcade.edit.ArcadeEditSelectorMenu;
 import br.lands.dev.engine.bukkit.menu.arcade.type.practice.level.PracticeLevelMenu;
 import br.lands.dev.engine.bukkit.menu.arcade.type.practice.toggle.PracticeToggleMenu;
-import br.lands.dev.engine.bukkit.menu.profile.stats.StatsViewMenu;
+import br.lands.dev.engine.bukkit.menu.account.stats.StatsViewMenu;
 import br.lands.dev.engine.member.objects.arcade.level.ArcadeLevel;
 import br.lands.dev.engine.member.type.practice.PracticeMember;
 import br.lands.dev.engine.server.enums.ServerType;

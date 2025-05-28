@@ -3,7 +3,7 @@ package br.lands.dev.engine.bukkit.menu.server.clan;
 import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.api.clan.Clan;
-import br.lands.dev.engine.backend.database.type.redis.message.list.profile.command.ProfileCommandProcessMessage;
+import br.lands.dev.engine.backend.database.type.redis.message.list.account.command.AccountCommandProcessMessage;
 import br.lands.dev.engine.bukkit.api.menu.Menu;
 import br.lands.dev.engine.api.item.Item;
 import br.lands.dev.engine.bukkit.api.menu.sound.MenuSound;
@@ -74,10 +74,10 @@ public class ClanMenu extends Menu {
                         close();
                         sound(MenuSound.DONE);
 
-                        new ProfileCommandProcessMessage(
+                        new AccountCommandProcessMessage(
                                 account.getId(),
                                 "clan " + (isAuthor ? "apagar" : "sair"),
-                                ProfileCommandProcessMessage.CommandServerType.PROXY).submit();
+                                AccountCommandProcessMessage.CommandServerType.PROXY).submit();
                     }));
         }
 

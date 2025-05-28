@@ -10,7 +10,7 @@ import br.lands.dev.engine.bukkit.event.list.update.type.UpdateType;
 import br.lands.dev.engine.bukkit.event.list.update.type.list.AsyncUpdateEvent;
 import br.lands.dev.engine.bukkit.service.user.UserModel;
 import br.lands.dev.engine.bukkit.util.tag.TagHandler;
-import br.lands.dev.engine.bukkit.menu.profile.ProfileMenu;
+import br.lands.dev.engine.bukkit.menu.account.AccountMenu;
 import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.member.type.practice.PracticeMember;
 import br.lands.dev.engine.server.enums.ServerType;
@@ -147,7 +147,7 @@ public class Practice extends Architect {
 
         inv.setItem(1, Item.of(Material.SKULL_ITEM, 3, "§aMeus dados")
                 .skullByBase64(account.getSkin().getValue())
-                .interact(event -> new ProfileMenu(event.getPlayer()).build()));
+                .interact(event -> new AccountMenu(event.getPlayer()).build()));
 
         inv.setItem(2, Item.of(Material.BLAZE_ROD, "§aDesafiar jogador"));
 
