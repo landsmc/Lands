@@ -1,5 +1,6 @@
 package br.lands.dev.event;
 
+import br.lands.dev.engine.api.item.Item;
 import lombok.Getter;
 import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.Engine;
@@ -12,6 +13,9 @@ import br.lands.dev.engine.server.enums.ServerType;
 import br.lands.dev.event.controller.SkitController;
 import br.lands.dev.event.game.Game;
 import br.lands.dev.event.variable.Variable;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.inventory.ShapelessRecipe;
 
 import java.util.Objects;
 
@@ -52,6 +56,8 @@ public class Event extends BukkitEngine {
 
         game = new Game();
 
+        this.handleRecipes();
+
         new BukkitCommandHandler(this).handle(Constant.SOURCE_DIR + ".event.command");
         new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".event.listener");
 
@@ -63,5 +69,25 @@ public class Event extends BukkitEngine {
         SkitController.clear();
 
         super.onDisable();
+    }
+
+    protected void handleRecipes() {
+        ShapelessRecipe cocoaSoup = new ShapelessRecipe(Item.of(Material.MUSHROOM_SOUP))
+                .addIngredient(Material.BOWL)
+                .addIngredient(Material.INK_SACK, 3);
+        Bukkit.addRecipe(cocoaSoup);
+
+        ShapelessRecipe cactusSoup = new ShapelessRecipe(Item.of(Material.MUSHROOM_SOUP))
+                .addIngredient(Material.BOWL)
+                .addIngredient(Material.CACTUS);
+
+        Bukkit.addRecipe(cactusSoup);
+
+        ShapelessRecipe flowerSoup = new ShapelessRecipe(Item.of(Material.MUSHROOM_SOUP))
+                .addIngredient(Material.BOWL)
+                .addIngredient(Material.RED_ROSE)
+                .addIngredient(Material.YELLOW_FLOWER);
+
+        Bukkit.addRecipe(flowerSoup);
     }
 }

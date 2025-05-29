@@ -52,6 +52,8 @@ public class WinnerCommand implements CommandInheritor {
 
         game.setState(GameState.ENDING);
 
+        game.getAllUsers().forEach(game::handleSidebar);
+
         sender.send("§aO vencedor foi definido com sucesso.");
     }
 }

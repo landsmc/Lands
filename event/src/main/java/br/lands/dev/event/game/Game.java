@@ -114,10 +114,15 @@ public class Game {
                 reset();
             } else if (hasWinner()) {
 
-                Player winner = Bukkit.getPlayer(this.winner);
+                User winner = (User) User.of(this.winner);
 
-                if (winner != null)
-                    FireworkApi.random(winner.getLocation());
+                if (winner != null) {
+                    Player player = winner.getPlayer();
+
+                    Engine.getExecutor().sync(() -> FireworkApi.random(player.getLocation()));
+
+                    send(winner.getAccount().getColoredName() + "§e ganhou o evento!");
+                }
             }
         }
 
