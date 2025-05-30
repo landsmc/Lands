@@ -27,7 +27,7 @@ public abstract class Menu {
     private final Player player;
 
     private String title;
-    private final String initialTitle;
+    private String initialTitle;
 
     private org.bukkit.inventory.Inventory holder;
 

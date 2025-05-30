@@ -3,6 +3,7 @@ package br.lands.dev.engine.bukkit.listener.list.user;
 import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.account.Account;
+import br.lands.dev.engine.api.title.Title;
 import br.lands.dev.engine.backend.data.list.profile.AccountData;
 import br.lands.dev.engine.bukkit.BukkitEngine;
 import br.lands.dev.engine.bukkit.util.protocol.ProtocolHandler;
@@ -10,6 +11,7 @@ import br.lands.dev.engine.bukkit.event.list.account.objects.AccountUpdateFieldE
 import br.lands.dev.engine.bukkit.service.manager.Manager;
 import br.lands.dev.engine.bukkit.service.manager.list.PermissionManager;
 import br.lands.dev.engine.bukkit.service.user.UserModel;
+import br.lands.dev.engine.bukkit.util.title.account.handler.TitleHandler;
 import br.lands.dev.engine.controller.list.AccountController;
 import br.lands.dev.engine.server.Server;
 import br.lands.dev.engine.server.whitelist.ServerWhitelist;
@@ -149,11 +151,16 @@ public class AccountListener implements Listener {
         manager.getCooldown().resetCooldown(player);
 
         PermissionManager.unloadPermissions(player);
+        TitleHandler.remove(player);
 
         Engine.getLogger().info(player.getName() + " saiu.");
     }
 
     protected void joinCheckup(Player player, Account account) {
+
+        if (Engine.getServerType().isLobby() && !account.isUsingTitle(Title.empty()))
+            TitleHandler.save(player, account.getTitle());
+
         if (!account.hasTag(account.getTag()))
             account.setTag(account.getMainTag());
 

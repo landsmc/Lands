@@ -1,5 +1,6 @@
 package br.lands.dev.event;
 
+import br.lands.dev.engine.api.arcade.slime.SlimeWorldApi;
 import br.lands.dev.engine.api.item.Item;
 import lombok.Getter;
 import br.lands.dev.engine.Constant;
@@ -53,6 +54,8 @@ public class Event extends BukkitEngine {
         Server local = Engine.getLocalServer();
 
         local.writeProperty("enabled", false);
+
+        SlimeWorldApi.removeWorldsFromFileLoader(false);
 
         game = new Game();
 

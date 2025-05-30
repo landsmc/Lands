@@ -1,5 +1,7 @@
 package br.lands.dev.event.game;
 
+import br.lands.dev.engine.api.arcade.slime.SlimeWorldApi;
+import com.grinderwolf.swm.plugin.SWMPlugin;
 import lombok.Getter;
 import lombok.Setter;
 import net.md_5.bungee.api.chat.BaseComponent;
@@ -37,6 +39,7 @@ public class Game {
 
     private GameState state;
 
+    private World world;
     private Location spawn;
 
     private UUID winner;
@@ -44,15 +47,7 @@ public class Game {
     private int time, minPlayers, maxPlayers;
 
     public Game() {
-        this.id = StringUtil.generateExclusiveCode(3) + "cm";
-
-        this.state = GameState.WAITING;
-        this.spawn = new Location(getWorld(), 0, 100, 0);
-
-        this.time = 0;
-
-        this.minPlayers = (int) Variable.MIN_PLAYERS.getDefaultValue();
-        this.maxPlayers = (int) Variable.MAX_PLAYERS.getDefaultValue();
+        this.loadWorld();
 
         WorldUtil.setup(getWorld());
     }
@@ -129,22 +124,34 @@ public class Game {
         getAllUsers().forEach(this::updateSidebar);
     }
 
+    public void loadWorld() {
+        SlimeWorldApi.createEmptyWorld(SWMPlugin.getInstance(), "event-world", world -> {
+
+            this.world = world;
+
+            this.id = StringUtil.generateExclusiveCode(3) + "cm";
+            this.winner = null;
+
+            this.state = GameState.WAITING;
+            this.spawn = new Location(world, 0, 100, 0);
+
+            this.minPlayers = (int) Variable.MIN_PLAYERS.getDefaultValue();
+            this.maxPlayers = (int) Variable.MAX_PLAYERS.getDefaultValue();
+
+            Server local = Engine.getLocalServer();
+
+            local.writeProperty("enabled", false);
+
+            SkitController.clear();
+            Variable.reset();
+        });
+    }
+
     public void reset() {
         getAllUsers().forEach(user -> user.getAccount().redirectToLobby());
 
-        this.id = StringUtil.generateExclusiveCode(3) + "cm";
-        this.winner = null;
-
-        this.spawn = new Location(getWorld(), 0, 100, 0);
-
-        Server local = Engine.getLocalServer();
-
-        local.writeProperty("enabled", false);
-
-        SkitController.clear();
-        Variable.reset();
-
-        setState(GameState.WAITING);
+        if (getAllUsers().isEmpty() && hasWorld())
+            SlimeWorldApi.unloadWorld(world, this::loadWorld);
     }
 
     public void setState(GameState state) {
@@ -275,8 +282,8 @@ public class Game {
 
     }
 
-    public World getWorld() {
-        return Bukkit.getWorlds().get(0);
+    public boolean hasWorld() {
+        return world != null;
     }
 
     public Set<User> getAllUsers() {

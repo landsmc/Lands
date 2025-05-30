@@ -1,9 +1,67 @@
 [
   {
     "name": "Aura",
-    "text": "&d+9999 Aura",
+    "color": "DARK_PURPLE",
+    "text": "&5+1000 Aura",
     "group": "AURA",
-    "packet": "gfhd6",
     "createdAt": "05/02/2025"
+  },
+  {
+    "name": "Cassio",
+    "aliases": ["cassiocodigos", "codigos"],
+    "color": "RED",
+    "text": "&cCássio Códigos &4❤",
+    "group": "CEO",
+    "createdAt": "30/05/2025"
+  },
+  {
+    "name": "Ocupado",
+    "aliases": ["busy"],
+    "color": "RED",
+    "text": "&cOcupado!",
+    "createdAt": "30/05/2025"
+  },
+  {
+    "name": "ZzZ",
+    "aliases": ["cansado"],
+    "color": "BLUE",
+    "text": "&9ZzZ...",
+    "createdAt": "30/05/2025"
+  },
+  {
+    "name": "Procuro Party",
+    "aliases": ["party"],
+    "color": "YELLOW",
+    "text": "&eProcuro Party",
+    "createdAt": "30/05/2025"
+  },
+  {
+    "name": "Destaque",
+    "aliases": ["emphasis"],
+    "color": "YELLOW",
+    "text": "&e&lDESTAQUE",
+    "createdAt": "30/05/2025"
+  },
+  {
+    "name": "Mine Awards",
+    "aliases": ["mineawards", "awards"],
+    "color": "GOLD",
+    "text": "&6&lMINE AWARDS",
+    "createdAt": "30/05/2025"
+  },
+  {
+    "name": "Top 1",
+    "aliases": ["top", "top1"],
+    "color": "WHITE",
+    "text": "&f&lTOP 1",
+    "createdAt": "30/05/2025"
+  },
+  {
+    "name": "Lands",
+    "aliases": ["l"],
+    "color": "GOLD",
+    "group": "LANDS",
+    "text": "&6&lLANDS NO TOPO!",
+    "createdAt": "30/05/2025"
   }
 ]

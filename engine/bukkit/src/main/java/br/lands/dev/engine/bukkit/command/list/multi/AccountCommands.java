@@ -8,6 +8,7 @@ import br.lands.dev.engine.command.CommandInheritor;
 import br.lands.dev.engine.command.annotation.Command;
 import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.account.metadata.group.type.GroupType;
+import br.lands.dev.engine.server.enums.ServerType;
 import org.bukkit.entity.Player;
 
 public class AccountCommands implements CommandInheritor {
@@ -20,6 +21,11 @@ public class AccountCommands implements CommandInheritor {
     @Command(name = "stats", aliases = {"estatisticas"})
     public void stats(BukkitCommandContext context) {
         Account account = context.getAccount();
+
+        if (account.inServer(ServerType.EVENT)) {
+            account.send("§cVocê não pode usar este comando no evento.");
+            return;
+        }
 
         Player player = context.getPlayer();
 

@@ -73,6 +73,7 @@ public class PaymentStore {
 
     public static List<PaymentPlan> getPlans(PaymentCategory category) {
         String categoryId = category.getId().toLowerCase();
+
         return plansMap.values().stream()
                 .filter(plan -> plan.getCategory().getId().equalsIgnoreCase(categoryId))
                 .toList();

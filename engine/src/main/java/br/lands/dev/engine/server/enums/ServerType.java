@@ -34,7 +34,7 @@ public enum ServerType {
     PRACTICE("Practice", "practice", "DIAMOND_SWORD", ServerStyle.ARCADE_GAMES, singletonList(ServerFlag.NON_CHANGE_TAG), true),
     PVP("PvP", "pvp", "IRON_CHESTPLATE", ServerStyle.ARCADE_GAMES, emptyList(), true),
     BEDWARS("BedWars", "bedwars", "BED", ServerStyle.ARCADE_GAMES, singletonList(ServerFlag.MULTIPLE_SERVERS), true),
-    AQUATIC("Water Fight", "aquatic", "WOOL:11", ServerStyle.ARCADE_GAMES, singletonList(ServerFlag.NON_CHANGE_TAG), true),
+    AQUATIC("Water Fight", "aquatic", "WATER_BUCKET", ServerStyle.ARCADE_GAMES, singletonList(ServerFlag.NON_CHANGE_TAG), true),
     ;
 
     private final String name, id, icon;
@@ -91,7 +91,7 @@ public enum ServerType {
     }
 
     public boolean isLobby() {
-        return name().startsWith("HUB_");
+        return name().startsWith("HUB");
     }
 
     public boolean isSimilar(ServerType server) {

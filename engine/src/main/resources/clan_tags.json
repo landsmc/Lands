@@ -8,7 +8,14 @@
     "name": "Aura",
     "color": "DARK_PURPLE",
     "category": "PLAYER",
-    "packet": "gfhd6",
+    "group": "AURA",
+    "createdAt": "05/02/2025"
+  },
+  {
+    "name": "Lands",
+    "color": "GOLD",
+    "category": "PLAYER",
+    "group": "LANDS",
     "createdAt": "05/02/2025"
   }
 ]

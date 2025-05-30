@@ -26,7 +26,7 @@ import br.lands.dev.engine.bukkit.BukkitEngine;
 import br.lands.dev.engine.bukkit.api.cooldown.Cooldown;
 import br.lands.dev.engine.bukkit.api.sidebar.Sidebar;
 import br.lands.dev.engine.bukkit.util.tag.TagHandler;
-import br.lands.dev.engine.bukkit.util.title.TitleAnimation;
+import br.lands.dev.engine.bukkit.util.title.animation.TitleAnimation;
 import br.lands.dev.engine.bukkit.menu.arcade.type.aquatic.AquaticMenu;
 import br.lands.dev.engine.bukkit.service.manager.list.CooldownManager;
 import br.lands.dev.engine.account.Account;

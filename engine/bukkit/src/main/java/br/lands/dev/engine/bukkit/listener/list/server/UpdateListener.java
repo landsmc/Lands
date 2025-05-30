@@ -10,6 +10,7 @@ import br.lands.dev.engine.bukkit.event.list.player.objects.PlayerCooldownEndEve
 import br.lands.dev.engine.bukkit.event.list.update.type.UpdateType;
 import br.lands.dev.engine.bukkit.event.list.update.type.list.AsyncUpdateEvent;
 import br.lands.dev.engine.bukkit.service.manager.list.CooldownManager;
+import br.lands.dev.engine.bukkit.util.title.account.handler.TitleHandler;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -28,6 +29,9 @@ public class UpdateListener implements Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     public void onAsyncUpdate(AsyncUpdateEvent event) {
         if (event.isType(UpdateType.TICK)) {
+
+            // Atualizar titles
+            TitleHandler.handleUpdate();
 
             // Sidebar
             if (event.getTicks() % 2 == 0) {

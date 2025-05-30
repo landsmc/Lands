@@ -1,5 +1,6 @@
 package br.lands.dev.arcade.menu.shop;
 
+import br.lands.dev.engine.member.type.bedwars.objects.menu.BedMenuMetadata;
 import lombok.Setter;
 import br.lands.dev.arcade.game.arena.Arena;
 import br.lands.dev.arcade.structure.generator.objects.level.GeneratorLevel;
@@ -162,8 +163,25 @@ public class ShopMenu extends Menu {
                     add(favorite.getSlot(), Item.of(Material.STAINED_GLASS_PANE, 14, "§cItem incompatível!",
                             "§7Este espaço está ocupado",
                             "§7por um item incompatível."));
-                else
-                    add(favorite.getSlot(), buildItem(item));
+                else {
+
+                    BedWarsItem displayItem = item;
+
+                    if (item.isPickaxe()) {
+                        BedWarsItem current = user.getContext().getPickaxeItem();   // nível que o jogador já possui
+                        displayItem = (current == null)
+                                ? BedWarsItem.TOOLS_WOOD_PICKAXE                   // não possui → madeira
+                                : (current.nextLevel() != null ? current.nextLevel() : current); // senão o próximo nível
+
+                    } else if (item.isAxe()) {
+                        BedWarsItem current = user.getContext().getAxeItem();
+                        displayItem = (current == null)
+                                ? BedWarsItem.TOOLS_WOOD_AXE
+                                : (current.nextLevel() != null ? current.nextLevel() : current);
+                    }
+
+                    add(favorite.getSlot(), buildItem(displayItem));
+                }
 
             }
         }
@@ -179,7 +197,10 @@ public class ShopMenu extends Menu {
 
         List<String> lore = new ArrayList<>();
 
-        String titleColor = "", stateLore;
+        boolean isFavorite = member.isFavoriteItem(item)
+                || (item.isAxe() && member.isFavoriteItem(BedWarsItem.TOOLS_DIAMOND_AXE) || item.isPickaxe() && member.isFavoriteItem(BedWarsItem.TOOLS_DIAMOND_PICKAXE));
+
+        String titleColor, stateLore;
 
         if (item.isPickaxe() || item.isAxe()) {
             BedWarsItem current = item.isPickaxe()
@@ -188,31 +209,34 @@ public class ShopMenu extends Menu {
 
             String price = "";
 
-            if (current != null)
-                price = "§7Preço: " + current.getOre().getValue(current.getPrice());
-            else
+            if (current == null)
                 current = item;
 
             BedWarsItem next = current.nextLevel() == null ? null : current.nextLevel();
 
             if (next != null)
                 price = "§7Preço: " + next.getOre().getValue(next.getPrice());
+            else
+                price = "§7Preço: " + current.getOre().getValue(current.getPrice());
 
-            int level = current.level() + 1;
+            lore.add(price);
 
-            String roman = switch (level) {
-                case 1 -> "I";
-                case 2 -> "II";
-                case 3 -> "III";
-                case 4 -> "IV";
-                default -> "???";
-            };
+            if (!shop.equals(BedShop.FAVORITE)) {
+                int level = current.level() + 1;
 
-            lore.addAll(List.of(
-                    price,
-                    "§7Nível: §e" + roman,
-                    ""
-            ));
+                String roman = switch (level) {
+                    case 1 -> "I";
+                    case 2 -> "II";
+                    case 3 -> "III";
+                    case 4 -> "IV";
+                    case 5 -> "V";
+                    default -> "???";
+                };
+
+                lore.add("§7Nível: §e" + roman);
+            }
+
+            lore.add("");
 
             lore.addAll(item.getLore());
         } else {
@@ -225,7 +249,7 @@ public class ShopMenu extends Menu {
         }
 
         lore.add("");
-        lore.add("§eClique com §bShift§e para " + (member.isFavoriteItem(item) ? "desfavoritar" : "favoritar") + "!");
+        lore.add("§eClique com §bShift§e para " + (isFavorite ? "desfavoritar" : "favoritar") + "!");
 
         if (item.hasFlag(BedItemFlag.CAN_BUY_AFTER_BED_BREAK) && arena.hasTeamsWithBed()) {
             titleColor = "§c";
@@ -251,12 +275,15 @@ public class ShopMenu extends Menu {
                     if (event.isShiftClick()) {
                         sound(MenuSound.PAGINATED);
 
-                        // Abrir seleção de favoritos
-                        if (!member.isFavoriteItem(item)) {
-                            new FavoriteShopMenu(getPlayer(), item, this).build();
+                        BedWarsItem toSet = item;
+
+                        if (toSet.isAxe() || toSet.isPickaxe())
+                            toSet = toSet.isAxe() ? BedWarsItem.TOOLS_DIAMOND_AXE : BedWarsItem.TOOLS_DIAMOND_PICKAXE;
+
+                        if (!member.isFavoriteItem(toSet)) {
+                            new FavoriteShopMenu(getPlayer(), toSet, this).build();
                         } else {
-                            // Excluir item dos favoritos
-                            member.removeFavoriteItem(item);
+                            member.removeFavoriteItem(toSet);
 
                             build();
                         }

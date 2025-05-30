@@ -53,10 +53,14 @@ public class StoreMenu extends Menu {
 
     private void updateMenuTitle() {
 
-        String title = "Seu Manoel: " + category.getName();
-        if (plan != null) {
+        String header = "Seu Manoel: ";
+
+        String title = header + category.getName();
+
+        if (showRequests)
+            title = header + "Pedidos";
+        else if (plan != null)
             title += ", " + plan.getName();
-        }
 
         setTitle(title);
         updateTitle();
@@ -75,7 +79,7 @@ public class StoreMenu extends Menu {
             Item icon = category.getIcon().clone()
                     .name("§a" + category.getName())
                     .flags(ItemFlag.values())
-                    .lore("", selected ? "§cVisualizando." : "§eClique para ver.")
+                    .lore(!selected ? "§eClique para ver." : "§cVisualizando.")
                     .click(event -> {
 
                         if (selected && plan == null) {
@@ -85,6 +89,13 @@ public class StoreMenu extends Menu {
 
                         setCategory(category);
                         setPlan(null);
+
+                        setPageNumber(1);
+                        setTotalPages(1);
+
+                        setInitialTitle("Seu Manoel: " + category.getName());
+
+                        setShowRequests(false);
 
                         sound(MenuSound.SUCCESS);
                         build();
@@ -97,16 +108,18 @@ public class StoreMenu extends Menu {
             add(slot++, icon);
         }
 
-        add(1, 8, Item.of(Material.BOOK, "§aMeus pedidos", "", "§eClique para ver.")
+        add(1, 8, Item.of(Material.BOOK, "§aMeus pedidos",
+                        !showRequests ? "§eClique para ver." : "§cVisualizando.")
                 .click(event -> {
-                    sound(MenuSound.PAGINATED);
-
                     setShowRequests(true);
+
+                    sound(MenuSound.SUCCESS);
                     build();
                 }));
 
         for (int glassSlot = 9; glassSlot < 18; glassSlot++) {
-            boolean glow = (selectedSlot + 9) == glassSlot && !showRequests
+            boolean glow = (selectedSlot + 9) == glassSlot
+                    && !showRequests
                     || showRequests && glassSlot == 16;
 
             add(glassSlot, Item.of(Material.STAINED_GLASS_PANE, glow ? 5 : 7,
@@ -123,6 +136,8 @@ public class StoreMenu extends Menu {
                 addErrorButton(31, "§cNão há pedidos.");
             else {
 
+                setMaxItems(21);
+
                 page(orders, 19, (payment, slot) -> {
 
                     ChatColor color = payment.isState(PaymentState.APPROVED) ? ChatColor.GREEN
@@ -133,94 +148,170 @@ public class StoreMenu extends Menu {
 
                     List<String> lore = List.of(
                             "",
-                            "§7Estado: " + color + payment.getState().getName(),
+                            "§7Condição: " + color + payment.getState().getName(),
                             "",
                             "§7Valor total: §aR$" + Util.formatNumberWithComma(payment.getPaidValue()),
                             "§7Data: §a" + DateUtil.getSimpleDate(payment.getCreatedAt()),
                             "",
                             "§7Produto:",
-                            " §b" + product.getName()
+                            " " + product.getColor() + product.getName()
                     );
 
                     add(slot, Item.of(Material.WOOL, ColorUtil.getIdByColor(color), color + "Pedido #" + payment.getId(), lore));
-
                 });
             }
 
+            return;
+        }
+
+        if (plan != null) {
+            handlePlanProducts(plan.getProducts());
         } else {
             List<PaymentPlan> plans = PaymentStore.getPlans(category);
-
-            switch (category.getId().toLowerCase()) {
-                case "rank" -> handleRankProducts(plans);
-                case "tag" -> addErrorButton(31, "§cNão há produtos.");
-            }
+            this.handleProducts(plans);
         }
     }
 
-    private void handleRankProducts(List<PaymentPlan> plans) {
-        if (plan == null) {
-            int column = 4;
+    private void handlePlanProducts(List<PaymentProduct> products) {
+        if (products.isEmpty()) {
+            addErrorButton(31, "§cNão há produtos.");
+            return;
+        }
 
-            for (PaymentPlan plan : plans) {
-                List<String> lore = new ArrayList<>();
+        int firstSlot = 4 * 9 + 3;
 
-                lore.add("§8Planos");
-                lore.add("");
-                lore.addAll(handleBenefitsLore(plan));
-                lore.add("");
-                lore.add("§eClique para visitar.");
+        setMaxItems(21);
 
-                add(4, column, plan.getIcon().clone()
-                        .name(plan.getColoredName())
-                        .lore(lore)
-                        .click(event -> {
-                            setPlan(plan);
-                            sound(MenuSound.SUCCESS);
-                            build();
-                        }));
+        page(products, getTotalSlots() - 6, getTotalSlots() - 4, firstSlot, (product, slot) -> {
+            int offset = slot - firstSlot;
 
-                add(5, column, Item.of(Material.PAPER,
-                                plan.getColor() + "Benefícios do " + plan.getName(), "",
+            int col = 3 + (offset * 2);
+            int row = 4;
+
+            add(row, col, buildProduct(plan, product));
+        });
+    }
+
+    private void handleProducts(List<PaymentPlan> plans) {
+
+        if (plans.isEmpty()) {
+            addErrorButton(31, "§cNão há produtos.");
+            return;
+        }
+
+        List<Object> items = new ArrayList<>();
+
+        for (PaymentPlan p : plans) {
+            if (!p.isUnique() || p.getProducts().size() == 1)
+                items.add(p);
+        }
+
+        // produtos de plano(s) unique com vários produtos
+        for (PaymentPlan p : plans) {
+            if (p.isUnique() && p.getProducts().size() > 1)
+                items.addAll(p.getProducts());
+        }
+
+        int firstSlot = 4 * 9 + 3;
+
+        setMaxItems(3);
+
+        page(items, getTotalSlots() - 6, getTotalSlots() - 4, firstSlot, (obj, slot) -> {
+            int offset = slot - firstSlot;
+
+            int col = 3 + (offset * 2);
+            int row = 4;
+
+            if (obj instanceof PaymentPlan) {
+                PaymentPlan plan = (PaymentPlan) obj;
+
+                boolean unique = plan.isUnique();
+
+                add(row, col, !unique
+                        ? buildPlan(plan)
+                        : buildProduct(plan, plan.getProducts().get(0)));
+
+                add(5, col, Item.of(Material.PAPER,
+                                plan.getColor() + "Benefícios do " + plan.getName(),
                                 "§eClique para saber mais.")
-                        .click(event -> {
+                        .click(e -> {
                             sound(MenuSound.PAGINATED);
                             ProtocolHandler.openBook(getPlayer(), plan.getBook());
                         }));
+            } else {
+                PaymentProduct prod = (PaymentProduct) obj;
+                PaymentPlan plan = prod.getPlan();
 
-                column += 2;
+                add(row, col, buildProduct(plan, prod));
             }
-        } else {
-            int column = 3;
-            for (PaymentProduct product : plan.getProducts()) {
-                boolean isBought = Engine.getPaymentData()
-                        .isBoughtProduct(getPlayer().getUniqueId(), product.getId());
+        });
+    }
 
-                List<String> lore = new ArrayList<>();
+    private Item buildPlan(PaymentPlan plan) {
+        List<String> lore = new ArrayList<>();
 
-                lore.add("§8" + product.getDescription());
-                lore.add("");
-                lore.addAll(handleBenefitsLore(plan));
-                lore.add("");
-                lore.add("§7Preço: §aR$ " + Util.formatDoubleWithoutRounding(product.getPrice()));
-                lore.add("");
-                lore.add(isBought ? "§cProduto adquirido." : "§eClique para comprar.");
+        lore.add("§8Planos");
+        lore.add("");
+        lore.addAll(handleBenefitsLore(plan));
+        lore.add("");
+        lore.add("§eClique para visitar.");
 
-                add(4, column, product.getIcon().clone()
-                        .name(plan.getColor() + Util.color(product.getName()))
-                        .lore(lore)
-                        .click(event -> {
-                            if (isBought) {
-                                sound(MenuSound.ERROR);
-                                return;
-                            }
+        return plan.getIcon().clone()
+                .name(plan.getColoredName())
+                .lore(lore)
+                .flags(ItemFlag.values())
+                .click(event -> {
+                    setPlan(plan);
+                    sound(MenuSound.SUCCESS);
+                    build();
+                });
+    }
 
-                            sound(MenuSound.PAGINATED);
-                            new CouponMenu(getPlayer(), plan, product, this).build();
-                        }));
+    private Item buildProduct(PaymentPlan plan, PaymentProduct product) {
+        boolean isBought = Engine.getPaymentData()
+                .isBoughtProduct(getPlayer().getUniqueId(), product.getId());
 
-                column += 2;
-            }
+        List<String> lore = new ArrayList<>();
+
+        lore.add("§8" + product.getDescription());
+        lore.add("");
+
+        if (!product.getLore().isEmpty()) {
+            lore.addAll(product.getLore().stream().map(benefit -> "§7" + benefit).toList());
+            lore.add("");
         }
+
+        List<String> benefits = new ArrayList<>(product.getBenefits());
+
+        if (!benefits.isEmpty()) {
+            benefits = benefits.stream()
+                    .map(benefit -> "§a" + Constant.CHECK_SYMBOL + " §7" + benefit)
+                    .toList();
+
+            lore.addAll(benefits);
+        } else
+            lore.addAll(handleBenefitsLore(plan));
+
+        lore.add("");
+        lore.add("§7Preço: §aR$ " + Util.formatDoubleWithoutRounding(product.getPrice()));
+        lore.add("");
+        lore.add(isBought ? "§cProduto adquirido." : "§eClique para comprar.");
+
+        Item icon = product.getIcon().clone();
+
+        return icon
+                .name(product.getColor() + Util.color(product.getName()))
+                .lore(lore)
+                .flags(ItemFlag.values())
+                .click(event -> {
+                    if (isBought) {
+                        sound(MenuSound.ERROR);
+                        return;
+                    }
+
+                    sound(MenuSound.PAGINATED);
+                    new CouponMenu(getPlayer(), plan, product, this).build();
+                });
     }
 
     private List<String> handleBenefitsLore(PaymentPlan plan) {

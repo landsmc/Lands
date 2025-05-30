@@ -12,6 +12,7 @@ import br.lands.dev.engine.member.type.bedwars.objects.menu.item.BedItem;
 import br.lands.dev.engine.member.type.bedwars.objects.menu.type.BedMenuType;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemFlag;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -39,14 +40,24 @@ public class FavoriteShopMenu extends Menu {
     public void build() {
         clear();
 
-        List<BedItem> list = member.getMenu(BedMenuType.FAVORITE).getItemList();
+        List<BedItem> list = member.getMenu(BedMenuType.FAVORITE).getItemList()
+                .stream()
+                .filter(item -> {
+                    BedWarsItem root = BedWarsItem.of(item.getName());
+
+                    if (root != null && (root.isAxe() || root.isPickaxe()) && !root.name().contains("DIAMOND"))
+                        return false;
+
+                    return true;
+                })
+                .toList();
 
         /* Adicionando item selecionado */
         List<String> lore = new ArrayList<>();
 
         lore.add("");
         lore.addAll(item.getLore());
-        lore.addAll(Arrays.asList("", "§eAdicionando..."));
+        lore.addAll(List.of("", "§eAdicionando..."));
 
         add(4, Item.fromStack(item.getStack())
                 .name("§c" + item.getName())
@@ -56,6 +67,7 @@ public class FavoriteShopMenu extends Menu {
         int slot = 19, last = slot;
         for (int i = 0; i < getMaxItems(); i++) {
             int finalSlot = slot;
+
             BedItem item = list.stream().filter(root -> root.getSlot() == finalSlot).findFirst().orElse(null);
 
             if (item != null) {
@@ -84,9 +96,7 @@ public class FavoriteShopMenu extends Menu {
             if (!item.isAvailableForMode(arena.getType()))
                 add(root.getSlot(), buildIncompatibleItem());
             else
-                add(root.getSlot(), Item.fromStack(item.getStack())
-                        .name("§a" + item.getName())
-                        .lore("§7Você não pode mexer."));
+                add(root.getSlot(), buildItem(item));
         }
 
         if (isReturnable())
@@ -95,11 +105,31 @@ public class FavoriteShopMenu extends Menu {
         show();
     }
 
+    protected Item buildItem(BedWarsItem item) {
+
+        Item icon = Item.fromStack(item.getStack());
+
+        String name = (item.isPickaxe() || item.isAxe())
+                ? item.getName().split(" ")[0]
+                : item.getName();
+
+        return icon
+                .name("§a" + name)
+                .flags(ItemFlag.values())
+                .lore("§7Você não pode mexer.");
+    }
+
     protected Item buildEmptySpace() {
         return Item.of(Material.STAINED_GLASS_PANE, 14, "§cEspaço vázio!",
                         "§eClique para selecionar!")
                 .click(event -> {
-                    member.setFavoriteItem(event.getSlot(), item);
+
+                    BedWarsItem toSet = item;
+
+                    if (toSet.isPickaxe() || toSet.isAxe())
+                        toSet = item.isPickaxe() ? BedWarsItem.TOOLS_DIAMOND_PICKAXE : BedWarsItem.TOOLS_DIAMOND_AXE;
+
+                    member.setFavoriteItem(event.getSlot(), toSet);
 
                     sound(MenuSound.DONE);
 

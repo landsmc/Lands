@@ -7,9 +7,13 @@ import br.lands.dev.engine.api.title.Title;
 import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.engine.util.list.JsonAPI;
 import br.lands.dev.engine.util.list.TimeUtil;
+import net.md_5.bungee.api.ChatColor;
 
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
+import java.util.function.Predicate;
 
 import static br.lands.dev.engine.util.list.JsonUtil.*;
 
@@ -38,6 +42,13 @@ public class TitleCacheLoader {
             String name = getAsString(json, "name"),
                     text = getAsString(json, "text");
 
+            ChatColor color = ChatColor.WHITE;
+
+            String colorId = getAsString(json, "color");
+
+            if (colorId != null && !colorId.isBlank())
+                color = ChatColor.valueOf(colorId);
+
             GroupType group = GroupType.DEFAULT;
 
             if (json.has("group")) {
@@ -45,6 +56,15 @@ public class TitleCacheLoader {
 
                 if (find != null)
                     group = find;
+            }
+
+            List<String> aliases = new ArrayList<>();
+
+            if (json.has("aliases")) {
+                JsonArray aliasesArray = getAsArray(json, "aliases");
+
+                if (aliasesArray != null)
+                    aliasesArray.forEach(alias -> aliases.add(alias.getAsString()));
             }
 
             String packet = json.has("packet") ? getAsString(json, "packet") : "";
@@ -58,7 +78,9 @@ public class TitleCacheLoader {
             Title title = Title.builder()
                     .name(name)
                     .text(text)
+                    .color(color)
                     .group(group)
+                    .aliases(aliases)
                     .packet(packet)
                     .free(free)
                     .price(price)
@@ -67,9 +89,19 @@ public class TitleCacheLoader {
 
             cache.add(title);
         });
+
+        cache.add(Title.empty());
     }
 
-    public static Title fromName(String name) {
-        return cache.stream().filter(title -> title.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
+    public static Title find(String name) {
+        return cache.stream()
+                .filter(title -> title.getName().equalsIgnoreCase(name)
+                        || title.getAliases().stream().anyMatch(alias -> alias.equalsIgnoreCase(name)))
+                .findFirst()
+                .orElse(null);
+    }
+
+    public static List<Title> find(Predicate<Title> predicate) {
+        return cache.stream().filter(predicate).toList();
     }
 }

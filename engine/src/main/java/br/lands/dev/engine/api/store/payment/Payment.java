@@ -59,6 +59,9 @@ public class Payment {
         this.state = PaymentState.APPROVED;
         this.expiresAt = -1L;
 
+        System.out.println("Pagamento aprovado : " + transactionId);
+        System.out.println("Pagamento aprovado : " + this.payerId);
+
         // Enviar produto para jogador
         PaymentProduct product = getProduct();
 

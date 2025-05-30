@@ -79,36 +79,10 @@ public class QuickBuyMenu extends Menu {
 
                     if (root == null) continue;
 
-                    List<String> lore = new ArrayList<>(root.getLore());
+                    // Se for picareta ou machado, e não for diamante, não mostrar
+                    if ((root.isAxe() || root.isPickaxe()) && !root.name().contains("DIAMOND")) continue;
 
-                    if (lore.isEmpty())
-                        lore.add("§7Sem descrição.");
-
-                    lore.addAll(Arrays.asList(
-                            "",
-                            "§eClique esquerdo§7 para substituir.",
-                            "§eClique direito§7 para remover."
-                    ));
-
-                    add(item.getSlot() - 9, Item.fromStack(root.getStack())
-                            .name("§a" + root.getName())
-                            .flags(ItemFlag.values())
-                            .lore(lore)
-                            .click(event -> {
-                                if (event.isRightClick()) {
-                                    sound(MenuSound.DONE);
-
-                                    member.removeFavoriteItem(root);
-
-                                    build();
-                                    return;
-                                }
-
-                                if (event.isLeftClick()) {
-                                    sound(MenuSound.PAGINATED);
-                                    new FavoriteSelectMenu(getPlayer(), member, this, item.getSlot() - 9).build();
-                                }
-                            }));
+                    add(item.getSlot() - 9, buildFavoriteItem(item, root));
                 }
 
                 /* My Share */
@@ -127,23 +101,24 @@ public class QuickBuyMenu extends Menu {
 
                 myShareLore.addAll(Arrays.asList(
                         "",
-                        "§eClique para alternar!"));
+                        "§eClique para alterar."));
 
                 int id = share.equals(ShareType.MEDIUM) ? 4 : share.equals(ShareType.HARD) ? 1 : share.equals(ShareType.MAX) ? 14 : 7;
 
-                add(getTotalSlots() - 9, Item.of(Material.WOOL, id, "§aMeu compartilhamento", myShareLore)
+                add(getTotalSlots() - 9, Item.of(Material.WOOL, id, "§aGerenciar", myShareLore)
                         .click(event -> {
                             sound(MenuSound.DONE);
+
                             member.setShare(share.next());
 
                             build();
                         }));
 
-                add(getTotalSlots() - 1, Item.of(Material.ANVIL, "§aCompartilhar inventário",
-                                "§7Compartilhe o seu estilo de",
-                                "§7inventário com outros jogadores.",
+                add(getTotalSlots() - 1, Item.of(Material.ANVIL, "§aCompartilhar",
+                                "§7Transmita os seus itens",
+                                "§7para outros jogadores.",
                                 "",
-                                "§eClique para ver!")
+                                "§eClique para compartilhar.")
                         .click(event -> {
                             sound(MenuSound.PAGINATED);
                             new ShareSearchMenu(getPlayer(), list, this).build();
@@ -155,5 +130,53 @@ public class QuickBuyMenu extends Menu {
             addBackButton();
 
         show();
+    }
+
+    protected Item buildFavoriteItem(BedItem bedItem, BedWarsItem item) {
+        Item icon = Item.fromStack(item.getStack());
+
+        if (item.isAxe() || item.isPickaxe())
+            icon = buildToolItem(item);
+        else
+            icon.name("§a" + item.getName());
+
+        List<String> lore = new ArrayList<>(item.getLore());
+
+        if (lore.isEmpty())
+            lore.add("§7Sem descrição.");
+
+        lore.addAll(Arrays.asList(
+                "",
+                "§eClique esquerdo§7 para substituir.",
+                "§eClique direito§7 para remover."
+        ));
+
+        return icon
+                .lore(lore)
+                .flags(ItemFlag.values())
+                .click(event -> {
+                    if (event.isRightClick()) {
+                        sound(MenuSound.DONE);
+
+                        member.removeFavoriteItem(item);
+
+                        build();
+                        return;
+                    }
+
+                    if (event.isLeftClick()) {
+                        sound(MenuSound.PAGINATED);
+
+                        new FavoriteSelectMenu(getPlayer(), member, this, bedItem.getSlot() - 9).build();
+                    }
+                }) ;
+    }
+
+    protected Item buildToolItem(BedWarsItem item) {
+        Item icon = Item.fromStack(item.getStack());
+
+        String name = item.getName().split(" ")[0];
+
+        return icon.name("§a" + name);
     }
 }

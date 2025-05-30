@@ -141,6 +141,8 @@ public class RedisListener implements Listener {
             case PAYMENT_RECEIVED -> {
                 // Chamado quando um pagamento é concluído
 
+                System.out.println("Pagamento recebido:");
+
                 PaymentReceivedMessage message = event.getRedisMessage(PaymentReceivedMessage.class);
 
                 if (message == null) return;
@@ -150,6 +152,8 @@ public class RedisListener implements Listener {
                 if (payment == null) return;
 
                 PaymentProduct product = payment.getProduct();
+
+                System.out.println("Produto pago: " + product);
 
                 if (product == null) return;
 
@@ -165,7 +169,7 @@ public class RedisListener implements Listener {
 
                 String name = Util.extractColor(product.getName());
 
-                account.title("§a§lCOMPRA PROCESSADA!",
+                account.title("§a§lCOMPRA CONCLUÍDA!",
                         "§fO produto §e" + name + "§f foi adquirido!");
 
                 account.send("",
@@ -174,7 +178,6 @@ public class RedisListener implements Listener {
                         "");
 
                 account.sound(Sound.LEVEL_UP);
-
             }
 
             case PAYMENT_CANCELLED -> {
@@ -194,7 +197,7 @@ public class RedisListener implements Listener {
 
                 player.getInventory().remove(Material.MAP);
 
-                account.send("§cO seu pedido para o produto " + payment.getProduct().getName() + " foi cancelado!");
+                account.send("§cO seu pedido para o produto " + Util.color(payment.getProduct().getName()) + "§c foi cancelado!");
                 account.sound(Sound.ANVIL_BREAK);
 
             }

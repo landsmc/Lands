@@ -30,6 +30,8 @@ public class PaymentPlan {
     private final List<String> benefits = new ArrayList<>();
     private final List<PaymentProduct> products = new ArrayList<>();
 
+    private final boolean unique;
+
     public PaymentPlan(JsonObject data) {
         this.name = data.get("name").getAsString();
         this.color = Optional.of(ChatColor.valueOf(data.get("color").getAsString())).orElse(ChatColor.WHITE);
@@ -42,7 +44,10 @@ public class PaymentPlan {
             data.getAsJsonArray("benefits").forEach(element -> benefits.add(element.getAsString()));
 
         if (data.has("products"))
-            data.getAsJsonArray("products").forEach(element -> products.add(new PaymentProduct(element.getAsJsonObject())));
+            data.getAsJsonArray("products").forEach(element -> products.add(
+                    new PaymentProduct(this, element.getAsJsonObject())));
+
+        this.unique = data.has("unique") && data.get("unique").getAsBoolean();
 
         this.bookPages.addAll(handleBook());
     }
@@ -79,7 +84,7 @@ public class PaymentPlan {
             index++;
         }
 
-        if (contents.length() > 0)
+        if (!contents.isEmpty())
             pages.add(contents.toString());
 
         return pages;

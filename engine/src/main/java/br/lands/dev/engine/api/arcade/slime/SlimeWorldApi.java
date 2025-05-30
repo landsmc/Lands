@@ -1,5 +1,6 @@
 package br.lands.dev.engine.api.arcade.slime;
 
+import com.grinderwolf.swm.api.exceptions.WorldAlreadyExistsException;
 import com.grinderwolf.swm.api.loaders.SlimeLoader;
 import com.grinderwolf.swm.api.world.SlimeWorld;
 import com.grinderwolf.swm.api.world.properties.SlimeProperties;
@@ -131,6 +132,47 @@ public class SlimeWorldApi {
         }
     }
 
+    public interface SlimeActionEmpty {
+        void run(World world);
+    }
+
+    public static void createEmptyWorld(SWMPlugin plugin, String worldName, SlimeActionEmpty afterGenerate) {
+
+        SlimeLoader loader = plugin.getLoader(Constant.SLIME_FILE_LOADER);
+        if (loader == null) {
+            plugin.getLogger().warning("Loader \"" + Constant.SLIME_FILE_LOADER + "\" não encontrado.");
+            return;
+        }
+
+        try {
+            SlimePropertyMap props = new SlimePropertyMap();
+
+            props.setBoolean(SlimeProperties.ALLOW_MONSTERS, false);
+            props.setBoolean(SlimeProperties.ALLOW_ANIMALS, false);
+            props.setString(SlimeProperties.DIFFICULTY, "normal");
+
+            SlimeWorld slimeWorld = plugin.createEmptyWorld(loader, worldName, false, props);
+
+            plugin.generateWorld(slimeWorld);
+
+            World bukkitWorld = Bukkit.getWorld(worldName);
+            if (bukkitWorld == null) {
+                plugin.getLogger().warning("Falha ao carregar o mundo \"" + worldName + "\".");
+                return;
+            }
+
+            WorldUtil.setup(bukkitWorld);
+
+            afterGenerate.run(bukkitWorld);
+
+            plugin.getLogger().info("[SlimeWorld] Mundo vazio \"" + worldName + "\" criado com sucesso.");
+        } catch (WorldAlreadyExistsException e) {
+            plugin.getLogger().warning("O mundo \"" + worldName + "\" já existe.");
+        } catch (Exception e) {
+            plugin.getLogger().log(Level.SEVERE, "Erro ao criar o mundo \"" + worldName + "\".", e);
+        }
+    }
+
     @SneakyThrows
     public static void removeWorldsFromLoader(String loaderName) {
         SlimeLoader loader = SWMPlugin.getInstance().getLoader(loaderName);
@@ -155,6 +197,10 @@ public class SlimeWorldApi {
 
     @SneakyThrows
     public static void removeWorldsFromFileLoader() {
+        removeWorldsFromFileLoader(true);
+    }
+
+    public static void removeWorldsFromFileLoader(boolean filterByNumber) {
         SlimeLoader loader = SWMPlugin.getInstance().getLoader(Constant.SLIME_FILE_LOADER);
 
         if (loader == null) {
@@ -164,7 +210,7 @@ public class SlimeWorldApi {
 
         try {
             for (String worldName : loader.listWorlds()) {
-                if (!Validator.hasNumberInString(worldName)) continue;
+                if (filterByNumber && !Validator.hasNumberInString(worldName)) continue;
 
                 World world = Bukkit.getWorld(worldName);
 

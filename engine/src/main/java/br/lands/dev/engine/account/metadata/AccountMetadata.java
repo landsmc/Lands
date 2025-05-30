@@ -1,5 +1,6 @@
 package br.lands.dev.engine.account.metadata;
 
+import br.lands.dev.engine.account.metadata.title.TitleData;
 import lombok.Getter;
 import lombok.Setter;
 import br.lands.dev.engine.Constant;
@@ -32,6 +33,8 @@ public class AccountMetadata {
 
     private TagData tagData = new TagData();
     private MedalData medalData = new MedalData();
+
+    private TitleData titleData = new TitleData();
 
     private ClanInfo clanInfo = new ClanInfo();
     private FriendInfo friendInfo = new FriendInfo();

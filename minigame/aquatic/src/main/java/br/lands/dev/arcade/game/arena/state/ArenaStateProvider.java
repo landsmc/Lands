@@ -11,7 +11,7 @@ import br.lands.dev.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import br.lands.dev.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import br.lands.dev.engine.api.arcade.slime.SlimeWorldApi;
 import br.lands.dev.engine.bukkit.BukkitEngine;
-import br.lands.dev.engine.bukkit.util.title.TitleAnimation;
+import br.lands.dev.engine.bukkit.util.title.animation.TitleAnimation;
 import br.lands.dev.engine.member.objects.arcade.stats.ArcadeStats;
 import br.lands.dev.engine.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
 import br.lands.dev.engine.member.type.aquatic.AquaticMember;

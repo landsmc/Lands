@@ -1,4 +1,4 @@
-package br.lands.dev.engine.bukkit.util.title;
+package br.lands.dev.engine.bukkit.util.title.animation;
 
 import br.lands.dev.engine.bukkit.BukkitEngine;
 import org.bukkit.World;

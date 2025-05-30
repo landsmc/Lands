@@ -3,6 +3,7 @@ package br.lands.dev.engine.util;
 import com.google.common.base.Strings;
 import net.md_5.bungee.api.ChatColor;
 
+import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.*;
 import java.time.Duration;
@@ -19,13 +20,10 @@ public class Util {
     }
 
     public static String formatDoubleWithoutRounding(double value) {
-        DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.getDefault());
-        symbols.setDecimalSeparator(',');
+        BigDecimal bd = new BigDecimal(String.format(Locale.US, "%.20f", value))
+                .setScale(2, RoundingMode.DOWN);
 
-        DecimalFormat decimalFormat = new DecimalFormat("#0.00", symbols);
-        decimalFormat.setRoundingMode(RoundingMode.DOWN); // Evita arredondamento para cima
-
-        return decimalFormat.format(value);
+        return bd.toPlainString().replace('.', ',');
     }
 
     public static String formatNumber(double value) {

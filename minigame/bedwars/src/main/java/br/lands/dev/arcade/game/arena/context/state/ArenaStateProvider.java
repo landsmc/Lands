@@ -23,7 +23,7 @@ import br.lands.dev.engine.bukkit.BukkitEngine;
 import br.lands.dev.engine.bukkit.api.vanish.VanishHandler;
 import br.lands.dev.engine.bukkit.service.user.UserModel;
 import br.lands.dev.engine.bukkit.util.player.PlayerUtil;
-import br.lands.dev.engine.bukkit.util.title.TitleAnimation;
+import br.lands.dev.engine.bukkit.util.title.animation.TitleAnimation;
 import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.member.objects.elo.Elo;
 import br.lands.dev.engine.member.type.bedwars.BedMember;

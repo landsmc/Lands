@@ -44,7 +44,11 @@ public class GameVariableListener implements Listener {
                 server.writeProperty("enabled", true);
             }
 
-            case EVENT_CLOSED_MESSAGE -> game.reset();
+            case EVENT_CLOSED_MESSAGE -> {
+                game.getAllUsers().forEach(user -> user.getAccount().redirectToLobby());
+
+                Engine.getExecutor().sync(game::reset, 20 * 2);
+            }
         }
     }
 
@@ -143,7 +147,7 @@ public class GameVariableListener implements Listener {
 
         // Não é espectador, water kill ativado e está na água
         if (!user.isSpectator() && Boolean.TRUE.equals(Variable.WATER_KILL.getValueAs(Boolean.class))
-            && self.getType().equals(Material.STATIONARY_WATER)) {
+                && self.getType().equals(Material.STATIONARY_WATER)) {
 
             user.setState(PlayerState.SPECTATOR);
 
@@ -199,7 +203,7 @@ public class GameVariableListener implements Listener {
                     .formatted(
                             title,
                             (!medal.isNone() ? medal.getColoredSymbol() + " " : "")
-                            + account.getTag().getByPrefix(targetUser.getAccount().getTagPrefix()) + account.getNickname(),
+                                    + account.getTag().getByPrefix(targetUser.getAccount().getTagPrefix()) + account.getNickname(),
                             account.isVip() ? "§f" + Util.color(message) : "§7" + message
                     ));
         });

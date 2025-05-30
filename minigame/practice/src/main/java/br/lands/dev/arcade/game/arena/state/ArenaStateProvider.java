@@ -12,7 +12,7 @@ import br.lands.dev.engine.api.arcade.slime.SlimeWorldApi;
 import br.lands.dev.engine.backend.database.type.redis.message.list.account.command.AccountCommandProcessMessage;
 import br.lands.dev.engine.bukkit.BukkitEngine;
 import br.lands.dev.engine.bukkit.util.player.PlayerUtil;
-import br.lands.dev.engine.bukkit.util.title.TitleAnimation;
+import br.lands.dev.engine.bukkit.util.title.animation.TitleAnimation;
 import br.lands.dev.engine.member.objects.arcade.stats.ArcadeStats;
 import br.lands.dev.engine.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
 import br.lands.dev.engine.member.type.practice.PracticeMember;

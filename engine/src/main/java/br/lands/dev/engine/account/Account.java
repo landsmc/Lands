@@ -1,5 +1,6 @@
 package br.lands.dev.engine.account;
 
+import br.lands.dev.engine.account.metadata.title.TitleData;
 import br.lands.dev.engine.api.arcade.objects.room.Room;
 import br.lands.dev.engine.api.arcade.objects.room.enums.PlayerState;
 import br.lands.dev.engine.api.arcade.objects.room.enums.RoomType;
@@ -12,6 +13,7 @@ import br.lands.dev.engine.api.clan.metadata.tag.builder.ClanTagBuilder;
 import br.lands.dev.engine.api.clan.metadata.tag.cache.ClanTagCacheLoader;
 import br.lands.dev.engine.api.clan.metadata.tag.enums.ClanTagCategory;
 import br.lands.dev.engine.api.clan.metadata.tag.enums.ClanTagStyle;
+import br.lands.dev.engine.api.title.cache.TitleCacheLoader;
 import br.lands.dev.engine.http.minecraft.MinecraftAccountService;
 import br.lands.dev.engine.api.medal.Medal;
 import br.lands.dev.engine.api.medal.cache.MedalCacheLoader;
@@ -1067,6 +1069,34 @@ public class Account {
 
     public List<ClanTagBuilder> getClanTags() {
         return ClanTagCacheLoader.list(tag -> tag.isCategory(ClanTagCategory.PLAYER) && tag.has(this));
+    }
+
+    /*
+     * Títulos
+     */
+    public TitleData getTitleData() {
+        return metadata.getTitleData();
+    }
+
+    public List<br.lands.dev.engine.api.title.Title> getTitles() {
+        return TitleCacheLoader.find(title -> title.has(this) && !title.isEmpty());
+    }
+
+    public void setTitle(br.lands.dev.engine.api.title.Title title) {
+        getTitleData().change(title);
+        updateMetadata(metadata);
+    }
+
+    public boolean hasTitle(br.lands.dev.engine.api.title.Title title) {
+        return title.has(this);
+    }
+
+    public br.lands.dev.engine.api.title.Title getTitle() {
+        return TitleCacheLoader.find(getTitleData().getId());
+    }
+
+    public boolean isUsingTitle(br.lands.dev.engine.api.title.Title title) {
+        return getTitle() != null && getTitle().id().equalsIgnoreCase(title.id());
     }
 
     // Topic: Address

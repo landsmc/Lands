@@ -1,17 +1,28 @@
 package br.lands.dev.engine.api.title;
 
+import br.lands.dev.engine.util.Util;
 import lombok.Builder;
 import lombok.Getter;
 import br.lands.dev.engine.api.packet.PacketBuilder;
 import br.lands.dev.engine.api.packet.cache.PacketCacheLoader;
 import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.account.metadata.group.type.GroupType;
+import net.md_5.bungee.api.ChatColor;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Builder
 public class Title {
 
     private final String name, text;
+
+    @Builder.Default
+    private final List<String> aliases = new ArrayList<>();
+
+    @Builder.Default
+    private final ChatColor color = ChatColor.WHITE;
 
     @Builder.Default
     private final GroupType group = GroupType.DEFAULT;
@@ -29,7 +40,11 @@ public class Title {
     private final long createdAt = -1;
 
     public static Title empty() {
-        return Title.builder().name("Vázio").text("...").build();
+        return Title.builder()
+                .name("Vázio")
+                .aliases(List.of("none", "nenhum", "nenhuma", "#", "tirar"))
+                .text("")
+                .build();
     }
 
     public boolean isEmpty() {
@@ -38,6 +53,20 @@ public class Title {
 
     public String id() {
         return name.toUpperCase();
+    }
+
+    public String getText() {
+        return Util.color(text);
+    }
+
+    public String getColoredName() {
+        return color + name;
+    }
+
+    public boolean isFree() {
+        if (group != GroupType.DEFAULT) return false;
+
+        return free || price <= 0;
     }
 
     public boolean has(Account account) {
@@ -50,10 +79,6 @@ public class Title {
 
     public PacketBuilder getPacket() {
         return PacketCacheLoader.fromNameOrId(this.packet);
-    }
-
-    public boolean hasPacket() {
-        return getPacket() != null;
     }
 
     public String getPermission() {

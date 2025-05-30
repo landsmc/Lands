@@ -22,7 +22,7 @@ public class FavoriteSelectMenu extends Menu {
     private final int selectedSlot;
 
     public FavoriteSelectMenu(Player player, BedMember member, Menu last, int selectedSlot) {
-        super(player, "Selecionando favorito...", last, 6, 21);
+        super(player, "Seleção de favorito", last, 6, 21);
 
         this.member = member;
         this.selectedSlot = selectedSlot + 9;
@@ -37,42 +37,64 @@ public class FavoriteSelectMenu extends Menu {
         if (menu == null)
             addErrorButton("§cNão foi possível visualizar o inventário...");
         else {
-            List<BedItem> yourItems = menu.getItemList();
+            List<BedItem> favoriteItems = menu.getItemList();
 
-            List<BedWarsItem> rootItems = BedWarsItem.list().stream()
-                    .filter(root -> yourItems.stream().noneMatch(your -> your.getName().equalsIgnoreCase(root.getName())))
-                    .collect(Collectors.toList());
+            List<BedWarsItem> rootItems = BedWarsItem.list()
+                    .stream()
+                    .filter(root -> {
+                        if ((root.isAxe() || root.isPickaxe()) && !root.name().contains("DIAMOND")) return false;
 
-            page(rootItems, 10, (item, slot) -> {
-                List<String> lore = new ArrayList<>(item.getLore());
+                        return favoriteItems.stream()
+                                .noneMatch(fav -> fav.getName().equalsIgnoreCase(root.getName()));
+                    })
+                    .toList();
 
-                if (!lore.isEmpty())
-                    lore.add("");
-
-                lore.add("§eClique para favoritar!");
-
-                add(slot, Item.fromStack(item.getStack())
-                        .name("§a" + item.getName())
-                        .flags(ItemFlag.values())
-                        .lore(lore)
-                        .click(event -> {
-                            sound(MenuSound.DONE);
-
-                            List<BedItem> itemList = menu.getItemList();
-
-                            itemList.removeIf(root -> root.getSlot() == selectedSlot);
-                            itemList.add(new BedItem(selectedSlot, item.getName()));
-
-                            member.updateMenu(menu);
-
-                            getLast().build();
-                        }));
-            });
+            page(rootItems, 10, (item, slot) -> add(slot, buildFavoriteItem(menu, item)));
         }
 
         if (isReturnable())
             addBackButton();
 
         show();
+    }
+
+    protected Item buildFavoriteItem(BedMenuMetadata menu, BedWarsItem item) {
+        Item icon = Item.fromStack(item.getStack());
+
+        if (item.isAxe() || item.isPickaxe())
+            icon = buildToolItem(item);
+        else
+            icon.name("§a" + item.getName());
+
+        List<String> lore = new ArrayList<>(item.getLore());
+
+        if (!lore.isEmpty())
+            lore.add("");
+
+        lore.add("§eClique para destacar.");
+
+        return icon
+                .lore(lore)
+                .flags(ItemFlag.values())
+                .click(event -> {
+                    sound(MenuSound.DONE);
+
+                    List<BedItem> itemList = menu.getItemList();
+
+                    itemList.removeIf(root -> root.getSlot() == selectedSlot);
+                    itemList.add(new BedItem(selectedSlot, item.getName()));
+
+                    member.updateMenu(menu);
+
+                    getLast().build();
+                });
+    }
+
+    protected Item buildToolItem(BedWarsItem item) {
+        Item icon = Item.fromStack(item.getStack());
+
+        String name = item.getName().split(" ")[0];
+
+        return icon.name("§a" + name);
     }
 }

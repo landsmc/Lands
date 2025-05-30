@@ -9,7 +9,8 @@ dependencies {
 
     compileOnly(
         files(
-            "${rootProject.projectDir}/libs/spigot.jar"
+            "${rootProject.projectDir}/libs/spigot.jar",
+            "${rootProject.projectDir}/libs/slime.jar"
         )
     )
 }
@@ -20,6 +21,7 @@ bukkit {
     author = "Cássio Martim"
     version = project.version as String
     apiVersion = "1.8.8"
+    depend = listOf("SlimeWorldManager")
 }
 
 tasks.jar {

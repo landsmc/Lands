@@ -42,6 +42,37 @@ public class ModeratorCommands implements CommandInheritor {
     }
 
     @Command(
+            name = "invsee",
+            aliases = {"inv"},
+            group = GroupType.TRIAL
+    )
+    public void invSee(BukkitCommandContext context) {
+
+        Player player = context.getPlayer();
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            player.sendMessage("§cUso: /" + context.getLabel() + " <jogador>.");
+            return;
+        }
+
+        Player target = context.getPlayer(args[0]);
+
+        if (target == null) {
+            player.sendMessage(TARGET_NOT_FOUND);
+            return;
+        }
+
+        if (player.equals(target)) {
+            player.sendMessage("§cVocê não pode abrir o seu inventário.");
+            return;
+        }
+
+        player.openInventory(target.getInventory());
+    }
+
+    @Command(
             name = "crash",
             aliases = {"crashar"},
             group = GroupType.MOD_PLUS,
