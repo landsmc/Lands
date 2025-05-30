@@ -121,7 +121,7 @@
   },
   {
     "name": "Lands",
-    "color": "GOLD",
+    "color": "LIGHT_PURPLE",
     "symbol": "Ⓛ",
     "onlyGroups": ["LANDS"],
     "createdAt": "21/05/2025"

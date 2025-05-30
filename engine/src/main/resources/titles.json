@@ -59,9 +59,9 @@
   {
     "name": "Lands",
     "aliases": ["l"],
-    "color": "GOLD",
+    "color": "LIGHT_PURPLE",
     "group": "LANDS",
-    "text": "&6&lLANDS NO TOPO!",
+    "text": "&d&lLANDS NO TOPO!",
     "createdAt": "30/05/2025"
   }
 ]
