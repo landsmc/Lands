@@ -219,8 +219,18 @@ public enum BedWarsItem {
         return of(item -> item.name().equalsIgnoreCase(name) || item.getName().equalsIgnoreCase(name));
     }
 
+    public static BedWarsItem of(ItemStack stack) {
+        if (stack == null || stack.isType(Material.AIR)) return null;
+
+        return of(item -> item.getStack().isSimilar(stack));
+    }
+
     public static BedWarsItem of(Predicate<BedWarsItem> filter) {
         return list().stream().filter(filter).findFirst().orElse(null);
+    }
+
+    public boolean isForbiddenKeep() {
+        return name().contains("SWORD") || isAxe() || isPickaxe() || equals(UTIL_TRACKING);
     }
 
     public boolean hasFlag(BedItemFlag flag) {

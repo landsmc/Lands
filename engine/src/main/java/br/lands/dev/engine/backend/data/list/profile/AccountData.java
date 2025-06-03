@@ -22,18 +22,21 @@ import java.util.stream.Collectors;
 
 public class AccountData implements EntityTemplate<Account> {
 
+    private static final String ACCOUNT_KEY = "account@";
+
     private final MongoCollection<Document> collection;
     private final RedisDatabase redis;
     private final AccountController controller;
-    private final String PROFILE_REDIS_KEY = "profile:";
 
     public AccountData(MongoDatabase mongo, RedisDatabase redis, AccountController controller) {
         this.collection = mongo.getDatabase().getCollection("profile");
+
         this.collection.createIndexes(Arrays.asList(
                 new IndexModel(Indexes.ascending("id"), new IndexOptions().unique(true)),
                 new IndexModel(Indexes.ascending("name")),
                 new IndexModel(Indexes.ascending("metadata.address"))
         ));
+
         this.redis = redis;
         this.controller = controller;
     }
@@ -49,7 +52,7 @@ public class AccountData implements EntityTemplate<Account> {
                 collection.replaceOne(Filters.eq("id", account.getId().toString()), Document.parse(Engine.getGson().toJson(account)));
             }
 
-            redis.save(PROFILE_REDIS_KEY + account.getId(), account, 60 * 5);
+            redis.save(ACCOUNT_KEY + account.getId(), account, 60 * 5);
             controller.save(account);
 
             return account;
@@ -70,8 +73,7 @@ public class AccountData implements EntityTemplate<Account> {
                         new Document("$set", new Document(field, JsonUtil.elementToBson(value))));
             }
 
-            redis.update(PROFILE_REDIS_KEY + account.getId(), account, 60 * 5);
-            redis.saveDefault(Constant.REDIS_PROFILE_BACKUP_KEY + account.getId(), account.getId(), 60);
+            redis.update(ACCOUNT_KEY + account.getId(), account, 60 * 5);
 
             new AccountUpdateFieldMessage(account, field, value).submit();
 
@@ -80,35 +82,31 @@ public class AccountData implements EntityTemplate<Account> {
         }
     }
 
-    public void refreshAll() {
-        redis.removeAll(Constant.REDIS_PROFILE_BACKUP_KEY);
-    }
-
     public List<Account> listAllOfRedis() {
-        return redis.loadAll(PROFILE_REDIS_KEY, Account.class);
+        return redis.loadAll(ACCOUNT_KEY, Account.class);
     }
 
     @Override
     public void delete(Account account) {
         collection.deleteOne(Filters.eq("id", account.getId().toString()));
-        redis.delete(PROFILE_REDIS_KEY + account.getId());
+        redis.delete(ACCOUNT_KEY + account.getId());
         controller.remove(account.getId());
     }
 
     @Override
     public void startExpiration(Account account) {
         controller.remove(account.getId());
-        redis.cache(PROFILE_REDIS_KEY + account.getId(), 80);
+        redis.cache(ACCOUNT_KEY + account.getId(), 80);
     }
 
     public void removeCache(UUID id) {
         controller.remove(id);
-        redis.delete(PROFILE_REDIS_KEY + id);
+        redis.delete(ACCOUNT_KEY + id);
     }
 
     @Override
     public void cancelExpiration(Account account) {
-        redis.persist(PROFILE_REDIS_KEY + account.getId());
+        redis.persist(ACCOUNT_KEY + account.getId());
     }
 
     @Override
@@ -116,7 +114,7 @@ public class AccountData implements EntityTemplate<Account> {
         Account account = controller.of(id);
 
         if (account == null) {
-            account = redis.load(PROFILE_REDIS_KEY + id, Account.class);
+            account = redis.load(ACCOUNT_KEY + id, Account.class);
             if (account == null) {
                 Document element = collection.find(Filters.eq("id", id.toString())).first();
                 if (element != null)
@@ -124,7 +122,7 @@ public class AccountData implements EntityTemplate<Account> {
 
                 if (account != null && save) {
                     controller.save(account);
-                    redis.save(PROFILE_REDIS_KEY + id, account, 60 * 5);
+                    redis.save(ACCOUNT_KEY + id, account, 60 * 5);
                 }
             }
         }
@@ -153,7 +151,7 @@ public class AccountData implements EntityTemplate<Account> {
         }
 
         if (account != null && cache)
-            redis.save(PROFILE_REDIS_KEY + account.getId(), account, 60 * 5);
+            redis.save(ACCOUNT_KEY + account.getId(), account, 60 * 5);
 
         return account;
     }

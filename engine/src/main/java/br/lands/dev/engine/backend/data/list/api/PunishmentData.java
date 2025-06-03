@@ -3,6 +3,7 @@ package br.lands.dev.engine.backend.data.list.api;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.api.punishment.Punishment;
 import br.lands.dev.engine.api.punishment.enums.PunishmentCategory;
+import br.lands.dev.engine.api.punishment.enums.PunishmentReason;
 import br.lands.dev.engine.backend.database.type.mongo.MongoDatabase;
 import br.lands.dev.engine.util.list.JsonUtil;
 import com.google.gson.JsonObject;
@@ -91,7 +92,13 @@ public class PunishmentData {
     }
 
     public Punishment get(String address, PunishmentCategory category) {
-        return list(category).stream().filter(punishment -> punishment.isValid() && punishment.getAddress().equalsIgnoreCase(address)).findFirst().orElse(null);
+        return list(category)
+                .stream()
+                .filter(punishment -> punishment.isValid()
+                                      && punishment.getReason().equals(PunishmentReason.BLACKLIST)
+                                      && punishment.getAddress().equalsIgnoreCase(address))
+                .findFirst()
+                .orElse(null);
     }
 
     public List<Punishment> of(UUID id) {

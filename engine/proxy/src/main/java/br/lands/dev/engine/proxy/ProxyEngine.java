@@ -66,8 +66,6 @@ public class ProxyEngine extends Plugin {
         Engine.getReportData().clear();
         Engine.getPartyData().clear();
 
-        Engine.getAccountData().refreshAll();
-
         Engine.unload();
 
         getLogger().info("Proxy desligado com sucesso.");

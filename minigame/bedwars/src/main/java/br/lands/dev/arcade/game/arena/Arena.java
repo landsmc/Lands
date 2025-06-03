@@ -96,7 +96,7 @@ public class Arena extends Room {
         String identifier = (isVersus
                 ? "versus-"
                 : !getType().equals(RoomType.CUSTOM) ? getType().name() + "-" : "")
-                + (getType() == RoomType.RANKED ? getArcade().getType().getSlot().name() : getArcade().getName());
+                            + (getType() == RoomType.RANKED ? getArcade().getType().getSlot().name() : getArcade().getName());
 
         return new WorldNameBuilder(
                 identifier,
@@ -238,7 +238,7 @@ public class Arena extends Room {
 
             if (!user.isState(PlayerState.DIED))
                 send(tag.getColor() + account.getNickname()
-                        + (!context.hasReconnect()
+                     + (!context.hasReconnect()
                         ? "§e entrou na sala. (§b" + getTotalPlayers() + "§e/§b" + getMaxPlayers() + "§e)"
                         : "§e reconectou."));
 
@@ -298,7 +298,7 @@ public class Arena extends Room {
                             boolean hasReconnect = Engine.getReconnectData().of(player.getUniqueId()) != null;
 
                             send(team.getColor() + player.getName() + "§e desconectou." +
-                                    (hasReconnect ? " Quebre a cama dele para evitar que renasça." : ""));
+                                 (hasReconnect ? " Quebre a cama dele para evitar que renasça." : ""));
 
                             // Tem reconexão/cama, e os membros ficaram vazios, adicionar expiração para a cama
                             if (team.getMembers().isEmpty() && team.hasBed()) {
@@ -488,12 +488,12 @@ public class Arena extends Room {
 
                 if (player != null) {
                     player.sendMessage((!user.isState(PlayerState.DIED) ? team.getBrackets() + " " : "")
-                            + prefix
-                            + (!medal.isNone() ? medal.getColoredSymbol() + " " : "")
-                            + rank
-                            + account.getTag().getByPrefix(teamMember.getAccount().getTagPrefix())
-                            + account.getNickname()
-                            + ": §f" + message);
+                                       + prefix
+                                       + (!medal.isNone() ? medal.getColoredSymbol() + " " : "")
+                                       + rank
+                                       + account.getTag().getByPrefix(teamMember.getAccount().getTagPrefix())
+                                       + account.getNickname()
+                                       + ": §f" + message);
                 }
             });
 
@@ -508,10 +508,10 @@ public class Arena extends Room {
                 if (player != null)
                     player.sendMessage(
                             (!isSlot(Slot.SOLO) ? "§6[G] " : "") +
-                                    (team != null && isState(RoomState.PLAYING) ?
-                                            (!user.isState(PlayerState.DIED) ? team.getBrackets() + " " : "") : "")
-                                    + prefix + rank + account.getTag().getByPrefix(target.getAccount().getTagPrefix())
-                                    + account.getNickname() + ": §f" + message
+                            (team != null && isState(RoomState.PLAYING) ?
+                                    (!user.isState(PlayerState.DIED) ? team.getBrackets() + " " : "") : "")
+                            + prefix + rank + account.getTag().getByPrefix(target.getAccount().getTagPrefix())
+                            + account.getNickname() + ": §f" + message
                     );
             });
         }
@@ -728,74 +728,69 @@ public class Arena extends Room {
     public void hideAndShow(Player player) {
         User user = (User) User.of(player.getUniqueId());
 
-        Engine.getExecutor().sync(() -> {
-            for (Player target : Bukkit.getOnlinePlayers()) {
-                if (target == null || target.equals(player)) continue;
+        for (Player target : Bukkit.getOnlinePlayers()) {
+            if (target == null || target.equals(player)) continue;
 
-                player.hidePlayer(target);
-                target.hidePlayer(player);
+            player.hidePlayer(target);
+            target.hidePlayer(player);
+        }
+
+        for (Player target : getPlayers()) {
+            if (target == null || target.equals(player)) continue;
+
+            User other = (User) User.of(target.getUniqueId());
+
+            if (!other.hasArena() || !other.getArena().equals(this)) continue;
+
+            // Se o jogador estiver no vanish
+            if (user.isVanish()) {
+                player.showPlayer(target);
+
+                if (other.isVanish())
+                    target.showPlayer(player);
             }
-        }, 2L);
 
-        Engine.getExecutor().sync(() -> {
-            // Agora, aplique a lógica personalizada para mostrar os jogadores corretamente
-            for (Player target : getPlayers()) {
-                if (target == null || target.equals(player)) continue;
+            if (user.isSpectator() && !other.isVanish()) {
+                player.showPlayer(target);
 
-                User other = (User) User.of(target.getUniqueId());
+                if (other.isSpectator())
+                    target.showPlayer(player);
+            }
 
-                if (!other.hasArena() || !other.getArena().equals(this)) continue;
+            if (user.isState(PlayerState.RESPAWNING)) {
 
-                // Se o jogador estiver no vanish
-                if (user.isVanish()) {
+                if (other.isState(PlayerState.PLAYING) || other.isState(PlayerState.RESPAWNING))
                     player.showPlayer(target);
 
-                    if (other.isVanish())
-                        target.showPlayer(player);
-                }
+                if (other.isVanish() || other.isSpectator() || other.isState(PlayerState.RESPAWNING))
+                    target.showPlayer(player);
+            }
 
-                if (user.isSpectator() && !other.isVanish()) {
+            if (user.isState(PlayerState.DIED)) {
+
+                if (other.isState(PlayerState.PLAYING) || other.isState(PlayerState.DIED)) {
                     player.showPlayer(target);
-
-                    if (other.isSpectator())
-                        target.showPlayer(player);
                 }
 
-                if (user.isState(PlayerState.RESPAWNING)) {
-
-                    if (other.isState(PlayerState.PLAYING) || other.isState(PlayerState.RESPAWNING))
-                        player.showPlayer(target);
-
-                    if (other.isVanish() || other.isSpectator() || other.isState(PlayerState.RESPAWNING))
-                        target.showPlayer(player);
-                }
-
-                if (user.isState(PlayerState.DIED)) {
-
-                    if (other.isState(PlayerState.PLAYING) || other.isState(PlayerState.DIED)) {
-                        player.showPlayer(target);
-                    }
-
-                    if (other.isVanish() || other.isSpectator() || other.isState(PlayerState.DIED)) {
-                        target.showPlayer(player);
-                    }
-                }
-
-                if (user.isState(PlayerState.PLAYING)) {
-                    if (isState(RoomState.ENDING) && other.isState(PlayerState.PLAYING)) {
-                        player.showPlayer(target);
-                        target.showPlayer(player);
-                    }
-
-                    if (other.isVanish() || other.isSpectator())
-                        target.showPlayer(player);
-                    else if (other.isState(PlayerState.PLAYING)) {
-                        player.showPlayer(target);
-                        target.showPlayer(player);
-                    }
+                if (other.isVanish() || other.isSpectator() || other.isState(PlayerState.DIED)) {
+                    target.showPlayer(player);
                 }
             }
-        }, 8L);
+
+            if (user.isState(PlayerState.PLAYING)) {
+                if (isState(RoomState.ENDING) && other.isState(PlayerState.PLAYING)) {
+                    player.showPlayer(target);
+                    target.showPlayer(player);
+                }
+
+                if (other.isVanish() || other.isSpectator())
+                    target.showPlayer(player);
+                else if (other.isState(PlayerState.PLAYING)) {
+                    player.showPlayer(target);
+                    target.showPlayer(player);
+                }
+            }
+        }
     }
 
     public void renderSidebarTeams(User user) {
@@ -806,8 +801,8 @@ public class Arena extends Room {
         for (Team team : getTeamList()) {
 
             sidebar.addRow(team.getCodeId(), team.getColoredId() + "§f " + team.getName() + ": "
-                    + team.getBedName(getAliveUsers(team).size())
-                    + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
+                                             + team.getBedName(getAliveUsers(team).size())
+                                             + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
                     ? " §7(VOCÊ)" : ""));
         }
     }
@@ -820,8 +815,8 @@ public class Arena extends Room {
         for (Team team : getTeamList()) {
 
             sidebar.updateRow(team.getCodeId(), team.getColoredId() + "§f " + team.getName() + ": "
-                    + team.getBedName(getAliveUsers(team).size())
-                    + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
+                                                + team.getBedName(getAliveUsers(team).size())
+                                                + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
                     ? " §7(VOCÊ)" : ""));
         }
     }

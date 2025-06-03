@@ -3,6 +3,7 @@ package br.lands.dev.arcade.listener;
 import br.lands.dev.arcade.game.arena.Arena;
 import br.lands.dev.arcade.structure.team.Team;
 import br.lands.dev.arcade.user.User;
+import br.lands.dev.engine.member.type.bedwars.objects.enums.item.BedWarsItem;
 import br.lands.dev.engine.util.list.bukkit.BukkitUtil;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -98,6 +99,13 @@ public class ChestListener implements Listener {
 
         if (hand == null || hand.isType(Material.AIR)) return;
 
+        BedWarsItem item = BedWarsItem.of(hand);
+
+        if (item == null || !item.isForbiddenKeep()) {
+            player.sendMessage("§cVocê não pode guardar este item.");
+            return;
+        }
+
         if (BukkitUtil.isInventoryFull(inventory)) {
             player.sendMessage("§cO baú está cheio.");
             return;
@@ -107,6 +115,11 @@ public class ChestListener implements Listener {
 
         player.setItemInHand(null);
 
-        player.sendMessage("§aVocê guardou um item no baú.");
+        int amount = hand.getAmount();
+
+        player.sendMessage("§eVocê guardou §6x%s %s§e no baú.".formatted(
+                amount,
+                item.getName()
+        ));
     }
 }
