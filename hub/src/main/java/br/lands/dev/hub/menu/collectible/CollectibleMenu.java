@@ -1,23 +1,33 @@
 package br.lands.dev.hub.menu.collectible;
 
+import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.api.item.Item;
+import br.lands.dev.engine.api.title.Title;
+import br.lands.dev.engine.api.title.cache.TitleCacheLoader;
 import br.lands.dev.engine.bukkit.api.menu.Menu;
+import br.lands.dev.engine.bukkit.api.menu.sound.MenuSound;
 import br.lands.dev.engine.member.type.hub.HubMember;
+import br.lands.dev.engine.util.Util;
+import br.lands.dev.hub.menu.collectible.title.TitleMenu;
 import br.lands.dev.hub.user.User;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemFlag;
 
 public class CollectibleMenu extends Menu {
 
-    private HubMember member;
+    private final HubMember member;
+
+    private final Account account;
 
     public CollectibleMenu(Player player) {
-        super(player, "Colecionáveis", 6);
+        super(player, "Colecionáveis", 5);
 
         User user = (User) User.of(player.getUniqueId());
 
-        if (user != null)
-            this.member = user.getMember();
+        this.member = user.getMember();
+
+        this.account = user.getAccount();
     }
 
     @Override
@@ -28,39 +38,21 @@ public class CollectibleMenu extends Menu {
             addErrorButton("§cOs seus dados não foram carregados.");
         else {
 
-            add(2, 3, Item.of(Material.GOLD_HELMET, "§aChapéus",
-                    "§7Use chapéus exclusivos.",
+            add(4, 5, Item.of(Material.BOOK_AND_QUILL, "§aTítulos",
+                    "§8" + account.getTitles().size() + "/" + TitleCacheLoader.count() + " (" + Util.percentage(account.getTitles().size(), TitleCacheLoader.count()) + "%)",
                     "",
-                    "§eClique para saber mais."));
-
-            add(2, 5, Item.of(Material.ENCHANTMENT_TABLE, "§aPartículas",
-                    "§7Use partículas divertidas.",
+                    "§7Um título que ficará",
+                    "§7sobre a sua cabeça",
                     "",
-                    "§eClique para saber mais."));
-
-            add(2, 7, Item.of(Material.BONE, "§aPets",
-                    "§7Use pets exclusivos.",
+                    "§7Selecionado: §a" + (account.getTitle().isEmpty() ? "Nenhum" : account.getTitle().getName()),
                     "",
-                    "§eClique para saber mais."));
-
-            add(4, 3, Item.of(Material.BREWING_STAND_ITEM, "§aArtefatos",
-                    "§7Use artefatos exclusivos.",
-                    "",
-                    "§eClique para saber mais."));
-
-            add(4, 5, Item.of(Material.PAPER, "§aMensagem de entrada",
-                    "§7Use mensagens de entrada exclusivas.",
-                    "",
-                    "§eClique para saber mais."));
-
-            add(4, 7, Item.of(Material.NAME_TAG, "§aTítulos",
-                    "§7Use títulos exclusivos.",
-                    "",
-                    "§eClique para saber mais."));
-
+                    "§eClique para ver mais.")
+                    .flags(ItemFlag.values())
+                    .click(event -> {
+                        sound(MenuSound.PAGINATED);
+                        new TitleMenu(account, this).build();
+                    }));
         }
-
-        addCloseButton();
 
         show();
     }

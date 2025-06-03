@@ -16,6 +16,7 @@ import br.lands.dev.engine.api.arcade.objects.room.enums.Slot;
 import br.lands.dev.engine.api.arcade.objects.room.map.rollback.RollbackBlock;
 import br.lands.dev.engine.bukkit.BukkitEngine;
 import br.lands.dev.engine.bukkit.event.list.update.type.UpdateType;
+import br.lands.dev.engine.bukkit.event.list.update.type.list.AsyncUpdateEvent;
 import br.lands.dev.engine.bukkit.event.list.update.type.list.SyncUpdateEvent;
 import br.lands.dev.engine.bukkit.service.manager.Manager;
 import br.lands.dev.engine.bukkit.util.option.ServerOptions;

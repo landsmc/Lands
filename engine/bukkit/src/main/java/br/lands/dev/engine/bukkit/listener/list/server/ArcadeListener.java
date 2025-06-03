@@ -122,7 +122,11 @@ public class ArcadeListener implements Listener {
 
             user.setState(PlayerState.VANISH);
 
-            arena.hideAndShow(player);
+            Engine.getExecutor().sync(() -> {
+                arena.hideAndShow(player);
+
+                System.out.println("[Vanish Enter] " + player.getName() + " foi escondido da arena " + arena.id() + "!");
+            }, 25);
         }
     }
 }

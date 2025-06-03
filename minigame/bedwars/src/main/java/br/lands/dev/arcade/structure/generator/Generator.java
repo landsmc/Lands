@@ -41,7 +41,7 @@ public abstract class Generator {
     }
 
     public void drop(Arena arena, Location... centers) {
-        if (isFull())
+        if (isFull() && !(this instanceof ForgeGenerator))
             return;
 
         for (Location center : centers) {

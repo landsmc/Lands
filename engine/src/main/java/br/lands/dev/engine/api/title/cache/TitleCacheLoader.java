@@ -104,4 +104,12 @@ public class TitleCacheLoader {
     public static List<Title> find(Predicate<Title> predicate) {
         return cache.stream().filter(predicate).toList();
     }
+
+    public static int count() {
+        return cache.size();
+    }
+
+    public static List<Title> find() {
+        return cache.stream().toList();
+    }
 }

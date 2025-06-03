@@ -37,14 +37,9 @@ public enum CollectibleCategory {
     }
 
     public boolean isRespawnRequiredInWorldChange() {
-        switch (this) {
-            case BALLOON:
-            case COMPANION:
-            case PET:
-            case ARTIFACT:
-                return true;
-            default:
-                return false;
-        }
+        return switch (this) {
+            case BALLOON, COMPANION, PET, ARTIFACT -> true;
+            default -> false;
+        };
     }
 }

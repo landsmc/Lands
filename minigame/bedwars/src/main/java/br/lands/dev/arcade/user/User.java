@@ -112,6 +112,13 @@ public class User extends UserModel {
                 player.playSound(Sound.ZOMBIE_UNFECT, 2, 2);
             }
 
+            case VANISH, SPECTATOR -> {
+                player.clearPotionEffects();
+
+                player.setHealth(player.getMaxHealth());
+                player.setFlying(true);
+            }
+
             default -> {
                 context.setProtectionTime(System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(1) + TimeUnit.MILLISECONDS.toMillis(5));
 

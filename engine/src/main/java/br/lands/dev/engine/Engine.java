@@ -188,7 +188,7 @@ public class Engine {
 
         mongo.handle();
 
-        RedisDatabase redis = new RedisDatabase(true);
+        RedisDatabase redis = new RedisDatabase(false);
         redis.handle();
 
         setMongo(mongo);

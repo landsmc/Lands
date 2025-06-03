@@ -31,9 +31,9 @@ public class RedisDatabase implements DatabaseService {
                 .build()
                 // Server
                 : DatabaseCredentials.builder()
-                .host("166.0.189.26")
-                .port(6381)
-                .password("iyYgAd6TN}trgGO3")
+                .host("198.1.195.167")
+                .port(6379)
+                .password("lands_sql192354")
                 .build());
     }
     
