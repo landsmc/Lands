@@ -66,6 +66,8 @@ public class ProxyEngine extends Plugin {
         Engine.getReportData().clear();
         Engine.getPartyData().clear();
 
+        Engine.getPunishmentData().clear();
+
         Engine.getAccountData().refreshAll();
 
         Engine.unload();
