@@ -106,7 +106,7 @@ public class Account {
         this.metadata = metadata;
     }
 
-    protected void save(String field) {
+    protected synchronized void save(String field) {
         Engine.getExecutor().async(() -> Engine.getAccountData().update(this, field));
     }
 
@@ -262,8 +262,12 @@ public class Account {
         metadata.setGroupData(data);
         updateMetadata(metadata);
 
-        new AccountGroupChangeMessage(this, AccountGroupChangeMessage.ChangeType.ASSIGNMENT, mainGroup, group,
-                group.getType().ordinal() > mainGroup.getType().ordinal()).submit();
+        new AccountGroupChangeMessage(this,
+                AccountGroupChangeMessage.ChangeType.ASSIGNMENT,
+                mainGroup,
+                group,
+                group.getType().ordinal() > mainGroup.getType().ordinal()
+        ).submit();
     }
 
     public void removeGroup(String id) {
