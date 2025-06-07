@@ -28,6 +28,7 @@ public class ItemTranslator {
         TRANSLATIONS.put(Material.DIAMOND, "Diamante");
         TRANSLATIONS.put(Material.IRON_INGOT, "Barra de Ferro");
         TRANSLATIONS.put(Material.GOLD_INGOT, "Barra de Ouro");
+        TRANSLATIONS.put(Material.EMERALD, "Esmeralda");
 
         TRANSLATIONS.put(Material.BOW, "Arco");
         TRANSLATIONS.put(Material.ARROW, "Flecha");

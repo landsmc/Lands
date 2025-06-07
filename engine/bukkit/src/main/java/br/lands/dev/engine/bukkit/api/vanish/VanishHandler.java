@@ -47,7 +47,13 @@ public class VanishHandler {
     public static void force(Player player) {
         vanishList.remove(player);
 
-        handle(player);
+        player.setGameMode(GameMode.CREATIVE);
+
+        player.setFlying(true);
+
+        vanishList.add(player);
+
+        new PlayerVanishEnterEvent(player).call();
     }
 
     public static boolean has(Player player) {

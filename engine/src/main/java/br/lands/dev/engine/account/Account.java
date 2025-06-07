@@ -616,9 +616,11 @@ public class Account {
 
     public void redirectTo(Route route) {
         if (inServer(route.getServerType())) {
-            send("§cVocê já está neste servidor!");
+            sendGlobal("§cVocê já está neste servidor!");
             return;
         }
+
+        System.out.println("send routing");
 
         Engine.getRouteData().save(id, route);
 

@@ -131,7 +131,7 @@ public class ArcadeListener implements Listener {
         ItemStack hand = player.getItemInHand();
 
         if (event.getAction().equals(Action.RIGHT_CLICK_BLOCK)
-            && event.hasBlock() && ServerOptions.NON_INTERACTIVE_BLOCKS.contains(event.getClickedBlock().getType())) {
+                && event.hasBlock() && ServerOptions.NON_INTERACTIVE_BLOCKS.contains(event.getClickedBlock().getType())) {
 
             if (!player.isSneaking() || hand == null || !hand.getType().isBlock())
                 event.setCancelled(true);
@@ -142,7 +142,7 @@ public class ArcadeListener implements Listener {
     public void onBlockChestItems(InventoryClickEvent event) {
         // Bloquear interação com armadura
         if (event.getClickedInventory() != null && event.getClickedInventory().getType().equals(InventoryType.PLAYER)
-            && event.getSlot() >= 36 && event.getSlot() <= 39) {
+                && event.getSlot() >= 36 && event.getSlot() <= 39) {
             event.setCancelled(true);
             return;
         }
@@ -156,7 +156,7 @@ public class ArcadeListener implements Listener {
                     : event.getCurrentItem();
 
             if (item != null && (BLOCKED_CHEST_ITEMS.stream().anyMatch(name -> item.getType().name().contains(name))
-                                 || item.isSimilar(BedWarsItem.UTIL_TRACKING.getStack())))
+                    || item.isSimilar(BedWarsItem.UTIL_TRACKING.getStack())))
                 event.setCancelled(true);
         }
     }
@@ -304,7 +304,7 @@ public class ArcadeListener implements Listener {
 
         arena.send("",
                 "§f§lCAMA DESTRUÍDA §f» §7A " + bedTeam.getColor() + "Cama do " + bedTeam.getName()
-                + "§7 " + message + " " + team.getColor() + player.getName() + "§7.",
+                        + "§7 " + message + " " + team.getColor() + player.getName() + "§7.",
                 "");
 
         // Renderizar animação
@@ -357,19 +357,6 @@ public class ArcadeListener implements Listener {
         if (stack.isOre()) {
             ItemMeta meta = stack.getItemMeta();
 
-            BedOre ore = BedOre.fromMaterial(stack.getType());
-
-            ForgeGenerator forge = team.getForge(ore);
-
-            if (forge != null) {
-                int drops = forge.getDrops() - 1;
-
-                if (drops < 0)
-                    drops = 0;
-
-                forge.setDrops(drops);
-            }
-
             if (meta != null && meta.hasDisplayName()) {
                 String displayName = meta.getDisplayName();
 
@@ -378,14 +365,35 @@ public class ArcadeListener implements Listener {
                 if (parts.length >= 3) {
                     String id = parts[2];
 
-                    OreGenerator generator = arena.getGenerator(id);
-                    if (generator != null) {
-                        int drops = generator.getDrops() - 1;
+                    ForgeGenerator forge = null;
+
+                    for (Team forgeTeam : arena.getTeamList()) {
+                        if (forgeTeam.getForge() != null) {
+                            ForgeGenerator gen = forgeTeam.getForge().getGenerators().get(id);
+                            if (gen != null) {
+                                forge = gen;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (forge != null) {
+                        int drops = forge.getDrops() - 1;
 
                         if (drops < 0)
                             drops = 0;
 
-                        generator.setDrops(drops);
+                        forge.setDrops(drops);
+                    } else {
+                        OreGenerator generator = arena.getGenerator(id);
+                        if (generator != null) {
+                            int drops = generator.getDrops() - 1;
+
+                            if (drops < 0)
+                                drops = 0;
+
+                            generator.setDrops(drops);
+                        }
                     }
                 }
 

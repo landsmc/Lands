@@ -16,6 +16,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Getter
 @Setter
@@ -25,9 +26,9 @@ public class Forge {
     private final Arena arena;
     private final Team team;
 
-    private GeneratorLevel level = GeneratorLevel.NONE;
+    private volatile GeneratorLevel level = GeneratorLevel.NONE;
 
-    private final Map<String, ForgeGenerator> generators = Collections.synchronizedMap(new HashMap<>());
+    private final Map<String, ForgeGenerator> generators = new ConcurrentHashMap<>();
 
     public boolean canPurchase(Player player) {
         if (isHighest()) return false;
@@ -57,35 +58,65 @@ public class Forge {
         generators.put(gold.getIdentifier(), gold);
     }
 
-    public void upgrade() {
-        GeneratorLevel level = getLevel();
+    public synchronized void upgrade() {
+        GeneratorLevel currentLevel = getLevel();
 
         if (isHighest()) return;
 
-        GeneratorLevel next = GeneratorLevel.values()[level.ordinal() + 1];
+        GeneratorLevel next = GeneratorLevel.values()[currentLevel.ordinal() + 1];
 
-        // Adicionar gerador de esmeraldas
-        if (next.equals(GeneratorLevel.THREE)) {
-            EmeraldForge emerald = new EmeraldForge(arena, team);
-
-            generators.put(emerald.getIdentifier(), emerald);
-        }
-
-        for (ForgeGenerator generator : generators.values()) {
-            if (!next.equals(GeneratorLevel.THREE)) {
-                int percentage = next.equals(GeneratorLevel.ONE) ? 50 : next.equals(GeneratorLevel.TWO) ? 100 : 200;
-                double productionFactor = 1 + (percentage / 100.0); // fator de aumento de produção
-
-                long time = generator.getOriginTime();
-                long newTime = (long) (time / productionFactor); // diminuir o tempo de geração
-
-                generator.setOriginTime(newTime);
-                generator.setUpdateAt(newTime);
+        try {
+            // Adicionar gerador de esmeraldas
+            if (next.equals(GeneratorLevel.THREE)) {
+                EmeraldForge emerald = new EmeraldForge(arena, team);
+                generators.put(emerald.getIdentifier(), emerald);
             }
 
-            generator.setLevel(next);
-        }
+            // Atualizar geradores existentes
+            for (ForgeGenerator generator : generators.values()) {
+                if (!next.equals(GeneratorLevel.THREE)) {
+                    int percentage = next.equals(GeneratorLevel.ONE) ? 50 :
+                            next.equals(GeneratorLevel.TWO) ? 100 : 200;
+                    double productionFactor = 1 + (percentage / 100.0);
 
-        this.level = next;
+                    long originalTime = generator.getOriginTime();
+                    long newTime = (long) (originalTime / productionFactor);
+
+                    generator.setOriginTime(newTime);
+
+                    // CORREÇÃO: Resetar o tempo corretamente
+                    generator.resetTime();
+                }
+
+                generator.setLevel(next);
+            }
+
+            this.level = next;
+        } catch (Exception e) {
+            // Log do erro para debug
+            e.printStackTrace();
+        }
+    }
+
+    // Método para verificar e corrigir forjas "presas"
+    public void checkAndFixGenerators() {
+        long currentTime = System.currentTimeMillis();
+
+        for (ForgeGenerator generator : generators.values()) {
+            // Se o gerador está "preso" há mais de 30 segundos
+            if (!generator.isDone() && (currentTime - generator.getUpdateAt()) > 30000) {
+                generator.forceReset();
+            }
+        }
+    }
+
+    // Método para limpar recursos
+    public void cleanup() {
+        for (ForgeGenerator generator : generators.values()) {
+            if (generator instanceof IronForge) {
+                ((IronForge) generator).cleanup();
+            }
+        }
+        generators.clear();
     }
 }

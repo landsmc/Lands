@@ -182,6 +182,8 @@ public class RedisListener implements Listener {
                         return;
                     }
 
+                    System.out.println("Enviando " + player.getName() + " para " + server.getName());
+
                     player.connect(server.getServerInfo());
 
                     Engine.getLogger().info("[Route-Search] Busca realizada. Enviando " + player.getName() + " para " + server.getName() + " (" + server.getPort() + ")");

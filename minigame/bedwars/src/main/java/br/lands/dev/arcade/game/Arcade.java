@@ -1,5 +1,6 @@
 package br.lands.dev.arcade.game;
 
+import br.lands.dev.arcade.structure.team.objects.forge.monitor.ForgeMonitor;
 import com.grinderwolf.swm.plugin.SWMPlugin;
 import lombok.Getter;
 import net.md_5.bungee.api.ChatColor;
@@ -244,6 +245,8 @@ public abstract class Arcade extends ArcadeHandler {
                     handleEntities(arena);
 
                     arena.setLoaded(true);
+
+                    ForgeMonitor.startMonitoring(arena);
 
                     getArenas().add(arena);
 

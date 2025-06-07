@@ -65,8 +65,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
-import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.scheduler.BukkitTask;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -96,7 +94,7 @@ public class Arena extends Room {
         String identifier = (isVersus
                 ? "versus-"
                 : !getType().equals(RoomType.CUSTOM) ? getType().name() + "-" : "")
-                            + (getType() == RoomType.RANKED ? getArcade().getType().getSlot().name() : getArcade().getName());
+                + (getType() == RoomType.RANKED ? getArcade().getType().getSlot().name() : getArcade().getName());
 
         return new WorldNameBuilder(
                 identifier,
@@ -106,6 +104,12 @@ public class Arena extends Room {
     }
 
     public void unload() {
+        for (Team team : getTeamList()) {
+            if (team.getForge() != null) {
+                team.getForge().cleanup();
+            }
+        }
+
         getUsers().forEach(user -> user.getAccount().redirectToLobby());
 
         if (getPlayers().isEmpty()) {
@@ -238,7 +242,7 @@ public class Arena extends Room {
 
             if (!user.isState(PlayerState.DIED))
                 send(tag.getColor() + account.getNickname()
-                     + (!context.hasReconnect()
+                        + (!context.hasReconnect()
                         ? "§e entrou na sala. (§b" + getTotalPlayers() + "§e/§b" + getMaxPlayers() + "§e)"
                         : "§e reconectou."));
 
@@ -255,7 +259,14 @@ public class Arena extends Room {
 
         System.out.println("[Arena - " + id() + "] " + player.getName() + " entrou na sala.");
 
-        hideAndShow(player);
+        if (user.isFirstLogin())
+            Engine.getExecutor().sync(() -> {
+                hideAndShow(player);
+
+                System.out.println("rodou para " + player.getName());
+            }, 5L);
+        else
+            hideAndShow(player);
 
         arcade.load(user);
 
@@ -298,7 +309,7 @@ public class Arena extends Room {
                             boolean hasReconnect = Engine.getReconnectData().of(player.getUniqueId()) != null;
 
                             send(team.getColor() + player.getName() + "§e desconectou." +
-                                 (hasReconnect ? " Quebre a cama dele para evitar que renasça." : ""));
+                                    (hasReconnect ? " Quebre a cama dele para evitar que renasça." : ""));
 
                             // Tem reconexão/cama, e os membros ficaram vazios, adicionar expiração para a cama
                             if (team.getMembers().isEmpty() && team.hasBed()) {
@@ -488,12 +499,12 @@ public class Arena extends Room {
 
                 if (player != null) {
                     player.sendMessage((!user.isState(PlayerState.DIED) ? team.getBrackets() + " " : "")
-                                       + prefix
-                                       + (!medal.isNone() ? medal.getColoredSymbol() + " " : "")
-                                       + rank
-                                       + account.getTag().getByPrefix(teamMember.getAccount().getTagPrefix())
-                                       + account.getNickname()
-                                       + ": §f" + message);
+                            + prefix
+                            + (!medal.isNone() ? medal.getColoredSymbol() + " " : "")
+                            + rank
+                            + account.getTag().getByPrefix(teamMember.getAccount().getTagPrefix())
+                            + account.getNickname()
+                            + ": §f" + message);
                 }
             });
 
@@ -508,10 +519,10 @@ public class Arena extends Room {
                 if (player != null)
                     player.sendMessage(
                             (!isSlot(Slot.SOLO) ? "§6[G] " : "") +
-                            (team != null && isState(RoomState.PLAYING) ?
-                                    (!user.isState(PlayerState.DIED) ? team.getBrackets() + " " : "") : "")
-                            + prefix + rank + account.getTag().getByPrefix(target.getAccount().getTagPrefix())
-                            + account.getNickname() + ": §f" + message
+                                    (team != null && isState(RoomState.PLAYING) ?
+                                            (!user.isState(PlayerState.DIED) ? team.getBrackets() + " " : "") : "")
+                                    + prefix + rank + account.getTag().getByPrefix(target.getAccount().getTagPrefix())
+                                    + account.getNickname() + ": §f" + message
                     );
             });
         }
@@ -801,8 +812,8 @@ public class Arena extends Room {
         for (Team team : getTeamList()) {
 
             sidebar.addRow(team.getCodeId(), team.getColoredId() + "§f " + team.getName() + ": "
-                                             + team.getBedName(getAliveUsers(team).size())
-                                             + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
+                    + team.getBedName(getAliveUsers(team).size())
+                    + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
                     ? " §7(VOCÊ)" : ""));
         }
     }
@@ -815,8 +826,8 @@ public class Arena extends Room {
         for (Team team : getTeamList()) {
 
             sidebar.updateRow(team.getCodeId(), team.getColoredId() + "§f " + team.getName() + ": "
-                                                + team.getBedName(getAliveUsers(team).size())
-                                                + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
+                    + team.getBedName(getAliveUsers(team).size())
+                    + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
                     ? " §7(VOCÊ)" : ""));
         }
     }

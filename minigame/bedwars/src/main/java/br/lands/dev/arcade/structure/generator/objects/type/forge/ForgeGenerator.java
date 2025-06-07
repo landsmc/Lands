@@ -16,7 +16,7 @@ public abstract class ForgeGenerator extends Generator {
 
     private long originTime, updateAt;
 
-    private boolean done = true;
+    private volatile boolean done = true;
 
     public ForgeGenerator(BedOre ore, Arena arena, Team team, long updateAt) {
         super(ore, arena.getLocation("generator_" + team.getTypeName().toLowerCase()));
@@ -32,10 +32,16 @@ public abstract class ForgeGenerator extends Generator {
 
     @Override
     public boolean hasPendentUpdate() {
-        return done && updateAt > -1L && updateAt <= System.currentTimeMillis();
+        long currentTime = System.currentTimeMillis();
+        return done && updateAt > -1L && updateAt <= currentTime;
     }
 
     public void resetTime() {
+        this.updateAt = System.currentTimeMillis() + originTime;
+    }
+
+    public void forceReset() {
+        this.done = true;
         this.updateAt = System.currentTimeMillis() + originTime;
     }
 

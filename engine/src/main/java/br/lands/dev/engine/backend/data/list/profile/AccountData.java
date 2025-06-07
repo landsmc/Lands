@@ -71,17 +71,12 @@ public class AccountData implements EntityTemplate<Account> {
             }
 
             redis.update(PROFILE_REDIS_KEY + account.getId(), account, 60 * 5);
-            redis.saveDefault(Constant.REDIS_PROFILE_BACKUP_KEY + account.getId(), account.getId(), 60);
 
             new AccountUpdateFieldMessage(account, field, value).submit();
 
         } catch (Exception e) {
             Engine.getLogger().log(Level.SEVERE, "Não foi possível atualizar o campo \"" + field + "\" na conta de " + account.getNickname(), e);
         }
-    }
-
-    public void refreshAll() {
-        redis.removeAll(Constant.REDIS_PROFILE_BACKUP_KEY);
     }
 
     public List<Account> listAllOfRedis() {

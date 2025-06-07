@@ -79,25 +79,6 @@ public class ApiListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onPlayerSpawnRedirect(PlayerSpawnLocationEvent event) {
-        Player player = event.getPlayer();
-
-        if (redirectData.has(player.getUniqueId())) {
-            Player receiver = Bukkit.getPlayer(redirectData.get(player.getUniqueId()));
-
-            redirectData.remove(player.getUniqueId());
-
-            if (receiver != null) {
-                event.setSpawnLocation(receiver.getLocation());
-
-                player.sendMessage("§aEnviado para o " + receiver.getName() + "!");
-            } else {
-                player.sendMessage("§cNão foi possível encontrar o seu alvo.");
-            }
-        }
-    }
-
     @EventHandler(priority = EventPriority.LOW)
     public void onProfileGroupChange(AccountGroupChangeEvent event) {
         Account account = event.getAccount();

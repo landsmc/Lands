@@ -199,7 +199,7 @@ public class Engine {
 
         setReportData(new ReportData(redis));
         setArcadeData(new ArcadeData(redis));
-        setPunishmentData(new PunishmentData(mongo));
+        setPunishmentData(new PunishmentData(mongo, redis));
         setClanData(new ClanData(mongo, redis));
         setReconnectData(new ReconnectData(redis));
 
