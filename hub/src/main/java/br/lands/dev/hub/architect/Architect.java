@@ -1,5 +1,7 @@
 package br.lands.dev.hub.architect;
 
+import br.lands.dev.engine.api.collectible.CollectibleCategory;
+import br.lands.dev.engine.api.collectible.type.join.JoinCollectible;
 import br.lands.dev.engine.bukkit.api.bossbar.BossBarAPI;
 import br.lands.dev.hub.architect.objects.JoinMessage;
 import lombok.Getter;
@@ -91,6 +93,8 @@ public abstract class Architect implements Listener {
 
         Account account = user.getAccount();
 
+        HubMember member = Engine.getMemberController().of(player.getUniqueId(), HubMember.class);
+
         handleSidebar(user);
         handleHotbar(player);
 
@@ -99,10 +103,17 @@ public abstract class Architect implements Listener {
 
             TagBuilder tag = account.getTag();
 
-            if (!tag.isCategory(TagCategory.STAFF) && !tag.isCategory(TagCategory.NONE)) {
-                String message = VIP_WELCOME_MESSAGE.get(Engine.getRandom().nextInt(VIP_WELCOME_MESSAGE.size()));
+            if (!tag.isCategory(TagCategory.STAFF) && !tag.isCategory(TagCategory.NONE) && account.getToggle().isJoinMessageEnabled()) {
+                JoinCollectible join = (JoinCollectible) member.getActiveCollectible(CollectibleCategory.JOIN);
 
-                Engine.getAccountController().list().forEach(target -> target.send(tag.getPrefix() + account.getNickname() + "§6 " + message));
+                if (join != null) {
+                    Engine.getAccountController().list().forEach(target -> target.send(join.toList(tag.getPrefix() + account.getNickname())));
+                } else {
+                    String message = tag.getPrefix() + account.getNickname() + "§6 "
+                            + VIP_WELCOME_MESSAGE.get(Engine.getRandom().nextInt(VIP_WELCOME_MESSAGE.size()));
+
+                    Engine.getAccountController().list().forEach(target -> target.send(message));
+                }
             }
         }
 

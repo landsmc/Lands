@@ -31,6 +31,8 @@ public class BannerCollectible extends Collectible {
 
         setIcon(component());
 
+
+
         Engine.getCollectibleController().save(this);
     }
 

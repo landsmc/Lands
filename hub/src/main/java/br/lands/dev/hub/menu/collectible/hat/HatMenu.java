@@ -1,6 +1,7 @@
 package br.lands.dev.hub.menu.collectible.hat;
 
 import br.lands.dev.engine.Engine;
+import br.lands.dev.engine.api.collectible.Collectible;
 import br.lands.dev.engine.api.collectible.CollectibleCategory;
 import br.lands.dev.engine.api.collectible.operator.CollectibleOperator;
 import br.lands.dev.engine.api.collectible.type.hat.HatCollectible;
@@ -34,7 +35,7 @@ public class HatMenu extends Menu {
 
         if (hatList.isEmpty())
             addErrorButton(22, "§cNão há cabeças customizadas.");
-        else
+        else {
             page(hatList, 10, (hat, slot) -> {
 
                 boolean using = member.isUsingCollectible(hat),
@@ -63,6 +64,25 @@ public class HatMenu extends Menu {
 
                 add(slot, icon);
             });
+
+            add(getTotalSlots() - 5, Item.of(Material.BARRIER, "§cRemover")
+                    .click(event -> {
+
+                        Collectible collectible = member.getActiveCollectible(CollectibleCategory.HAT);
+
+                        if (collectible == null) {
+                            sound(MenuSound.ERROR);
+                            return;
+                        }
+
+                        close();
+                        sound(MenuSound.SUCCESS);
+
+                        CollectibleOperator.unload(getPlayer(), CollectibleCategory.HAT);
+
+                        getPlayer().sendMessage("§cA cabeça §e" + collectible.getName() + "§c foi removida.");
+                    }));
+        }
 
         if (isReturnable())
             addBackButton();

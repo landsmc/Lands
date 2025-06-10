@@ -21,4 +21,8 @@ public abstract class JoinCollectible extends Collectible {
     }
 
     public abstract String[] getMessage(String name);
+
+    public List<String> toList(String name) {
+        return List.of(getMessage(name));
+    }
 }

@@ -7,13 +7,14 @@ import br.lands.dev.engine.api.collectible.type.hat.HatCollectible;
 import org.bukkit.entity.Player;
 
 import java.util.Collections;
+import java.util.List;
 
 public class HatOperator extends CollectibleOperator {
 
     public HatOperator(Player host, HatCollectible collectible) {
         super(host, CollectibleCategory.HAT);
 
-        setCategoriesWithConflict(Collections.singletonList(CollectibleCategory.EMOTION));
+        setCategoriesWithConflict(List.of(CollectibleCategory.EMOTION, CollectibleCategory.BANNER));
 
         handle(collectible);
     }

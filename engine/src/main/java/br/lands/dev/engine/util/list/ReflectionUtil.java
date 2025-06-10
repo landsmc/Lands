@@ -61,13 +61,7 @@ public class ReflectionUtil {
 
 
     public static void setAccessible(Field field) {
-        if (!field.isAccessible()) {
-            field.setAccessible(true);
-        }
-
-        if (field.getModifiers() != (field.getModifiers() & ~Modifier.FINAL)) {
-            getFieldAccessor(Field.class, "modifiers").set(field, field.getModifiers() & ~Modifier.FINAL);
-        }
+        field.setAccessible(true);
     }
 
     /**

@@ -1,6 +1,7 @@
 package br.lands.dev.engine.api.collectible.operator;
 
 import br.lands.dev.engine.api.collectible.operator.list.*;
+import br.lands.dev.engine.api.collectible.type.join.JoinCollectible;
 import lombok.Getter;
 import lombok.Setter;
 import br.lands.dev.engine.Engine;
@@ -87,6 +88,7 @@ public abstract class CollectibleOperator {
                 case COMPANION -> new CompanionOperator(host, (CompanionCollectible) collectible);
                 case ARTIFACT -> new ArtifactOperator(host, (ArtifactCollectible) collectible);
                 case BANNER -> new BannerOperator(host, (BannerCollectible) collectible);
+                case JOIN -> new JoinOperator(host, (JoinCollectible) collectible);
             }
         }
     }

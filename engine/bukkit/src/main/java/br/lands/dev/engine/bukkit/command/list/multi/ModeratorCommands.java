@@ -233,7 +233,7 @@ public class ModeratorCommands implements CommandInheritor {
         Player targetPlayer = null;
 
         if (sender.isPlayer())
-            targetPlayer = (Player) sender;
+            targetPlayer = context.getPlayer();
 
         if (args.length >= 2) {
             Player potentialPlayer = context.getPlayer(args[0]);

@@ -69,7 +69,6 @@ public class NMS extends NMSContract {
                 new CompanionEntities.CompanionEntityModel(GorillaCompanion.class, GorillaEntity.class),
                 new CompanionEntities.CompanionEntityModel(TurtleCompanion.class, TurtleEntity.class),
                 new CompanionEntities.CompanionEntityModel(KoalaCompanion.class, KoalaEntity.class),
-                new CompanionEntities.CompanionEntityModel(DragonCompanion.class, DragonEntity.class),
                 new CompanionEntities.CompanionEntityModel(BeeCompanion.class, BeeEntity.class)
         );
     }
@@ -132,8 +131,7 @@ public class NMS extends NMSContract {
         }
 
         net.minecraft.server.v1_8_R3.Entity handle = (net.minecraft.server.v1_8_R3.Entity) entity;
-        if (handle instanceof EntityInsentient) {
-            EntityInsentient entityInsentient = (EntityInsentient) handle;
+        if (handle instanceof EntityInsentient entityInsentient) {
             PATHFINDERGOAL_B.get(entityInsentient.goalSelector).clear();
             PATHFINDERGOAL_C.get(entityInsentient.targetSelector).clear();
         }

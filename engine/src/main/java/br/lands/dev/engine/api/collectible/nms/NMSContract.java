@@ -1,5 +1,6 @@
 package br.lands.dev.engine.api.collectible.nms;
 
+import br.lands.dev.engine.Engine;
 import lombok.Getter;
 import br.lands.dev.engine.api.collectible.nms.module.balloon.BalloonEntity;
 import br.lands.dev.engine.api.collectible.nms.v1_8_R3.NMS;
@@ -18,8 +19,11 @@ public abstract class NMSContract {
     public static boolean handle() {
         try {
             instance = new NMS();
+
+            Engine.getLogger().info("[NMS] Iniciado com sucesso.");
             return true;
         } catch (Exception e) {
+            e.printStackTrace();
             return false;
         }
     }

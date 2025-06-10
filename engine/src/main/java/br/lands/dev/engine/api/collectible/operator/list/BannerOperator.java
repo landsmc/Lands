@@ -6,14 +6,14 @@ import br.lands.dev.engine.api.collectible.operator.CollectibleOperator;
 import br.lands.dev.engine.api.collectible.type.banner.BannerCollectible;
 import org.bukkit.entity.Player;
 
-import java.util.Arrays;
+import java.util.List;
 
 public class BannerOperator extends CollectibleOperator {
 
     public BannerOperator(Player host, BannerCollectible banner) {
         super(host, CollectibleCategory.BANNER);
 
-        setCategoriesWithConflict(Arrays.asList(CollectibleCategory.HAT, CollectibleCategory.EMOTION));
+        setCategoriesWithConflict(List.of(CollectibleCategory.HAT, CollectibleCategory.EMOTION));
 
         handle(banner);
     }

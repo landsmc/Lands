@@ -14,11 +14,11 @@ public class RainbowJoin extends JoinCollectible {
     @Override
     public String[] getMessage(String name) {
         return new String[]{
-                "§a§m-§e§m-§c§m-§f§m-§6§m-§b§m-§d§m-§2§m-§3§m-§5§m-§7§m-",
+                "§a-§e-§c-§f-§6-§b-§d-§2-§3-§5-§7-",
                 "",
                 name + "§e chegou, chegando!",
                 "",
-                "§a§m-§e§m-§c§m-§f§m-§6§m-§b§m-§d§m-§2§m-§3§m-§5§m-§7§m-"
+                "§a-§e-§c-§f-§6-§b-§d-§2-§3-§5-§7-"
         };
     }
 }

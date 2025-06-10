@@ -185,10 +185,12 @@ public abstract class Menu {
         if (column > 9)
             throw new IllegalArgumentException("Erro ao adicionar item no inventário. A coluna '" + column + "' é maior que o limite de 9.");
 
-        // Ex: add(1, 1, item); -> Slot: 0, add(1, 2, item); -> Slot: 1
-        int slot = (row - 1) * 9 + (column - 1);
+        contents.put(scale(row, column), item);
+    }
 
-        contents.put(slot, item);
+    public int scale(int row, int column) {
+        // Ex: add(1, 1, item); -> Slot: 0, add(1, 2, item); -> Slot: 1
+        return (row - 1) * 9 + (column - 1);
     }
 
     public void remove(int slot) {

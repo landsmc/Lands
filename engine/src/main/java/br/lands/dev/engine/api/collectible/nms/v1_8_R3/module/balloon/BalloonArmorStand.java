@@ -95,7 +95,6 @@ public class BalloonArmorStand extends EntityArmorStand implements BalloonEntity
     public void setCustomName(String customName) {
     }
 
-
     @Override
     public void setCustomNameVisible(boolean visible) {
     }

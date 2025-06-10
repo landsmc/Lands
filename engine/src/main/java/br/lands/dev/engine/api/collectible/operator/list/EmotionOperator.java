@@ -9,6 +9,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 import java.util.Collections;
+import java.util.List;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -22,7 +23,7 @@ public class EmotionOperator extends CollectibleOperator {
 
         this.handle(collectible);
 
-        setCategoriesWithConflict(Collections.singletonList(CollectibleCategory.HAT));
+        setCategoriesWithConflict(List.of(CollectibleCategory.HAT, CollectibleCategory.BANNER));
     }
 
     @Override

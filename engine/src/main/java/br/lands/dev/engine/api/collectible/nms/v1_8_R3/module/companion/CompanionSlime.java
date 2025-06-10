@@ -1,5 +1,7 @@
 package br.lands.dev.engine.api.collectible.nms.v1_8_R3.module.companion;
 
+import br.lands.dev.engine.Engine;
+import br.lands.dev.engine.account.Account;
 import lombok.Getter;
 import net.minecraft.server.v1_8_R3.*;
 import br.lands.dev.engine.api.collectible.nms.module.companion.CompanionEntity;
@@ -56,13 +58,19 @@ public abstract class CompanionSlime extends EntityCreature implements IAnimal, 
 
     protected void spawn() {
         List<Object> entities = new ArrayList<>(Collections.singleton(this));
-        entities.addAll(this.models.stream().map(structure -> NMS.getInstance().getHandle(structure.getStand())).collect(Collectors.toList()));
+        entities.addAll(this.models.stream().map(structure -> NMS.getInstance().getHandle(structure.getStand())).toList());
 
         for (Object entity : entities) {
             NMS.getInstance().addEntity(entity);
         }
 
-        this.setCompanionName(this.companion.getCollectible().getName());
+        Account host = Engine.getAccountController().of(getCompanion().getHost().getUniqueId());
+
+        String name = this.companion.getCollectible().getName();
+
+        if (host != null)
+            this.setCompanionName("§b%s §7de %s".formatted(name, host.getColoredName()));
+
         this.moveToSlime();
     }
 

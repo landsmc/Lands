@@ -1102,7 +1102,12 @@ public class Account {
     }
 
     public br.lands.dev.engine.api.title.Title getTitle() {
-        return TitleCacheLoader.find(getTitleData().getId());
+        br.lands.dev.engine.api.title.Title title = TitleCacheLoader.find(getTitleData().getId());
+
+        if (title == null)
+            title = br.lands.dev.engine.api.title.Title.empty();
+
+        return title;
     }
 
     public boolean isUsingTitle(br.lands.dev.engine.api.title.Title title) {

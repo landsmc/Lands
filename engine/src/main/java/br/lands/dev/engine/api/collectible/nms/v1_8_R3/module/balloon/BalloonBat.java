@@ -20,7 +20,6 @@ public class BalloonBat extends EntityBat implements BalloonEntity {
         this.host = host;
 
         super.setInvisible(true);
-        this.setLeashHolder(((CraftPlayer) host).getHandle(), true);
 
         Location batLocation = host.getLocation().clone().add(0.88, 2.0, 0.88);
 
@@ -34,6 +33,20 @@ public class BalloonBat extends EntityBat implements BalloonEntity {
 
         this.goalSelector.a(0, new PathfinderGoalLookAtPlayer(this, EntityHuman.class, 6.0F));
         this.goalSelector.a(1, new PathfinderGoalFloat(this));
+    }
+
+    @Override
+    public boolean a(EntityHuman entityhuman, Vec3D vec3d) {
+        return false;
+    }
+
+    @Override
+    public void unleash(boolean flag, boolean flag1) {
+    }
+
+    @Override
+    public boolean c(EntityLiving entityliving) {
+        return false;
     }
 
     @Override
@@ -51,6 +64,7 @@ public class BalloonBat extends EntityBat implements BalloonEntity {
         EntityPlayer entityPlayer = ((CraftPlayer) this.host).getHandle();
         Location playerLocation = this.host.getLocation();
         Location batLocation = this.getBukkitEntity().getLocation();
+
         if (entityPlayer.world != this.world) {
             this.setPosition(entityPlayer.locX, entityPlayer.locY, entityPlayer.locZ);
             NMS.getInstance().look(this, entityPlayer.yaw, entityPlayer.pitch);
@@ -84,7 +98,7 @@ public class BalloonBat extends EntityBat implements BalloonEntity {
 
     @Override
     protected boolean a(EntityHuman entityhuman) {
-        return true;
+        return false;
     }
 
     @Override
@@ -136,5 +150,15 @@ public class BalloonBat extends EntityBat implements BalloonEntity {
     }
 
     public void f(NBTTagCompound nbttagcompound) {
+    }
+
+    public void attachBalloon(Player player) {
+        PacketPlayOutAttachEntity packet = new PacketPlayOutAttachEntity(1, ((CraftPlayer) player).getHandle(), this);
+        ((CraftPlayer) player).getHandle().playerConnection.sendPacket(packet);
+    }
+
+    public void detachBalloon(Player player) {
+        PacketPlayOutAttachEntity packet = new PacketPlayOutAttachEntity(1, null, this);
+        ((CraftPlayer) player).getHandle().playerConnection.sendPacket(packet);
     }
 }

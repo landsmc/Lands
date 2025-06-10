@@ -16,6 +16,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.inventory.ItemStack;
 
 public class WoolCollectible extends PracticeCollectible implements Listener {
 
@@ -49,19 +50,14 @@ public class WoolCollectible extends PracticeCollectible implements Listener {
                 return;
             }
 
-            event.setCancelled(true);
+            event.setCancelled(false);
 
-            Location location = event.getBlockPlaced().getLocation();
+            ItemStack hand = player.getItemInHand();
 
-            Material material = event.getItemInHand().getType();
-            byte data = event.getItemInHand().getData().getData();
+            hand.setAmount(32);
+            player.setItemInHand(hand);
 
-            Block block = location.getBlock();
-
-            block.setType(material);
-            block.setData(data);
-
-            block.getState().update(true);
+            player.updateInventory();
 
             BlockBreakerApi.handleBreakEffect(player.getUniqueId(), event.getBlockPlaced(), 3, true);
         }

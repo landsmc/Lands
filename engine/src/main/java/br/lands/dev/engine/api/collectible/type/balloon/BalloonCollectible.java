@@ -27,9 +27,11 @@ public class BalloonCollectible extends Collectible {
 
         this.frames = new ArrayList<>();
 
-        setIcon(Item.of(Material.SKULL_ITEM, 3));
-
         Engine.getCollectibleController().save(this);
+    }
+
+    public Item getIcon() {
+        return Item.of(Material.SKULL_ITEM, 3).skullByBase64(getHeadValue());
     }
 
     public void setFrames(List<String> frames) {

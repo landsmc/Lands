@@ -24,10 +24,13 @@ public abstract class CompanionCollectible extends Collectible {
 
         this.frames = new CompanionFrames(quality);
 
-        setIcon(Item.of(Material.SKULL_ITEM, 3));
         setHeadValue(headValue);
 
         Engine.getCollectibleController().save(this);
+    }
+
+    public Item getIcon() {
+        return Item.of(Material.SKULL_ITEM, 3).skullByBase64(getHeadValue());
     }
 
     public Map<Integer, List<CompanionAnimation>> getFrames() {

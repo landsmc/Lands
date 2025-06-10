@@ -18,7 +18,6 @@ import br.lands.dev.engine.util.Util;
 import br.lands.dev.engine.util.list.loader.ClassLoader;
 
 import java.time.Instant;
-import java.util.Arrays;
 import java.util.List;
 import java.util.logging.Level;
 
@@ -37,7 +36,7 @@ public class CollectibleController extends Controller<String, Collectible> {
         // Iniciando NMS
         NMSContract.handle();
 
-        List<Class<? extends Collectible>> prohibitedClasses = Arrays.asList(
+        List<Class<? extends Collectible>> prohibitedClasses = List.of(
                 Collectible.class, EmotionCollectible.class, BalloonCollectible.class, CompanionCollectible.class, HatCollectible.class, ArtifactCollectible.class,
                 BannerCollectible.class, JoinCollectible.class);
 
@@ -46,7 +45,7 @@ public class CollectibleController extends Controller<String, Collectible> {
 
             if (Collectible.class.isAssignableFrom(cosmeticClass)) {
                 try {
-                    Collectible collectible = (Collectible) cosmeticClass.newInstance();
+                    Collectible collectible = (Collectible) cosmeticClass.getDeclaredConstructor().newInstance();
 
                     save(collectible);
                 } catch (Exception e) {
