@@ -80,6 +80,9 @@ public class UpdateListener implements Listener {
         }
 
         if (event.isType(UpdateType.SECOND)) {
+
+            TitleHandler.handleTitleUpdates();
+
             Engine.getServerData().updatePlayerList(Bukkit.getOnlinePlayers().size());
 
             // Se o servidor for de jogos, atualização de payloads

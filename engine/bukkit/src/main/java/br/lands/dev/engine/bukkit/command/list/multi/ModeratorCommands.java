@@ -18,6 +18,7 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 
+import java.util.Arrays;
 import java.util.concurrent.TimeUnit;
 
 public class ModeratorCommands implements CommandInheritor {
@@ -177,71 +178,105 @@ public class ModeratorCommands implements CommandInheritor {
 
     }
 
-    @Command(name = "teleport", aliases = {"tp"}, group = GroupType.TRIAL)
+    @Command(name = "teleport", aliases = {"tp"}, group = GroupType.TRIAL, onlyPlayer = false)
     public void teleport(BukkitCommandContext context) {
-        Player player = context.getPlayer();
+        CommandSender sender = context.getSender();
 
         String[] args = context.getArgs();
-
         String label = "/" + context.getLabel();
 
         if (args.length == 0) {
-            player.sendMessage(new String[]{
-                    "§cUso do " + label + ":",
+            sender.send("§cUso do " + label + ":",
                     "§c* " + label + " (jogador/mundo)",
-                    "§c* " + label + " (x) (y) (z)"
-            });
-
+                    "§c* " + label + " (x) (y) (z)",
+                    "§c* " + label + " (jogador) (jogador)",
+                    "§c* " + label + " (jogador) (x) (y) (z)");
             return;
         }
 
-        if (args.length == 1) {
+        Player targetPlayer = null;
 
+        // Se o sender for player, usa ele como padrão
+        if (sender instanceof Player) {
+            targetPlayer = (Player) sender;
+        }
+
+        // Se o primeiro argumento for nome de player e houver pelo menos 2 argumentos
+        if (args.length >= 2) {
+            Player potentialPlayer = context.getPlayer(args[0]);
+            if (potentialPlayer != null) {
+                targetPlayer = potentialPlayer;
+                // Remove o primeiro argumento (o nome do jogador)
+                args = Arrays.copyOfRange(args, 1, args.length);
+            }
+        }
+
+        if (targetPlayer == null) {
+            sender.send("§cVocê precisa ser um jogador ou especificar um jogador válido.");
+            return;
+        }
+
+        // 1 argumento: mundo ou jogador
+        if (args.length == 1) {
             World world = Bukkit.getWorld(args[0]);
 
-            if (world == null) {
-                Player target = context.getPlayer(args[0]);
-
-                if (target == null) {
-                    player.sendMessage("§cO jogador ou mundo não foi encontrado.");
-                    return;
-                }
-
-                player.teleport(target);
-
-                player.sendMessage("§aVocê foi teleportado até o jogador " + target.getName() + ".");
-
-                log(player.getName() + " se teletransportou até o jogador " + target.getName());
+            if (world != null) {
+                targetPlayer.teleport(world.getSpawnLocation());
+                sender.send("§a" + targetPlayer.getName() + " foi teleportado para o mundo " + world.getName() + "!");
+                log(sender.getName() + " teleportou " + targetPlayer.getName() + " para o mundo " + world.getName());
                 return;
             }
 
-            player.teleport(world.getSpawnLocation());
+            Player destinationPlayer = context.getPlayer(args[0]);
 
-            player.sendMessage("§aVocê foi teleportado até o mundo " + world.getName() + "!");
+            if (destinationPlayer != null) {
+                targetPlayer.teleport(destinationPlayer);
+                sender.send("§a" + targetPlayer.getName() + " foi teleportado até " + destinationPlayer.getName() + "!");
+                log(sender.getName() + " teleportou " + targetPlayer.getName() + " até " + destinationPlayer.getName());
+                return;
+            }
 
-            log(player.getName() + " se teletransportou até o mundo " + world.getName());
+            sender.send("§cJogador ou mundo não encontrado.");
             return;
         }
 
-        if (args.length == 2) {
-            player.sendMessage("§cUso: " + label + " (x) (y) (z)");
+        // 3 argumentos: coordenadas no mundo atual do targetPlayer
+        if (args.length == 3) {
+            try {
+                double posX = Double.parseDouble(args[0]);
+                double posY = Double.parseDouble(args[1]);
+                double posZ = Double.parseDouble(args[2]);
+
+                Location location = new Location(
+                        targetPlayer.getWorld(),
+                        posX, posY, posZ,
+                        targetPlayer.getLocation().getYaw(),
+                        targetPlayer.getLocation().getPitch()
+                );
+
+                targetPlayer.teleport(location);
+
+                sender.send(String.format(
+                        "§a%s foi teleportado para (X: %.2f, Y: %.2f, Z: %.2f)",
+                        targetPlayer.getName(), posX, posY, posZ
+                ));
+
+                log(String.format("%s teleportou %s para (X: %.2f, Y: %.2f, Z: %.2f)",
+                        sender.getName(), targetPlayer.getName(), posX, posY, posZ));
+            } catch (NumberFormatException e) {
+                sender.send("§cCoordenadas inválidas.");
+            }
             return;
         }
 
-        double posX = Double.parseDouble(args[0]),
-                posY = Double.parseDouble(args[1]),
-                posZ = Double.parseDouble(args[2]);
-
-        player.teleport(new Location(
-                player.getWorld(), posX, posY, posZ, player.getLocation().getYaw(), player.getLocation().getPitch()));
-
-        player.sendMessage(String.format(
-                "§aVocê foi teleportado até as coordenadas (X: %s, Y: %s, Z: %s)",
-                posX, posY, posZ));
-
-        log(String.format("%s se teletransportou até as coordenadas (X: %s, Y: %s, Z: %s)",
-                player.getName(), posX, posY, posZ));
+        // Uso incorreto
+        sender.send("§cUso do " + label + ":",
+                "§c* " + label + " (jogador/mundo)",
+                "§c* " + label + " (x) (y) (z)",
+                "§c* " + label + " (jogador) (jogador)",
+                "§c* " + label + " (jogador) (x) (y) (z)");
     }
+
 
     @Command(
             name = "clear",

@@ -100,7 +100,7 @@ public class TitleCommand implements CommandInheritor {
         TagBuilder tag = account.getTag();
 
         String hoverText = "§7Prévia:"
-                + "\n\n" + title.getText()
+                + "\n\n" + title.getText(account)
                 + "\n" + tag.getByPrefix(account.getTagPrefix()) + account.getNickname()
                 + "\n\n"
                 + (account.isUsingTitle(title) ? "§cSelecionado." : "§eClique para selecionar.");

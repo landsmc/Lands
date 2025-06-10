@@ -38,22 +38,31 @@ public class CollectibleMenu extends Menu {
             addErrorButton("§cOs seus dados não foram carregados.");
         else {
 
-            add(4, 5, Item.of(Material.BOOK_AND_QUILL, "§aTítulos",
-                    "§8" + account.getTitles().size() + "/" + TitleCacheLoader.count() + " (" + Util.percentage(account.getTitles().size(), TitleCacheLoader.count()) + "%)",
-                    "",
-                    "§7Um título que ficará",
-                    "§7sobre a sua cabeça",
-                    "",
-                    "§7Selecionado: §a" + (account.getTitle().isEmpty() ? "Nenhum" : account.getTitle().getName()),
-                    "",
-                    "§eClique para ver mais.")
-                    .flags(ItemFlag.values())
-                    .click(event -> {
-                        sound(MenuSound.PAGINATED);
-                        new TitleMenu(account, this).build();
-                    }));
+            add(4, 5, buildTitle());
         }
 
         show();
+    }
+
+    protected Item buildTitle() {
+        int current = account.getTitles().size() + 1,
+                total = TitleCacheLoader.count();
+
+        int percentage = Util.percentage(current, total);
+
+        return Item.of(Material.BOOK_AND_QUILL, "§aTítulos",
+                        "§8%s/%s (%s)".formatted(current, total, percentage + "%"),
+                        "",
+                        "§7Um título que ficará",
+                        "§7sobre a sua cabeça",
+                        "",
+                        "§7Selecionado: §a" + (account.getTitle().isEmpty() ? "Nenhum" : account.getTitle().getName()),
+                        "",
+                        "§eClique para ver mais.")
+                .flags(ItemFlag.values())
+                .click(event -> {
+                    sound(MenuSound.PAGINATED);
+                    new TitleMenu(account, this).build();
+                });
     }
 }

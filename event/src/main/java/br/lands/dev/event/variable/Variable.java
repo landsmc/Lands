@@ -72,6 +72,7 @@ public enum Variable {
     DAMAGE_PLAYER("damage_player", Boolean.class, false),
     DAMAGE_NORMAL("damage_normal", Boolean.class, false),
     WATER_KILL("water_kill", Boolean.class, false),
+    PHYSICS("physics", Boolean.class, false, value -> ServerOptions.BLOCK_PHYSICS = (boolean) value),
     BUCKET("bucket", Boolean.class, false, value -> ServerOptions.BUCKET_ENABLED = (boolean) value);
 
     private final String name;

@@ -26,6 +26,15 @@ public class TitleHandler {
         }
     }
 
+    public static void handleTitleUpdates() {
+
+        for (TitleInfo info : titles.values()) {
+
+            if (info.canRun())
+                info.updateTitle();
+        }
+    }
+
     public static void save(Player player, Title title) {
 
         remove(player);

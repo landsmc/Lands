@@ -1,5 +1,7 @@
 package br.lands.dev.engine.bukkit.util.title.account;
 
+import br.lands.dev.engine.Engine;
+import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.api.title.Title;
 import br.lands.dev.engine.util.Util;
 import lombok.Getter;
@@ -48,7 +50,32 @@ public class TitleInfo {
 
     }
 
+    public void updateTitle() {
+        if (stand != null) {
+
+            Account host = Engine.getAccountController().of(getHost());
+
+            if (host == null) return;
+
+            String text = title.getText(host);
+
+            if (text.equalsIgnoreCase(stand.getCustomName())) return;
+
+            stand.setCustomName(text);
+
+            PacketPlayOutEntityMetadata metadataPacket = new PacketPlayOutEntityMetadata(
+                    stand.getId(),
+                    stand.getDataWatcher(),
+                    true
+            );
+
+            this.sendPackets(metadataPacket);
+        }
+    }
+
     protected void handleArmorStand(Location location) {
+
+        Account host = Engine.getAccountController().of(getHost());
 
         WorldServer server = ((CraftWorld) location.getWorld()).getHandle();
 
@@ -56,7 +83,7 @@ public class TitleInfo {
 
         stand.setInvisible(true);
 
-        stand.setCustomName(title.getText());
+        stand.setCustomName(title.getText(host));
         stand.setCustomNameVisible(true);
 
         stand.setGravity(false);
@@ -109,6 +136,10 @@ public class TitleInfo {
 
             ((CraftPlayer) player).getHandle().playerConnection.sendPacket((Packet<?>) packet);
         }
+    }
+
+    protected void sendPackets(Object packet) {
+        Bukkit.getOnlinePlayers().forEach(player -> sendPackets(player, packet));
     }
 
     public void destroy() {

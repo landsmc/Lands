@@ -55,7 +55,7 @@ public class TitleMenu extends Menu {
                 else
                     icon.lore("",
                             "§7Prévia:",
-                            Util.color(title.getText()),
+                            Util.color(title.getText(account)),
                             "",
                             !has ? "§cVocê não possui." : isUsing ? "§cSelecionado." : "§eClique para selecionar.");
 

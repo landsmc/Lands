@@ -46,7 +46,7 @@ public class ServerOptions {
     public static List<Material> NON_INTERACTIVE_BLOCKS = Arrays.asList(
             Material.FURNACE, Material.ENDER_CHEST, Material.MINECART,
             Material.CHEST, Material.BED_BLOCK, Material.WORKBENCH,
-            Material.BOAT, Material.HOPPER, Material.COMMAND, Material.ANVIL);
+            Material.BOAT, Material.HOPPER, Material.ANVIL);
 
     public static boolean SPECTATOR_ENABLED = false;
 

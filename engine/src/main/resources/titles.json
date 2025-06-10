@@ -8,7 +8,10 @@
   },
   {
     "name": "Cassio",
-    "aliases": ["cassiocodigos", "codigos"],
+    "aliases": [
+      "cassiocodigos",
+      "codigos"
+    ],
     "color": "RED",
     "text": "&cCássio Códigos &4❤",
     "group": "CEO",
@@ -16,52 +19,90 @@
   },
   {
     "name": "Ocupado",
-    "aliases": ["busy"],
+    "aliases": [
+      "busy"
+    ],
     "color": "RED",
     "text": "&cOcupado!",
     "createdAt": "30/05/2025"
   },
   {
     "name": "ZzZ",
-    "aliases": ["cansado"],
+    "aliases": [
+      "cansado"
+    ],
     "color": "BLUE",
     "text": "&9ZzZ...",
     "createdAt": "30/05/2025"
   },
   {
     "name": "Procuro Party",
-    "aliases": ["party"],
+    "aliases": [
+      "party"
+    ],
     "color": "YELLOW",
     "text": "&eProcuro Party",
     "createdAt": "30/05/2025"
   },
   {
     "name": "Destaque",
-    "aliases": ["emphasis"],
+    "aliases": [
+      "emphasis"
+    ],
     "color": "YELLOW",
     "text": "&e&lDESTAQUE",
     "createdAt": "30/05/2025"
   },
   {
     "name": "Mine Awards",
-    "aliases": ["mineawards", "awards"],
+    "aliases": [
+      "mineawards",
+      "awards"
+    ],
     "color": "GOLD",
     "text": "&6&lMINE AWARDS",
     "createdAt": "30/05/2025"
   },
   {
     "name": "Top 1",
-    "aliases": ["top", "top1"],
+    "aliases": [
+      "top",
+      "top1"
+    ],
     "color": "WHITE",
     "text": "&f&lTOP 1",
     "createdAt": "30/05/2025"
   },
   {
     "name": "Lands",
-    "aliases": ["l"],
+    "aliases": [
+      "l"
+    ],
     "color": "LIGHT_PURPLE",
     "group": "LANDS",
     "text": "&d&lLANDS NO TOPO!",
     "createdAt": "30/05/2025"
+  },
+  {
+    "name": "Ping",
+    "aliases": [
+      "ms"
+    ],
+    "color": "GREEN",
+    "free": true,
+    "updatable": true,
+    "text": "&aPing atual: &f{ping}",
+    "createdAt": "09/06/2025"
+  },
+  {
+    "name": "Membro",
+    "aliases": [
+      "member"
+    ],
+    "color": "GRAY",
+    "free": true,
+    "updatable": true,
+    "text": "&eMembro desde &a{date}",
+    "createdAt": "09/06/2025"
   }
 ]

@@ -1,5 +1,7 @@
 package br.lands.dev.engine.api.title;
 
+import br.lands.dev.engine.api.title.cache.TitleCacheLoader;
+import br.lands.dev.engine.api.title.render.TitleRender;
 import br.lands.dev.engine.util.Util;
 import lombok.Builder;
 import lombok.Getter;
@@ -34,28 +36,35 @@ public class Title {
     private final int price = 0;
 
     @Builder.Default
-    private final boolean free = false;
+    private final boolean free = false, updatable = false;
 
     @Builder.Default
     private final long createdAt = -1;
 
     public static Title empty() {
         return Title.builder()
-                .name("Vázio")
+                .name("Nenhum")
                 .aliases(List.of("none", "nenhum", "nenhuma", "#", "tirar"))
                 .text("")
                 .build();
     }
 
     public boolean isEmpty() {
-        return name.equalsIgnoreCase("Vázio");
+        return name.equalsIgnoreCase("Nenhum");
     }
 
     public String id() {
         return name.toUpperCase();
     }
 
-    public String getText() {
+    public String getText(Account account) {
+        TitleRender render = TitleCacheLoader.getRender(name);
+
+        String text = getText();
+
+        if (render != null)
+            text = render.render(account, this);
+
         return Util.color(text);
     }
 

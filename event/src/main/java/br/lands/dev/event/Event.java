@@ -44,7 +44,8 @@ public class Event extends BukkitEngine {
 
         ServerOptions.LAVA_DAMAGE = Objects.requireNonNull(Variable.LAVA_DAMAGE.getValueAs(Double.class));
 
-        ServerOptions.BLOCK_PHYSICS = true;
+        ServerOptions.BLOCK_PHYSICS = Boolean.TRUE.equals(Variable.PHYSICS.getValueAs(Boolean.class));
+        ServerOptions.BLOCK_INTERACTION_ENABLED = true;
     }
 
     @Override
