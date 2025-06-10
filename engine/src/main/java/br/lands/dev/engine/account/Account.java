@@ -224,6 +224,10 @@ public class Account {
         return getGroupData().getGroup();
     }
 
+    public GroupType getGroupType() {
+        return getGroup().getType();
+    }
+
     public boolean hasGroup(GroupType type) {
         return getGroupData().hasGroup(type);
     }

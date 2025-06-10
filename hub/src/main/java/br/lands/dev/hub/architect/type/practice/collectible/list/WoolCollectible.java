@@ -9,7 +9,9 @@ import br.lands.dev.engine.bukkit.util.breaker.objects.BlockBreak;
 import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.hub.architect.type.practice.collectible.PracticeCollectible;
 import br.lands.dev.hub.user.User;
+import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -18,13 +20,13 @@ import org.bukkit.event.block.BlockPlaceEvent;
 public class WoolCollectible extends PracticeCollectible implements Listener {
 
     public WoolCollectible() {
-        super("Lã tinturada", Item.of(
-                Material.WOOL, 2, "§dLã tinturada",
-                "§7Coloque lãs pintadas no chão.",
+        super("Lã colorida", Item.of(
+                Material.WOOL, 2, "§dLã colorida",
+                "§7Coloque lãs coloridas no chão.",
                 "§7Exclusivo para " + GroupType.AURA.getColoredName() + "§7!",
                 "",
                 "§eClique para usar."
-        ).amount(64));
+        ).amount(32));
     }
 
     @Override
@@ -35,7 +37,7 @@ public class WoolCollectible extends PracticeCollectible implements Listener {
     }
 
     @EventHandler
-    public void onBlockPlace(BlockPlaceEvent event) {
+    public void onWoolPlace(BlockPlaceEvent event) {
         Player player = event.getPlayer();
 
         if (isCollectibleItem(event.getItemInHand())) {
@@ -47,21 +49,21 @@ public class WoolCollectible extends PracticeCollectible implements Listener {
                 return;
             }
 
-            event.setCancelled(false);
+            event.setCancelled(true);
+
+            Location location = event.getBlockPlaced().getLocation();
+
+            Material material = event.getItemInHand().getType();
+            byte data = event.getItemInHand().getData().getData();
+
+            Block block = location.getBlock();
+
+            block.setType(material);
+            block.setData(data);
+
+            block.getState().update(true);
 
             BlockBreakerApi.handleBreakEffect(player.getUniqueId(), event.getBlockPlaced(), 3, true);
-        }
-    }
-
-    @EventHandler
-    public void onBlockReturn(BlockBreakerReturnEvent event) {
-        BlockBreak blockBreak = event.getBlock();
-
-        if (blockBreak.hasOwner()) {
-            Player owner = blockBreak.getOwner();
-
-            if (owner != null && owner.isOnline() && has(owner))
-                owner.getInventory().addItem(Item.fromStack(getItem()).clone().amount(1));
         }
     }
 }

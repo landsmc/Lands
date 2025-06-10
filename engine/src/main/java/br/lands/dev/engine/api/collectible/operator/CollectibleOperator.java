@@ -70,30 +70,23 @@ public abstract class CollectibleOperator {
     }
 
     public static void start(Player host, Collectible collectible) {
-        switch (collectible.getCategory()) {
-            case HAT: {
-                new HatOperator(host, (HatCollectible) collectible);
-                break;
-            }
-            case EMOTION: {
-                new EmotionOperator(host, (EmotionCollectible) collectible);
-                break;
-            }
-            case BALLOON: {
-                new BalloonOperator(host, (BalloonCollectible) collectible);
-                break;
-            }
-            case COMPANION: {
-                new CompanionOperator(host, (CompanionCollectible) collectible);
-                break;
-            }
-            case ARTIFACT: {
-                new ArtifactOperator(host, (ArtifactCollectible) collectible);
-                break;
-            }
-            case BANNER: {
-                new BannerOperator(host, (BannerCollectible) collectible);
-                break;
+        CollectibleCategory category = collectible.getCategory();
+
+        CollectibleOperator.unloadConflicts(host, category);
+
+        CollectibleOperator operator = CollectibleOperator.of(host, category);
+
+        if (operator != null) {
+            operator.cancel();
+            operator.handle(collectible);
+        } else {
+            switch (category) {
+                case HAT -> new HatOperator(host, (HatCollectible) collectible);
+                case EMOTION -> new EmotionOperator(host, (EmotionCollectible) collectible);
+                case BALLOON -> new BalloonOperator(host, (BalloonCollectible) collectible);
+                case COMPANION -> new CompanionOperator(host, (CompanionCollectible) collectible);
+                case ARTIFACT -> new ArtifactOperator(host, (ArtifactCollectible) collectible);
+                case BANNER -> new BannerOperator(host, (BannerCollectible) collectible);
             }
         }
     }
@@ -116,8 +109,8 @@ public abstract class CollectibleOperator {
     }
 
     public static boolean has(Player host, Collectible collectible) {
-        return list(host).stream().anyMatch(operator -> operator.getCategory().equals(collectible.getCategory())
-                && operator.getCollectible() != null && operator.getCollectible().equals(collectible));
+        return list(host).stream()
+                .anyMatch(operator -> operator.getCategory().equals(collectible.getCategory()) && operator.getCollectible() != null && operator.getCollectible().equals(collectible));
     }
 
     public static void disable(Player host) {

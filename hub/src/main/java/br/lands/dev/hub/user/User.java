@@ -1,5 +1,6 @@
 package br.lands.dev.hub.user;
 
+import br.lands.dev.engine.api.collectible.operator.CollectibleOperator;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -38,6 +39,8 @@ public class User extends UserModel {
             setSidebar(sidebar);
 
             Hub.getLoader().getArchitect().join(player);
+
+            CollectibleOperator.load(player);
         }
     }
 }

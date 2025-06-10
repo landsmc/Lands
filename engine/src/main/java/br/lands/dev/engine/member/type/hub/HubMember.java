@@ -44,7 +44,7 @@ public class HubMember extends Member {
     public List<Collectible> getCollectibles() {
         return Engine.getCollectibleController().list().stream()
                 .filter(collectible -> collectible != null && (collectible.isFree() || collectible.hasAccess(getProfile().getGroup().getType())
-                        || getCollectibleEntries().stream().anyMatch(entry -> entry.getIdentifier().equalsIgnoreCase(collectible.getIdentifier()))))
+                                                               || getCollectibleEntries().stream().anyMatch(entry -> entry.getIdentifier().equalsIgnoreCase(collectible.getIdentifier()))))
                 .collect(Collectors.toList());
     }
 
@@ -64,6 +64,10 @@ public class HubMember extends Member {
         return getCollectibles(category, rarity).size();
     }
 
+    public int getTotalCollectibles(CollectibleCategory category) {
+        return getCollectibles(category).size();
+    }
+
     public Collectible getCollectible(String identifier) {
         return Engine.getCollectibleController().of(identifier);
     }
@@ -78,6 +82,19 @@ public class HubMember extends Member {
 
     public boolean isUsingCollectible(Collectible collectible) {
         return getActiveCollectibles().contains(collectible.getIdentifier());
+    }
+
+    public Collectible getActiveCollectible(CollectibleCategory category) {
+        return getActiveCollectibles()
+                .stream()
+                .filter(id -> {
+                    Collectible collectible = getCollectible(id);
+
+                    return collectible != null && collectible.getCategory().equals(category);
+                })
+                .map(this::getCollectible)
+                .findFirst()
+                .orElse(null);
     }
 
     public void activateCollectible(Collectible collectible) {

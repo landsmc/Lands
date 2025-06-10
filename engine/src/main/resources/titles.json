@@ -84,6 +84,42 @@
     "createdAt": "30/05/2025"
   },
   {
+    "name": "Copa",
+    "aliases": [
+      "cup"
+    ],
+    "color": "GOLD",
+    "text": "&6§lCOPA LANDS 2025",
+    "createdAt": "30/05/2025"
+  },
+  {
+    "name": "uwu",
+    "aliases": [
+      ":3"
+    ],
+    "color": "LIGHT_PURPLE",
+    "text": "&d:3",
+    "createdAt": "30/05/2025"
+  },
+  {
+    "name": "Tiltado",
+    "aliases": [
+      "tilt"
+    ],
+    "color": "DARK_RED",
+    "text": "&4§lTILTADO!",
+    "createdAt": "30/05/2025"
+  },
+  {
+    "name": "Live",
+    "aliases": [
+      "aovivo"
+    ],
+    "color": "RED",
+    "text": "&cAo Vivo!",
+    "createdAt": "30/05/2025"
+  },
+  {
     "name": "Ping",
     "aliases": [
       "ms"
@@ -103,6 +139,17 @@
     "free": true,
     "updatable": true,
     "text": "&eMembro desde &a{date}",
+    "createdAt": "09/06/2025"
+  },
+  {
+    "name": "Medalha",
+    "aliases": [
+      "medal"
+    ],
+    "color": "BLUE",
+    "free": true,
+    "updatable": true,
+    "text": "&eMedalha atual: {medal}",
     "createdAt": "09/06/2025"
   }
 ]

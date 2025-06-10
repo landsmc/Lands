@@ -115,8 +115,10 @@ public class TitleCacheLoader {
             return text;
         });
 
-        renders.put("membro", ((account, title) -> title.getText().replace("{date}",
-                DateUtil.getSimpleDate(account.getCreatedAt()))));
+        renders.put("membro", (account, title) -> title.getText().replace("{date}",
+                DateUtil.getSimpleDate(account.getCreatedAt())));
+
+        renders.put("medalha", (account, title) -> title.getText().replace("{medal}", account.getMedal().getColoredName()));
     }
 
     public static Title find(String name) {

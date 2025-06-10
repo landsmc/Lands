@@ -107,6 +107,42 @@ public class ModeratorCommands implements CommandInheritor {
         sender.send("§aVocê crashou o jogador " + target.getNickname() + ".");
     }
 
+    @Command(
+            name = "smite",
+            group = GroupType.MOD_PLUS,
+            onlyPlayer = false
+    )
+    public void smite(BukkitCommandContext context) {
+
+        CommandSender sender = context.getSender();
+
+        String[] args = context.getArgs();
+
+        if (args.length == 0) {
+            sender.send("§cUso: /" + context.getLabel() + " (jogador)");
+            return;
+        }
+
+        Account target = context.getAccount(args[0]);
+
+        if (target == null || target.player() == null) {
+            sender.send(TARGET_NOT_FOUND);
+            return;
+        }
+
+        if (sender.isPlayer() && !context.getAccount().hasGroup(target.getGroup().getType())) {
+            sender.send("§cVocê não pode jogar trovões em um jogador superior a você.");
+            return;
+        }
+
+        Player bukkit = target.player();
+
+        for (int i = 0; i < 7; i++)
+            bukkit.getWorld().strikeLightningEffect(bukkit.getLocation());
+
+        sender.send("§aVocê jogou diversos raios no jogador %s.".formatted(bukkit.getName()));
+    }
+
     @Command(name = "reports", aliases = {"reportlist"}, group = GroupType.PRIME)
     public void reports(BukkitCommandContext context) {
         new ReportsMenu(context.getPlayer()).build();
@@ -196,17 +232,14 @@ public class ModeratorCommands implements CommandInheritor {
 
         Player targetPlayer = null;
 
-        // Se o sender for player, usa ele como padrão
-        if (sender instanceof Player) {
+        if (sender.isPlayer())
             targetPlayer = (Player) sender;
-        }
 
-        // Se o primeiro argumento for nome de player e houver pelo menos 2 argumentos
         if (args.length >= 2) {
             Player potentialPlayer = context.getPlayer(args[0]);
             if (potentialPlayer != null) {
                 targetPlayer = potentialPlayer;
-                // Remove o primeiro argumento (o nome do jogador)
+
                 args = Arrays.copyOfRange(args, 1, args.length);
             }
         }
@@ -216,7 +249,6 @@ public class ModeratorCommands implements CommandInheritor {
             return;
         }
 
-        // 1 argumento: mundo ou jogador
         if (args.length == 1) {
             World world = Bukkit.getWorld(args[0]);
 
@@ -240,7 +272,6 @@ public class ModeratorCommands implements CommandInheritor {
             return;
         }
 
-        // 3 argumentos: coordenadas no mundo atual do targetPlayer
         if (args.length == 3) {
             try {
                 double posX = Double.parseDouble(args[0]);
@@ -269,14 +300,12 @@ public class ModeratorCommands implements CommandInheritor {
             return;
         }
 
-        // Uso incorreto
         sender.send("§cUso do " + label + ":",
                 "§c* " + label + " (jogador/mundo)",
                 "§c* " + label + " (x) (y) (z)",
                 "§c* " + label + " (jogador) (jogador)",
                 "§c* " + label + " (jogador) (x) (y) (z)");
     }
-
 
     @Command(
             name = "clear",

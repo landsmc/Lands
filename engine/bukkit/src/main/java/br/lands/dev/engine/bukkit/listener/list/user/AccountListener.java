@@ -3,6 +3,7 @@ package br.lands.dev.engine.bukkit.listener.list.user;
 import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.account.Account;
+import br.lands.dev.engine.api.collectible.operator.CollectibleOperator;
 import br.lands.dev.engine.api.title.Title;
 import br.lands.dev.engine.backend.data.list.profile.AccountData;
 import br.lands.dev.engine.bukkit.BukkitEngine;
@@ -142,6 +143,8 @@ public class AccountListener implements Listener {
 
     private void handlePlayerExit(Player player) {
         UserModel.remove(player.getUniqueId());
+
+        CollectibleOperator.unload(player);
 
         controller.remove(player.getUniqueId());
 
