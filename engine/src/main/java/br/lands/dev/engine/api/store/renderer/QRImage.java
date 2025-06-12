@@ -11,46 +11,40 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.Base64;
 import java.util.EnumMap;
 import java.util.Map;
-import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
 
 public class QRImage {
 
+    private static final QRCodeWriter WRITER = new QRCodeWriter();
+    private static final Map<EncodeHintType, Object> HINT_TYPES = new EnumMap<>(EncodeHintType.class);
+    private static final Map<String, String> QR_CACHE = new ConcurrentHashMap<>();
+
+    private static volatile BufferedImage cachedLogo = null;
+    private static final Object LOGO_LOCK = new Object();
+
+    static {
+        HINT_TYPES.put(EncodeHintType.CHARACTER_SET, "UTF-8");
+        HINT_TYPES.put(EncodeHintType.MARGIN, 1);
+    }
+
     public static BufferedImage generate(String url) {
         try {
-            int size = 128; // 128x128
+            final int size = 128;
 
-            QRCodeWriter writer = new QRCodeWriter();
+            BitMatrix matrix = WRITER.encode(url, BarcodeFormat.QR_CODE, size, size, HINT_TYPES);
 
-            Map<EncodeHintType, Object> hintTypes = new EnumMap<>(EncodeHintType.class);
+            BufferedImage image = createQRImage(matrix, size);
 
-            hintTypes.put(EncodeHintType.CHARACTER_SET, "UTF-8");
-
-            BitMatrix matrix = writer.encode(url, BarcodeFormat.QR_CODE, size, size, hintTypes);
-
-            BufferedImage image = new BufferedImage(size, size, BufferedImage.TYPE_INT_RGB);
-
-            for (int x = 0; x < size; x++) {
-                for (int y = 0; y < size; y++) {
-                    image.setRGB(x, y, matrix.get(x, y) ? Color.BLACK.getRGB() : Color.WHITE.getRGB());
-                }
+            BufferedImage logo = getCachedLogo(size);
+            if (logo != null) {
+                addLogoToImage(image, logo, size);
             }
-
-            BufferedImage logo = ImageIO.read(Objects.requireNonNull(QRImage.class.getResourceAsStream("/logo.png")));
-
-            int logoSize = size / 4;
-
-            logo = resize(logo, logoSize, logoSize);
-
-            Graphics2D graphics2D = image.createGraphics();
-
-            int x = (size - logoSize) / 2, y = (size - logoSize) / 2;
-
-            graphics2D.drawImage(logo, x, y, null);
-            graphics2D.dispose();
 
             return image;
         } catch (Exception e) {
@@ -60,6 +54,11 @@ public class QRImage {
     }
 
     public static String serialize(String url) {
+        String cached = QR_CACHE.get(url);
+        if (cached != null) {
+            return cached;
+        }
+
         try {
             BufferedImage image = generate(url);
             if (image == null) return null;
@@ -68,7 +67,13 @@ public class QRImage {
             ImageIO.write(image, "png", output);
 
             byte[] imageBytes = output.toByteArray();
-            return Base64.getEncoder().encodeToString(imageBytes);
+            String base64 = Base64.getEncoder().encodeToString(imageBytes);
+
+            if (QR_CACHE.size() < 100) {
+                QR_CACHE.put(url, base64);
+            }
+
+            return base64;
         } catch (Exception e) {
             Engine.getLogger().log(Level.SEVERE, "Erro ao serializar imagem de QR Code: " + url, e);
             return null;
@@ -78,7 +83,6 @@ public class QRImage {
     public static BufferedImage deserialize(String base64) {
         try {
             byte[] imageBytes = Base64.getDecoder().decode(base64);
-
             ByteArrayInputStream input = new ByteArrayInputStream(imageBytes);
             return ImageIO.read(input);
         } catch (Exception e) {
@@ -87,16 +91,76 @@ public class QRImage {
         }
     }
 
-    private static BufferedImage resize(BufferedImage image, int width, int height) {
-        Image resized = image.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+    private static BufferedImage createQRImage(BitMatrix matrix, int size) {
+        BufferedImage image = new BufferedImage(size, size, BufferedImage.TYPE_INT_RGB);
 
-        BufferedImage result = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+        int[] pixels = new int[size * size];
+        int index = 0;
 
-        Graphics2D graphics2D = result.createGraphics();
+        for (int y = 0; y < size; y++) {
+            for (int x = 0; x < size; x++) {
+                pixels[index++] = matrix.get(x, y) ? Color.BLACK.getRGB() : Color.WHITE.getRGB();
+            }
+        }
 
-        graphics2D.drawImage(resized, 0, 0, null);
-        graphics2D.dispose();
+        image.setRGB(0, 0, size, size, pixels, 0, size);
+        return image;
+    }
 
-        return result;
+    private static BufferedImage getCachedLogo(int qrSize) {
+        if (cachedLogo == null) {
+            synchronized (LOGO_LOCK) {
+                if (cachedLogo == null) {
+                    try (InputStream logoStream = QRImage.class.getResourceAsStream("/logo.png")) {
+                        if (logoStream != null) {
+                            BufferedImage originalLogo = ImageIO.read(logoStream);
+                            int logoSize = qrSize / 4;
+                            cachedLogo = resizeOptimized(originalLogo, logoSize, logoSize);
+                        }
+                    } catch (IOException e) {
+                        Engine.getLogger().log(Level.WARNING, "Erro ao carregar logo", e);
+                    }
+                }
+            }
+        }
+        return cachedLogo;
+    }
+
+    private static void addLogoToImage(BufferedImage image, BufferedImage logo, int size) {
+        Graphics2D g2d = image.createGraphics();
+
+        g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_SPEED);
+
+        int logoSize = size / 4;
+        int x = (size - logoSize) / 2;
+        int y = (size - logoSize) / 2;
+
+        g2d.drawImage(logo, x, y, null);
+        g2d.dispose();
+    }
+
+    private static BufferedImage resizeOptimized(BufferedImage original, int width, int height) {
+        int imageType = original.getColorModel().hasAlpha() ? BufferedImage.TYPE_INT_ARGB : BufferedImage.TYPE_INT_RGB;
+
+        BufferedImage resized = new BufferedImage(width, height, imageType);
+
+        Graphics2D g2d = resized.createGraphics();
+
+        g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_SPEED);
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF);
+
+        g2d.drawImage(original, 0, 0, width, height, null);
+        g2d.dispose();
+
+        return resized;
+    }
+
+    public static void clearCache() {
+        QR_CACHE.clear();
+        synchronized (LOGO_LOCK) {
+            cachedLogo = null;
+        }
     }
 }

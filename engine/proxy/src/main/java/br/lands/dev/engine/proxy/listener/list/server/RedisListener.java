@@ -55,30 +55,82 @@ public class RedisListener implements Listener {
 
                     if (payer == null) return;
 
-                    String[] payloads = MercadoPagoCheckout.createPayment(message.getProduct(), payment.getPaidValue(), payment.getId());
-
-                    if (payloads == null) {
-                        payer.sendMessage(TextComponent.fromLegacyText("§cAconteceu um erro ao tentar gerar o seu pagamento!"));
-                        return;
-                    }
-
-                    String url = payloads[1], qrCodeBased = payloads[0];
-
-                    payment.setUrl(url);
-                    payment.setQrCode(qrCodeBased);
-
                     CompletableFuture
-                            .supplyAsync(() -> QRImage.serialize(qrCodeBased))
-                            .thenAccept(image -> {
-                                if (image != null) {
-                                    try (Jedis jedis = Engine.getRedis().getResource()) {
-                                        jedis.setex(Constant.PAYMENT_QR_IMAGE_KEY + payer.getUniqueId().toString(), 5, image);
+                            .supplyAsync(() -> {
+                                String[] payloads = MercadoPagoCheckout.createPayment(message.getProduct(), payment.getPaidValue(), payment.getId());
+
+                                if (payloads == null) {
+                                    ProxiedPlayer currentPayer = ProxyServer.getInstance().getPlayer(payment.getPayerId());
+                                    if (currentPayer != null) {
+                                        currentPayer.sendMessage(TextComponent.fromLegacyText("§cAconteceu um erro ao tentar gerar o seu pagamento!"));
                                     }
+
+                                    return null;
                                 }
+
+                                return payloads;
+                            })
+                            .thenCompose(payloads -> {
+                                if (payloads == null) {
+                                    return CompletableFuture.completedFuture(null);
+                                }
+
+                                String url = payloads[1];
+                                String qrCodeBased = payloads[0];
+
+                                payment.setUrl(url);
+                                payment.setQrCode(qrCodeBased);
+                                return CompletableFuture.supplyAsync(() -> QRImage.serialize(qrCodeBased));
+                            })
+                            .thenAccept(qrImage -> {
+                                if (qrImage != null) {
+                                    CompletableFuture<Void> redisTask = CompletableFuture.runAsync(() -> {
+                                        try (Jedis jedis = Engine.getRedis().getResource()) {
+                                            System.out.println("Salvando QR Code no Redis");
+                                            jedis.setex(Constant.PAYMENT_QR_IMAGE_KEY + payer.getUniqueId().toString(), 300, qrImage); // 5 minutos
+                                        } catch (Exception e) {
+                                            Engine.getLogger().log(Level.WARNING, "Erro ao salvar QR Code no Redis", e);
+                                        }
+                                    });
+
+                                    CompletableFuture<Void> dbTask = CompletableFuture.runAsync(() -> {
+                                        try {
+                                            Engine.getPaymentData().save(payment);
+                                            System.out.println("Payment salvo no banco de dados");
+                                        } catch (Exception e) {
+                                            Engine.getLogger().log(Level.SEVERE, "Erro ao salvar payment no banco", e);
+                                        }
+                                    });
+
+                                    CompletableFuture.allOf(redisTask, dbTask)
+                                            .whenComplete((result, throwable) -> {
+                                                if (throwable != null) {
+                                                    Engine.getLogger().log(Level.SEVERE, "Erro durante processamento do pagamento", throwable);
+                                                } else {
+                                                    System.out.println("Processamento do pagamento concluído com sucesso");
+                                                }
+                                            });
+                                } else {
+                                    CompletableFuture.runAsync(() -> {
+                                        try {
+                                            Engine.getPaymentData().save(payment);
+                                            Engine.getLogger().log(Level.WARNING, "Payment salvo sem QR Code devido a erro na geração");
+                                        } catch (Exception e) {
+                                            Engine.getLogger().log(Level.SEVERE, "Erro ao salvar payment no banco", e);
+                                        }
+                                    });
+                                }
+                            })
+                            .exceptionally(throwable -> {
+                                Engine.getLogger().log(Level.SEVERE, "Erro geral no processamento do pagamento", throwable);
+
+                                ProxiedPlayer currentPayer = ProxyServer.getInstance().getPlayer(payment.getPayerId());
+                                if (currentPayer != null) {
+                                    currentPayer.sendMessage(TextComponent.fromLegacyText("§cAconteceu um erro ao processar o seu pagamento!"));
+                                }
+
+                                return null;
                             });
-
-                    Engine.getPaymentData().save(payment);
-
                 }
 
                 case ACCOUNT_UPDATE_FIELD -> {

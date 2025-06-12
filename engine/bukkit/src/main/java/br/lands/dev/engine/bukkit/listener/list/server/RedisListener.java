@@ -69,6 +69,196 @@ public class RedisListener implements Listener {
     @EventHandler
     public void onRedisMessage(RedisMessageEvent event) {
         switch (event.getChannel()) {
+            case ACCOUNT_UPDATE_FIELD -> {
+                // Chamado quando o jogador atualiza um campo da sua conta
+
+                AccountUpdateFieldMessage message = event.getRedisMessage(AccountUpdateFieldMessage.class);
+
+                if (message == null) return;
+
+                try {
+                    Account account = message.getAccount();
+
+                    Field field = getField(Account.class, message.getField());
+
+                    Object oldValue = field.get(account),
+                            newValue = Engine.getGson().fromJson(message.getValue(), field.getGenericType());
+
+                    field.setAccessible(true);
+                    field.set(account, newValue);
+
+                    new AccountUpdateFieldEvent(account, field, oldValue, newValue).call();
+                } catch (Exception e) {
+                    Engine.getLogger().log(Level.SEVERE, "[Redis] Erro ao realizar atualização de perfíl.", e);
+                }
+
+            }
+
+            case SERVER_COMMAND -> {
+                // Chamado quando o servidor tenta executar um comando
+
+                ServerCommandMessage message = event.getRedisMessage(ServerCommandMessage.class);
+
+                if (message == null) return;
+                if (!message.getServer().equals(AccountCommandProcessMessage.CommandServerType.BUKKIT)) return;
+
+                String command = message.getCommand().replace("/", "");
+
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
+            }
+
+            case ACCOUNT_NICK_CHANGE -> {
+                // Chamado quando um jogador troca de nome
+
+                AccountNickChangeMessage message = event.getRedisMessage(AccountNickChangeMessage.class);
+
+                if (message == null || !message.isSameServer()) return;
+
+                Account account = message.getAccount();
+
+                if (account == null || account.player() == null) return;
+
+                Player bukkitPlayer = account.player();
+
+                String name = message.getName();
+
+                boolean reset = name.equalsIgnoreCase(account.getName());
+
+                Skin skin = (!reset || !account.isOriginal())
+                        ? SkinCollectionCacheLoader.getRandomSkin()
+                        : account.getMainSkin();
+
+                account.setSkin(skin);
+
+                // Atualizando dados do jogador
+                if (ServerOptions.CHANGE_SKIN_AND_TAG_IN_FAKE) {
+                    ProtocolHandler.changePlayerSkin(bukkitPlayer, skin, false);
+
+                    TagBuilder tag = reset ? account.getMainTag() : Tag.DEFAULT.getBuilder();
+
+                    account.setTag(tag);
+
+                    TagHandler.updateTag(account, tag);
+                }
+
+                ProtocolHandler.changePlayerName(bukkitPlayer, name);
+
+                account.send(reset
+                        ? "§eVocê voltou para o seu nome original."
+                        : "§aO seu apelido foi alterado para '" + name + "'.");
+
+                Engine.getLogger().info("[Nick-Change] " + account.getName() + " trocou o nome para " + name + ".");
+
+                new AccountNickChangeEvent(account, account.getFake().getLastNickname(), name).call();
+            }
+
+            case ACCOUNT_TAG_CHANGE -> {
+                // Chamado quando um jogador troca de tag
+
+                AccountTagChangeMessage message = event.getRedisMessage(AccountTagChangeMessage.class);
+
+                if (message == null) return;
+
+                if (Engine.getServerType().hasFlag(ServerFlag.NON_CHANGE_TAG)) return;
+
+                Account account = Engine.getAccountController().of(message.getId());
+
+                if (account == null || account.player() == null) return;
+
+                new AccountTagChangeEvent(account, message.getOldTag(), message.getTag()).call();
+            }
+
+            case ACCOUNT_GROUP_CHANGE -> {
+                // Chamado quando um jogador tem um grupo alterado em sua conta
+
+                AccountGroupChangeMessage message = event.getRedisMessage(AccountGroupChangeMessage.class);
+
+                if (message == null) return;
+
+                Account account = message.getAccount();
+
+                if (account == null || account.player() == null) return;
+
+                new AccountGroupChangeEvent(account, message.getChange(), message.getGroup(), message.isRefresh()).call();
+            }
+
+            case ACCOUNT_COMMAND_PROCESS -> {
+                // Chamado quando um jogador tenta executar um comando
+
+                AccountCommandProcessMessage message = event.getRedisMessage(AccountCommandProcessMessage.class);
+
+                if (message == null || !message.isServer(AccountCommandProcessMessage.CommandServerType.BUKKIT)) return;
+
+                Player player = Bukkit.getPlayer(message.getSender());
+
+                if (player == null) return;
+
+                String command = message.getCommand().replace("/", "");
+
+                player.performCommand(command);
+            }
+
+            /* Mensagens do clan */
+            case ACCOUNT_CLAN_MODIFY -> {
+                // Chamado sempre quando o usuário muda o seu clanId do "metadata"
+
+                AccountClanModifyMessage message = event.getRedisMessage(AccountClanModifyMessage.class);
+
+                if (message == null) return;
+
+                Account account = message.getAccount();
+
+                if (account != null && Engine.getExecutor().isOnlinePlayer(account.getId()))
+                    new AccountClanModifyEvent(account, message.getClanId()).call();
+            }
+
+            case ACCOUNT_CLAN_INFO -> {
+                // Chamado sempre quando o usuário requisita informações de um clan
+
+                AccountClanInfoMessage message = event.getRedisMessage(AccountClanInfoMessage.class);
+
+                if (message == null) return;
+
+                Account account = message.getAccount();
+
+                if (account != null && Engine.getExecutor().isOnlinePlayer(account.getId()))
+                    new AccountClanInfoEvent(account, message.getClan(), message.getInfo()).call();
+            }
+
+            case ACCOUNT_FRIEND_SEE -> {
+                // Chamado para abrir inventário de amigos
+
+                AccountFriendSeeMessage message = event.getRedisMessage(AccountFriendSeeMessage.class);
+
+                if (message == null) return;
+
+                Player player = Bukkit.getPlayer(message.getId());
+
+                if (player != null)
+                    new FriendMenu(player, null).build();
+            }
+
+            case ACCOUNT_VIEW_PUNISHMENT -> {
+                // Chamado para abrir a lista de punishments de um jogador
+
+                AccountViewPunishmentMessage message = event.getRedisMessage(AccountViewPunishmentMessage.class);
+
+                if (message == null) return;
+
+                Player requester = Bukkit.getPlayer(message.getRequester());
+
+                if (requester == null) return;
+
+                Account target = Engine.getAccountData().of(message.getTarget());
+
+                if (target == null) {
+                    requester.sendMessage("§cA conta do jogador solicitado não foi encontrada.");
+                    return;
+                }
+
+                new PunishmentMenu(requester, target, message.getCategory(), null).build();
+            }
+
             case PAYMENT_GENERATED -> {
                 // Chamado quando um pagamento foi gerado
 
@@ -153,8 +343,6 @@ public class RedisListener implements Listener {
 
                 PaymentProduct product = payment.getProduct();
 
-                System.out.println("Produto pago: " + product);
-
                 if (product == null) return;
 
                 Account account = Engine.getAccountController().of(payment.getPayerId());
@@ -222,7 +410,11 @@ public class RedisListener implements Listener {
                     return;
                 }
 
-                Server server = Engine.getServerData().getServerList(s -> s.getType() == route.getArcade().getServer()).stream().findFirst().orElse(null);
+                Server server = Engine.getServerData()
+                        .getServerList(s -> s.getType() == route.getArcade().getServer())
+                        .stream()
+                        .findFirst()
+                        .orElse(null);
 
                 if (server == null) {
                     account.sendGlobal(String.format(Constant.SERVER_NOT_FOUND_MESSAGE, route.getArcade().getServer().getName()));
@@ -266,7 +458,7 @@ public class RedisListener implements Listener {
 
                     if (!arena.getReserves().isEmpty() && totalReserves > 0)
                         Engine.getLogger().info("[" + arena.id() + "/" + arcade.getType().getName() + "] "
-                                                + totalReserves + " reservas foram alocadas para a party '" + party.getId() + "'.");
+                                + totalReserves + " reservas foram alocadas para a party '" + party.getId() + "'.");
                 }
 
                 Engine.getExecutor().sync(() -> {
@@ -387,197 +579,6 @@ public class RedisListener implements Listener {
                 sender.teleport(receiver);
 
                 sender.sendMessage("§aEnviado para '" + sender.getName() + "'");
-            }
-
-            case ACCOUNT_UPDATE_FIELD -> {
-                // Chamado quando o jogador atualiza um campo da sua conta
-
-                AccountUpdateFieldMessage message = event.getRedisMessage(AccountUpdateFieldMessage.class);
-
-                if (message == null) return;
-
-                try {
-                    Account account = message.getAccount();
-
-                    Field field = getField(Account.class, message.getField());
-
-                    Object oldValue = field.get(account),
-                            newValue = Engine.getGson().fromJson(message.getValue(), field.getGenericType());
-
-                    field.setAccessible(true);
-                    field.set(account, newValue);
-
-                    new AccountUpdateFieldEvent(account, field, oldValue, newValue).call();
-                } catch (Exception e) {
-                    Engine.getLogger().log(Level.SEVERE, "[Redis] Erro ao realizar atualização de perfíl.", e);
-                }
-
-            }
-
-            case SERVER_COMMAND -> {
-                // Chamado quando o servidor tenta executar um comando
-
-                ServerCommandMessage message = event.getRedisMessage(ServerCommandMessage.class);
-
-                if (message == null) return;
-                if (!message.getServer().equals(AccountCommandProcessMessage.CommandServerType.BUKKIT)) return;
-
-                String command = message.getCommand().replace("/", "");
-
-                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
-            }
-
-            case ACCOUNT_NICK_CHANGE -> {
-                // Chamado quando um jogador troca de nome
-
-                AccountNickChangeMessage message = event.getRedisMessage(AccountNickChangeMessage.class);
-
-                if (message == null || !message.isSameServer()) return;
-
-                Account account = Engine.getAccountController().of(message.getSender());
-
-                if (account == null || account.player() == null) {
-                    Engine.getLogger().warning("[Nick-Change] Erro ao alterar nome. O jogador " + message.getSender() + " não foi encontrado.");
-                    return;
-                }
-
-                Player bukkitPlayer = account.player();
-
-                String name = message.getName();
-
-                boolean reset = name.equalsIgnoreCase(account.getName());
-
-                Skin skin = reset ? account.getMainSkin() : SkinCollectionCacheLoader.getRandomSkin();
-
-                account.setSkin(skin);
-
-                // Atualizando dados do jogador
-                if (ServerOptions.CHANGE_SKIN_AND_TAG_IN_FAKE) {
-                    ProtocolHandler.changePlayerSkin(bukkitPlayer, skin, false);
-
-                    TagBuilder tag = reset ? account.getMainTag() : Tag.DEFAULT.getBuilder();
-
-                    account.setTag(tag);
-
-                    TagHandler.updateTag(account, tag);
-                }
-
-                ProtocolHandler.changePlayerName(bukkitPlayer, name);
-
-                account.send(reset
-                        ? "§eVocê voltou para o seu nome original."
-                        : "§aO seu apelido foi alterado para '" + name + "'.");
-
-                Engine.getLogger().info("[Nick-Change] " + account.getName() + " trocou o nome para " + name + ".");
-
-                new AccountNickChangeEvent(account, account.getFake().getLastNickname(), name).call();
-            }
-
-            case ACCOUNT_TAG_CHANGE -> {
-                // Chamado quando um jogador troca de tag
-
-                AccountTagChangeMessage message = event.getRedisMessage(AccountTagChangeMessage.class);
-
-                if (message == null) return;
-
-                if (Engine.getServerType().hasFlag(ServerFlag.NON_CHANGE_TAG)) return;
-
-                Account account = Engine.getAccountController().of(message.getId());
-
-                if (account == null || account.player() == null) return;
-
-                new AccountTagChangeEvent(account, message.getOldTag(), message.getTag()).call();
-            }
-
-            case ACCOUNT_GROUP_CHANGE -> {
-                // Chamado quando um jogador tem um grupo alterado em sua conta
-
-                AccountGroupChangeMessage message = event.getRedisMessage(AccountGroupChangeMessage.class);
-
-                if (message == null) return;
-
-                Account account = Engine.getAccountController().of(message.getId());
-
-                if (account == null) return;
-
-                new AccountGroupChangeEvent(account, message.getChange(), message.getGroup(), message.isRefresh()).call();
-            }
-
-            case ACCOUNT_COMMAND_PROCESS -> {
-                // Chamado quando um jogador tenta executar um comando
-
-                AccountCommandProcessMessage message = event.getRedisMessage(AccountCommandProcessMessage.class);
-
-                if (message == null || !message.isServer(AccountCommandProcessMessage.CommandServerType.BUKKIT)) return;
-
-                Player player = Bukkit.getPlayer(message.getSender());
-
-                if (player == null) return;
-
-                String command = message.getCommand().replace("/", "");
-
-                player.performCommand(command);
-            }
-
-            /* Mensagens do clan */
-            case ACCOUNT_CLAN_MODIFY -> {
-                // Chamado sempre quando o usuário muda o seu clanId do "metadata"
-
-                AccountClanModifyMessage message = event.getRedisMessage(AccountClanModifyMessage.class);
-
-                if (message == null) return;
-
-                Account account = message.getAccount();
-
-                if (account != null && Engine.getExecutor().isOnlinePlayer(account.getId()))
-                    new AccountClanModifyEvent(account, message.getClanId()).call();
-            }
-
-            case ACCOUNT_CLAN_INFO -> {
-                // Chamado sempre quando o usuário requisita informações de um clan
-
-                AccountClanInfoMessage message = event.getRedisMessage(AccountClanInfoMessage.class);
-
-                if (message == null) return;
-
-                Account account = message.getAccount();
-
-                if (account != null && Engine.getExecutor().isOnlinePlayer(account.getId()))
-                    new AccountClanInfoEvent(account, message.getClan(), message.getInfo()).call();
-            }
-
-            case ACCOUNT_FRIEND_SEE -> {
-                // Chamado para abrir inventário de amigos
-
-                AccountFriendSeeMessage message = event.getRedisMessage(AccountFriendSeeMessage.class);
-
-                if (message == null) return;
-
-                Player player = Bukkit.getPlayer(message.getId());
-
-                if (player != null)
-                    new FriendMenu(player, null).build();
-            }
-
-            case ACCOUNT_VIEW_PUNISHMENT -> {
-                // Chamado para abrir a lista de punishments de um jogador
-
-                AccountViewPunishmentMessage message = event.getRedisMessage(AccountViewPunishmentMessage.class);
-
-                if (message == null) return;
-
-                Player requester = Bukkit.getPlayer(message.getRequester());
-
-                if (requester == null) return;
-
-                Account target = Engine.getAccountData().of(message.getTarget());
-
-                if (target == null) {
-                    requester.sendMessage("§cA conta do jogador solicitado não foi encontrada.");
-                    return;
-                }
-
-                new PunishmentMenu(requester, target, message.getCategory(), null).build();
             }
         }
     }

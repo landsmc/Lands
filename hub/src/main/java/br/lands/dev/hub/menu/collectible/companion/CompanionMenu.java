@@ -19,7 +19,7 @@ public class CompanionMenu extends Menu {
     private final HubMember member;
 
     public CompanionMenu(Player player, HubMember member, Menu last) {
-        super(player, "Companheiros", last, 6, 28);
+        super(player, "Pets", last, 6, 28);
 
         this.member = member;
     }
@@ -34,7 +34,7 @@ public class CompanionMenu extends Menu {
                 .toList();
 
         if (companionList.isEmpty())
-            addErrorButton(22, "§cNão há companheiros.");
+            addErrorButton(22, "§cNão há pets.");
         else {
             page(companionList, 10, (companion, slot) -> {
 
@@ -59,7 +59,7 @@ public class CompanionMenu extends Menu {
 
                             CollectibleOperator.start(getPlayer(), companion);
 
-                            getPlayer().sendMessage("§eVocê selecionou o companheiro §6" + companion.getName() + "§e!");
+                            getPlayer().sendMessage("§eVocê selecionou o pet §6" + companion.getName() + "§e!");
                         });
 
                 add(slot, icon);
@@ -80,7 +80,7 @@ public class CompanionMenu extends Menu {
 
                         CollectibleOperator.unload(getPlayer(), CollectibleCategory.COMPANION);
 
-                        getPlayer().sendMessage("§cO companheiro §e" + collectible.getName() + "§c foi removido.");
+                        getPlayer().sendMessage("§cO pet §e" + collectible.getName() + "§c foi removido.");
                     }));
         }
 

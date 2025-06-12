@@ -11,7 +11,7 @@ import java.util.UUID;
 @Getter
 public class AccountGroupChangeMessage extends RedisMessage {
 
-    private final UUID id;
+    private final Account account;
     private final ChangeType change;
 
     private final Group mainGroup, group;
@@ -21,7 +21,7 @@ public class AccountGroupChangeMessage extends RedisMessage {
     public AccountGroupChangeMessage(Account account, ChangeType change, Group mainGroup, Group group, boolean refresh) {
         super(RedisChannel.ACCOUNT_GROUP_CHANGE);
 
-        this.id = account.getId();
+        this.account = account;
         this.change = change;
 
         this.mainGroup = mainGroup;

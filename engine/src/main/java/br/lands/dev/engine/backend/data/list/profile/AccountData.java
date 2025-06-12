@@ -29,11 +29,13 @@ public class AccountData implements EntityTemplate<Account> {
 
     public AccountData(MongoDatabase mongo, RedisDatabase redis, AccountController controller) {
         this.collection = mongo.getDatabase().getCollection("profile");
+
         this.collection.createIndexes(Arrays.asList(
                 new IndexModel(Indexes.ascending("id"), new IndexOptions().unique(true)),
                 new IndexModel(Indexes.ascending("name")),
                 new IndexModel(Indexes.ascending("metadata.address"))
         ));
+
         this.redis = redis;
         this.controller = controller;
     }
@@ -66,16 +68,18 @@ public class AccountData implements EntityTemplate<Account> {
             JsonElement value = tree.get(field);
 
             if (value != null) {
-                collection.updateOne(Filters.eq("id", account.getId().toString()),
-                        new Document("$set", new Document(field, JsonUtil.elementToBson(value))));
+                collection.updateOne(
+                        Filters.eq("id", account.getId().toString()),
+                        new Document("$set", new Document(field, JsonUtil.elementToBson(value)))
+                );
+
+                redis.update(PROFILE_REDIS_KEY + account.getId(), account, 60 * 5);
+
+                new AccountUpdateFieldMessage(account, field, value).submit();
             }
 
-            redis.update(PROFILE_REDIS_KEY + account.getId(), account, 60 * 5);
-
-            new AccountUpdateFieldMessage(account, field, value).submit();
-
         } catch (Exception e) {
-            Engine.getLogger().log(Level.SEVERE, "Não foi possível atualizar o campo \"" + field + "\" na conta de " + account.getNickname(), e);
+            Engine.getLogger().log(Level.SEVERE, "Erro na atualização de conta do " + account.getId(), e);
         }
     }
 
@@ -86,6 +90,7 @@ public class AccountData implements EntityTemplate<Account> {
     @Override
     public void delete(Account account) {
         collection.deleteOne(Filters.eq("id", account.getId().toString()));
+
         redis.delete(PROFILE_REDIS_KEY + account.getId());
         controller.remove(account.getId());
     }

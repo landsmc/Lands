@@ -91,11 +91,6 @@ public class NickCommand implements CommandInheritor {
             return;
         }
 
-        if (account.hasCooldown(CooldownType.NICK_CHANGE)) {
-            account.send("§cAguarde " + account.getCooldownTime(CooldownType.NICK_CHANGE) + " para trocar de nick novamente.");
-            return;
-        }
-
         /* Restaurar para o nick original */
         if (name.equalsIgnoreCase("#") || name.equalsIgnoreCase("reset")) {
             if (!account.isUsingFake()) {
@@ -106,6 +101,11 @@ public class NickCommand implements CommandInheritor {
             account.setFake("");
 
             new AccountNickChangeMessage(account, account.getNickname(), server).submit();
+            return;
+        }
+
+        if (account.hasCooldown(CooldownType.NICK_CHANGE)) {
+            account.send("§cAguarde " + account.getCooldownTime(CooldownType.NICK_CHANGE) + " para trocar de nick novamente.");
             return;
         }
 
@@ -121,8 +121,9 @@ public class NickCommand implements CommandInheritor {
             return;
         }
 
-        account.setCooldown(CooldownType.NICK_CHANGE, TimeUnit.MINUTES.toMillis(1));
         account.setFake(name);
+
+        account.setCooldown(CooldownType.NICK_CHANGE, TimeUnit.MINUTES.toMillis(1));
 
         new AccountNickChangeMessage(account, name, server).submit();
     }

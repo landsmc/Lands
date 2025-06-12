@@ -19,7 +19,7 @@ public class HatMenu extends Menu {
     private final HubMember member;
 
     public HatMenu(Player player, HubMember member, Menu last) {
-        super(player, "Cabeças", last, 6, 28);
+        super(player, "Chapéus", last, 6, 28);
 
         this.member = member;
     }
@@ -34,7 +34,7 @@ public class HatMenu extends Menu {
                 .toList();
 
         if (hatList.isEmpty())
-            addErrorButton(22, "§cNão há cabeças customizadas.");
+            addErrorButton(22, "§cNão há chapéus customizados.");
         else {
             page(hatList, 10, (hat, slot) -> {
 
@@ -59,7 +59,7 @@ public class HatMenu extends Menu {
 
                             CollectibleOperator.start(getPlayer(), hat);
 
-                            getPlayer().sendMessage("§eVocê selecionou a cabeça §6" + hat.getName() + "§e!");
+                            getPlayer().sendMessage("§eVocê selecionou o chapéu §6" + hat.getName() + "§e!");
                         });
 
                 add(slot, icon);
@@ -80,7 +80,7 @@ public class HatMenu extends Menu {
 
                         CollectibleOperator.unload(getPlayer(), CollectibleCategory.HAT);
 
-                        getPlayer().sendMessage("§cA cabeça §e" + collectible.getName() + "§c foi removida.");
+                        getPlayer().sendMessage("§cO chapéu §e" + collectible.getName() + "§c foi removido.");
                     }));
         }
 

@@ -1,5 +1,6 @@
 package br.lands.dev.engine.proxy.listener.list.server;
 
+import br.lands.dev.engine.server.enums.ServerType;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.event.ChatEvent;
 import net.md_5.bungee.api.plugin.Listener;
@@ -25,7 +26,16 @@ public class ChatListener implements Listener {
 
         String message = event.getMessage();
 
-        if (!event.isCommand()) {
+        if (event.isCommand()) {
+
+            boolean ignore = Constant.AUTH_COMMANDS.stream().noneMatch(key -> message.toLowerCase().startsWith(key.toLowerCase()));
+
+            if (ignore && !account.isOriginal() && account.inServer(ServerType.AUTH)) {
+                event.setCancelled(true);
+
+                account.send("§cVocê não pode executar comandos sem estar autenticado.");
+            }
+        } else {
 
             // Verificar se está mutado
             if (account.hasPunishment(PunishmentCategory.MUTE)) {

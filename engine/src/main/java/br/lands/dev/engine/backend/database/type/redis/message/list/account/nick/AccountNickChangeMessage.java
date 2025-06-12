@@ -12,7 +12,7 @@ import java.util.UUID;
 @Getter
 public class AccountNickChangeMessage extends RedisMessage {
 
-    private final UUID sender;
+    private final Account account;
     private final String name;
 
     private final Server server;
@@ -20,7 +20,7 @@ public class AccountNickChangeMessage extends RedisMessage {
     public AccountNickChangeMessage(Account account, String name, Server server) {
         super(RedisChannel.ACCOUNT_NICK_CHANGE);
 
-        this.sender = account.getId();
+        this.account = account;
         this.name = name;
 
         this.server = server;

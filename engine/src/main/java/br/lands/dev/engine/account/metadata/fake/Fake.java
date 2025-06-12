@@ -12,6 +12,6 @@ public class Fake {
     private long updatedAt = System.currentTimeMillis();
 
     public boolean isValid() {
-        return nickname != null && !nickname.isEmpty();
+        return nickname != null && !nickname.isBlank();
     }
 }

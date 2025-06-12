@@ -106,7 +106,7 @@ public class Account {
         this.metadata = metadata;
     }
 
-    protected synchronized void save(String field) {
+    protected void save(String field) {
         Engine.getExecutor().async(() -> Engine.getAccountData().update(this, field));
     }
 
@@ -460,8 +460,6 @@ public class Account {
 
         // Enviando atualização de tag
 
-        System.out.println("Old: " + (old != null ? old.getId() : "NULL") + " | New: " + tag.getId() + " | Player: " + id);
-
         new AccountTagChangeMessage(id, old, tag).submit();
     }
 
@@ -695,7 +693,7 @@ public class Account {
     }
 
     public void setFake(String nickname) {
-        Fake fake = new Fake();
+        Fake fake = getFake();
 
         fake.setLastNickname(isUsingFake() ? getFake().getNickname() : "");
         fake.setNickname(nickname);

@@ -5,7 +5,6 @@ import br.lands.dev.engine.api.collectible.Collectible;
 import br.lands.dev.engine.api.collectible.CollectibleCategory;
 import br.lands.dev.engine.api.collectible.operator.CollectibleOperator;
 import br.lands.dev.engine.api.collectible.type.artifact.ArtifactCollectible;
-import br.lands.dev.engine.api.collectible.type.emotion.EmotionCollectible;
 import br.lands.dev.engine.api.item.Item;
 import br.lands.dev.engine.bukkit.api.menu.Menu;
 import br.lands.dev.engine.bukkit.api.menu.sound.MenuSound;
@@ -15,12 +14,12 @@ import org.bukkit.entity.Player;
 
 import java.util.List;
 
-public class ArtifactMenu extends Menu {
+public class GadgetMenu extends Menu {
 
     private final HubMember member;
 
-    public ArtifactMenu(Player player, HubMember member, Menu last) {
-        super(player, "Emoções", last, 6, 28);
+    public GadgetMenu(Player player, HubMember member, Menu last) {
+        super(player, "Gadgets", last, 6, 28);
 
         this.member = member;
     }
@@ -35,7 +34,7 @@ public class ArtifactMenu extends Menu {
                 .toList();
 
         if (artifactList.isEmpty())
-            addErrorButton(22, "§cNão há artefatos.");
+            addErrorButton(22, "§cNão há gadgets.");
         else {
             page(artifactList, 10, (artifact, slot) -> {
 
@@ -60,7 +59,7 @@ public class ArtifactMenu extends Menu {
 
                             CollectibleOperator.start(getPlayer(), artifact);
 
-                            getPlayer().sendMessage("§eVocê selecionou o artefato §6" + artifact.getName() + "§e!");
+                            getPlayer().sendMessage("§eVocê selecionou o gadget §6" + artifact.getName() + "§e!");
                         });
 
                 add(slot, icon);
@@ -81,7 +80,7 @@ public class ArtifactMenu extends Menu {
 
                         CollectibleOperator.unload(getPlayer(), CollectibleCategory.ARTIFACT);
 
-                        getPlayer().sendMessage("§cO artefato §e" + collectible.getName() + "§c foi removido.");
+                        getPlayer().sendMessage("§cO gadget §e" + collectible.getName() + "§c foi removido.");
                     }));
         }
 

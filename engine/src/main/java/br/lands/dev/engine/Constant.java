@@ -52,14 +52,14 @@ public class Constant {
     public static final String SLIME_FILE_LOADER = "file";
 
     /* Redis Channels */
-    public static final String REDIS_PROFILE_BACKUP_KEY = "profile_backup:";
-
     public static final List<String> REDIS_CHANNELS_LIST = RedisChannel.ids();
 
     public static final String PAYMENT_QR_IMAGE_KEY = "payment_qr_image$";
 
     /* Useful variables */
     public static final int ALT_LIMIT_SIZE = 3;
+
+    public static final Set<String> AUTH_COMMANDS = Set.of("/login", "/logar", "/register", "/registrar");
 
     public static final UUID CONSOLE_ID = new UUID(0, 0);
 

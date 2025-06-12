@@ -79,7 +79,8 @@ public class AccountListener implements Listener {
                     data.removeCache(id);
 
                     event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, Constant.SERVER_TITLE +
-                            "\n\n§cOs servidores estão em manutenção. \nTente novamente mais tarde!" +
+                            "\n\n§cOs servidores estão em manutenção. " +
+                            "\nTente novamente mais tarde!" +
                             "\n\n§cDúvidas? Consulte: §e" + Constant.SERVER_DISCORD);
                     return;
                 }
@@ -167,7 +168,7 @@ public class AccountListener implements Listener {
         if (!account.hasTag(account.getTag()))
             account.setTag(account.getMainTag());
 
-        if (account.isUsingFake())
+        if (account.isUsingFake() || !player.getName().equalsIgnoreCase(account.getName()))
             ProtocolHandler.changePlayerName(player, account.getNickname(), false);
 
         if (account.hasSkin())
