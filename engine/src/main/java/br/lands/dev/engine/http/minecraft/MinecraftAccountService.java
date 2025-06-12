@@ -20,9 +20,7 @@ public class MinecraftAccountService {
             MOJANG_STATUS_KEY = "mojang_status$",
             SKIN_TEXTURE_KEY = "skin_texture$";
 
-    private static final String
-            MINECRAFT_USER_API = "https://api.mojang.com/users/profiles/minecraft/%s",
-            SESSION_SERVER_API = "https://sessionserver.mojang.com/session/minecraft/profile/%s?unsigned=false";
+    private static final String ASHCON_API = "https://api.ashcon.app/mojang/v2/user/%s";
 
     private static final int REQUEST_DURATION = 86400;
 
@@ -40,7 +38,7 @@ public class MinecraftAccountService {
 
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(String.format(
-                            MINECRAFT_USER_API,
+                            ASHCON_API,
                             userName
                     )))
                     .header("User-Agent", Constant.REQUEST_USER_AGENT)
@@ -53,9 +51,9 @@ public class MinecraftAccountService {
 
             JsonObject data = Engine.getGson().fromJson(response.body(), JsonObject.class);
 
-            if (data == null || !data.has("id")) return null;
+            if (data == null || !data.has("uuid")) return null;
 
-            String userId = data.get("id").getAsString()
+            String userId = data.get("uuid").getAsString()
                     .replaceFirst("(\\w{8})(\\w{4})(\\w{4})(\\w{4})(\\w{12})",
                             "$1-$2-$3-$4-$5");
 
@@ -83,7 +81,7 @@ public class MinecraftAccountService {
 
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(String.format(
-                            MINECRAFT_USER_API,
+                            ASHCON_API,
                             userName
                     )))
                     .header("User-Agent", Constant.REQUEST_USER_AGENT)
@@ -122,7 +120,7 @@ public class MinecraftAccountService {
 
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(String.format(
-                            SESSION_SERVER_API,
+                            ASHCON_API,
                             playerId.toString()
                     )))
                     .header("User-Agent", Constant.REQUEST_USER_AGENT)
@@ -135,14 +133,15 @@ public class MinecraftAccountService {
 
             JsonObject data = Engine.getGson().fromJson(response.body(), JsonObject.class);
 
-            if (data == null || !data.has("properties")) return null;
+            if (data == null || !data.has("textures")) return null;
 
-            JsonObject properties = data.getAsJsonArray("properties").get(0).getAsJsonObject();
+            JsonObject textures = data.get("textures").getAsJsonObject();
 
-            if (!(properties.has("value") || properties.has("signature")))
-                return null;
+            if (!textures.has("raw")) return null;
 
-            String value = properties.get("value").getAsString(), signature = properties.get("signature").getAsString();
+            JsonObject raw = textures.get("raw").getAsJsonObject();
+
+            String value = raw.get("value").getAsString(), signature = raw.get("signature").getAsString();
 
             SkinTexture texture = new SkinTexture(value, signature);
 

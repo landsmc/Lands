@@ -79,12 +79,16 @@ public class AccountListener implements Listener {
                     "\n\n§cO seu nome atual é inválido. Troque-o e tente novamente!" +
                     "\n\n§cAinda com problemas? Consulte: §e" + Constant.SERVER_DISCORD));
             event.setCancelled(true);
+
+            event.completeIntent(engine);
             return;
         }
 
         if (punishmentData.get(address, PunishmentCategory.BAN) != null) {
             event.setCancelReason(TextComponent.fromLegacyText(Constant.BAN_TEMPLATE_MESSAGE));
             event.setCancelled(true);
+
+            event.completeIntent(engine);
             return;
         }
 
@@ -93,6 +97,8 @@ public class AccountListener implements Listener {
                     "\n\n§cO seu IP alcançou o limite de contas. Entre em uma conta existente." +
                     "\n\n§cAinda com problemas? Consulte: §e" + Constant.SERVER_DISCORD));
             event.setCancelled(true);
+
+            event.completeIntent(engine);
             return;
         }
 
@@ -104,6 +110,8 @@ public class AccountListener implements Listener {
                     + "\n\n§cAinda com problemas? Consulte: §e" + Constant.SERVER_DISCORD));
 
             event.setCancelled(true);
+
+            event.completeIntent(engine);
             return;
         }
 
