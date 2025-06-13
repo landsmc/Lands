@@ -419,6 +419,7 @@ public class Arena extends Room {
                         account.title("", "§aRenasceu!");
 
                         arcade.handleHotbar(user);
+
                         hideAndShow(player);
 
                         Location spawn = user.getTeam().getSpawn();

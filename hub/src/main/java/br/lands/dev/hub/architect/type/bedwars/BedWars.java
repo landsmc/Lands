@@ -151,7 +151,7 @@ public class BedWars extends Architect {
     public void handleEntities() {
         List<Location> list = getLocationsByKey(
                 "npc_stats", "npc_manoel", "npc_solo", "npc_duo",
-                "npc_trio", "npc_quartet", "npc_competitive", "npc_versus");
+                "npc_trio", "npc_quartet", "npc_competitive", "npc_versus", "npc_explosive");
 
         for (SignedLocation signed : getLocationsByName("emerald")) {
             Location emerald = signed.synthetic().of(getWorld());
@@ -196,6 +196,10 @@ public class BedWars extends Architect {
 
         versus.setContact(true);
         versus.setTouch((target, action) -> new BedVersusMenu(target).build());
+
+        handleArcadeNpc(ArcadeType.BEDWARS_EVENT_EXPLOSIVE_SOLO, list.get(8),
+                "ewogICJ0aW1lc3RhbXAiIDogMTczNDUzODMyMTUyOCwKICAicHJvZmlsZUlkIiA6ICJmMTA0NzMxZjljYTU0NmI0OTkzNjM4NTlkZWY5N2NjNiIsCiAgInByb2ZpbGVOYW1lIiA6ICJ6aWFkODciLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjlhYjk2OGVkZDkwMDc5YTU4NmQ5MGQ2NmFhYzZiNWY4Yjc4ZTc1YzQ0NzkzNjcwZTdmYjkwNTdjMmQ0OTNiOCIKICAgIH0KICB9Cn0=",
+                "ARW3W0szLAOpNssxl0UH7IBQs3p3dwFPmTbg8PyK6Si7HevR101Ea29k37b3dnsINMrhYAvEgHBRkydMRdVGIV3plEpU5MkVFvKK1EodVVffynB1HVnPsdWoyTm+ozKcKRpARGF5/Ak56X726VKAPBo4Xq4lwzBLU+HvJ3z2/38hDtz02y4Wd3BYNBzdaUYJUR2QJOdTuS3So8B2r5FbefwN9OMGQjtVuBS3GQwUW9csM5tm1q24CqbYeG+sN1kmKFeYJXDLYWLiiAE8MS5/KY3h0ag7crcCr3FQjC96zBmBGKYUNsNLpAnpkkqrXx3qF9Y89b8A9cuOYIEPvd2YQzVYIlsJuHRh9eGmvjwB2HZAkSpJ+iST7dNm/fKqGm2tE4PMUXouZRBicllWyuJuXCDauI13J49GJ+myCE93P66zoxujdM4vR+zTbB9Lg2jQopJRS/CbVoGYNvcaoVELSMfS7bRCMws7cPLcC8OVFM0xuCy5CRgQCHiJDAWH3tzsJgjjcHKEyBFtZ/ffBIa0Bl1lVWvdoz8oSgP97ZCeeaISUkZanMXlDir/uh26XGP39/6/50WEKULGrkDkDRVpHHuh1mZxaoJOQow7EobIBkevHDxdpIvV59o42LUx5siP2vpAg832jvZSeeMMd2zWOoxoLft2v1xSbHDH31qZI6Q=");
 
         handleTopNpc();
     }
@@ -245,7 +249,7 @@ public class BedWars extends Architect {
             details.setText(Arrays.asList(
                     member.isProfile(ProfileType.NORMAL) ? "Seu nível: " + member.getLevelId() : "Seu rank: " + member.getElo().getFullName(),
                     "§f[" + Util.createProgressBar(ChatColor.GREEN, ChatColor.DARK_GRAY, Constant.SQUARE_SYMBOL, xp, minXp, 10) + "§f] " +
-                    "§7(" + Util.formatNumberWithLetter(xp) + "/" + Util.formatNumberWithLetter(minXp) + ")",
+                            "§7(" + Util.formatNumberWithLetter(xp) + "/" + Util.formatNumberWithLetter(minXp) + ")",
                     "",
                     "Vitórias: §a" + Util.formatNumber(member.getTotalWins()),
                     "Kills: §a" + Util.formatNumber(member.getTotalKills()),
@@ -350,8 +354,8 @@ public class BedWars extends Architect {
                     (member.isProfile(ProfileType.NORMAL)
                             ? member.getLevelId()
                             : elo.getChat())
-                    + (!account.isUsingMedal(Medal.none()) ? " " + medal.getColoredSymbol() : "")
-                    + " " + account.getTag().getByPrefix(target.getTagPrefix()) + account.getNickname() + ": ");
+                            + (!account.isUsingMedal(Medal.none()) ? " " + medal.getColoredSymbol() : "")
+                            + " " + account.getTag().getByPrefix(target.getTagPrefix()) + account.getNickname() + ": ");
 
             text.addExtra(account.isAllowColoredChat() ? "§f" + Util.color(message) : "§7" + message);
 

@@ -1,0 +1,405 @@
+{
+  "name": "Farmland",
+  "lore": [
+    "Simplesmente, uma",
+    "ilha oceânica."
+  ],
+  "normal": true,
+  "build_limit": 20,
+  "area_protection": {
+    "frontAndBack": 9,
+    "up": 7,
+    "side": 6
+  },
+  "island_area": {
+    "frontAndBack": 17,
+    "up": 0,
+    "sides": 10
+  },
+  "locations": [
+    {
+      "name": "spawn",
+      "x": 2.3648298412682816,
+      "y": 130.0,
+      "z": 7.7241326487132085,
+      "yaw": -179.86243,
+      "pitch": -0.48535612
+    },
+    {
+      "name": "map_limit_pos1",
+      "x": 100,
+      "y": 100,
+      "z": 100
+    },
+    {
+      "name": "map_limit_pos2",
+      "x": 100,
+      "y": 100,
+      "z": 100
+    },
+    {
+      "name": "ore_generator_diamond_1",
+      "x": -68.0,
+      "y": 59.0,
+      "z": 70.0
+    },
+    {
+      "name": "ore_generator_diamond_2",
+      "x": 72.0,
+      "y": 59.0,
+      "z": 70.0
+    },
+    {
+      "name": "ore_generator_diamond_3",
+      "x": 72.0,
+      "y": 59.0,
+      "z": -70.0
+    },
+    {
+      "name": "ore_generator_diamond_4",
+      "x": -68.0,
+      "y": 59.0,
+      "z": -70.0
+    },
+    {
+      "name": "ore_generator_emerald_1",
+      "x": 32.0,
+      "y": 68.0,
+      "z": 31.0
+    },
+    {
+      "name": "ore_generator_emerald_2",
+      "x": 33.0,
+      "y": 68.0,
+      "z": -30.0
+    },
+    {
+      "name": "ore_generator_emerald_3",
+      "x": -28.0,
+      "y": 68.0,
+      "z": -31.0
+    },
+    {
+      "name": "ore_generator_emerald_4",
+      "x": -29.0,
+      "y": 68.0,
+      "z": 30.0
+    },
+    {
+      "name": "red_spawn",
+      "x": 85.53981528409307,
+      "y": 62.0,
+      "z": -23.44757094203905,
+      "yaw": -270.5639,
+      "pitch": -0.08402415
+    },
+    {
+      "name": "red_bed",
+      "x": 73.0,
+      "y": 62.0,
+      "z": -24.0
+    },
+    {
+      "name": "npc_shop_red",
+      "x": 85.40806784510377,
+      "y": 62.0,
+      "z": -15.699909790055244,
+      "yaw": -180.21213,
+      "pitch": -0.55110013
+    },
+    {
+      "name": "npc_upgrade_red",
+      "x": 85.45917176255743,
+      "y": 62.0,
+      "z": -31.30000001192093,
+      "yaw": -0.04550171,
+      "pitch": 0.44980577
+    },
+    {
+      "name": "generator_red",
+      "x": 94.0,
+      "y": 61.0,
+      "z": -24.0
+    },
+    {
+      "name": "blue_spawn",
+      "x": 85.36321090652882,
+      "y": 62.0,
+      "z": 24.48454581576924,
+      "yaw": -270.4131,
+      "pitch": -0.28422987
+    },
+    {
+      "name": "blue_bed",
+      "x": 73.0,
+      "y": 62.0,
+      "z": 24.0
+    },
+    {
+      "name": "npc_shop_blue",
+      "x": 85.43209627625403,
+      "y": 62.0,
+      "z": 32.30004511093284,
+      "yaw": -180.12175,
+      "pitch": -0.5511824
+    },
+    {
+      "name": "npc_upgrade_blue",
+      "x": 85.49369395436165,
+      "y": 62.0,
+      "z": 16.69999998807907,
+      "yaw": -0.35699463,
+      "pitch": 0.116146386
+    },
+    {
+      "name": "generator_blue",
+      "x": 94.0,
+      "y": 61.0,
+      "z": 24.0
+    },
+    {
+      "name": "cyan_spawn",
+      "x": -62.512,
+      "y": 60.062,
+      "z": -25.498,
+      "yaw": -90.05,
+      "pitch": -0.3,
+      "axisX": true
+    },
+    {
+      "name": "cyan_bed",
+      "x": -50,
+      "y": 60,
+      "z": -26
+    },
+    {
+      "name": "npc_shop_cyan",
+      "x": -60.469,
+      "y": 60,
+      "z": -30.474,
+      "yaw": 0.099,
+      "pitch": -1.05
+    },
+    {
+      "name": "npc_upgrade_cyan",
+      "x": -60.544,
+      "y": 60,
+      "z": -20.494,
+      "yaw": 180.1,
+      "pitch": -0.45
+    },
+    {
+      "name": "generator_cyan",
+      "x": -65,
+      "y": 60,
+      "z": -26
+    },
+    {
+      "name": "pink_spawn",
+      "x": -62.458,
+      "y": 60.062,
+      "z": 26.527,
+      "yaw": 269.951,
+      "pitch": -0.9,
+      "axisX": true
+    },
+    {
+      "name": "pink_bed",
+      "x": 26.0,
+      "y": 61.0,
+      "z": 71.0
+    },
+    {
+      "name": "npc_shop_pink",
+      "x": 18.699684300867382,
+      "y": 61.0,
+      "z": 83.4302729384848,
+      "yaw": -90.2431,
+      "pitch": -0.41771102
+    },
+    {
+      "name": "npc_upgrade_pink",
+      "x": 34.30000001192093,
+      "y": 61.0,
+      "z": 83.5425738498295,
+      "yaw": -270.2768,
+      "pitch": -0.08405849
+    },
+    {
+      "name": "generator_pink",
+      "x": 26.0,
+      "y": 60.0,
+      "z": 92.0
+    },
+    {
+      "name": "orange_spawn",
+      "x": 26.482,
+      "y": 60.062,
+      "z": -62.408,
+      "yaw": 359.857,
+      "pitch": 0.75,
+      "axisX": true
+    },
+    {
+      "name": "orange_bed",
+      "x": 26,
+      "y": 60,
+      "z": -50
+    },
+    {
+      "name": "npc_shop_orange",
+      "x": 31.521,
+      "y": 60,
+      "z": -60.447,
+      "yaw": 89.983,
+      "pitch": -0.75
+    },
+    {
+      "name": "npc_upgrade_orange",
+      "x": 21.484,
+      "y": 60,
+      "z": -60.504,
+      "yaw": 269.838,
+      "pitch": 0
+    },
+    {
+      "name": "generator_orange",
+      "x": 26,
+      "y": 60,
+      "z": -65
+    },
+    {
+      "name": "gray_spawn",
+      "x": -25.508,
+      "y": 60.062,
+      "z": -62.559,
+      "yaw": 359.802,
+      "pitch": 0,
+      "axisX": true
+    },
+    {
+      "name": "gray_bed",
+      "x": -26,
+      "y": 60,
+      "z": -50
+    },
+    {
+      "name": "npc_shop_gray",
+      "x": -20.498,
+      "y": 60,
+      "z": -60.491,
+      "yaw": 89.95,
+      "pitch": -0.3
+    },
+    {
+      "name": "npc_upgrade_gray",
+      "x": -30.463,
+      "y": 60,
+      "z": -60.571,
+      "yaw": 270.249,
+      "pitch": -0.45
+    },
+    {
+      "name": "generator_gray",
+      "x": -26,
+      "y": 60,
+      "z": -65
+    },
+    {
+      "name": "yellow_spawn",
+      "x": 26.522,
+      "y": 60.062,
+      "z": 63.464,
+      "yaw": 179.518,
+      "pitch": -0.6
+    },
+    {
+      "name": "yellow_bed",
+      "x": 26,
+      "y": 60,
+      "z": 50
+    },
+    {
+      "name": "npc_shop_yellow",
+      "x": 21.593,
+      "y": 60,
+      "z": 61.522,
+      "yaw": 269.965,
+      "pitch": -0.3
+    },
+    {
+      "name": "npc_upgrade_yellow",
+      "x": 31.534,
+      "y": 60,
+      "z": 61.439,
+      "yaw": 89.974,
+      "pitch": -0.15
+    },
+    {
+      "name": "generator_yellow",
+      "x": 26,
+      "y": 60,
+      "z": 65
+    },
+    {
+      "name": "green_spawn",
+      "x": -25.465,
+      "y": 60.062,
+      "z": 63.461,
+      "yaw": 180.718,
+      "pitch": 0.15
+    },
+    {
+      "name": "green_bed",
+      "x": -26,
+      "y": 60,
+      "z": 50
+    },
+    {
+      "name": "npc_shop_green",
+      "x": -30.579,
+      "y": 60,
+      "z": 61.451,
+      "yaw": 270.266,
+      "pitch": -0.75
+    },
+    {
+      "name": "npc_upgrade_green",
+      "x": -20.483,
+      "y": 60,
+      "z": 61.508,
+      "yaw": 89.961,
+      "pitch": -0.301
+    },
+    {
+      "name": "generator_green",
+      "x": -26,
+      "y": 60,
+      "z": 65
+    },
+    {
+      "name": "spawn_pink",
+      "x": 26.53040445490479,
+      "y": 61.0,
+      "z": 83.40155508519246,
+      "yaw": -180.86432,
+      "pitch": -1.1517018
+    },
+    {
+      "name": "leaderboard_winstreak",
+      "x": -1.5029420222647274,
+      "y": 130.0,
+      "z": -8.41803371090548,
+      "yaw": -0.038911685,
+      "pitch": -1.0500492
+    },
+    {
+      "name": "leaderboard_level",
+      "x": 6.4921279366826905,
+      "y": 130.0,
+      "z": -8.395419730411179,
+      "yaw": -0.18870041,
+      "pitch": -1.950081
+    }
+  ]
+}

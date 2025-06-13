@@ -1,0 +1,397 @@
+{
+  "name": "Dojo",
+  "lore": [
+    "Como um Samurai, pegue sua",
+    "espada e elimine seus inimigos."
+  ],
+  "normal": true,
+  "build_limit": 20,
+  "area_protection": {
+    "frontAndBack": 9,
+    "up": 7,
+    "side": 6
+  },
+  "island_area": {
+    "frontAndBack": 17,
+    "up": 0,
+    "sides": 10
+  },
+  "locations": [
+    {
+      "name": "spawn",
+      "x": 0.45439866128153367,
+      "y": 130.0,
+      "z": 6.524985882228063,
+      "yaw": -180.09853,
+      "pitch": -1.8857188
+    },
+    {
+      "name": "map_limit_pos1",
+      "x": 100,
+      "y": 100,
+      "z": 100
+    },
+    {
+      "name": "map_limit_pos2",
+      "x": 100,
+      "y": 100,
+      "z": 100
+    },
+    {
+      "name": "ore_generator_diamond_1",
+      "x": 0,
+      "y": 60,
+      "z": -41
+    },
+    {
+      "name": "ore_generator_diamond_2",
+      "x": 41,
+      "y": 60,
+      "z": 0
+    },
+    {
+      "name": "ore_generator_diamond_3",
+      "x": 0,
+      "y": 60,
+      "z": 41
+    },
+    {
+      "name": "ore_generator_diamond_4",
+      "x": -41,
+      "y": 60,
+      "z": 0
+    },
+    {
+      "name": "ore_generator_emerald_1",
+      "x": -15,
+      "y": 60,
+      "z": -15
+    },
+    {
+      "name": "ore_generator_emerald_2",
+      "x": 15,
+      "y": 60,
+      "z": -15
+    },
+    {
+      "name": "ore_generator_emerald_3",
+      "x": 15,
+      "y": 60,
+      "z": 15
+    },
+    {
+      "name": "ore_generator_emerald_4",
+      "x": -15,
+      "y": 60,
+      "z": 15
+    },
+    {
+      "name": "red_spawn",
+      "x": 25.461,
+      "y": 61.062,
+      "z": -77.507,
+      "yaw": -0.2,
+      "pitch": 0.2
+    },
+    {
+      "name": "red_bed",
+      "x": 25,
+      "y": 60,
+      "z": -62
+    },
+    {
+      "name": "npc_shop_red",
+      "x": 31.489,
+      "y": 61,
+      "z": -77.499,
+      "yaw": 89.477,
+      "pitch": 0.3
+    },
+    {
+      "name": "npc_upgrade_red",
+      "x": 19.447,
+      "y": 61,
+      "z": -77.423,
+      "yaw": -89.326,
+      "pitch": 0.3
+    },
+    {
+      "name": "generator_red",
+      "x": 25,
+      "y": 61,
+      "z": -82
+    },
+    {
+      "name": "blue_spawn",
+      "x": -24.514,
+      "y": 61.062,
+      "z": -77.5,
+      "yaw": -0.1,
+      "pitch": -0.7
+    },
+    {
+      "name": "blue_bed",
+      "x": -25,
+      "y": 60,
+      "z": -62
+    },
+    {
+      "name": "npc_shop_blue",
+      "x": -18.437,
+      "y": 61,
+      "z": -77.421,
+      "yaw": 90.283,
+      "pitch": 0.4
+    },
+    {
+      "name": "npc_upgrade_blue",
+      "x": -30.491,
+      "y": 61,
+      "z": -77.422,
+      "yaw": -90.3,
+      "pitch": 0.3
+    },
+    {
+      "name": "generator_blue",
+      "x": -25,
+      "y": 61,
+      "z": -82
+    },
+    {
+      "name": "cyan_spawn",
+      "x": -24.512,
+      "y": 61.062,
+      "z": 78.498,
+      "yaw": 179.05,
+      "pitch": 1.0,
+      "axisX": true
+    },
+    {
+      "name": "cyan_bed",
+      "x": -25,
+      "y": 60,
+      "z": 62
+    },
+    {
+      "name": "npc_shop_cyan",
+      "x": -30.469,
+      "y": 61,
+      "z": 78.474,
+      "yaw": -89.099,
+      "pitch": 0.5
+    },
+    {
+      "name": "npc_upgrade_cyan",
+      "x": -18.544,
+      "y": 61,
+      "z": 78.494,
+      "yaw": 90.1,
+      "pitch": 0.45
+    },
+    {
+      "name": "generator_cyan",
+      "x": -25,
+      "y": 61,
+      "z": 82
+    },
+    {
+      "name": "pink_spawn",
+      "x": 25.458,
+      "y": 61.062,
+      "z": 78.527,
+      "yaw": -180.951,
+      "pitch": -0.2,
+      "axisX": true
+    },
+    {
+      "name": "pink_bed",
+      "x": 25,
+      "y": 60,
+      "z": 63
+    },
+    {
+      "name": "npc_shop_pink",
+      "x": 19.476,
+      "y": 61,
+      "z": 78.456,
+      "yaw": -90.104,
+      "pitch": 0.7
+    },
+    {
+      "name": "npc_upgrade_pink",
+      "x": 31.492,
+      "y": 61,
+      "z": 78.584,
+      "yaw": 90.109,
+      "pitch": 0.5
+    },
+    {
+      "name": "generator_pink",
+      "x": 25,
+      "y": 61,
+      "z": 82
+    },
+    {
+      "name": "orange_spawn",
+      "x": -77.482,
+      "y": 61.062,
+      "z": 25.408,
+      "yaw": -89.857,
+      "pitch": 0.5,
+      "axisX": true
+    },
+    {
+      "name": "orange_bed",
+      "x": -62,
+      "y": 60,
+      "z": 25
+    },
+    {
+      "name": "npc_shop_orange",
+      "x": -77.521,
+      "y": 61,
+      "z": 19.447,
+      "yaw": -0.983,
+      "pitch": 0.75
+    },
+    {
+      "name": "npc_upgrade_orange",
+      "x": -77.484,
+      "y": 61,
+      "z": 31.504,
+      "yaw": -180.838,
+      "pitch": -0.6
+    },
+    {
+      "name": "generator_orange",
+      "x": -82,
+      "y": 61,
+      "z": 25
+    },
+    {
+      "name": "gray_spawn",
+      "x": -77.508,
+      "y": 61.062,
+      "z": -24.559,
+      "yaw": -90.802,
+      "pitch": 0,
+      "axisX": true
+    },
+    {
+      "name": "gray_bed",
+      "x": -62,
+      "y": 60,
+      "z": -25
+    },
+    {
+      "name": "npc_shop_gray",
+      "x": -77.498,
+      "y": 61,
+      "z": -30.491,
+      "yaw": -0.95,
+      "pitch": 0.3
+    },
+    {
+      "name": "npc_upgrade_gray",
+      "x": -77.463,
+      "y": 61,
+      "z": -18.571,
+      "yaw": 180.249,
+      "pitch": -0.45
+    },
+    {
+      "name": "generator_gray",
+      "x": -82,
+      "y": 61,
+      "z": -25
+    },
+    {
+      "name": "yellow_spawn",
+      "x": 78.522,
+      "y": 61.062,
+      "z": -24.464,
+      "yaw": 90.518,
+      "pitch": -0.6
+    },
+    {
+      "name": "yellow_bed",
+      "x": 62,
+      "y": 60,
+      "z": -25
+    },
+    {
+      "name": "npc_shop_yellow",
+      "x": 78.593,
+      "y": 61,
+      "z": -18.522,
+      "yaw": 179.965,
+      "pitch": 0.3
+    },
+    {
+      "name": "npc_upgrade_yellow",
+      "x": 78.534,
+      "y": 61,
+      "z": -30.439,
+      "yaw": -0.974,
+      "pitch": 0.15
+    },
+    {
+      "name": "generator_yellow",
+      "x": 82,
+      "y": 61,
+      "z": -25
+    },
+    {
+      "name": "green_spawn",
+      "x": 78.465,
+      "y": 61.062,
+      "z": 25.461,
+      "yaw": 89.718,
+      "pitch": 0.15
+    },
+    {
+      "name": "green_bed",
+      "x": 63,
+      "y": 60,
+      "z": 25
+    },
+    {
+      "name": "npc_shop_green",
+      "x": 78.579,
+      "y": 61,
+      "z": 31.451,
+      "yaw": 180.266,
+      "pitch": -0.75
+    },
+    {
+      "name": "npc_upgrade_green",
+      "x": 78.483,
+      "y": 61,
+      "z": 19.508,
+      "yaw": 0.961,
+      "pitch": 0.301
+    },
+    {
+      "name": "generator_green",
+      "x": 82,
+      "y": 61,
+      "z": 25
+    },
+    {
+      "name": "leaderboard_winstreak",
+      "x": -3.4933876911734827,
+      "y": 130.0,
+      "z": -8.339964647052653,
+      "yaw": -0.039276123,
+      "pitch": -1.8000548
+    },
+    {
+      "name": "leaderboard_level",
+      "x": 4.491851658881481,
+      "y": 130.0,
+      "z": -8.333307697312048,
+      "yaw": -0.040405273,
+      "pitch": -1.9500958
+    }
+  ]
+}

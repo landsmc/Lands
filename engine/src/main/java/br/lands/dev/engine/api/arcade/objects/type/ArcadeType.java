@@ -121,6 +121,14 @@ public enum ArcadeType {
             .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
             .types(singletonList(RoomType.RANKED))
             .build()),
+    BEDWARS_EVENT_EXPLOSIVE_SOLO(ArcadeTypeBuilder.builder()
+            .server(ServerType.BEDWARS)
+            .name("Explosivo")
+            .iconId("BED")
+            .slot(Slot.SOLO)
+            .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.FALL_DAMAGE))
+            .types(singletonList(RoomType.CASUAL))
+            .build()),
 
     /* Aquatic Modes */
     AQUATIC_SOLO(ArcadeTypeBuilder.builder()
