@@ -1,5 +1,6 @@
 package br.lands.dev.engine.api.title.cache;
 
+import br.lands.dev.engine.api.medal.Medal;
 import br.lands.dev.engine.api.title.render.TitleRender;
 import br.lands.dev.engine.util.Util;
 import br.lands.dev.engine.util.list.DateUtil;
@@ -118,7 +119,13 @@ public class TitleCacheLoader {
         renders.put("membro", (account, title) -> title.getText().replace("{date}",
                 DateUtil.getSimpleDate(account.getCreatedAt())));
 
-        renders.put("medalha", (account, title) -> title.getText().replace("{medal}", account.getMedal().getColoredName()));
+        renders.put("medalha", (account, title) -> {
+            Medal medal = account.getMedal();
+
+            String text = title.getText();
+
+            return text.replace("{medal}", medal.isNone() ? "§fNenhuma" : medal.getColoredSymbol());
+        });
     }
 
     public static Title find(String name) {

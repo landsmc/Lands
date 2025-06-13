@@ -8,6 +8,7 @@ import br.lands.dev.engine.bukkit.command.structure.BukkitCommandContext;
 import br.lands.dev.engine.bukkit.util.title.account.handler.TitleHandler;
 import br.lands.dev.engine.command.CommandInheritor;
 import br.lands.dev.engine.command.annotation.Command;
+import br.lands.dev.engine.server.enums.ServerType;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -24,6 +25,11 @@ public class TitleCommand implements CommandInheritor {
     public void title(BukkitCommandContext context) {
 
         Account account = context.getAccount();
+
+        if (!account.getServerType().isLobby())  {
+            account.send("§cOs títulos funcionam apenas nos lobbies.");
+            return;
+        }
 
         Player player = context.getPlayer();
 

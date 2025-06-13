@@ -1,7 +1,7 @@
-package br.lands.dev.engine.api.collectible.type.artifact.list;
+package br.lands.dev.engine.api.collectible.type.gadget.list;
 
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
-import br.lands.dev.engine.api.collectible.type.artifact.ArtifactCollectible;
+import br.lands.dev.engine.api.collectible.type.gadget.GadgetCollectible;
 import br.lands.dev.engine.api.collectible.util.firework.FireworkUtil;
 import br.lands.dev.engine.api.item.Item;
 import org.bukkit.Material;
@@ -13,9 +13,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.concurrent.TimeUnit;
 
-public class FireworkArtifact extends ArtifactCollectible {
+public class FireworkGadget extends GadgetCollectible {
 
-    public FireworkArtifact() {
+    public FireworkGadget() {
         super("Foguete", CollectibleRarity.EPIC, new ArrayList<>(), 1726529495972L);
 
         setIcon(Item.of(Material.FIREWORK));
@@ -24,12 +24,12 @@ public class FireworkArtifact extends ArtifactCollectible {
 
     @Override
     public void handle(Player host) {
+        if (hasCooldown(host)) return;
+
         if (!host.isOnGround()) {
             host.sendMessage("§cVocê precisa estar no chão para usar o Foguete.");
             return;
         }
-
-        if (hasCooldown(host)) return;
 
         Firework firework = host.getWorld().spawn(host.getLocation(), Firework.class);
         FireworkMeta meta = firework.getFireworkMeta();

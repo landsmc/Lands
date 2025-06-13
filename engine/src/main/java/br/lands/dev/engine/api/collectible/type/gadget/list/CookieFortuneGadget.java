@@ -1,8 +1,8 @@
-package br.lands.dev.engine.api.collectible.type.artifact.list;
+package br.lands.dev.engine.api.collectible.type.gadget.list;
 
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
-import br.lands.dev.engine.api.collectible.type.artifact.ArtifactCollectible;
+import br.lands.dev.engine.api.collectible.type.gadget.GadgetCollectible;
 import br.lands.dev.engine.api.collectible.util.particle.EnumSound;
 import br.lands.dev.engine.api.item.Item;
 import org.bukkit.Material;
@@ -12,9 +12,9 @@ import org.bukkit.scheduler.BukkitRunnable;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
-public class CookieFortuneArtifact extends ArtifactCollectible {
+public class CookieFortuneGadget extends GadgetCollectible {
 
-    public CookieFortuneArtifact() {
+    public CookieFortuneGadget() {
         super("Fortuna de Cookies", CollectibleRarity.COMUM, new ArrayList<>(), 1726599947258L);
 
         setIcon(Item.of(Material.COOKIE));

@@ -17,7 +17,7 @@ public enum CollectibleCategory {
     HAT("Chapéus", asList("§7Selecione um chapéu para", "§7andar com estilo.")),
     BALLOON("Balões", asList("§7Selecione um balão para", "§7mostrar seus exclusivos.")),
     COMPANION("Companheiros", asList("§7Selecione um companheiro", "§7para andar com você.")),
-    ARTIFACT("Artefatos", asList("§7Selecione um artefato", "§7para se divertir nos lobbies.")),
+    GADGET("Gadgets", asList("§7Selecione um gadget", "§7para se divertir nos lobbies.")),
     PARTICLE("Partículas", asList("§7Selecione uma partícula", "§7para se destacar.")),
     BANNER("Bandeiras", asList("§7Selecione uma bandeira para", "§7mostrar suas diversidades.")),
     TITLE("Títulos", asList("§7Selecione um título", "§7para esbanjar exclusividade.")),
@@ -34,12 +34,5 @@ public enum CollectibleCategory {
                 .filter(category -> category.name().equalsIgnoreCase(name) || category.getName().equalsIgnoreCase(name))
                 .findFirst()
                 .orElse(null);
-    }
-
-    public boolean isRespawnRequiredInWorldChange() {
-        return switch (this) {
-            case BALLOON, COMPANION, PET, ARTIFACT -> true;
-            default -> false;
-        };
     }
 }

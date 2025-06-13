@@ -5,7 +5,7 @@ import br.lands.dev.engine.api.collectible.Collectible;
 import br.lands.dev.engine.api.collectible.CollectibleCategory;
 import br.lands.dev.engine.api.collectible.nms.NMSContract;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
-import br.lands.dev.engine.api.collectible.type.artifact.ArtifactCollectible;
+import br.lands.dev.engine.api.collectible.type.gadget.GadgetCollectible;
 import br.lands.dev.engine.api.collectible.type.balloon.BalloonCollectible;
 import br.lands.dev.engine.api.collectible.type.banner.BannerCollectible;
 import br.lands.dev.engine.api.collectible.type.companion.CompanionCollectible;
@@ -37,7 +37,7 @@ public class CollectibleController extends Controller<String, Collectible> {
         NMSContract.handle();
 
         List<Class<? extends Collectible>> prohibitedClasses = List.of(
-                Collectible.class, EmotionCollectible.class, BalloonCollectible.class, CompanionCollectible.class, HatCollectible.class, ArtifactCollectible.class,
+                Collectible.class, EmotionCollectible.class, BalloonCollectible.class, CompanionCollectible.class, HatCollectible.class, GadgetCollectible.class,
                 BannerCollectible.class, JoinCollectible.class);
 
         for (Class<?> cosmeticClass : ClassLoader.getClassesForPackage(instance, path)) {
@@ -56,7 +56,7 @@ public class CollectibleController extends Controller<String, Collectible> {
 
         /* Caso a parte, cabeças, companheiros... */
         HatCollectible.handle();
-        ArtifactCollectible.handle();
+        GadgetCollectible.handle();
         CompanionType.handle();
 
         if (!getCache().isEmpty())

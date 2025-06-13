@@ -79,11 +79,9 @@ public class Title {
     }
 
     public boolean has(Account account) {
-        if (isFree()) return true;
-
         if (!account.hasPermission(getPermission()) && !account.hasGroup(GroupType.ADMIN)) return false;
 
-        return account.hasGroup(group);
+        return account.hasGroup(GroupType.AURA);
     }
 
     public PacketBuilder getPacket() {

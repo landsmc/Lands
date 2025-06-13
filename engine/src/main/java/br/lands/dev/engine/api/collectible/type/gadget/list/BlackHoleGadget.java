@@ -1,7 +1,7 @@
-package br.lands.dev.engine.api.collectible.type.artifact.list;
+package br.lands.dev.engine.api.collectible.type.gadget.list;
 
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
-import br.lands.dev.engine.api.collectible.type.artifact.ArtifactCollectible;
+import br.lands.dev.engine.api.collectible.type.gadget.GadgetCollectible;
 import br.lands.dev.engine.api.collectible.util.particle.ParticleEffect;
 import br.lands.dev.engine.api.item.Item;
 import org.bukkit.Location;
@@ -17,9 +17,9 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-public class BlackHoleArtifact extends ArtifactCollectible {
+public class BlackHoleGadget extends GadgetCollectible {
 
-    public BlackHoleArtifact() {
+    public BlackHoleGadget() {
         super("Buraco Negro", CollectibleRarity.EPIC, new ArrayList<>(), 1726526700284L);
 
         setIcon(Item.of(Material.OBSIDIAN));

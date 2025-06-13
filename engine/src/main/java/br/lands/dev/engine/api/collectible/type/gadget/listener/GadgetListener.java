@@ -1,8 +1,8 @@
-package br.lands.dev.engine.api.collectible.type.artifact.listener;
+package br.lands.dev.engine.api.collectible.type.gadget.listener;
 
 import br.lands.dev.engine.api.collectible.CollectibleCategory;
 import br.lands.dev.engine.api.collectible.operator.CollectibleOperator;
-import br.lands.dev.engine.api.collectible.type.artifact.ArtifactCollectible;
+import br.lands.dev.engine.api.collectible.type.gadget.GadgetCollectible;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -10,7 +10,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 
-public class ArtifactListener implements Listener {
+public class GadgetListener implements Listener {
 
     @EventHandler
     public void use(PlayerInteractEvent event) {
@@ -20,10 +20,10 @@ public class ArtifactListener implements Listener {
 
         if (hand == null || hand.getType().equals(Material.AIR) || !event.getAction().name().contains("RIGHT")) return;
 
-        CollectibleOperator operator = CollectibleOperator.of(player, CollectibleCategory.ARTIFACT);
+        CollectibleOperator operator = CollectibleOperator.of(player, CollectibleCategory.GADGET);
 
         if (operator != null) {
-            ArtifactCollectible artifact = (ArtifactCollectible) operator.getCollectible();
+            GadgetCollectible artifact = (GadgetCollectible) operator.getCollectible();
 
             if (artifact.getIcon() != null && artifact.getIcon().getType().equals(hand.getType())) {
                 artifact.handle(player);

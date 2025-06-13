@@ -1,11 +1,11 @@
-package br.lands.dev.engine.api.collectible.type.artifact;
+package br.lands.dev.engine.api.collectible.type.gadget;
 
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.api.collectible.Collectible;
 import br.lands.dev.engine.api.collectible.CollectibleCategory;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
-import br.lands.dev.engine.api.collectible.type.artifact.listener.ArtifactListener;
+import br.lands.dev.engine.api.collectible.type.gadget.listener.GadgetListener;
 import br.lands.dev.engine.api.item.Item;
 import lombok.Getter;
 import br.lands.dev.engine.account.metadata.group.type.GroupType;
@@ -17,10 +17,10 @@ import org.bukkit.inventory.ItemStack;
 import java.util.List;
 
 @Getter
-public abstract class ArtifactCollectible extends Collectible implements Listener {
+public abstract class GadgetCollectible extends Collectible implements Listener {
 
-    public ArtifactCollectible(String name, CollectibleRarity rarity, List<GroupType> groups, long releasedAt) {
-        super(name, CollectibleCategory.ARTIFACT, rarity, groups, releasedAt);
+    public GadgetCollectible(String name, CollectibleRarity rarity, List<GroupType> groups, long releasedAt) {
+        super(name, CollectibleCategory.GADGET, rarity, groups, releasedAt);
 
         Bukkit.getPluginManager().registerEvents(this, Engine.getJavaPlugin());
 
@@ -36,7 +36,7 @@ public abstract class ArtifactCollectible extends Collectible implements Listene
     }
 
     public String getCooldownKey() {
-        return "artifact-collectible-cooldown-" + getName().toLowerCase();
+        return "gadget-collectible-cooldown-" + getName().toLowerCase();
     }
 
     public boolean hasCooldown(Player player) {
@@ -57,11 +57,10 @@ public abstract class ArtifactCollectible extends Collectible implements Listene
 
         if (account == null) return;
 
-        if (!account.isStaffer())
-            account.setCooldown(getCooldownKey(), time);
+        account.setCooldown(getCooldownKey(), time);
     }
 
     public static void handle() {
-        Bukkit.getPluginManager().registerEvents(new ArtifactListener(), Engine.getJavaPlugin());
+        Bukkit.getPluginManager().registerEvents(new GadgetListener(), Engine.getJavaPlugin());
     }
 }

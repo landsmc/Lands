@@ -8,16 +8,16 @@ import lombok.Getter;
 public enum CompanionType {
 
     CHIMP(ChimpanzeeCompanion.class, "&6Chimpanzé"),
-    MYTHICAL_DRAGON(MythicDragonCompanion.class, "§6Dragão Mítico"),
+//    MYTHICAL_DRAGON(MythicDragonCompanion.class, "§6Dragão Mítico"),
     PUG(PugCompanion.class, "§6Pug"),
     BOX(BoxCompanion.class, "§6Box"),
-    FOX(FoxCompanion.class, "§6Raposa"),
+//    FOX(FoxCompanion.class, "§6Raposa"),
     LION(LionCompanion.class, "§6Leão"),
     PERRY_THE_PLATYPUS(PerryThePlatypusCompanion.class, "§6Perry o Ornitorrinco"),
-    GIRAFFE(GiraffeCompanion.class, "§6Girafa"),
+//    GIRAFFE(GiraffeCompanion.class, "§6Girafa"),
     R2_D2(R2D2Companion.class, "§6R2-D2"),
     BB_8(BB8Companion.class, "§6BB-8"),
-    FIRE_DRAGON(FireDragonCompanion.class, "§6Dragão de Fogo"),
+//    FIRE_DRAGON(FireDragonCompanion.class, "§6Dragão de Fogo"),
     PENGUIN(PenguinCompanion.class, "§6Pinguim");
 
     private static final CompanionType[] VALUES = values();

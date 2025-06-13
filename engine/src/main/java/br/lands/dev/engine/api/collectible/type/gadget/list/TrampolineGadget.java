@@ -1,9 +1,9 @@
-package br.lands.dev.engine.api.collectible.type.artifact.list;
+package br.lands.dev.engine.api.collectible.type.gadget.list;
 
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.api.arcade.objects.room.map.area.Cuboid;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
-import br.lands.dev.engine.api.collectible.type.artifact.ArtifactCollectible;
+import br.lands.dev.engine.api.collectible.type.gadget.GadgetCollectible;
 import br.lands.dev.engine.api.item.Item;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -22,11 +22,11 @@ import org.bukkit.util.Vector;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
-public class TrampolineArtifact extends ArtifactCollectible {
+public class TrampolineGadget extends GadgetCollectible {
 
     private final transient String BLOCK_METADATA = "trampoline_artifact";
 
-    public TrampolineArtifact() {
+    public TrampolineGadget() {
         super("Trampolim", CollectibleRarity.EPIC, new ArrayList<>(), 1726524324887L);
 
         setIcon(Item.of(Material.SLIME_BLOCK));

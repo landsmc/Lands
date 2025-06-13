@@ -231,7 +231,7 @@ public enum ArcadeType {
             .build()),
     PRACTICE_BED_SUMO_1V1(ArcadeTypeBuilder.builder()
             .name("Bed Sumô")
-            .iconId("BED")
+            .iconId("WATER_LILY")
             .server(ServerType.PRACTICE)
             .slot(Slot.SOLO)
             .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NON_BUILD_SPAWN, ArcadeFlag.NOT_DROP, ArcadeFlag.NOT_WITHDRAW, ArcadeFlag.WITHOUT_MOVING_STARTING))
@@ -428,6 +428,24 @@ public enum ArcadeType {
 
     public static List<ArcadeType> fromServer(ServerType server, boolean withSimilar) {
         List<ArcadeType> arcades = list(arcade -> arcade.getServer() == server);
+
+        if (!withSimilar) {
+            Map<String, ArcadeType> uniqueArcades = new HashMap<>();
+
+            for (ArcadeType arcade : arcades) {
+                uniqueArcades.putIfAbsent(arcade.getNameNonSlot().toLowerCase(), arcade);
+            }
+
+            return new ArrayList<>(uniqueArcades.values());
+        }
+
+        arcades.sort(Comparator.comparing(ArcadeType::getName));
+
+        return arcades;
+    }
+
+    public static List<ArcadeType> fromServer(ServerType server, boolean withSimilar, Slot slot) {
+        List<ArcadeType> arcades = list(arcade -> arcade.getServer() == server && arcade.getSlot().equals(slot));
 
         if (!withSimilar) {
             Map<String, ArcadeType> uniqueArcades = new HashMap<>();

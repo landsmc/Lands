@@ -4,7 +4,7 @@ import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.api.collectible.Collectible;
 import br.lands.dev.engine.api.collectible.CollectibleCategory;
 import br.lands.dev.engine.api.collectible.operator.CollectibleOperator;
-import br.lands.dev.engine.api.collectible.type.artifact.ArtifactCollectible;
+import br.lands.dev.engine.api.collectible.type.gadget.GadgetCollectible;
 import br.lands.dev.engine.api.item.Item;
 import br.lands.dev.engine.bukkit.api.menu.Menu;
 import br.lands.dev.engine.bukkit.api.menu.sound.MenuSound;
@@ -28,9 +28,9 @@ public class GadgetMenu extends Menu {
     public void build() {
         clear();
 
-        List<ArtifactCollectible> artifactList = Engine.getCollectibleController().list(CollectibleCategory.ARTIFACT)
+        List<GadgetCollectible> artifactList = Engine.getCollectibleController().list(CollectibleCategory.GADGET)
                 .stream()
-                .map(artifact -> (ArtifactCollectible) artifact)
+                .map(artifact -> (GadgetCollectible) artifact)
                 .toList();
 
         if (artifactList.isEmpty())
@@ -68,7 +68,7 @@ public class GadgetMenu extends Menu {
             add(getTotalSlots() - 4, Item.of(Material.BARRIER, "§cRemover")
                     .click(event -> {
 
-                        Collectible collectible = member.getActiveCollectible(CollectibleCategory.ARTIFACT);
+                        Collectible collectible = member.getActiveCollectible(CollectibleCategory.GADGET);
 
                         if (collectible == null) {
                             sound(MenuSound.ERROR);
@@ -78,7 +78,7 @@ public class GadgetMenu extends Menu {
                         close();
                         sound(MenuSound.SUCCESS);
 
-                        CollectibleOperator.unload(getPlayer(), CollectibleCategory.ARTIFACT);
+                        CollectibleOperator.unload(getPlayer(), CollectibleCategory.GADGET);
 
                         getPlayer().sendMessage("§cO gadget §e" + collectible.getName() + "§c foi removido.");
                     }));

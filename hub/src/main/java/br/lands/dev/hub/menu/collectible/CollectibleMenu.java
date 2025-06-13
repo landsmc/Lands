@@ -4,7 +4,7 @@ import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.api.collectible.Collectible;
 import br.lands.dev.engine.api.collectible.CollectibleCategory;
-import br.lands.dev.engine.api.collectible.type.artifact.ArtifactCollectible;
+import br.lands.dev.engine.api.collectible.type.gadget.GadgetCollectible;
 import br.lands.dev.engine.api.collectible.type.companion.CompanionCollectible;
 import br.lands.dev.engine.api.collectible.type.hat.HatCollectible;
 import br.lands.dev.engine.api.collectible.type.join.JoinCollectible;
@@ -150,16 +150,16 @@ public class CollectibleMenu extends Menu {
     }
 
     protected Item buildGadget() {
-        List<ArtifactCollectible> artifactList = controller.list(CollectibleCategory.ARTIFACT)
+        List<GadgetCollectible> artifactList = controller.list(CollectibleCategory.GADGET)
                 .stream()
-                .filter(collectible -> collectible instanceof ArtifactCollectible)
-                .map(collectible -> (ArtifactCollectible) collectible)
+                .filter(collectible -> collectible instanceof GadgetCollectible)
+                .map(collectible -> (GadgetCollectible) collectible)
                 .toList();
 
-        int current = member.getTotalCollectibles(CollectibleCategory.ARTIFACT),
+        int current = member.getTotalCollectibles(CollectibleCategory.GADGET),
                 total = artifactList.size();
 
-        Collectible collectible = member.getActiveCollectible(CollectibleCategory.ARTIFACT);
+        Collectible collectible = member.getActiveCollectible(CollectibleCategory.GADGET);
 
         int percentage = Util.percentage(current, total);
 

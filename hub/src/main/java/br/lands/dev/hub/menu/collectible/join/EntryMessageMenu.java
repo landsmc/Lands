@@ -35,6 +35,15 @@ public class EntryMessageMenu extends Menu {
         List<JoinCollectible> joinList = Engine.getCollectibleController().list(CollectibleCategory.JOIN)
                 .stream()
                 .map(join -> (JoinCollectible) join)
+                .sorted((a, b) -> {
+
+                    if (a.getName().equalsIgnoreCase("Padrão"))
+                        return -1;
+                    else if (b.getName().equalsIgnoreCase("Padrão"))
+                        return 1;
+
+                    return a.getName().compareTo(b.getName());
+                })
                 .toList();
 
         if (joinList.isEmpty())
@@ -46,7 +55,7 @@ public class EntryMessageMenu extends Menu {
                         has = member.hasCollectible(join.getIdentifier());
 
                 Item icon = has
-                        ? Item.of(Material.NAME_TAG)
+                        ? join.getIcon().clone()
                         : Item.of(Material.STAINED_GLASS_PANE, 14);
 
                 List<String> lore = new ArrayList<>(List.of(

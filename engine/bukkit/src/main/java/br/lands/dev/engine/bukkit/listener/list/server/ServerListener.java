@@ -202,7 +202,20 @@ public class ServerListener implements Listener {
 
     @EventHandler
     public void onBlockPhysics(BlockPhysicsEvent event) {
+        Block block = event.getBlock();
+
+        Material type = block.getType();
+
+        if (isAllowedBlock(type)) return;
+
         event.setCancelled(!ServerOptions.BLOCK_PHYSICS);
+    }
+
+    private boolean isAllowedBlock(Material type) {
+        return switch (type) {
+            case STONE_BUTTON, WOOD_BUTTON, LEVER, COMMAND -> true;
+            default -> false;
+        };
     }
 
     @EventHandler

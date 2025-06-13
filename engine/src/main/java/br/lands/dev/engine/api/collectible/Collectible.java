@@ -47,11 +47,16 @@ public class Collectible {
     }
 
     public boolean isFree() {
-        return ranks != null && (ranks.isEmpty() || ranks.stream().allMatch(group -> group.equals(GroupType.DEFAULT)));
+//        return ranks != null && (ranks.isEmpty() || ranks.stream().allMatch(group -> group.equals(GroupType.DEFAULT)));
+        return false;
     }
 
     public boolean hasAccess(GroupType group) {
-        if (group.ordinal() <= GroupType.ADMIN.ordinal()) return false;
+        if (group.ordinal() >= GroupType.AURA.ordinal()) return true;
+
+        if (group.equals(GroupType.PRO) || group.equals(GroupType.LANDS)) {
+            return category != CollectibleCategory.JOIN && category != CollectibleCategory.TITLE;
+        }
 
         return isFree();
     }

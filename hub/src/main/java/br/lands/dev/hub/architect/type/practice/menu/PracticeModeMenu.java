@@ -38,9 +38,8 @@ public class PracticeModeMenu extends Menu {
 
         User user = (User) User.of(getPlayer().getUniqueId());
 
-        List<ArcadeType> arcadeList = ArcadeType.fromServer(ServerType.PRACTICE, false)
+        List<ArcadeType> arcadeList = ArcadeType.fromServer(ServerType.PRACTICE, false, slot)
                 .stream()
-                .filter(arcade -> arcade.getSlot().equals(slot))
                 .sorted(Comparator.comparing(ArcadeType::getName))
                 .toList();
 

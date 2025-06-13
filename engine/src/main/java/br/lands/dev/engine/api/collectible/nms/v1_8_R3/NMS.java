@@ -48,28 +48,28 @@ public class NMS extends NMSContract {
 
         CompanionEntities.setTypes(
                 new CompanionEntities.CompanionEntityModel(ChimpanzeeCompanion.class, ChimpanzeeEntity.class),
-                new CompanionEntities.CompanionEntityModel(MythicDragonCompanion.class, MythicDragonEntity.class),
+//                new CompanionEntities.CompanionEntityModel(MythicDragonCompanion.class, MythicDragonEntity.class),
                 new CompanionEntities.CompanionEntityModel(PugCompanion.class, PugEntity.class),
                 new CompanionEntities.CompanionEntityModel(BoxCompanion.class, BoxEntity.class),
-                new CompanionEntities.CompanionEntityModel(FoxCompanion.class, FoxEntity.class),
+//                new CompanionEntities.CompanionEntityModel(FoxCompanion.class, FoxEntity.class),
                 new CompanionEntities.CompanionEntityModel(LionCompanion.class, LionEntity.class),
                 new CompanionEntities.CompanionEntityModel(PerryThePlatypusCompanion.class, PerryThePlatypusEntity.class),
-                new CompanionEntities.CompanionEntityModel(GiraffeCompanion.class, GiraffeEntity.class),
+//                new CompanionEntities.CompanionEntityModel(GiraffeCompanion.class, GiraffeEntity.class),
                 new CompanionEntities.CompanionEntityModel(R2D2Companion.class, R2D2Entity.class),
                 new CompanionEntities.CompanionEntityModel(BB8Companion.class, BB8Entity.class),
-                new CompanionEntities.CompanionEntityModel(FireDragonCompanion.class, FireDragonEntity.class),
+//                new CompanionEntities.CompanionEntityModel(FireDragonCompanion.class, FireDragonEntity.class),
                 new CompanionEntities.CompanionEntityModel(PenguinCompanion.class, PenguinEntity.class),
                 new CompanionEntities.CompanionEntityModel(PandaCompanion.class, PandaEntity.class),
                 new CompanionEntities.CompanionEntityModel(PolarBearCompanion.class, PolarBearEntity.class),
                 new CompanionEntities.CompanionEntityModel(MiniMeCompanion.class, MiniMeEntity.class),
                 new CompanionEntities.CompanionEntityModel(DuckCompanion.class, DuckEntity.class),
                 new CompanionEntities.CompanionEntityModel(DiglettCompanion.class, DiglettEntity.class),
-                new CompanionEntities.CompanionEntityModel(IceDragonCompanion.class, IceDragonEntity.class),
-                new CompanionEntities.CompanionEntityModel(MagicDragonCompanion.class, MagicDragonEntity.class),
+//                new CompanionEntities.CompanionEntityModel(IceDragonCompanion.class, IceDragonEntity.class),
+//                new CompanionEntities.CompanionEntityModel(MagicDragonCompanion.class, MagicDragonEntity.class),
                 new CompanionEntities.CompanionEntityModel(GorillaCompanion.class, GorillaEntity.class),
                 new CompanionEntities.CompanionEntityModel(TurtleCompanion.class, TurtleEntity.class),
-                new CompanionEntities.CompanionEntityModel(KoalaCompanion.class, KoalaEntity.class),
-                new CompanionEntities.CompanionEntityModel(BeeCompanion.class, BeeEntity.class)
+                new CompanionEntities.CompanionEntityModel(KoalaCompanion.class, KoalaEntity.class)
+//                new CompanionEntities.CompanionEntityModel(BeeCompanion.class, BeeEntity.class)
         );
     }
 

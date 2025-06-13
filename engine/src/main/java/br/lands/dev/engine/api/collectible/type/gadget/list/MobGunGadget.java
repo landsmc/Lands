@@ -1,8 +1,8 @@
-package br.lands.dev.engine.api.collectible.type.artifact.list;
+package br.lands.dev.engine.api.collectible.type.gadget.list;
 
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
-import br.lands.dev.engine.api.collectible.type.artifact.ArtifactCollectible;
+import br.lands.dev.engine.api.collectible.type.gadget.GadgetCollectible;
 import br.lands.dev.engine.api.collectible.util.particle.EnumSound;
 import br.lands.dev.engine.api.item.Item;
 import org.bukkit.DyeColor;
@@ -17,9 +17,9 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
 
-public class MobGunArtifact extends ArtifactCollectible {
+public class MobGunGadget extends GadgetCollectible {
 
-    public MobGunArtifact() {
+    public MobGunGadget() {
         super("Mob Gun", CollectibleRarity.EPIC, new ArrayList<>(), 1726603463478L);
 
         setIcon(Item.of(Material.ARROW));
