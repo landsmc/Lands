@@ -39,7 +39,6 @@ public class Game {
 
     private GameState state;
 
-    private World world;
     private Location spawn;
 
     private UUID winner;
@@ -50,6 +49,10 @@ public class Game {
         this.loadWorld();
 
         WorldUtil.setup(getWorld());
+    }
+
+    public World getWorld() {
+        return Bukkit.getWorlds().get(0);
     }
 
     public void handlePulse() {
@@ -124,34 +127,35 @@ public class Game {
         getAllUsers().forEach(this::updateSidebar);
     }
 
-    public void loadWorld() {
+    private void loadWorld() {
+        this.id = StringUtil.generateExclusiveCode(3) + "cm";
+        this.winner = null;
+
+        this.state = GameState.WAITING;
+        this.spawn = new Location(getWorld(), 0, 100, 0);
+
+        this.minPlayers = (int) Variable.MIN_PLAYERS.getDefaultValue();
+        this.maxPlayers = (int) Variable.MAX_PLAYERS.getDefaultValue();
+
+        Server local = Engine.getLocalServer();
+
+        local.writeProperty("enabled", false);
+
+        SkitController.clear();
+        Variable.reset();
+    }
+
+    protected void loadSlimeWorld() {
         SlimeWorldApi.createEmptyWorld(SWMPlugin.getInstance(), "event-world", world -> {
 
-            this.world = world;
-
-            this.id = StringUtil.generateExclusiveCode(3) + "cm";
-            this.winner = null;
-
-            this.state = GameState.WAITING;
-            this.spawn = new Location(world, 0, 100, 0);
-
-            this.minPlayers = (int) Variable.MIN_PLAYERS.getDefaultValue();
-            this.maxPlayers = (int) Variable.MAX_PLAYERS.getDefaultValue();
-
-            Server local = Engine.getLocalServer();
-
-            local.writeProperty("enabled", false);
-
-            SkitController.clear();
-            Variable.reset();
+            this.loadWorld();
         });
     }
 
     public void reset() {
         getAllUsers().forEach(user -> user.getAccount().redirectToLobby());
 
-        if (getAllUsers().isEmpty() && hasWorld())
-            SlimeWorldApi.unloadWorld(world, this::loadWorld);
+        this.loadWorld();
     }
 
     public void setState(GameState state) {
@@ -283,7 +287,7 @@ public class Game {
     }
 
     public boolean hasWorld() {
-        return world != null;
+        return getWorld() != null;
     }
 
     public Set<User> getAllUsers() {

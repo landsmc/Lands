@@ -49,8 +49,6 @@ public class ProxyEngine extends Plugin {
 
         Engine.getServerData().handle(800);
 
-        Engine.getServerData().local().setWhitelist(true, Set.of(), Set.of());
-
         new ProxyCommandHandler(this).handle(Constant.SOURCE_DIR + ".engine.proxy.command.list");
         new ListenerHandler(this).handle(Constant.SOURCE_DIR + ".engine.proxy");
 

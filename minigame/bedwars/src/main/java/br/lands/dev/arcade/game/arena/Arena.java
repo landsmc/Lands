@@ -377,7 +377,7 @@ public class Arena extends Room {
             /* Verificar camas */
             checkTeamBeds();
 
-            if (getTotalPlayers() > 1) {
+            if (hasNecessaryPlayers()) {
                 /* Atualizar geradores */
                 updateGenerators();
 
@@ -465,6 +465,19 @@ public class Arena extends Room {
         getAllUsers().forEach(user -> updateSidebarTime(user.getSidebar()));
     }
 
+    public boolean hasNecessaryPlayers() {
+        Slot slot = getSlot();
+
+        int totalPlayers = getTotalPlayers();
+
+        if (totalPlayers <= 1) return false;
+
+        return switch (slot) {
+            case SOLO -> true;
+            case DUO, TRIO, QUARTET -> getAliveTeams().size() > 1;
+            default -> false;
+        };
+    }
     protected void updateEventSidebar(Event event) {
         EventPhase phase = event.getPhase();
 

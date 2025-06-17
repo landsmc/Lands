@@ -100,6 +100,8 @@ public class BedMember extends Member {
         if (!arcade.name().contains("VERSUS"))
             stream = stream.filter(search -> search.getType().equals(type));
 
+        stream = stream.filter(search -> search.getArcade().getSlot().equals(arcade.getSlot()));
+
         BedStats stats = stream.findFirst().orElse(null);
 
         if (stats == null) {
