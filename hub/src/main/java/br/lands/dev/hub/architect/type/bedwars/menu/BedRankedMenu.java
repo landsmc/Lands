@@ -49,7 +49,7 @@ public class BedRankedMenu extends Menu {
                         close();
                         sound(MenuSound.DONE);
 
-                        account.redirectTo(arcade, RoomType.RANKED);
+                        new BedNormalNavigationMenu(getPlayer(), arcade, this).build();
                     }));
 
             i += 2;

@@ -148,7 +148,7 @@ public class ArenaStateProvider {
                 if (arena.isType(RoomType.RANKED))
                     arena.send(
                             "§a§m--------------------------------",
-                            StringUtil.StringHelper.makeCenteredMessage("§5§lRANKED BED WARS"),
+                            StringUtil.StringHelper.makeCenteredMessage("§4§lRANKED BED WARS"),
                             "",
                             StringUtil.StringHelper.makeCenteredMessage("§eAlguns §6itens§e estão inativos."),
                             StringUtil.StringHelper.makeCenteredMessage("§eVença e suba seu §6rank."),

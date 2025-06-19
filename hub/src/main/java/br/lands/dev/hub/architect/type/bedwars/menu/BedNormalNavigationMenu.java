@@ -19,10 +19,17 @@ public class BedNormalNavigationMenu extends Menu {
 
     private final ArcadeType arcade;
 
+    private final RoomType type;
+
     public BedNormalNavigationMenu(Player player, ArcadeType arcade, Menu last) {
+        this(player, arcade, RoomType.CASUAL, last);
+    }
+
+    public BedNormalNavigationMenu(Player player, ArcadeType arcade, RoomType type, Menu last) {
         super(player, arcade.getServer().getName() + " " + arcade.getName(), last, 3);
 
         this.arcade = arcade;
+        this.type = type;
     }
 
     @Override
@@ -55,7 +62,7 @@ public class BedNormalNavigationMenu extends Menu {
                     close();
                     sound(MenuSound.DONE);
 
-                    account.redirectTo(arcade, RoomType.CASUAL);
+                    account.redirectTo(arcade, type);
                 }));
 
         /* Adicionar seletor de mapas */
@@ -85,7 +92,7 @@ public class BedNormalNavigationMenu extends Menu {
                     }
 
                     sound(MenuSound.PAGINATED);
-                    new MapSelectorMenu(getPlayer(), arcade, RoomType.CASUAL, null, this).build();
+                    new MapSelectorMenu(getPlayer(), arcade, type, null, this).build();
                 });
     }
 }

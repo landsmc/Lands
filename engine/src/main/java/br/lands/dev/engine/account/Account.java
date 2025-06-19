@@ -622,8 +622,6 @@ public class Account {
             return;
         }
 
-        System.out.println("send routing");
-
         Engine.getRouteData().save(id, route);
 
         new AccountRouteSendMessage(this, route).submit();

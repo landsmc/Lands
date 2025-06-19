@@ -260,11 +260,7 @@ public class Arena extends Room {
         System.out.println("[Arena - " + id() + "] " + player.getName() + " entrou na sala.");
 
         if (user.isFirstLogin())
-            Engine.getExecutor().sync(() -> {
-                hideAndShow(player);
-
-                System.out.println("rodou para " + player.getName());
-            }, 5L);
+            Engine.getExecutor().sync(() -> hideAndShow(player), 5L);
         else
             hideAndShow(player);
 
@@ -503,8 +499,8 @@ public class Arena extends Room {
 
         String prefix = !user.isState(PlayerState.PLAYING) ? "§7[MORTO] " : "";
 
-        if (Objects.requireNonNull(type) == ChatType.TEAM) {
-            List<User> usersToSend = !user.isState(PlayerState.DIED)
+        if (type.equals(ChatType.TEAM)) {
+            List<User> usersToSend = user.isState(PlayerState.PLAYING)
                     ? getTeamUsers(team)
                     : getAllUsers().stream().filter(search -> !search.isState(PlayerState.PLAYING)).toList();
 
@@ -523,7 +519,7 @@ public class Arena extends Room {
             });
 
         } else {
-            List<User> usersToSend = !user.isState(PlayerState.DIED)
+            List<User> usersToSend = user.isState(PlayerState.PLAYING)
                     ? getUsers()
                     : getAllUsers().stream().filter(search -> !search.isState(PlayerState.PLAYING)).toList();
 
@@ -825,7 +821,7 @@ public class Arena extends Room {
 
         for (Team team : getTeamList()) {
 
-            sidebar.addRow(team.getCodeId(), team.getColoredId() + "§f " + team.getName() + ": "
+            sidebar.addRow(team.getCodeId(), team.getDisplay() + ": "
                     + team.getBedName(getAliveUsers(team).size())
                     + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
                     ? " §7(VOCÊ)" : ""));
@@ -839,7 +835,7 @@ public class Arena extends Room {
 
         for (Team team : getTeamList()) {
 
-            sidebar.updateRow(team.getCodeId(), team.getColoredId() + "§f " + team.getName() + ": "
+            sidebar.updateRow(team.getCodeId(), team.getDisplay() + ": "
                     + team.getBedName(getAliveUsers(team).size())
                     + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
                     ? " §7(VOCÊ)" : ""));

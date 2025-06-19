@@ -56,10 +56,10 @@ public abstract class Room {
 
     private final List<Team> teams = new ArrayList<>();
 
-    private final Set<Player> players = Collections.synchronizedSet(new HashSet<>());
+    private final Set<Player> players = new CopyOnWriteArraySet<>();
 
-    private final Set<UUID> reserves = Collections.synchronizedSet(new HashSet<>());
-    private final Set<RollbackBlock> rollbackBlocks = Collections.synchronizedSet(new CopyOnWriteArraySet<>());
+    private final Set<UUID> reserves = new CopyOnWriteArraySet<>();
+    private final Set<RollbackBlock> rollbackBlocks = new CopyOnWriteArraySet<>();
 
     private final java.util.Map<String, Object> properties = new HashMap<>();
 

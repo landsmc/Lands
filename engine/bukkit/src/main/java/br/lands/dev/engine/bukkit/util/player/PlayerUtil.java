@@ -22,6 +22,8 @@ public class PlayerUtil {
 
             objective.setDisplayName(ChatColor.DARK_RED + "❤");
             objective.setDisplaySlot(DisplaySlot.BELOW_NAME);
+
+            objective.getScore(player.getName()).setScore((int) player.getHealth());
         }
     }
 
