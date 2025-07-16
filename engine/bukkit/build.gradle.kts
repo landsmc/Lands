@@ -17,9 +17,9 @@ dependencies {
 
     compileOnly(
         files(
-            "${rootProject.projectDir}/libs/spigot.jar",
-            "${rootProject.projectDir}/libs/protocol.jar",
-            "${rootProject.projectDir}/libs/viaversion.jar"
+            "C://API/LandsSpigot.jar",
+            "C://API/ProtocolLib.jar",
+            "C://API/ViaVersion.jar"
         )
     )
 }
