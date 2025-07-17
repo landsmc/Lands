@@ -299,8 +299,17 @@ public class ProtocolHandler {
 
     private static void handleGameProfile(Player player, Skin skin) {
         WrappedGameProfile playerProfile = WrappedGameProfile.fromPlayer(player);
+        UUID uniqueId = UUID.randomUUID();
+        String name = player.getName() + "-" + uniqueId.toString().substring(0, 8);
+        if (skin != null) {
+            if (skin.getId() != null)
+                uniqueId = skin.getId();
 
-        WrappedGameProfile skinProfile = new WrappedGameProfile(skin.getId(), skin.getName());
+            if (skin.getName() != null && !skin.getName().isEmpty())
+                name = skin.getName();
+        }
+
+        WrappedGameProfile skinProfile = new WrappedGameProfile(uniqueId, name);
 
         skinProfile.getProperties().clear();
 

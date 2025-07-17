@@ -4,6 +4,9 @@ import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.api.collectible.operator.CollectibleOperator;
+import br.lands.dev.engine.api.skin.Skin;
+import br.lands.dev.engine.api.skin.enums.SkinCategory;
+import br.lands.dev.engine.api.skin.texture.SkinTexture;
 import br.lands.dev.engine.api.title.Title;
 import br.lands.dev.engine.backend.data.list.profile.AccountData;
 import br.lands.dev.engine.bukkit.BukkitEngine;
@@ -14,9 +17,11 @@ import br.lands.dev.engine.bukkit.service.manager.list.PermissionManager;
 import br.lands.dev.engine.bukkit.service.user.UserModel;
 import br.lands.dev.engine.bukkit.util.title.account.handler.TitleHandler;
 import br.lands.dev.engine.controller.list.AccountController;
+import br.lands.dev.engine.http.minecraft.MinecraftAccountService;
 import br.lands.dev.engine.server.Server;
 import br.lands.dev.engine.server.whitelist.ServerWhitelist;
 import br.lands.dev.engine.util.Util;
+import com.mojang.authlib.properties.Property;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -171,8 +176,13 @@ public class AccountListener implements Listener {
         if (account.isUsingFake() || !player.getName().equalsIgnoreCase(account.getName()))
             ProtocolHandler.changePlayerName(player, account.getNickname(), false);
 
-        if (account.hasSkin())
-            ProtocolHandler.changePlayerSkin(player, account.getSkin());
+        if (!account.hasSkin()) {
+            SkinTexture skinTexture = MinecraftAccountService.getSkinTexture(player.getUniqueId());
+            Skin skin = new Skin(SkinCategory.OWN, player.getUniqueId(), player.getName(), skinTexture);
+            account.setSkin(skin);
+        }
+
+        ProtocolHandler.changePlayerSkin(player, account.getSkin());
 
         if (!Engine.isArcadeServer())
             account.setRoute(Engine.getLocalServer());

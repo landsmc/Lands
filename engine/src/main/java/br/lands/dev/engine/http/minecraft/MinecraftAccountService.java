@@ -1,10 +1,12 @@
 package br.lands.dev.engine.http.minecraft;
 
+import br.lands.dev.engine.backend.database.type.redis.RedisDatabase;
 import com.google.gson.JsonObject;
 import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.http.minecraft.objects.MinecraftStatus;
 import br.lands.dev.engine.api.skin.texture.SkinTexture;
+import com.mojang.authlib.properties.Property;
 import redis.clients.jedis.Jedis;
 
 import java.net.URI;
@@ -105,50 +107,33 @@ public class MinecraftAccountService {
         }
     }
 
-    public static SkinTexture getSkinTexture(UUID playerId) {
+    public static SkinTexture getSkinTexture(UUID uniqueId) {
+        Property property = null;
+
         try (Jedis jedis = Engine.getRedis().getResource()) {
-
-            if (jedis.exists(SKIN_TEXTURE_KEY + playerId)) {
-                String data = jedis.get(SKIN_TEXTURE_KEY + playerId);
-
-                return Engine.getGson().fromJson(data, SkinTexture.class);
-            }
-
-            HttpClient client = Engine.getHttpClient();
-
-            HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(String.format(
-                            SESSION_SERVER_API,
-                            playerId.toString()
-                    )))
-                    .header("User-Agent", Constant.REQUEST_USER_AGENT)
-                    .GET()
-                    .build();
-
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-
-            if (response.statusCode() != 200) return null;
-
-            JsonObject data = Engine.getGson().fromJson(response.body(), JsonObject.class);
-
-            if (data == null || !data.has("textures")) return null;
-
-            JsonObject textures = data.get("textures").getAsJsonObject();
-
-            if (!textures.has("raw")) return null;
-
-            JsonObject raw = textures.get("raw").getAsJsonObject();
-
-            String value = raw.get("value").getAsString(), signature = raw.get("signature").getAsString();
-
-            SkinTexture texture = new SkinTexture(value, signature);
-
-            jedis.setex(SKIN_TEXTURE_KEY + playerId, 300, Engine.getGson().toJson(texture));
-
-            return texture;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
+            if (jedis.exists(uniqueId.toString() + ":textures"))
+                property = Engine.getGson().fromJson(jedis.get(uniqueId + ":textures"), Property.class);
         }
+
+        if (property == null) {
+            String url = "https://sessionserver.mojang.com/session/minecraft/profile/" + uniqueId.toString() + "?unsigned=false";
+            br.lands.dev.engine.util.http.HttpRequest httpRequest = br.lands.dev.engine.util.http.HttpRequest.get(url).connectTimeout(5000).readTimeout(5000).userAgent("Administrator/1.0.0").accept(br.lands.dev.engine.util.http.HttpRequest.CONTENT_TYPE_JSON);
+
+            if (httpRequest.wasSuccessful()) {
+
+                JsonObject json = httpRequest.json().getAsJsonObject();
+                JsonObject prop = json.getAsJsonArray("properties").get(0).getAsJsonObject();
+
+                try (Jedis jedis = Engine.getRedis().getResource()) {
+                    jedis.setex(uniqueId + ":textures", 10800, prop.toString());
+                }
+
+                property = Engine.getGson().fromJson(prop, Property.class);
+                if (property != null)
+                    return new SkinTexture(property.getValue(), property.getSignature());
+            }
+        }
+
+        return null;
     }
 }

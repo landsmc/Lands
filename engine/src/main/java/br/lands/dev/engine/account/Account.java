@@ -807,8 +807,9 @@ public class Account {
     public Skin getMainSkin() {
         SkinTexture texture = MinecraftAccountService.getSkinTexture(id);
 
-        if (texture != null)
+        if (texture != null) {
             return new Skin(SkinCategory.OWN, id, name, texture);
+        }
 
         return null;
     }
