@@ -33,12 +33,6 @@ public class SkinCommand implements CommandInheritor {
             return;
         }
 
-        if (!(account.isVip() || account.hasPermission(Constant.SKIN_ACCESS_PERMISSION))) {
-            account.send("§cVocê não pode selecionar outra skin! Adquira o rank " + GroupType.PRO.getColoredName()
-                         + "§c ou compre o acesso em: §e" + Constant.SERVER_STORE);
-            return;
-        }
-
         String search = args[0];
 
         if (search.equalsIgnoreCase("#") || search.equalsIgnoreCase("reset")) {
@@ -68,6 +62,12 @@ public class SkinCommand implements CommandInheritor {
                 account.send("§cOcorreu um erro ao tentar redefinir a sua skin.");
             }
 
+            return;
+        }
+
+        if (!(account.isVip() || account.hasPermission(Constant.SKIN_ACCESS_PERMISSION))) {
+            account.send("§cVocê não pode selecionar outra skin! Adquira o rank " + GroupType.PRO.getColoredName()
+                    + "§c ou compre o acesso em: §e" + Constant.SERVER_STORE);
             return;
         }
 
