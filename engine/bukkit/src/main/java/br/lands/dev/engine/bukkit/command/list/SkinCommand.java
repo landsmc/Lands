@@ -49,11 +49,11 @@ public class SkinCommand implements CommandInheritor {
             account.send("§aRedefinindo...");
 
             try {
-                Skin main = account.getMainSkin();
+                SkinTexture skinTexture = MinecraftAccountService.getSkinTexture(player.getUniqueId());
+                Skin skin = new Skin(SkinCategory.OWN, player.getUniqueId(), player.getName(), skinTexture);
+                account.setSkin(skin);
 
-                account.setSkin(main);
-
-                ProtocolHandler.changePlayerSkin(player, main);
+                ProtocolHandler.changePlayerSkin(player, skin);
 
                 account.send("§aA sua skin foi redefinida com sucesso!");
             } catch (Exception e) {

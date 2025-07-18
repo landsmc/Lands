@@ -129,11 +129,11 @@ public class MinecraftAccountService {
                 }
 
                 property = Engine.getGson().fromJson(prop, Property.class);
-                if (property != null)
-                    return new SkinTexture(property.getValue(), property.getSignature());
             }
         }
 
-        return null;
+        if (property == null) return null;
+
+        return new SkinTexture(property.getValue(), property.getSignature());
     }
 }
