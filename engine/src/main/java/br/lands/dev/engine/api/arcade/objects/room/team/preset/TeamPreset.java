@@ -55,7 +55,7 @@ public class TeamPreset extends Team {
     }
 
     public String getDisplay() {
-        return getColoredId() + " " + getName();
+        return getColor() + getName();
     }
 
     public String getBedName(int aliveUsers) {

@@ -822,7 +822,7 @@ public class Arena extends Room {
 
         for (Team team : getTeamList()) {
 
-            sidebar.addRow(team.getCodeId(), team.getDisplay() + ": "
+            sidebar.addRow(team.getCodeId(), team.getDisplay() + "§f: "
                     + team.getBedName(getAliveUsers(team).size())
                     + (user.isPlayer() && team.equals(userTeam) && !user.isState(PlayerState.DIED)
                     ? " §7(VOCÊ)" : ""));
