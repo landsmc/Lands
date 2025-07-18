@@ -468,11 +468,12 @@ public class Arena extends Room {
 
         if (totalPlayers <= 1) return false;
 
-        return switch (slot) {
-            case SOLO -> true;
-            case DUO, TRIO, QUARTET -> getAliveTeams().size() > 1;
-            default -> false;
-        };
+        return getAliveTeams().size() > 1;
+//        return switch (slot) {
+//            case SOLO -> true;
+//            case DUO, TRIO, QUARTET -> getAliveTeams().size() > 1;
+//            default -> false;
+//        };
     }
     protected void updateEventSidebar(Event event) {
         EventPhase phase = event.getPhase();
