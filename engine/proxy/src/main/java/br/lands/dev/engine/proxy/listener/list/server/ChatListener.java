@@ -1,5 +1,6 @@
 package br.lands.dev.engine.proxy.listener.list.server;
 
+import br.lands.dev.engine.proxy.ProxyEngine;
 import br.lands.dev.engine.server.enums.ServerType;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.event.ChatEvent;
@@ -57,6 +58,7 @@ public class ChatListener implements Listener {
                         .list(search -> search.isStaffer() && search.getToggle().isStaffChatMessagesEnabled())
                         .forEach(search -> search.send(Constant.STAFF_CHAT_PREFIX + tag.getPrefix() + account.getName() + ": §f" + Util.color(message)));
 
+                ProxyEngine.getInstance().getDiscord().getWebhookProvider().sendMessage(account, message);
                 event.setCancelled(true);
             }
         }

@@ -2,6 +2,7 @@ package br.lands.dev.engine;
 
 import br.lands.dev.engine.backend.data.list.api.*;
 import br.lands.dev.engine.backend.data.list.member.list.*;
+import com.google.common.base.Joiner;
 import com.google.gson.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -37,6 +38,7 @@ import java.util.logging.Logger;
  * Para mais informações, entre em contato: cassioadrianosilva@gmail.com
  */
 public class Engine {
+    public static final Joiner JOINER = Joiner.on(" ");
 
     @Getter
     @Setter
