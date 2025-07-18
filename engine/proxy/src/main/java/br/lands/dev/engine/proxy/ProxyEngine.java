@@ -1,5 +1,6 @@
 package br.lands.dev.engine.proxy;
 
+import br.lands.dev.engine.proxy.service.server.discord.ProxyDiscord;
 import com.google.gson.JsonObject;
 import lombok.Getter;
 import lombok.Setter;
@@ -28,6 +29,7 @@ public class ProxyEngine extends Plugin {
     private static ProxyEngine instance;
 
     private JsonObject config;
+    private ProxyDiscord discord;
 
     @Override
     public void onLoad() {
@@ -44,6 +46,11 @@ public class ProxyEngine extends Plugin {
     public void onEnable() {
         // Iniciando configuração do config.json
         this.config = ConfigHandler.handle(this);
+        try {
+            discord = new ProxyDiscord("MTM5NTYzMDUzOTg2MzQ5NDcyNw.GKSuKG.gYazN8vcv35jcqvlUf2uxQtnC0NK5lvAjQGqXc");
+        } catch (Exception ex) {
+            getLogger().warning("> Ocorreu um problema ao se conectar com o bot: " + ex.getMessage());
+        }
 
         CompletableFuture.runAsync(() -> new RedisListener(new RedisMessenger(), Constant.REDIS_CHANNELS_LIST).load());
 
