@@ -69,7 +69,7 @@ public abstract class Architect implements Listener {
     );
 
     private static final List<String> WELCOME_SUBTITLE = Arrays.asList(
-            "§eBem-vindo(a)!",
+            "§eBem-vindo!",
             "§eSentimos a sua falta!",
             "§ePronto para a diversão?",
             "§eDor hoje, glória amanhã."

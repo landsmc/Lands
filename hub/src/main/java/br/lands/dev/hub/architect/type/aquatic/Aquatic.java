@@ -64,7 +64,7 @@ public class Aquatic extends Architect {
         sidebar.addRow("id", "§8" + getId());
 
         sidebar.blankRow();
-        sidebar.addRow("lore_one", "§7Bem-vindo(a)!");
+        sidebar.addRow("lore_one", "§7Bem-vindo!");
         sidebar.addRow("lore_two", "§7Selecione um modo!");
 
         sidebar.blankRow();

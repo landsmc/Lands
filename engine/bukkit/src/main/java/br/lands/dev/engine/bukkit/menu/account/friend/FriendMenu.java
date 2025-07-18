@@ -68,7 +68,7 @@ public class FriendMenu extends Menu {
                     new FriendPendingMenu(account, this).build();
                 }));
 
-        add(5, 5, Item.of(Material.NAME_TAG, "§aAdicionar amigo(a)",
+        add(5, 5, Item.of(Material.NAME_TAG, "§aAdicionar amigo",
                         "§eClique para adicionar.")
                 .click(event -> {
                     sound(MenuSound.PAGINATED);
