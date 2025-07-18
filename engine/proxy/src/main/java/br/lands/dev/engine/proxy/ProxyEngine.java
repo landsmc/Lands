@@ -48,6 +48,7 @@ public class ProxyEngine extends Plugin {
         this.config = ConfigHandler.handle(this);
         try {
             discord = new ProxyDiscord("MTM5NTYzMDUzOTg2MzQ5NDcyNw.GKSuKG.gYazN8vcv35jcqvlUf2uxQtnC0NK5lvAjQGqXc");
+            getLogger().fine("> A conexão com o bot foi estabelecida com sucesso.");
         } catch (Exception ex) {
             getLogger().warning("> Ocorreu um problema ao se conectar com o bot: " + ex.getMessage());
         }
@@ -70,9 +71,8 @@ public class ProxyEngine extends Plugin {
     public void onDisable() {
         Engine.getReportData().clear();
         Engine.getPartyData().clear();
-
         Engine.unload();
-
+        discord.onDisable();
         getLogger().info("Proxy desligado com sucesso.");
     }
 }

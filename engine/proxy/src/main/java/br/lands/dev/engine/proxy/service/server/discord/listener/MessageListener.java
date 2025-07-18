@@ -29,7 +29,7 @@ public class MessageListener extends ListenerAdapter {
         Message message = event.getMessage();
         if (message.isSuppressedEmbeds() || message.isTTS()) return;
 
-        long channelId = 1311840760320102420L;
+        long channelId = 1291217517783810120L;
         if (event.getChannel().getIdLong() != channelId) return;
 
         String minecraftMessage = formatMessage(message);
