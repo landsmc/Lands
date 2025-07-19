@@ -1,11 +1,9 @@
 package br.lands.dev.engine.proxy;
 
-import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.api.punishment.enums.PunishmentCategory;
 import br.lands.dev.engine.api.punishment.enums.PunishmentReason;
 import br.lands.dev.engine.proxy.service.server.discord.ProxyDiscord;
 
-import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 public class Test {
