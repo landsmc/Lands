@@ -1,4 +1,5 @@
 package br.lands.dev.engine.proxy.service.server.discord;
+import br.lands.dev.engine.proxy.service.server.discord.builder.EmbedBuilder;
 import br.lands.dev.engine.proxy.service.server.discord.listener.MessageListener;
 import br.lands.dev.engine.proxy.service.server.discord.webook.WebhookProvider;
 import lombok.Getter;
@@ -12,6 +13,7 @@ import net.dv8tion.jda.api.requests.GatewayIntent;
 public class ProxyDiscord {
     private final JDA jda;
     private final WebhookProvider webhookProvider;
+    private final EmbedBuilder embedBuilder;
 
     public ProxyDiscord(String token) {
         this.jda = JDABuilder.createDefault(token,
@@ -24,6 +26,7 @@ public class ProxyDiscord {
         this.jda.addEventListener(new MessageListener());
         this.webhookProvider = new WebhookProvider(this);
         this.webhookProvider.onEnable();
+        this.embedBuilder = new EmbedBuilder(this.jda);
     }
 
     public void onDisable() {

@@ -1,6 +1,7 @@
 package br.lands.dev.engine.proxy.command.list.multi;
 
 import br.lands.dev.engine.backend.database.type.redis.message.list.account.punishment.AccountViewPunishmentMessage;
+import br.lands.dev.engine.proxy.ProxyEngine;
 import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.chat.TextComponent;
 import br.lands.dev.engine.Constant;
@@ -127,6 +128,8 @@ public class PunishCommands implements CommandInheritor {
                     punishment.isTemporary() ? "temporariamente" : "permanentemente",
                     reason.getName(),
                     punishment.getCode())));
+
+        ProxyEngine.getInstance().getDiscord().getEmbedBuilder().sendPunishEmbed(target, category, reason);
     }
 
     @Command(name = "cban", aliases = {"cheatingban"}, group = GroupType.PRIME, onlyPlayer = false)
