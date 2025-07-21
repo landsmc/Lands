@@ -118,7 +118,7 @@ public class PunishCommands implements CommandInheritor {
         Engine.getPunishmentData().save(punishment);
 
         Engine.getAccountController()
-                .list(account -> account.inServer(target.getServerType()))
+                .list(account -> target.isOnline() && target.getServerType() != null && account.inServer(target.getServerType()))
                 .forEach(account -> account.send("§cUm jogador da sua sala foi §c§lpunido §cobrigado pelas denúncias."));
 
         sender.send("§cVocê puniu " + target.getNickname() + " por " + reason.getName() + ".");
