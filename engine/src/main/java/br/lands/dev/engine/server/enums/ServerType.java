@@ -27,11 +27,11 @@ public enum ServerType {
     HUB("Hub", "hub", ServerStyle.NORMAL, emptyList()),
     HUB_BEDWARS("BedWars", "hub-bedwars", ServerStyle.NORMAL, emptyList()),
     HUB_PVP("PvP", "hub-pvp", ServerStyle.NORMAL, emptyList()),
-    HUB_PRACTICE("Practice", "hub-practice", ServerStyle.NORMAL, emptyList()),
+    HUB_PRACTICE("Duels", "hub-practice", ServerStyle.NORMAL, emptyList()),
     HUB_AQUATIC("Water Fight", "hub-aquatic", ServerStyle.NORMAL, emptyList()),
 
     /* Arcade Servers */
-    PRACTICE("Practice", "practice", "DIAMOND_SWORD", ServerStyle.ARCADE_GAMES, singletonList(ServerFlag.NON_CHANGE_TAG), true),
+    PRACTICE("Duels", "practice", "DIAMOND_SWORD", ServerStyle.ARCADE_GAMES, singletonList(ServerFlag.NON_CHANGE_TAG), true),
     PVP("PvP", "pvp", "IRON_CHESTPLATE", ServerStyle.ARCADE_GAMES, emptyList(), true),
     BEDWARS("BedWars", "bedwars", "BED", ServerStyle.ARCADE_GAMES, singletonList(ServerFlag.MULTIPLE_SERVERS), true),
     AQUATIC("Water Fight", "aquatic", "WATER_BUCKET", ServerStyle.ARCADE_GAMES, singletonList(ServerFlag.NON_CHANGE_TAG), true),

@@ -72,8 +72,6 @@ public class PvP extends Architect {
 
         sidebar.clear();
         sidebar.setTitle("§b§lPVP");
-
-        sidebar.addRow("id", "§8" + getId());
         sidebar.blankRow();
 
         sidebar.addRow("text_one", "§7Bem-vindo!");

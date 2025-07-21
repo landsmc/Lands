@@ -16,3 +16,4 @@ include(
     "event",
     "hub"
 )
+include("binding")

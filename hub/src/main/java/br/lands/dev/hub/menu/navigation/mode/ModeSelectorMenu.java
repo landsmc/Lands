@@ -26,7 +26,7 @@ public class ModeSelectorMenu extends Menu {
     private final User user;
 
     public ModeSelectorMenu(Player player) {
-        super(player, "Selecionar modo", 3);
+        super(player, "Selecionar modo", 5);
 
         this.user = (User) User.of(player.getUniqueId());
     }
@@ -37,45 +37,61 @@ public class ModeSelectorMenu extends Menu {
 
         Account account = user.getAccount();
 
-        buildComponent(10, ServerType.BEDWARS,
+        add(4, Item.of(Material.ACACIA_DOOR_ITEM, "§aLobby principal")
+                .lore("",
+                        "§7Voltar ao lobby principal.")
+                .flags(ItemFlag.values())
+                .click(event -> {
+                    if (account.getServerType().equals(ServerType.HUB)) return;
+
+                    account.redirectTo(ServerType.HUB);
+                }));
+
+        buildComponent(20, ServerType.BEDWARS,
                 "§7Destrua as camas inimigas,",
                 "§7seja o último vivo, e vença!");
 
-        buildComponent(11, ServerType.PRACTICE,
+        buildComponent(22, ServerType.PRACTICE,
                 "§7Jogue modos únicos,",
                 "§7e vença os inimigos!");
 
-        buildComponent(12, ServerType.PVP,
-                "§7Desafie outros jogadores",
-                "§7com suas habilidades especiais.");
+//        buildComponent(12, ServerType.PVP,
+//                "§7Desafie outros jogadores",
+//                "§7com suas habilidades especiais.");
 
-        buildComponent(13, ServerType.AQUATIC,
+        buildComponent(24, ServerType.AQUATIC,
                 "§7Enfrente outros jogadores",
                 "§7em zonas aquáticas.");
 
-        add(14, Item.of(Material.DIAMOND_PICKAXE, "§aRankUP Medieval",
+//        add(14, Item.of(Material.DIAMOND_PICKAXE, "§aRankUP Medieval",
+//                        "",
+//                        "§7Upe o seu Rank",
+//                        "§7e torne-se o melhor.",
+//                        "",
+//                        "§a" + Constant.ARROW_SYMBOL + " Clique para jogar!")
+//                .flags(ItemFlag.values())
+//                .click(event -> {
+//                    close();
+//
+//                    if (account.hasCooldown(CooldownType.PLAY_GAME)) {
+//                        sound(MenuSound.ERROR);
+//                        account.send("§cAguarde " + account.getCooldownTime(CooldownType.PLAY_GAME) + " para se conectar novamente.");
+//                        return;
+//                    }
+//
+//                    sound(MenuSound.DONE);
+//
+//                    new ServerSendRequesterMessage(
+//                            account.getId(),
+//                            "rankup"
+//                    ).submit();
+//                }));
+        add(40, Item.of(Material.BREWING_STAND_ITEM, "§aSala customizada")
+                .lore("§7Crie a sua própria sala",
+                        "§7para jogar com amigos.",
                         "",
-                        "§7Upe o seu Rank",
-                        "§7e torne-se o melhor.",
-                        "",
-                        "§a" + Constant.ARROW_SYMBOL + " Clique para jogar!")
-                .flags(ItemFlag.values())
-                .click(event -> {
-                    close();
-
-                    if (account.hasCooldown(CooldownType.PLAY_GAME)) {
-                        sound(MenuSound.ERROR);
-                        account.send("§cAguarde " + account.getCooldownTime(CooldownType.PLAY_GAME) + " para se conectar novamente.");
-                        return;
-                    }
-
-                    sound(MenuSound.DONE);
-
-                    new ServerSendRequesterMessage(
-                            account.getId(),
-                            "rankup"
-                    ).submit();
-                }));
+                        "§cEm breve!"
+                ));
 
         show();
     }

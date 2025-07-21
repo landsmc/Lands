@@ -332,7 +332,7 @@ public abstract class Architect implements Listener {
         HologramServer hologram = BukkitEngine.getManager().getHologram().spawnServer(arcade.id(), location);
 
         hologram.setText(Arrays.asList(
-                "§6§l" + (arcade.equals(ArcadeType.NONE) ? "§k?????" : arcade.getName().toUpperCase()),
+                "§6§l" + (arcade.equals(ArcadeType.NONE) ? "§k?????" : (arcade.getBuilder().isOnlySlotName() ? arcade.getSlot().getName().toUpperCase() : arcade.getName().toUpperCase())),
                 "§e" + Util.formatNumber(arcade.getPlayingNow()) + " jogando."
         ));
     }

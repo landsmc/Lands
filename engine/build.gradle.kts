@@ -11,6 +11,7 @@ dependencies {
     // Pix APIs
     implementation("com.google.zxing:core:3.5.1")
     implementation("com.google.zxing:javase:3.5.1")
+    implementation("net.dv8tion:JDA:5.6.1")
 
     compileOnly(
         files(

@@ -76,7 +76,7 @@ public class ServerListener implements Listener {
             for (Sidebar sidebar : BukkitEngine.getManager().getSidebar().list()) {
                 if (sidebar == null || sidebar.getOwner() == null) continue;
 
-                sidebar.updateRow("players", "Players: §a" + Engine.getServerData().getOnlinePlayers());
+                sidebar.updateRow("players", "Jogadores: §a" + Engine.getServerData().getOnlinePlayers());
             }
         }
     }

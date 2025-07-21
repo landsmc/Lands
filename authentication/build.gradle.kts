@@ -11,7 +11,7 @@ dependencies {
 
     compileOnly(
         files(
-            "${rootProject.projectDir}/libs/spigot.jar"
+            "C://API/LandsSpigot.jar"
         )
     )
 }

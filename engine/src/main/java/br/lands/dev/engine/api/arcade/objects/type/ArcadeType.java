@@ -132,14 +132,16 @@ public enum ArcadeType {
 
     /* Aquatic Modes */
     AQUATIC_SOLO(ArcadeTypeBuilder.builder()
-            .name("Solo")
+            .name("Aquatic 1v1")
+            .onlySlotName(true)
             .iconId("WATER_BUCKET")
             .server(ServerType.AQUATIC)
             .slot(Slot.SOLO)
             .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NON_FULL_NAME))
             .build()),
     AQUATIC_DUO(ArcadeTypeBuilder.builder()
-            .name("Duplas")
+            .name("Aquatic 2v2")
+            .onlySlotName(true)
             .iconId("WATER_BUCKET")
             .server(ServerType.AQUATIC)
             .slot(Slot.DUO)

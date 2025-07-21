@@ -128,7 +128,7 @@ public class BedWars extends Architect {
         sidebar.addRow("bed_kill", "Camas Quebradas: §a" + Util.formatNumber(member.getTotalBedDestruction()));
 
         sidebar.blankRow();
-        sidebar.addRow("players", "Players: §a" + Util.formatNumber(Engine.getServerData().getOnlinePlayers()));
+        sidebar.addRow("players", "Jogadores: §a" + Util.formatNumber(Engine.getServerData().getOnlinePlayers()));
 
         sidebar.blankRow();
         sidebar.addWebsiteRow();

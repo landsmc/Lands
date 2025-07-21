@@ -1,5 +1,6 @@
 package br.lands.dev.engine.account.metadata;
 
+import br.lands.dev.engine.account.metadata.discord.Discord;
 import br.lands.dev.engine.account.metadata.title.TitleData;
 import lombok.Getter;
 import lombok.Setter;
@@ -40,6 +41,7 @@ public class AccountMetadata {
     private FriendInfo friendInfo = new FriendInfo();
 
     private Fake fake = new Fake();
+    private Discord discord = Discord.builder().build();
 
     private final Set<Block> blocks = new HashSet<>();
 

@@ -29,6 +29,9 @@ public class ArcadeTypeBuilder {
     private final Slot slot = Slot.NONE;
 
     @Builder.Default
+    private final boolean onlySlotName = false;
+
+    @Builder.Default
     private final List<String> lore = new ArrayList<>();
 
     @Builder.Default

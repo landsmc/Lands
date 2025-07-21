@@ -110,9 +110,7 @@ public class Practice extends Architect {
         Sidebar sidebar = user.getSidebar();
 
         sidebar.clear();
-        sidebar.setTitle("§b§lPRACTICE");
-
-        sidebar.addRow("id", "§8" + getId());
+        sidebar.setTitle("§b§lDUELS");
         sidebar.blankRow();
 
         sidebar.addRow("rank", "Rank: " + account.getGroup().getColoredName());
@@ -122,7 +120,7 @@ public class Practice extends Architect {
         sidebar.addRow("progress", "Progresso: §7" + Util.percentage(member.getInfoLevelXp(), member.getMinXpLevel()) + "%");
 
         sidebar.blankRow();
-        sidebar.addRow("players", "Players: §a" + Engine.getServerData().getOnlinePlayers());
+        sidebar.addRow("players", "Jogadores: §a" + Engine.getServerData().getOnlinePlayers());
         sidebar.addRow("in_game", "Em jogo: §e" + Engine.getServerData().getOnlinePlayers(ServerType.PRACTICE));
 
         sidebar.blankRow();

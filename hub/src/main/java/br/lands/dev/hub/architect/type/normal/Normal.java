@@ -36,16 +36,11 @@ public class Normal extends Architect {
 
         sidebar.clear();
         sidebar.setTitle(Constant.SERVER_TITLE);
-
-        sidebar.addRow("id", "§8" + getId());
         sidebar.blankRow();
-
         sidebar.addRow("rank", "Rank: " + account.getGroup().getColoredName());
         sidebar.blankRow();
-
-        sidebar.addRow("room", "Lobby: §7#" + Engine.getServerId());
-        sidebar.addRow("players", "Players: §a" + Engine.getServerData().getOnlinePlayers());
-
+        sidebar.addRow("room", "Lobby: §7#" + (Engine.getServerId() <= 0 ? 1 : Engine.getServerId()));
+        sidebar.addRow("players", "Jogadores: §a" + Engine.getServerData().getOnlinePlayers());
         sidebar.blankRow();
         sidebar.addWebsiteRow();
 
@@ -87,20 +82,20 @@ public class Normal extends Architect {
 
         practice.setHand(Item.of(Material.DIAMOND_SWORD));
 
-        NpcServer pvp = handleServerNpc(ServerType.HUB_PVP, locations.get(3),
-                "ewogICJ0aW1lc3RhbXAiIDogMTY2ODYwMjIxNDY4MSwKICAicHJvZmlsZUlkIiA6ICJiMDU4MTFjYTdmNDk0YTM5OTZiNDU4ZjcwMmQ2MzJiOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJVeWlsIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2MwZTIyNTFlMzc0OTc4NzRhNTEwM2UyMzIyNjczM2UyYWJlN2JmMzFmNTA4NWMwY2UwNTczMjQ4NDI3YzVhYzUiCiAgICB9CiAgfQp9",
-                "PnIIR2ndXydaBN7aCb9IhcS/7IzkGoFgf/aIjdlXQufwvUYtwjo6GQawlkBkDD42ukcMxWOumDjiwKZWKRuhHGg4MFveKt7M4Qbu5uK8WnDxPFJAcqBTo8akFIMKowx3pAgl9VwLsQNJblEg+YCMJzU2iEkMhx6n0AZ+cWrceLwg1XjtG7b07rSoX1iWwOMBKFseHI59QDLwHYFR2EfIg9Jp7XmOhVqZ0HU9jPtADddd94JcJlz/COaKRwzUmr9GMKCz46dhK8it/kXLCa/FXS8mvDQsor5rHGQbV0RgOnbNSwxonD8/hoIlHT3c3oPe5LwVusqwmX5FNfpL29jKwPH95lNzVlDmt/BEXMuL8mNxGPyxB4OhYaMFRvFeflF9Z+oZupkf1x3v2StL00umjGzQqu9oOAIp64ERrlBUD6TNJkwyq5H98EoHlbtV72XdvaTc+n1/YAE6+r2thQLoZ5OudcMRny3VwGl4G1mkgUfP6+LvgoFJRaSpHzzmJGp0JouDCCOb4AN1e/YjVDWm8zb1GfAdBdq4okEWV+QViNwarRiBDpFUAgiQCV1DKuVo7HgUt95XSKL3fGo07m/ZL2ksZfWJxh7ZnjZb6KzBIhOyMKOISbdivSy6Fg5iuPx1m1KbfCwVXGnmxdZQb3B0uyRAYoCM+R6HS5WCiqWbbPU=");
-
-        pvp.setHand(Item.of(Material.IRON_CHESTPLATE));
-
-        NpcServer rankup = handleNpc("rankup", locations.get(4), (player, action) -> new ServerSendRequesterMessage(player.getUniqueId(), "rankup").submit(),
-                List.of("§6§lRANKUP", "§e0 jogando."),
-                "ewogICJ0aW1lc3RhbXAiIDogMTczOTY0MzgzMTI2OCwKICAicHJvZmlsZUlkIiA6ICJiMGQ0YjI4YmMxZDc0ODg5YWYwZTg2NjFjZWU5NmFhYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJNaW5lU2tpbl9vcmciLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjQ1YmJmNzMzNGVhZjg4ZTRiNDgwNmUxN2QwZjM0MjU5MWEzZjU5YjVjNWU3NGIyMzgzODE1ZTRlNjg3NWRhZiIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
-                "Jb5/6ij6db4+eb7hEd0Fz1zbhClPm01FUVspNUmeVXrpyiLLt2InI+/V05C1njh9a7f5dazPzY8v/NIwhAR/QFrlXkqM+fKvogczqDZNLRTjZQVFvfXu53YhrsKmWUZHUGkZMvmz2quQQoQ2YkJBbC5u1pefFIUdAWxkPiP9R7hLntyZb5kqVxFkgxe8GC9ePD5SvdUvg/vTldENYtiLUorbt/viH9JqtAlm+/eUx4zifrZZnNY2MJfmXRwRHNfCHYYYe9+UnMrLezM93qr+5PkRZg3+uViPrxmP7Gn5bvRz0sNNbmwDZo4pgQIBmmqKu142lwPB30bCOuTLW1YzxM/OY7/s0MaQ2C/bdk6XQeKO1VmbuBK9Zw4IsiDPDtOTblzKydu3Dk1cebr1qiK0cF3djTHutPpC4U51ChfI3gcOCPhv2vNtH+/zv92UgIvDY3nZDIhriZe5ImemmZnH0sqU6uTjTmIG8MDkGVRbojBW/9L76PznC1NQd5+p40NsF339EhfjxzSOfN2EVSPVVUOKv2N6b2EjfD/ttgUHtGn3jJWfWqch1IORBRnyvF5THsPsE+kQ2RaRQNV0vh/caajil8s+7jibf0blkheTPrJ6a4Xo/cB5O/qhbU3w/HRqQb13auvBw8y5nzbWAavRnRTgEhzAbbl9LtqyDug7hQ4=");
-
-        rankup.setHand(Item.of(Material.DIAMOND_PICKAXE));
-
-        rankup.setContact(true);
+//        NpcServer pvp = handleServerNpc(ServerType.HUB_PVP, locations.get(3),
+//                "ewogICJ0aW1lc3RhbXAiIDogMTY2ODYwMjIxNDY4MSwKICAicHJvZmlsZUlkIiA6ICJiMDU4MTFjYTdmNDk0YTM5OTZiNDU4ZjcwMmQ2MzJiOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJVeWlsIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2MwZTIyNTFlMzc0OTc4NzRhNTEwM2UyMzIyNjczM2UyYWJlN2JmMzFmNTA4NWMwY2UwNTczMjQ4NDI3YzVhYzUiCiAgICB9CiAgfQp9",
+//                "PnIIR2ndXydaBN7aCb9IhcS/7IzkGoFgf/aIjdlXQufwvUYtwjo6GQawlkBkDD42ukcMxWOumDjiwKZWKRuhHGg4MFveKt7M4Qbu5uK8WnDxPFJAcqBTo8akFIMKowx3pAgl9VwLsQNJblEg+YCMJzU2iEkMhx6n0AZ+cWrceLwg1XjtG7b07rSoX1iWwOMBKFseHI59QDLwHYFR2EfIg9Jp7XmOhVqZ0HU9jPtADddd94JcJlz/COaKRwzUmr9GMKCz46dhK8it/kXLCa/FXS8mvDQsor5rHGQbV0RgOnbNSwxonD8/hoIlHT3c3oPe5LwVusqwmX5FNfpL29jKwPH95lNzVlDmt/BEXMuL8mNxGPyxB4OhYaMFRvFeflF9Z+oZupkf1x3v2StL00umjGzQqu9oOAIp64ERrlBUD6TNJkwyq5H98EoHlbtV72XdvaTc+n1/YAE6+r2thQLoZ5OudcMRny3VwGl4G1mkgUfP6+LvgoFJRaSpHzzmJGp0JouDCCOb4AN1e/YjVDWm8zb1GfAdBdq4okEWV+QViNwarRiBDpFUAgiQCV1DKuVo7HgUt95XSKL3fGo07m/ZL2ksZfWJxh7ZnjZb6KzBIhOyMKOISbdivSy6Fg5iuPx1m1KbfCwVXGnmxdZQb3B0uyRAYoCM+R6HS5WCiqWbbPU=");
+//
+//        pvp.setHand(Item.of(Material.IRON_CHESTPLATE));
+//
+//        NpcServer rankup = handleNpc("rankup", locations.get(4), (player, action) -> new ServerSendRequesterMessage(player.getUniqueId(), "rankup").submit(),
+//                List.of("§6§lRANKUP", "§e0 jogando."),
+//                "ewogICJ0aW1lc3RhbXAiIDogMTczOTY0MzgzMTI2OCwKICAicHJvZmlsZUlkIiA6ICJiMGQ0YjI4YmMxZDc0ODg5YWYwZTg2NjFjZWU5NmFhYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJNaW5lU2tpbl9vcmciLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjQ1YmJmNzMzNGVhZjg4ZTRiNDgwNmUxN2QwZjM0MjU5MWEzZjU5YjVjNWU3NGIyMzgzODE1ZTRlNjg3NWRhZiIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+//                "Jb5/6ij6db4+eb7hEd0Fz1zbhClPm01FUVspNUmeVXrpyiLLt2InI+/V05C1njh9a7f5dazPzY8v/NIwhAR/QFrlXkqM+fKvogczqDZNLRTjZQVFvfXu53YhrsKmWUZHUGkZMvmz2quQQoQ2YkJBbC5u1pefFIUdAWxkPiP9R7hLntyZb5kqVxFkgxe8GC9ePD5SvdUvg/vTldENYtiLUorbt/viH9JqtAlm+/eUx4zifrZZnNY2MJfmXRwRHNfCHYYYe9+UnMrLezM93qr+5PkRZg3+uViPrxmP7Gn5bvRz0sNNbmwDZo4pgQIBmmqKu142lwPB30bCOuTLW1YzxM/OY7/s0MaQ2C/bdk6XQeKO1VmbuBK9Zw4IsiDPDtOTblzKydu3Dk1cebr1qiK0cF3djTHutPpC4U51ChfI3gcOCPhv2vNtH+/zv92UgIvDY3nZDIhriZe5ImemmZnH0sqU6uTjTmIG8MDkGVRbojBW/9L76PznC1NQd5+p40NsF339EhfjxzSOfN2EVSPVVUOKv2N6b2EjfD/ttgUHtGn3jJWfWqch1IORBRnyvF5THsPsE+kQ2RaRQNV0vh/caajil8s+7jibf0blkheTPrJ6a4Xo/cB5O/qhbU3w/HRqQb13auvBw8y5nzbWAavRnRTgEhzAbbl9LtqyDug7hQ4=");
+//
+//        rankup.setHand(Item.of(Material.DIAMOND_PICKAXE));
+//
+//        rankup.setContact(true);
 
     }
 

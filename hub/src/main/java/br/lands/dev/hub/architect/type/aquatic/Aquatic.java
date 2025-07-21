@@ -61,15 +61,13 @@ public class Aquatic extends Architect {
         sidebar.clear();
         sidebar.setTitle("§b§lWATER FIGHT");
 
-        sidebar.addRow("id", "§8" + getId());
-
         sidebar.blankRow();
         sidebar.addRow("lore_one", "§7Bem-vindo!");
         sidebar.addRow("lore_two", "§7Selecione um modo!");
 
         sidebar.blankRow();
         sidebar.addRow("level", "Seu nível: " + member.getLevelId());
-        sidebar.addRow("players", "Players: §a" + Engine.getServerData().getOnlinePlayers());
+        sidebar.addRow("players", "Jogadores: §a" + Engine.getServerData().getOnlinePlayers());
 
         sidebar.blankRow();
         sidebar.addWebsiteRow();

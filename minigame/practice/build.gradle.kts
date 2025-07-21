@@ -9,8 +9,8 @@ dependencies {
 
     compileOnly(
         files(
-            "${rootProject.projectDir}/libs/spigot.jar",
-            "${rootProject.projectDir}/libs/slime.jar"
+            "C://API/LandsSpigot.jar",
+            "C://API/slimeworldmanager-plugin-2.2.1.jar"
         )
     )
 }
