@@ -64,7 +64,6 @@ public class Constant {
     public static final UUID CONSOLE_ID = new UUID(0, 0);
 
     public static final Set<UUID> SPECIAL_IDS = Stream.of(
-            UUID.fromString("0300ef8b-2dbc-4dc7-bf34-e37b70a04fde"), // CassioMartim
             UUID.fromString("6cf7f2e2-9a63-4098-bf89-f4796a27886d"), // willzaum
             UUID.fromString("4ee02ae2-2edd-4958-91e8-2730e1115eb1") // FlezyCodes
     ).collect(Collectors.toSet());
