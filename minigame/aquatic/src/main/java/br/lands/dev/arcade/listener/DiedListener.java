@@ -93,6 +93,7 @@ public class DiedListener implements Listener {
 
         /* Evento não cancelado */
         if (!event.isCancelled() && event.died()) {
+            event.setDamage(0);
             event.setCancelled(true);
 
             User killer = user.inCombat() ? (User) User.of(user.getCombat().getTarget().getUniqueId()) : null;
@@ -137,6 +138,7 @@ public class DiedListener implements Listener {
             }
 
             if (event.died()) {
+                event.setDamage(0);
                 event.setCancelled(true);
 
                 arcade.handleDied(user, killer, DeathStyle.ENTITY);
@@ -146,5 +148,4 @@ public class DiedListener implements Listener {
             }
         }
     }
-
 }

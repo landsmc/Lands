@@ -523,19 +523,15 @@ public class Arcade extends ArcadeHandler {
 
         BukkitEngine.getManager().getCooldown().resetCooldown(player);
 
-        if (player.getHealth() < player.getMaxHealth())
-            player.setHealth(player.getMaxHealth());
+        player.setHealth(player.getMaxHealth());
 
         if (!death.equals(DeathStyle.VOID) && !arcade.hasFlag(ArcadeFlag.NOT_PULL_BACK))
             arena.pullBack(player);
 
         // Definindo morte
-
-        boolean died = user.died();
-
-        user.setState(died ? PlayerState.DIED : PlayerState.RESPAWNING);
-
         user.setLives(user.getLives() - 1);
+        boolean died = user.died();
+        user.setState(died ? PlayerState.DIED : PlayerState.RESPAWNING);
 
         // Enviar itens
         if (hasDamager) {
