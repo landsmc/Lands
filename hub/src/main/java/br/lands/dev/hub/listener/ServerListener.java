@@ -29,6 +29,8 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.player.PlayerInteractAtEntityEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.inventory.ItemStack;
@@ -108,7 +110,6 @@ public class ServerListener implements Listener {
 
         if (down.isType(Material.SLIME_BLOCK)) {
             player.setVelocity(architect.getSlimeJump(location.getDirection()));
-
             player.playSound(Sound.FIREWORK_LAUNCH, 2, 1);
         }
     }
@@ -146,5 +147,20 @@ public class ServerListener implements Listener {
                 player.updateInventory();
             }
         }
+    }
+
+    @EventHandler
+    public void onPlayerInteract(PlayerInteractEvent event) {
+        event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onPlayerInteractEntity(PlayerInteractEntityEvent event) {
+        event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onPlayerInteractAtEntity(PlayerInteractAtEntityEvent event) {
+        event.setCancelled(true);
     }
 }

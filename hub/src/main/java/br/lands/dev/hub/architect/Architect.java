@@ -145,6 +145,8 @@ public abstract class Architect implements Listener {
                 stats.display();
             });
         }
+
+        player.setGameMode(GameMode.ADVENTURE);
     }
 
     public void quit(Player player) {
