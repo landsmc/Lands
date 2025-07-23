@@ -9,7 +9,6 @@ import br.lands.dev.engine.api.collectible.Collectible;
 import br.lands.dev.engine.api.collectible.CollectibleCategory;
 import br.lands.dev.engine.api.collectible.nms.module.companion.CompanionEntities;
 import br.lands.dev.engine.api.collectible.type.gadget.GadgetCollectible;
-import br.lands.dev.engine.api.collectible.type.balloon.BalloonCollectible;
 import br.lands.dev.engine.api.collectible.type.banner.BannerCollectible;
 import br.lands.dev.engine.api.collectible.type.companion.CompanionCollectible;
 import br.lands.dev.engine.api.collectible.type.emotion.EmotionCollectible;
@@ -84,7 +83,6 @@ public abstract class CollectibleOperator {
             switch (category) {
                 case HAT -> new HatOperator(host, (HatCollectible) collectible);
                 case EMOTION -> new EmotionOperator(host, (EmotionCollectible) collectible);
-                case BALLOON -> new BalloonOperator(host, (BalloonCollectible) collectible);
                 case COMPANION -> new CompanionOperator(host, (CompanionCollectible) collectible);
                 case GADGET -> new GadgetOperator(host, (GadgetCollectible) collectible);
                 case BANNER -> new BannerOperator(host, (BannerCollectible) collectible);
