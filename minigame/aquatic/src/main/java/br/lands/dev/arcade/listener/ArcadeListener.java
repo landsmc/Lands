@@ -175,8 +175,8 @@ public class ArcadeListener implements Listener {
             return;
         }
 
-        if (blockLocation.getBlock().getType().equals(Material.STATIONARY_WATER) ||
-                blockLocation.getBlock().getType().equals(Material.WATER)) {
+        if (event.getBlockAgainst().getType().equals(Material.STATIONARY_WATER) ||
+                event.getBlockAgainst().getType().equals(Material.WATER)) {
             event.setCancelled(true);
             return;
         }
