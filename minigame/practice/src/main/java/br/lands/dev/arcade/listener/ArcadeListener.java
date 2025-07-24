@@ -199,7 +199,7 @@ public class ArcadeListener implements Listener {
         Arena arena = user.getArena();
         Arcade arcade = arena.getArcade();
 
-        if (!arena.isState(RoomState.PLAYING)) {
+        if (!arena.isState(RoomState.PLAYING) && !arena.isState(RoomState.ENDING)) {
             event.setCancelled(true);
             return;
         }
@@ -221,13 +221,15 @@ public class ArcadeListener implements Listener {
             return;
         }
 
-        Location spawn = arena.getLocation("spawn"), blockLocation = block.getLocation();
+        if (!arcade.getType().name().contains("BED_FIGHT")) {
+            Location spawn = arena.getLocation("spawn"), blockLocation = block.getLocation();
 
-        if (blockLocation.getBlockY() >= (spawn.getY() + arena.getMap().getBuildLimit())) {
-            event.setCancelled(true);
+            if (blockLocation.getBlockY() >= (spawn.getY() + arena.getMap().getBuildLimit())) {
+                event.setCancelled(true);
 
-            player.sendMessage("§cVocê não pode construir no limite de altura.");
-            return;
+                player.sendMessage("§cVocê não pode construir no limite de altura.");
+                return;
+            }
         }
 
         event.setCancelled(false);
