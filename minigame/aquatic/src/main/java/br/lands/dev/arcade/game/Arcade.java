@@ -301,7 +301,7 @@ public class Arcade extends ArcadeHandler {
                 sidebar.addRow("state", user.isVanish() ? "§cMODO VANISH" : "§eMODO ESPECTADOR");
 
             sidebar.blankRow();
-            sidebar.addRow("players", "Players: §a" + arena.getUsers().size() + "/" + arena.getMaxPlayers());
+            sidebar.addRow("players", "Jogadores: §a" + arena.getUsers().size() + "/" + arena.getMaxPlayers());
         }
 
         sidebar.blankRow();
