@@ -1,5 +1,6 @@
 package br.lands.dev.hub.architect.type.aquatic;
 
+import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.api.arcade.objects.type.ArcadeType;
 import br.lands.dev.engine.api.item.Item;
@@ -8,11 +9,15 @@ import br.lands.dev.engine.bukkit.api.sidebar.Sidebar;
 import br.lands.dev.engine.bukkit.util.tag.TagHandler;
 import br.lands.dev.engine.bukkit.menu.arcade.type.aquatic.AquaticMenu;
 import br.lands.dev.engine.account.Account;
+import br.lands.dev.engine.member.objects.arcade.stats.ArcadeStats;
+import br.lands.dev.engine.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
 import br.lands.dev.engine.member.type.aquatic.AquaticMember;
+import br.lands.dev.engine.member.type.bedwars.objects.metadata.objects.profile.ProfileType;
 import br.lands.dev.engine.server.enums.ServerType;
 import br.lands.dev.engine.util.Util;
 import br.lands.dev.hub.architect.Architect;
 import br.lands.dev.hub.user.User;
+import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -55,23 +60,30 @@ public class Aquatic extends Architect {
         Account account = user.getAccount();
 
         AquaticMember member = user.getMember(AquaticMember.class);
-
+        ArcadeStats soloStats = member.getStats(ArcadeType.AQUATIC_SOLO);
+        ArcadeStats duoStats = member.getStats(ArcadeType.AQUATIC_DUO);
         Sidebar sidebar = user.getSidebar();
+        int xp = member.getInfoLevelXp(),
+                minXp = member.getMinXpLevel();
 
         sidebar.clear();
         sidebar.setTitle("§b§lWATER FIGHT");
 
         sidebar.blankRow();
-        sidebar.addRow("lore_one", "§7Bem-vindo!");
-        sidebar.addRow("lore_two", "§7Selecione um modo!");
-
-        sidebar.blankRow();
         sidebar.addRow("level", "Seu nível: " + member.getLevelId());
+        sidebar.addRow("level-progress", "§f[" + Util.createProgressBar(
+                ChatColor.GREEN, ChatColor.GRAY, Constant.SQUARE_SYMBOL, xp, minXp, 10, false) + "§f] §7" + Util.formatNumberWithLetter(xp) + "/" + Util.formatNumberWithLetter(minXp));
+        sidebar.blankRow();
+        sidebar.addRow("lore-1", "§eSolo:");
+        sidebar.addRow("solo-wins", " Vitórias: §a" + soloStats.getInt(ArcadeNormalStat.WINS));
+        sidebar.addRow("solo-winstreak", " Winstreak: §a" + soloStats.getInt(ArcadeNormalStat.WIN_STREAK));
+        sidebar.addRow("lore-2", "§eDuplas:");
+        sidebar.addRow("duo-wins", " Vitórias: §a" + duoStats.getInt(ArcadeNormalStat.WINS));
+        sidebar.addRow("duo-winstreak", " Winstreak: §a" + duoStats.getInt(ArcadeNormalStat.WIN_STREAK));
+        sidebar.blankRow();
         sidebar.addRow("players", "Jogadores: §a" + Engine.getServerData().getOnlinePlayers());
-
         sidebar.blankRow();
         sidebar.addWebsiteRow();
-
         sidebar.display();
         TagHandler.updateTag(account);
     }
