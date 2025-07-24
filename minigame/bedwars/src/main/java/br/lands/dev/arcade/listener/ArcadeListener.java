@@ -206,7 +206,7 @@ public class ArcadeListener implements Listener {
             return;
         }
 
-        event.setCancelled(!arena.isState(RoomState.PLAYING));
+        event.setCancelled(!arena.isState(RoomState.PLAYING) && !arena.isState(RoomState.ENDING));
 
         if (!arena.isReversible(block))
             arena.addRollBack(block, RollbackBlock.RollbackType.PLACE_BLOCK);
@@ -225,7 +225,7 @@ public class ArcadeListener implements Listener {
 
         Arena arena = user.getArena();
 
-        if (!arena.isState(RoomState.PLAYING)) {
+        if (!arena.isState(RoomState.PLAYING) && !arena.isState(RoomState.ENDING)) {
             event.setCancelled(true);
             return;
         }
