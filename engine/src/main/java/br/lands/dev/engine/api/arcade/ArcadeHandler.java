@@ -85,7 +85,7 @@ public abstract class ArcadeHandler implements Listener {
 
     public Room getArena(ArcadeRoute route) {
         return arenas.stream()
-                .filter(arena -> arena.id().equalsIgnoreCase(route.getArenaId()) && arena.getSlot() == route.getSlot() && arena.getMap().getId() == route.getMapId())
+                .filter(arena -> arena.id().equalsIgnoreCase(route.getArenaId()) && arena.getPlayers().size() < arena.getMaxPlayers() && arena.getSlot() == route.getSlot() && arena.getMap().getId() == route.getMapId())
                 .findFirst()
                 .orElse(null);
     }
