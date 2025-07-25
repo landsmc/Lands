@@ -70,18 +70,20 @@ public class Aquatic extends Architect {
         sidebar.setTitle("§b§lWATER FIGHT");
 
         sidebar.blankRow();
-        sidebar.addRow("level", "Seu nível: " + member.getLevelId());
-        sidebar.addRow("level-progress", "§f[" + Util.createProgressBar(
-                ChatColor.GREEN, ChatColor.GRAY, Constant.SQUARE_SYMBOL, xp, minXp, 10, false) + "§f] §7" + Util.formatNumberWithLetter(xp) + "/" + Util.formatNumberWithLetter(minXp));
+        sidebar.addRow("level", "Nível: " + member.getLevelId());
         sidebar.blankRow();
-        sidebar.addRow("lore-1", "§eSolo:");
-        sidebar.addRow("solo-wins", " Vitórias: §a" + soloStats.getInt(ArcadeNormalStat.WINS));
-        sidebar.addRow("solo-winstreak", " Winstreak: §a" + soloStats.getInt(ArcadeNormalStat.WIN_STREAK));
-        sidebar.addRow("lore-2", "§eDuplas:");
-        sidebar.addRow("duo-wins", " Vitórias: §a" + duoStats.getInt(ArcadeNormalStat.WINS));
-        sidebar.addRow("duo-winstreak", " Winstreak: §a" + duoStats.getInt(ArcadeNormalStat.WIN_STREAK));
+
+        sidebar.addRow("progress", "Progresso: §b" + Util.formatNumberWithLetter(xp) + "§7/§a" + Util.formatNumberWithLetter(minXp));
+        sidebar.addRow("progress_bar", " §8[" + Util.createProgressBar(
+                ChatColor.GREEN, ChatColor.GRAY, Constant.SQUARE_SYMBOL, xp, minXp, 10, false) + "§8]");
+
         sidebar.blankRow();
-        sidebar.addRow("players", "Jogadores: §a" + Engine.getServerData().getOnlinePlayers());
+        sidebar.addRow("wins", "Wins: §a" + soloStats.getInt(ArcadeNormalStat.WINS));
+        sidebar.addRow("winstreak", "Winstreak: §a" + soloStats.getInt(ArcadeNormalStat.WIN_STREAK));
+        sidebar.blankRow();
+        sidebar.addRow("final-kills", "Kills finais: §a" + soloStats.getInt(ArcadeNormalStat.FINAL_KILLS));
+        sidebar.blankRow();
+        sidebar.addRow("players", "Jogadores: §7" + Engine.getServerData().getOnlinePlayers());
         sidebar.blankRow();
         sidebar.addWebsiteRow();
         sidebar.display();
@@ -112,7 +114,7 @@ public class Aquatic extends Architect {
 
         Engine.getAccountController().listUnblocked(account).forEach(target -> {
             String builder = (!medal.isNone() ? medal.getColoredSymbol() + " " : "")
-                             + (!member.isLevelToShow(ArcadeType.NONE) ? member.getLevelId() + " " : "")
+                             + member.getLevelId() + " "
                              + account.getTag().getByPrefix(target.getTagPrefix()) + account.getNickname() + ": "
                              + (account.isAllowColoredChat() ? "§f" + Util.color(message) : "§7" + message);
 

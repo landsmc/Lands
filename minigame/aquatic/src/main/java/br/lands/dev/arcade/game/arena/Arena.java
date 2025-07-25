@@ -66,17 +66,17 @@ public class Arena extends Room {
 
     @Override
     public boolean canBeCount() {
-        return getUsers().size() >= getMinPlayers();
+        return getUsers().size() >= getSlot().getMaxPlayers();
     }
 
     @Override
     public boolean isFull() {
-        return getUsers().size() >= getMaxPlayers();
+        return getUsers().size() >= getArcade().getArcadeMaxPlayers();
     }
 
     @Override
     public boolean isFullTeams() {
-        return getUsers().size() >= getMinPlayers();
+        return getUsers().size() >= getArcade().getArcadeMinPlayers();
     }
 
     public List<Location> getSpawnList() {
@@ -241,7 +241,7 @@ public class Arena extends Room {
                 if (getTime() <= 0) {
                     setState(RoomState.PLAYING);
                     sound(Sound.LEVEL_UP);
-                    PlayerUtil.handleLifeBar(new ArrayList<>(getPlayers()));
+                    PlayerUtil.handleLifeBar(new ArrayList<>(getUsers().stream().map(UserModel::getPlayer).toList()));
                 }
             } else
                 setState(RoomState.WAITING);

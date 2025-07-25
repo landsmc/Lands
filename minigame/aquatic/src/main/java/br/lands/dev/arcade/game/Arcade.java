@@ -565,6 +565,7 @@ public class Arcade extends ArcadeHandler {
 
         // Enviar itens
         if (hasDamager) {
+            ArcadeStats stats = damager.getMember().getStats(getType());
             Player damagerPlayer = damager.getPlayer();
 
             if (BukkitUtil.isInventoryFull(damagerPlayer)) return;
@@ -574,6 +575,8 @@ public class Arcade extends ArcadeHandler {
             damager.setLastItem(random);
             damager.setKills(damager.getKills() + 1);
             damager.getSidebar().updateRow("kills", "Kills: §a" + damager.getKills());
+            stats.addInt(ArcadeNormalStat.KILLS, 1);
+            damager.getMember().updateStats(stats);
 
             damagerPlayer.getInventory().addItem(random);
             damagerPlayer.sendMessage("§aUm item especial foi adicionado no seu inventário.");
@@ -585,7 +588,9 @@ public class Arcade extends ArcadeHandler {
             arena.getPlayers().forEach(p -> p.playSound(player.getLocation(), Sound.AMBIENCE_THUNDER, 1f, 1f));
             if (hasDamager) {
                 int gainXp = Engine.getRandom().ints(4, 6).findFirst().orElse(4);
-
+                ArcadeStats stats = damager.getMember().getStats(getType());
+                stats.addInt(ArcadeNormalStat.FINAL_KILLS, 1);
+                damager.getMember().updateStats(stats);
                 damager.addXp(gainXp);
                 damager.getAccount().send("§b+" + gainXp + " XP's §7(Abate final)");
             }
