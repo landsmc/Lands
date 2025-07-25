@@ -138,7 +138,6 @@ public class DiedListener implements Listener {
             }
 
             if (event.died()) {
-                event.setDamage(0);
                 event.setCancelled(true);
 
                 arcade.handleDied(user, killer, DeathStyle.ENTITY);

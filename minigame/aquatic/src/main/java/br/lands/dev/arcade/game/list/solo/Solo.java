@@ -9,5 +9,7 @@ public class Solo extends Arcade {
 
     public Solo(String mapSource, Integer minRooms, Integer maxRooms) {
         super(ArcadeType.AQUATIC_SOLO, mapSource, minRooms, maxRooms);
+        setArcadeMinPlayers(4);
+        setArcadeMaxPlayers(8);
     }
 }

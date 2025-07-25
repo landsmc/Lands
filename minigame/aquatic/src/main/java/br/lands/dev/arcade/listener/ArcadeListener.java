@@ -5,6 +5,7 @@ import br.lands.dev.arcade.game.Arcade;
 import br.lands.dev.arcade.game.arena.Arena;
 import br.lands.dev.arcade.user.User;
 import br.lands.dev.engine.api.arcade.ArcadeHandler;
+import br.lands.dev.engine.api.arcade.objects.room.Room;
 import br.lands.dev.engine.api.arcade.objects.room.enums.PlayerState;
 import br.lands.dev.engine.api.arcade.objects.room.enums.RoomState;
 import br.lands.dev.engine.api.arcade.objects.room.map.rollback.RollbackBlock;
@@ -12,6 +13,7 @@ import br.lands.dev.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import br.lands.dev.engine.api.arcade.objects.type.builder.enums.ArcadeFlag;
 import br.lands.dev.engine.api.item.Item;
 import br.lands.dev.engine.bukkit.BukkitEngine;
+import br.lands.dev.engine.bukkit.event.list.update.UpdateEvent;
 import br.lands.dev.engine.bukkit.util.breaker.BlockBreakerApi;
 import br.lands.dev.engine.bukkit.util.breaker.objects.BlockBreak;
 import br.lands.dev.engine.bukkit.event.list.block.BlockBreakerReturnEvent;
@@ -31,6 +33,7 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.inventory.Inventory;
 
 import java.util.ArrayList;
@@ -38,6 +41,20 @@ import java.util.List;
 import java.util.stream.Stream;
 
 public class ArcadeListener implements Listener {
+
+    @EventHandler
+    public void onUpdate(UpdateEvent event) {
+        if (event.isType(UpdateType.SECOND)) {
+            for (ArcadeHandler handler : Aquatic.getManager().getArcade().getArcades()) {
+                if (handler instanceof Arcade arcade) {
+                    for (Room room : arcade.getArenas()) {
+                        Arena arena = (Arena) room;
+                        arcade.updateTeamStyleAll(arena);
+                    }
+                }
+            }
+        }
+    }
 
     @EventHandler
     public void onChat(PlayerChatEvent event) {
@@ -48,11 +65,6 @@ public class ArcadeListener implements Listener {
         if (user == null) return;
 
         Arena arena = user.getArena();
-
-        if (!arena.isState(RoomState.PLAYING)) {
-            player.sendMessage("§cNão é possível enviar mensagens neste momento.");
-            return;
-        }
 
         Stream<User> stream = User.getList().stream()
                 .filter(target -> arena.getPlayers().stream().anyMatch(targetPlayer -> targetPlayer.getUniqueId().equals(target.getPlayer().getUniqueId())))
@@ -65,7 +77,7 @@ public class ArcadeListener implements Listener {
                 ? "§7(ESPECTADOR) "
                 : user.isState(PlayerState.DIED)
                 ? "§7(MORTO) "
-                : "";
+                : user.getMember().getLevelId() + " ";
 
         stream.forEach(target -> {
             Player targetPlayer = target.getPlayer();
@@ -193,6 +205,10 @@ public class ArcadeListener implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onBreak(BlockBreakEvent event) {
         Player player = event.getPlayer();
+        if (player.hasMetadata("no_move")) {
+            event.setCancelled(true);
+            return;
+        }
 
         User user = (User) User.of(player.getUniqueId());
 
@@ -260,5 +276,12 @@ public class ArcadeListener implements Listener {
                 owner.getInventory().addItem(Item.of(Material.WOOL, blockId));
             }
         }
+    }
+
+    @EventHandler
+    public void onPlayerMove(PlayerMoveEvent event) {
+        Player player = event.getPlayer();
+        if (player.hasMetadata("no_move") && (event.getTo().getX() != event.getFrom().getX() || event.getTo().getZ() != event.getFrom().getZ()))
+            event.setTo(event.getFrom());
     }
 }

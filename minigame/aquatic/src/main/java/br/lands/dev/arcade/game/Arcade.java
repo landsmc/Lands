@@ -1,5 +1,7 @@
 package br.lands.dev.arcade.game;
 
+import br.lands.dev.arcade.menu.TeleportMenu;
+import br.lands.dev.engine.bukkit.util.player.PlayerUtil;
 import com.grinderwolf.swm.plugin.SWMPlugin;
 import br.lands.dev.arcade.Aquatic;
 import br.lands.dev.arcade.game.arena.Arena;
@@ -38,12 +40,17 @@ import br.lands.dev.engine.server.enums.ServerType;
 import br.lands.dev.engine.util.Util;
 import br.lands.dev.engine.util.list.bukkit.BukkitUtil;
 import br.lands.dev.engine.util.list.bukkit.ColorUtil;
+import lombok.Getter;
+import lombok.Setter;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.scoreboard.DisplaySlot;
+import org.bukkit.scoreboard.Objective;
+import org.bukkit.scoreboard.Scoreboard;
 
 import java.io.File;
 import java.text.DecimalFormat;
@@ -55,14 +62,19 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+@Getter
+@Setter
 public class Arcade extends ArcadeHandler {
-
     private final File mapDirectory;
+    private int arcadeMinPlayers;
+    private int arcadeMaxPlayers;
 
     public Arcade(ArcadeType type, String mapSource, Integer minRooms, Integer maxRooms) {
         super(type, mapSource, minRooms, maxRooms);
 
         this.mapDirectory = new File(Aquatic.getInstance().getDataFolder().getAbsolutePath(), "/maps");
+        this.arcadeMinPlayers = 4;
+        this.arcadeMaxPlayers = 8;
     }
 
     @Override
@@ -276,11 +288,9 @@ public class Arcade extends ArcadeHandler {
                 + (arena.isType(RoomType.CUSTOM) ? " (C)" : ""));
         sidebar.blankRow();
 
-        sidebar.addRow("mode", "Modo: §a" + getType().getName());
-        sidebar.addRow("map", "Mapa: §a" + arena.getMap().getName());
-        sidebar.blankRow();
-
         if (arena.isState(RoomState.PLAYING)) {
+            sidebar.addRow("kills", "Kills: §a" + user.getKills());
+            sidebar.blankRow();
             handleTeamStyle(arena, sidebar);
 
             if (!user.isPlayer()) {
@@ -288,6 +298,9 @@ public class Arcade extends ArcadeHandler {
                 sidebar.addRow("state", user.isVanish() ? "§cMODO VANISH" : "§eMODO ESPECTADOR");
             }
         } else {
+            sidebar.addRow("mode", "Modo: §a" + getType().getName());
+            sidebar.addRow("map", "Mapa: §a" + arena.getMap().getName());
+            sidebar.blankRow();
             if (user.isPlayer()) {
                 arena.handleTimer(sidebar);
 
@@ -341,10 +354,7 @@ public class Arcade extends ArcadeHandler {
             if (user.isPlayer() && arena.isPreGame()) {
                 player.clearInventory();
 
-                inv.setItem(4, Item.of(Material.EMERALD, "§aMenu do " + ServerType.AQUATIC.getName())
-                        .interact(event -> new AquaticMenu(event.getPlayer()).build()));
-
-                inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar").interact(event -> {
+                inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar ao Lobby").interact(event -> {
                     Account account = Engine.getAccountController().of(event.getPlayer().getUniqueId());
 
                     if (account != null)
@@ -386,33 +396,51 @@ public class Arcade extends ArcadeHandler {
         if ((user.isState(PlayerState.DIED) || spectator) || arena.isState(RoomState.ENDING))
             handleDeathHotbar(inv);
 
-        if (!user.isState(PlayerState.RESPAWNING))
-            inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar").interact(event -> {
+        if (!user.isState(PlayerState.RESPAWNING)) {
+            inv.setItem(0, Item.of(Material.COMPASS, "§aTeleportador")
+                    .interact(event -> new TeleportMenu(event.getPlayer()).build()));
+            inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar ao lobby").interact(event -> {
                 Account account = Engine.getAccountController().of(event.getPlayer().getUniqueId());
 
                 if (account != null)
                     account.redirectToLobby();
             }));
+        }
     }
 
     public void handleWaitingHotbar(PlayerInventory inv) {
-        inv.setItem(4, Item.of(Material.EMERALD, "§aMenu do " + getType().getServer().getName())
-                .interact(event -> new AquaticMenu(event.getPlayer()).build()));
+        inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar ao lobby").interact(event -> {
+            Account account = Engine.getAccountController().of(event.getPlayer().getUniqueId());
+            if (account != null)
+                account.redirectToLobby();
+        }));
     }
 
     public void handleDeathHotbar(PlayerInventory inv) {
-        inv.setItem(0, Item.of(Material.FIREWORK, "§aJogar novamente")
+        inv.setItem(0, Item.of(Material.COMPASS, "§aTeleportador")
+                .interact(event -> new TeleportMenu(event.getPlayer()).build()));
+
+        inv.setItem(1, Item.of(Material.FIREWORK, "§aJogar novamente")
                 .interact(event -> {
                     event.setCancelled(true);
                     event.getPlayer().performCommand("playagain");
                 }));
+
+        inv.setItem(8, Item.of(Material.ACACIA_DOOR_ITEM, "§cVoltar ao lobby").interact(event -> {
+            Account account = Engine.getAccountController().of(event.getPlayer().getUniqueId());
+            if (account != null)
+                account.redirectToLobby();
+        }));
     }
 
     public void handleTeamStyle(Arena arena, Sidebar sidebar) {
         List<TeamPreset> teamList = arena.getTeamsList();
 
         for (TeamPreset team : teamList) {
-            if (team.isDead()) continue;
+            if (team.isDead() || team.getMembers().stream().noneMatch(uniqueId -> {
+                User user = (User) User.of(uniqueId);
+                return user != null && user.getLives() > 0;
+            })) continue;
 
             User firstUser = arena.getFirstUser(team);
 
@@ -421,10 +449,9 @@ public class Arcade extends ArcadeHandler {
                     : team.getBracketsName())
                     + ": ";
 
-            String suffix = (arena.isSlot(Slot.SOLO) && firstUser != null
-                    ? "§7" + firstUser.getLives()
-                    : "§7" + arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum())
-                    + "§c" + Constant.HEART_SYMBOL;
+            String suffix = "§4§l" + Constant.HEART_SYMBOL + "§r" + (arena.isSlot(Slot.SOLO) && firstUser != null
+                    ? (firstUser.getLives() >= 3 ? "§a" : firstUser.getLives() == 2 ? "§e" : "§c") + firstUser.getLives()
+                    : (arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum() >= 3 ? "§a" : arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum() == 2 ? "§e" : "§c") + arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum());
 
             sidebar.addRow(team.getCodeId(), prefix + suffix);
         }
@@ -434,7 +461,10 @@ public class Arcade extends ArcadeHandler {
         List<TeamPreset> teamList = arena.getTeamsList();
 
         for (TeamPreset team : teamList) {
-            if (team.isDead()) continue;
+            if (team.isDead() || team.getMembers().stream().noneMatch(uniqueId -> {
+                User user = (User) User.of(uniqueId);
+                return user != null && user.getLives() > 0;
+            })) continue;
 
             User firstUser = arena.getFirstUser(team);
 
@@ -443,10 +473,9 @@ public class Arcade extends ArcadeHandler {
                     : team.getBracketsName())
                     + ": ";
 
-            String suffix = (arena.isSlot(Slot.SOLO) && firstUser != null
-                    ? "§7" + firstUser.getLives()
-                    : "§7" + arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum())
-                    + "§c" + Constant.HEART_SYMBOL;
+            String suffix = "§4§l" + Constant.HEART_SYMBOL + "§r" + (arena.isSlot(Slot.SOLO) && firstUser != null
+                    ? (firstUser.getLives() >= 3 ? "§a" : firstUser.getLives() == 2 ? "§e" : "§c") + firstUser.getLives()
+                    : (arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum() >= 3 ? "§a" : arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum() == 2 ? "§e" : "§c") + arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum());
 
             sidebar.updateRow(team.getCodeId(), prefix + suffix);
         }
@@ -532,6 +561,7 @@ public class Arcade extends ArcadeHandler {
         user.setLives(user.getLives() - 1);
         boolean died = user.died();
         user.setState(died ? PlayerState.DIED : PlayerState.RESPAWNING);
+        updateTeamStyleAll(arena);
 
         // Enviar itens
         if (hasDamager) {
@@ -542,19 +572,21 @@ public class Arcade extends ArcadeHandler {
             Item random = ItemHandler.random(damager.getLastItem());
 
             damager.setLastItem(random);
+            damager.setKills(damager.getKills() + 1);
+            damager.getSidebar().updateRow("kills", "Kills: §a" + damager.getKills());
 
             damagerPlayer.getInventory().addItem(random);
-
             damagerPlayer.sendMessage("§aUm item especial foi adicionado no seu inventário.");
+            arena.send("§a" + damager.getColoredName() + "§7 recebeu o item §6§l" + random.getName());
         }
 
         if (died) {
-            // Abate final
+            PlayerUtil.removeLifeBar(player);
+            arena.getPlayers().forEach(p -> p.playSound(player.getLocation(), Sound.AMBIENCE_THUNDER, 1f, 1f));
             if (hasDamager) {
                 int gainXp = Engine.getRandom().ints(4, 6).findFirst().orElse(4);
 
                 damager.addXp(gainXp);
-
                 damager.getAccount().send("§b+" + gainXp + " XP's §7(Abate final)");
             }
 
@@ -570,9 +602,8 @@ public class Arcade extends ArcadeHandler {
                 arena.setState(RoomState.ENDING);
                 return;
             }
-
-            user.setTag(Tag.SPECTATOR.getBuilder());
-        }
+        } else
+            arena.send("§c" + player.getName() + " tem " + user.getLives() + " vida(s) restante(s)");
 
         arena.hideAndShow(player);
     }
@@ -589,7 +620,7 @@ public class Arcade extends ArcadeHandler {
                 ? death.getRandomDiedByMessage() + " " + damager.getColoredName() :
                 death.getRandomUniqueMessage();
 
-        arena.send(user.getColoredName() + " §e" + message + "§e.");
+        arena.send(user.getColoredName() + " §7" + message + "§7.");
     }
 
     public boolean isNearSpawn(Player player, Location location) {

@@ -25,6 +25,6 @@ public class PlayerDamageTargetEvent extends EventHandler implements Cancellable
     }
 
     public boolean died() {
-        return damage >= currentHealth;
+        return finalDamage >= (currentHealth + 0.5);
     }
 }

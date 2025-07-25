@@ -1,5 +1,6 @@
 package br.lands.dev.arcade.game.arena;
 
+import br.lands.dev.arcade.Aquatic;
 import br.lands.dev.arcade.game.Arcade;
 import br.lands.dev.arcade.game.arena.state.ArenaStateProvider;
 import br.lands.dev.arcade.user.User;
@@ -22,21 +23,32 @@ import br.lands.dev.engine.bukkit.api.sidebar.Sidebar;
 import br.lands.dev.engine.bukkit.api.vanish.VanishHandler;
 import br.lands.dev.engine.bukkit.event.list.arcade.ArcadeArenaEnterEvent;
 import br.lands.dev.engine.bukkit.service.user.UserModel;
+import br.lands.dev.engine.bukkit.util.player.PlayerUtil;
 import br.lands.dev.engine.member.objects.arcade.stats.ArcadeStats;
 import br.lands.dev.engine.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
+import lombok.Getter;
+import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.util.Vector;
+import org.github.paperspigot.Title;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Getter
+@Setter
 public class Arena extends Room {
+    private int deadline = 4;
 
     public Arena(int id, ArcadeHandler arcade, Map map, Slot slot) {
         super(id, arcade, map, slot);
+        setMinPlayers(getArcade().getArcadeMinPlayers());
+        setMaxPlayers(getArcade().getArcadeMaxPlayers());
     }
 
     @Override
@@ -54,17 +66,17 @@ public class Arena extends Room {
 
     @Override
     public boolean canBeCount() {
-        return getUsers().size() >= getMinPlayers();
+        return getPlayers().size() >= getMinPlayers();
     }
 
     @Override
     public boolean isFull() {
-        return getUsers().size() >= getMaxPlayers();
+        return getPlayers().size() >= getMaxPlayers();
     }
 
     @Override
     public boolean isFullTeams() {
-        return getUsers().size() >= getMinPlayers();
+        return getPlayers().size() >= getMinPlayers();
     }
 
     public List<Location> getSpawnList() {
@@ -119,7 +131,7 @@ public class Arena extends Room {
                 break;
             }
 
-            send(account.getColoredName() + "§e entrou na sala. (§b" + getUsers().size() + "§e/§b" + getMaxPlayers() + "§e)");
+            send(account.getColoredName() + "§e entrou na sala. (§b" + getUsers().size() + "§e/§b" + getArcade().getArcadeMaxPlayers() + "§e)");
         } else if (route.isState(PlayerState.SPECTATOR) || route.isState(PlayerState.VANISH)) {
 
             if (route.isState(PlayerState.VANISH))
@@ -163,7 +175,7 @@ public class Arena extends Room {
                 if (team != null) {
                     team.getMembers().remove(player.getUniqueId());
 
-                    send(user.getColoredName() + "§e saiu da sala. §7(" + getUsers().size() + "/" + getMaxPlayers() + ")");
+                    send(user.getColoredName() + "§e saiu da sala. §7(" + getUsers().size() + "/" + getArcade().getArcadeMaxPlayers() + ")");
                 }
             }
         }
@@ -184,9 +196,15 @@ public class Arena extends Room {
 
         // Iniciando partida
         if (isState(RoomState.STARTING)) {
+            System.out.println("MIN: " + getMinPlayers() + "/" + getArcade().getArcadeMinPlayers() + " || MAX: " + getMaxPlayers() + "/" + getArcade().getArcadeMaxPlayers());
+            System.out.println("> " + getArcade().getClass().getSimpleName());
             // Times cheios, contabilizar...
             if (isFullTeams()) {
                 setTime(getTime() - 1);
+                if (isFull() && getTime() > 10) {
+                    send("§6O tempo foi reduzido para 10 segundos, pois a partida lotou!");
+                    setTime(10);
+                }
 
                 if (getTime() == 10) {
                     send("§ePrepare-se! A partida inicia em §c" + getTime() + "§e segundos!");
@@ -220,14 +238,12 @@ public class Arena extends Room {
                     sound(Sound.NOTE_PLING);
                 }
 
-                // Iniciar partida
                 if (getTime() <= 0) {
                     setState(RoomState.PLAYING);
-
                     sound(Sound.LEVEL_UP);
+                    PlayerUtil.handleLifeBar(new ArrayList<>(getPlayers()));
                 }
             } else
-                // Voltar para Aguardando...
                 setState(RoomState.WAITING);
         }
 
@@ -235,20 +251,34 @@ public class Arena extends Room {
         if (isState(RoomState.RESTARTING)) {
             if (getTime() > 0)
                 setTime(getTime() - 1);
-
-
         }
 
         // Partida em andamento
         if (isState(RoomState.PLAYING)) {
             setTime(getTime() + 1);
+            if (getDeadline() <= 4 && getDeadline() > 0) {
+                setDeadline(getDeadline() - 1);
+                for (Player player : getPlayers()) {
+                    if (getDeadline() <= 0) {
+                        player.removeMetadata("no_move", Aquatic.getInstance());
+                        player.playSound(player.getLocation(), Sound.LEVEL_UP, 1f, 1f);
+                    } else {
+                        if (!player.hasMetadata("no_move"))
+                            player.setMetadata("no_move", new FixedMetadataValue(Aquatic.getInstance(), true));
+
+                        player.sendTitle(new Title("§a§l" + getDeadline(), "", 10, 20, 10));
+                    }
+                }
+
+                return;
+            }
 
             // Lidar com condições da partida
             if (canBeCount()) {
                 for (Player player : getPlayers()) {
                     User user = (User) User.of(player.getUniqueId());
 
-                    if (user == null || user.isState(PlayerState.PLAYING) || user.isVanish() || user.isSpectator())
+                    if (user == null || user.isState(PlayerState.PLAYING) || user.getState().equals(PlayerState.DIED) || user.isVanish() || user.isSpectator())
                         continue;
 
                     Account account = user.getAccount();

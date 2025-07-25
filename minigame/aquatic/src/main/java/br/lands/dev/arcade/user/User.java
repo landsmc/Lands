@@ -67,7 +67,7 @@ public class User extends UserModel {
     }
 
     public boolean died() {
-        return lives <= 1;
+        return lives <= 0;
     }
 
     public Arcade getArcade() {
@@ -116,15 +116,16 @@ public class User extends UserModel {
 
             case DIED: {
                 setTag(Tag.SPECTATOR.getBuilder());
-
+                player.getInventory().clear();
+                player.getInventory().setArmorContents(null);
                 player.addPotionEffects(
                         new PotionEffect(PotionEffectType.BLINDNESS, 45, 3),
                         new PotionEffect(PotionEffectType.INVISIBILITY, Integer.MAX_VALUE, 3)
                 );
 
                 player.setFlying(true);
-
                 player.playSound(Sound.SKELETON_DEATH);
+                getArcade().handleDefaultHotbar(player);
                 break;
             }
 

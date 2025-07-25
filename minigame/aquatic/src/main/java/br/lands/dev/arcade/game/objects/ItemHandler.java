@@ -22,7 +22,13 @@ public class ItemHandler {
                     .flags(ItemFlag.values()),
             Item.of(Material.POTION, 8201, "§cForça I (15s)")
                     .tags(new ItemTag("strength_potion", true))
-                    .flags(ItemFlag.values())
+                    .flags(ItemFlag.values()),
+            Item.of(Material.FIREBALL, "§cBola de fogo").amount(2),
+            Item.of(Material.TNT, "§cExplosivo").amount(2),
+            Item.of(Material.MAGMA_CREAM, "§eEstilingue"),
+            Item.of(Material.SNOW_BALL, "§fBola de neve").amount(3),
+            Item.of(Material.STICK, "§5Stick de knockback")
+                    .enchantment(Enchantment.KNOCKBACK, 1)
     );
 
     public static Item random(Item last) {
