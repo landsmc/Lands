@@ -440,7 +440,7 @@ public class Arcade extends ArcadeHandler {
         for (TeamPreset team : teamList) {
             if (team.isDead() || team.getMembers().stream().noneMatch(uniqueId -> {
                 User user = (User) User.of(uniqueId);
-                return user != null && user.getLives() > 0;
+                return user != null && user.isPlayer() && user.getLives() > 0;
             })) continue;
 
             User firstUser = arena.getFirstUser(team);
