@@ -49,6 +49,7 @@ public class Arena extends Room {
         super(id, arcade, map, slot);
         setMinPlayers(getArcade().getArcadeMinPlayers());
         setMaxPlayers(getArcade().getArcadeMaxPlayers());
+        setTime(60);
     }
 
     @Override
@@ -332,8 +333,10 @@ public class Arena extends Room {
             if (getTime() > 0)
                 setTime(getTime() - 1);
 
-            if (getPlayers().isEmpty() || getTime() == 0)
+            if (getPlayers().isEmpty() || getTime() == 0) {
                 setState(RoomState.RESET);
+                setTime(60);
+            }
 
             if (hasWinner())
                 getWinner().getPlayers().forEach(player -> {
