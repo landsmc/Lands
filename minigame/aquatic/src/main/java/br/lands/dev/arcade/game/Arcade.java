@@ -581,7 +581,7 @@ public class Arcade extends ArcadeHandler {
 
             damagerPlayer.getInventory().addItem(random);
             damagerPlayer.sendMessage("§aUm item especial foi adicionado no seu inventário.");
-            arena.send("§a" + damager.getColoredName() + "§7 recebeu o item §6§l" + random.getName());
+            arena.send("§a" + damager.getColoredName() + "§7 recebeu o item §6§l" + (random.hasItemMeta() && random.getMeta().hasDisplayName() ? random.getMeta().getDisplayName() : random.getName()));
         }
 
         if (died) {
