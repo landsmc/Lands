@@ -77,14 +77,14 @@ public class ArcadeListener implements Listener {
                 ? "§7(ESPECTADOR) "
                 : user.isState(PlayerState.DIED)
                 ? "§7(MORTO) "
-                : user.getMember().getLevelId() + " ";
+                : (user.getAccount().getMedal().isNone() ? "" : user.getAccount().getMedal().getColoredSymbol() + "§r ") + user.getMember().getLevelId() + " " + user.getTeam().getBrackets() + " ";
 
         stream.forEach(target -> {
             Player targetPlayer = target.getPlayer();
 
             if (targetPlayer != null)
                 targetPlayer.sendMessage(
-                        stateTitle + user.getColoredName() + ": §f" + event.getMessage()
+                        stateTitle + user.getAccount().getTag().getByPrefix(target.getAccount().getTagPrefix()) + player.getName() + ": §f" + event.getMessage()
                 );
         });
     }
