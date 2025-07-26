@@ -187,8 +187,7 @@ public class ArcadeListener implements Listener {
             return;
         }
 
-        if (event.getBlockAgainst().getType().equals(Material.STATIONARY_WATER) ||
-                event.getBlockAgainst().getType().equals(Material.WATER)) {
+        if (block.getType() == Material.WATER || block.getType() == Material.STATIONARY_WATER || block.isLiquid()) {
             event.setCancelled(true);
             return;
         }
