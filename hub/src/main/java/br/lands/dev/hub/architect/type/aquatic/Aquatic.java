@@ -16,6 +16,8 @@ import br.lands.dev.engine.member.type.bedwars.objects.metadata.objects.profile.
 import br.lands.dev.engine.server.enums.ServerType;
 import br.lands.dev.engine.util.Util;
 import br.lands.dev.hub.architect.Architect;
+import br.lands.dev.hub.architect.type.aquatic.leaderboard.AquaticFinalKillLeaderboard;
+import br.lands.dev.hub.architect.type.aquatic.leaderboard.AquaticSoloWinsLeaderboard;
 import br.lands.dev.hub.user.User;
 import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Location;
@@ -26,6 +28,7 @@ import org.bukkit.util.Vector;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 
 public class Aquatic extends Architect {
 
@@ -45,6 +48,11 @@ public class Aquatic extends Architect {
         Engine.getMemberController().save(member);
 
         super.join(player);
+
+        CompletableFuture.runAsync(() -> {
+            new AquaticFinalKillLeaderboard(player, getLocation("finalkills")).handle();
+            new AquaticSoloWinsLeaderboard(player, getLocation("solowins")).handle();
+        });
     }
 
     @Override
