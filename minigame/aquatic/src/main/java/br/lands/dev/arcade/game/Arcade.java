@@ -421,7 +421,7 @@ public class Arcade extends ArcadeHandler {
         inv.setItem(0, Item.of(Material.COMPASS, "§aTeleportador")
                 .interact(event -> new TeleportMenu(event.getPlayer()).build()));
 
-        inv.setItem(1, Item.of(Material.FIREWORK, "§aJogar novamente")
+        inv.setItem(7, Item.of(Material.PAPER, "§aJogar novamente")
                 .interact(event -> {
                     event.setCancelled(true);
                     event.getPlayer().performCommand("playagain");
