@@ -42,6 +42,7 @@ import br.lands.dev.engine.util.list.bukkit.BukkitUtil;
 import br.lands.dev.engine.util.list.bukkit.ColorUtil;
 import lombok.Getter;
 import lombok.Setter;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -463,7 +464,7 @@ public class Arcade extends ArcadeHandler {
         for (TeamPreset team : teamList) {
             if (team.isDead() || team.getMembers().stream().noneMatch(uniqueId -> {
                 User user = (User) User.of(uniqueId);
-                return user != null && user.getLives() > 0;
+                return user != null && user.isPlayer() && user.getLives() > 0;
             })) continue;
 
             User firstUser = arena.getFirstUser(team);
@@ -482,7 +483,7 @@ public class Arcade extends ArcadeHandler {
     }
 
     public void updateTeamStyleAll(Arena arena) {
-        arena.getUsers().forEach(user -> updateTeamStyle(arena, user.getSidebar()));
+        arena.getUsers().forEach(user -> updateTeamStyle(user.getArena(), user.getSidebar()));
     }
 
     public void handleStatistics(TeamPreset winner, List<TeamPreset> losers) {
@@ -561,7 +562,7 @@ public class Arcade extends ArcadeHandler {
         user.setLives(user.getLives() - 1);
         boolean died = user.died();
         user.setState(died ? PlayerState.DIED : PlayerState.RESPAWNING);
-        updateTeamStyleAll(arena);
+        Bukkit.getScheduler().runTaskLater(Aquatic.getInstance(), () -> updateTeamStyleAll(arena), 10L);
 
         // Enviar itens
         if (hasDamager) {
