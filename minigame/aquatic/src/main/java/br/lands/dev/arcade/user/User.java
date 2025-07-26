@@ -51,7 +51,7 @@ public class User extends UserModel {
         Player player = getPlayer();
 
         if (getArena() != null) {
-            setSidebar(new Sidebar(player, "§6§l" + Engine.getServerType().getName().toUpperCase()));
+            setSidebar(new Sidebar(player, "§b§l" + Engine.getServerType().getName().toUpperCase()));
 
             getArena().onEnter(player);
         }
