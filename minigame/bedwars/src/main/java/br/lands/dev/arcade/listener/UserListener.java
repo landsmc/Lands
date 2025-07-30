@@ -3,11 +3,16 @@ package br.lands.dev.arcade.listener;
 import br.lands.dev.arcade.BedWars;
 import br.lands.dev.arcade.game.Arcade;
 import br.lands.dev.arcade.game.arena.Arena;
+import br.lands.dev.arcade.structure.team.Team;
 import br.lands.dev.arcade.user.User;
 import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.Engine;
+import br.lands.dev.engine.api.arcade.objects.room.enums.PlayerState;
+import br.lands.dev.engine.api.arcade.objects.room.enums.RoomState;
 import br.lands.dev.engine.api.arcade.objects.route.ArcadeRoute;
 import br.lands.dev.engine.backend.data.list.server.RouteData;
+import br.lands.dev.engine.bukkit.event.list.player.objects.PlayerVanishEnterEvent;
+import br.lands.dev.engine.bukkit.event.list.player.objects.PlayerVanishQuitEvent;
 import br.lands.dev.engine.member.type.bedwars.BedMember;
 import br.lands.dev.engine.account.metadata.route.Route;
 import org.bukkit.entity.Player;
@@ -112,5 +117,38 @@ public class UserListener implements Listener {
 
         Engine.getBedData().startExpiration(player.getUniqueId());
         Engine.getMemberController().remove(player.getUniqueId(), BedMember.class);
+    }
+
+    @EventHandler
+    public void onPlayerVanishEnter(PlayerVanishEnterEvent event) {
+        Player player = event.getPlayer();
+        User user = (User) User.of(player.getUniqueId());
+        if (user == null) return;
+
+        Arena arena = user.getArena();
+        if (arena == null) return;
+
+        Team team = user.getTeam();
+        user.setState(PlayerState.VANISH);
+        if (arena.isState(RoomState.WAITING))
+            arena.send(team.getColor() + player.getName() + "§e saiu da sala. %s (§b%s§e/§b%s§e)".formatted(
+                    arena.id(),
+                    arena.getTotalPlayers(), arena.getMaxPlayers()
+            ));
+    }
+
+    @EventHandler
+    public void onPlayerVanishQuit(PlayerVanishQuitEvent event) {
+        Player player = event.getPlayer();
+        User user = (User) User.of(player.getUniqueId());
+        if (user == null) return;
+
+        Arena arena = user.getArena();
+        if (arena == null) return;
+
+        user.setState(arena.isState(RoomState.WAITING) && arena.getPlayers().size() < arena.getMaxPlayers() ? PlayerState.PLAYING : PlayerState.SPECTATOR);
+        if (user.isState(PlayerState.PLAYING))
+            arena.send(user.getAccount().getTag().getColor() + user.getAccount().getNickname()
+                    + "§e entrou na sala. (§b" + arena.getTotalPlayers() + "§e/§b" + arena.getMaxPlayers() + "§e)");
     }
 }
