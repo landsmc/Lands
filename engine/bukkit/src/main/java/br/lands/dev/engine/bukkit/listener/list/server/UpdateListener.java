@@ -4,6 +4,7 @@ import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.bukkit.BukkitEngine;
 import br.lands.dev.engine.bukkit.api.cooldown.Cooldown;
 import br.lands.dev.engine.bukkit.api.sidebar.Sidebar;
+import br.lands.dev.engine.bukkit.api.vanish.VanishHandler;
 import br.lands.dev.engine.bukkit.service.manager.list.SidebarManager;
 import br.lands.dev.engine.bukkit.util.protocol.ProtocolHandler;
 import br.lands.dev.engine.bukkit.event.list.player.objects.PlayerCooldownEndEvent;
@@ -28,6 +29,15 @@ public class UpdateListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onAsyncUpdate(AsyncUpdateEvent event) {
+        if (event.isType(UpdateType.SECOND)) {
+            for (Player player : Bukkit.getOnlinePlayers()) {
+                if (player == null || !player.isOnline()) continue;
+
+                if (VanishHandler.has(player))
+                    ProtocolHandler.sendBar(player, "§fVocê está em §dVANISH");
+            }
+        }
+
         if (event.isType(UpdateType.TICK)) {
 
             // Atualizar titles

@@ -9,6 +9,7 @@ import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.api.arcade.objects.room.enums.PlayerState;
 import br.lands.dev.engine.api.arcade.objects.room.enums.RoomState;
 import br.lands.dev.engine.api.arcade.objects.room.team.Team;
+import br.lands.dev.engine.api.arcade.objects.room.team.preset.TeamPreset;
 import br.lands.dev.engine.api.arcade.objects.route.ArcadeRoute;
 import br.lands.dev.engine.backend.data.list.server.RouteData;
 import br.lands.dev.engine.bukkit.event.list.player.objects.PlayerVanishEnterEvent;
@@ -109,11 +110,17 @@ public class UserListener implements Listener {
         if (arena == null) return;
 
         Team team = user.getTeam();
+        boolean enter = user.getState().equals(PlayerState.PLAYING);
         user.setState(PlayerState.VANISH);
-        if (arena.isState(RoomState.WAITING))
+        if (enter && arena.isState(RoomState.WAITING))
             arena.send((team != null ? team.getColor() : user.getAccount().getTag().getColor()) + player.getName() + "§e saiu da sala. (§b%s§e/§b%s§e)".formatted(
                     arena.getUsers().size(), arena.getMaxPlayers()
             ));
+
+        if (team != null) {
+            team.getMembers().remove(player.getUniqueId());
+            user.setTeam(null);
+        }
 
         arena.getArcade().handleEnter(player);
     }
@@ -131,6 +138,14 @@ public class UserListener implements Listener {
         if (user.isState(PlayerState.PLAYING))
             arena.send(user.getAccount().getTag().getColor() + user.getAccount().getNickname()
                     + "§e entrou na sala. (§b" + arena.getUsers().size() + "§e/§b" + arena.getMaxPlayers() + "§e)");
+
+        for (TeamPreset team : arena.getTeamsList()) {
+            if (team == null || team.isFull()) continue;
+
+            user.setTeam(team);
+            team.getMembers().add(player.getUniqueId());
+            break;
+        }
 
         arena.getArcade().handleEnter(player);
     }

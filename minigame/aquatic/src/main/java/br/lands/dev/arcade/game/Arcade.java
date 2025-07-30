@@ -436,51 +436,50 @@ public class Arcade extends ArcadeHandler {
     }
 
     public void handleTeamStyle(Arena arena, Sidebar sidebar) {
-        List<TeamPreset> teamList = arena.getTeamsList();
+        for (TeamPreset team : arena.getTeamsList()) {
+            if (arena.isSlot(Slot.SOLO)) {
+                User firstUser = arena.getFirstUser(team);
+                if (firstUser == null || !firstUser.getState().equals(PlayerState.PLAYING) || firstUser.getLives() <= 0) continue;
 
-        for (TeamPreset team : teamList) {
-            if (team.isDead() || team.getMembers().stream().noneMatch(uniqueId -> {
-                User user = (User) User.of(uniqueId);
-                return user != null && user.isPlayer() && user.getLives() > 0;
-            })) continue;
+                String prefix = firstUser.getColoredName() + ": ";
+                String suffix = "§4§l" + Constant.HEART_SYMBOL + "§r" + (arena.isSlot(Slot.SOLO)
+                        ? (firstUser.getLives() >= 3 ? "§a" : firstUser.getLives() == 2 ? "§e" : "§c") + firstUser.getLives()
+                        : (arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum() >= 3 ? "§a" : arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum() == 2 ? "§e" : "§c") + arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum());
+                sidebar.addRow(team.getName(), prefix + suffix);
+            } else {
+                if (team.isDead()) continue;
 
-            User firstUser = arena.getFirstUser(team);
-            if (!firstUser.isPlayer() || firstUser.getLives() <= 0) continue;
-
-            String prefix = (arena.isSlot(Slot.SOLO) && firstUser != null
-                    ? firstUser.getColoredName()
-                    : team.getBracketsName())
-                    + ": ";
-
-            String suffix = "§4§l" + Constant.HEART_SYMBOL + "§r" + (arena.isSlot(Slot.SOLO) && firstUser != null
-                    ? (firstUser.getLives() >= 3 ? "§a" : firstUser.getLives() == 2 ? "§e" : "§c") + firstUser.getLives()
-                    : (arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum() >= 3 ? "§a" : arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum() == 2 ? "§e" : "§c") + arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum());
-
-            sidebar.addRow(team.getCodeId(), prefix + suffix);
+                String prefix = team.getBracketsName() + ": ";
+                String suffix = "§4§l" + Constant.HEART_SYMBOL + "§r" + (arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum() >= 3 ? "§a" : arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum() == 2 ? "§e" : "§c") + arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum();
+                sidebar.addRow(team.getName(), prefix + suffix);
+            }
         }
     }
 
     public void updateTeamStyle(Arena arena, Sidebar sidebar) {
-        List<TeamPreset> teamList = arena.getTeamsList();
+        for (TeamPreset team : arena.getTeamsList()) {
+            if (arena.isSlot(Slot.SOLO)) {
+                User firstUser = arena.getFirstUser(team);
+                if (firstUser == null || !firstUser.getState().equals(PlayerState.PLAYING) || firstUser.getLives() <= 0) {
+                    sidebar.removeRow(team.getName());
+                    continue;
+                }
 
-        for (TeamPreset team : teamList) {
-            if (team.isDead() || team.getMembers().stream().noneMatch(uniqueId -> {
-                User user = (User) User.of(uniqueId);
-                return user != null && user.isPlayer() && user.getLives() > 0;
-            })) continue;
+                String prefix = firstUser.getColoredName() + ": ";
+                String suffix = "§4§l" + Constant.HEART_SYMBOL + "§r" + (arena.isSlot(Slot.SOLO)
+                        ? (firstUser.getLives() >= 3 ? "§a" : firstUser.getLives() == 2 ? "§e" : "§c") + firstUser.getLives()
+                        : (arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum() >= 3 ? "§a" : arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum() == 2 ? "§e" : "§c") + arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum());
+                sidebar.updateRow(team.getName(), prefix + suffix);
+            } else {
+                if (team.isDead()) {
+                    sidebar.removeRow(team.getName());
+                    continue;
+                }
 
-            User firstUser = arena.getFirstUser(team);
-
-            String prefix = (arena.isSlot(Slot.SOLO) && firstUser != null
-                    ? firstUser.getColoredName()
-                    : team.getBracketsName())
-                    + ": ";
-
-            String suffix = "§4§l" + Constant.HEART_SYMBOL + "§r" + (arena.isSlot(Slot.SOLO) && firstUser != null
-                    ? (firstUser.getLives() >= 3 ? "§a" : firstUser.getLives() == 2 ? "§e" : "§c") + firstUser.getLives()
-                    : (arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum() >= 3 ? "§a" : arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum() == 2 ? "§e" : "§c") + arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum());
-
-            sidebar.updateRow(team.getCodeId(), prefix + suffix);
+                String prefix = team.getBracketsName() + ": ";
+                String suffix = "§4§l" + Constant.HEART_SYMBOL + "§r" + (arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum() >= 3 ? "§a" : arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum() == 2 ? "§e" : "§c") + arena.getAliveUsers(team).stream().mapToInt(User::getLives).sum();
+                sidebar.updateRow(team.getName(), prefix + suffix);
+            }
         }
     }
 
@@ -600,7 +599,6 @@ public class Arcade extends ArcadeHandler {
 
             TitleAnimation.sendDefeatFrame(player, "", TimeUnit.SECONDS.toMillis(5));
 
-            // Só existe um time vivo, ele vai ser o vencedor
             if (arena.getAliveTeams().size() == 1) {
                 arena.getAliveTeams().stream()
                         .filter(winner -> !winner.equals(team))
@@ -614,6 +612,7 @@ public class Arcade extends ArcadeHandler {
             arena.send("§c" + player.getName() + " tem " + user.getLives() + " vida(s) restante(s)");
 
         arena.hideAndShow(player);
+        updateTeamStyleAll(arena);
     }
 
     public void sendDiedMessage(Arena arena, User damager, User user, DeathStyle death) {
@@ -640,7 +639,7 @@ public class Arcade extends ArcadeHandler {
         List<Location> spawnList = arena.getTeamsList()
                 .stream()
                 .map(Team::getSpawn)
-                .collect(Collectors.toList());
+                .toList();
 
         if (spawnList.stream()
                 .anyMatch(spawn -> spawn.getWorld().getName().equalsIgnoreCase(location.getWorld().getName())

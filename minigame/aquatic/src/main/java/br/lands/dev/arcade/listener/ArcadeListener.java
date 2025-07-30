@@ -42,19 +42,19 @@ import java.util.stream.Stream;
 
 public class ArcadeListener implements Listener {
 
-    @EventHandler
-    public void onUpdate(UpdateEvent event) {
-        if (event.isType(UpdateType.SECOND)) {
-            for (ArcadeHandler handler : Aquatic.getManager().getArcade().getArcades()) {
-                if (handler instanceof Arcade arcade) {
-                    for (Room room : arcade.getArenas()) {
-                        Arena arena = (Arena) room;
-                        arcade.updateTeamStyleAll(arena);
-                    }
-                }
-            }
-        }
-    }
+//    @EventHandler
+//    public void onUpdate(UpdateEvent event) {
+//        if (event.isType(UpdateType.SECOND)) {
+//            for (ArcadeHandler handler : Aquatic.getManager().getArcade().getArcades()) {
+//                if (handler instanceof Arcade arcade) {
+//                    for (Room room : arcade.getArenas()) {
+//                        Arena arena = (Arena) room;
+//                        arcade.updateTeamStyleAll(arena);
+//                    }
+//                }
+//            }
+//        }
+//    }
 
     @EventHandler
     public void onChat(PlayerChatEvent event) {

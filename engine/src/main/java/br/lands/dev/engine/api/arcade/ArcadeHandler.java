@@ -85,7 +85,41 @@ public abstract class ArcadeHandler implements Listener {
 
     public Room getArena(ArcadeRoute route) {
         return arenas.stream()
-                .filter(arena -> arena.id().equalsIgnoreCase(route.getArenaId()) && arena.getPlayers().size() < arena.getMaxPlayers() && arena.getSlot() == route.getSlot() && arena.getMap().getId() == route.getMapId())
+                //.filter(arena -> arena.id().equalsIgnoreCase(route.getArenaId()) && arena.getPlayers().size() < arena.getMaxPlayers() && arena.getSlot() == route.getSlot() && arena.getMap().getId() == route.getMapId())
+                .filter(arena -> {
+                    if (!arena.getArcade().getType().name().contains("RANKED")) {
+                        if (!arena.id().equalsIgnoreCase(route.getArenaId())) {
+                            System.out.println(arena.getArcade().getType().name() + ":ID -> " + arena.getId() + " != " + route.getArenaId());
+                            return false;
+                        }
+                    }
+
+                    if (route.getMapId() != -1) {
+                        if (arena.getMap().getId() != route.getMapId()) {
+                            System.out.println(arena.getArcade().getType().name() + ":MAP -> " + arena.getMap().getId() + " != " + route.getMapId());
+                            return false;
+                        }
+                    }
+
+                    if (arena.getSlot() != route.getSlot()) {
+                        System.out.println(arena.getArcade().getType().name() + ":SLOT -> " + arena.getSlot() + " != " + route.getSlot());
+                        return false;
+                    }
+
+                    if (arena.getPlayers().size() >= arena.getMaxPlayers()) {
+                        System.out.println(arena.getArcade().getType().name() + ":MAXPLAYERS -> " + arena.getPlayers().size() + " >= " + arena.getMaxPlayers());
+                        return false;
+                    }
+
+                    return true;
+                })
+                .max((o1, o2) -> {
+                    if (o1.getPlayers().size() == o2.getPlayers().size())
+                        return Integer.compare(o1.getId(), o2.getId());
+
+                    return Integer.compare(o1.getPlayers().size(), o2.getPlayers().size());
+                })
+                .stream()
                 .findFirst()
                 .orElse(null);
     }

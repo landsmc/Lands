@@ -659,6 +659,7 @@ public class Account {
                 .arcade(arcade)
                 .slot(arcade.getSlot())
                 .type(type)
+                .mapId(-1)
                 .build()).submit();
     }
 

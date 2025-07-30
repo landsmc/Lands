@@ -158,6 +158,17 @@ public class Sidebar {
         }
     }
 
+    public void removeRow(String field) {
+        if (hasRow(field)) {
+            SidebarRow row = getRow(field);
+            if (row != null) {
+                scoreboard.resetScores(row.getPrefix());
+                rows.remove(row);
+                rowCount--;
+            }
+        }
+    }
+
     public void blankRow() {
         addRow(randomColor(rowCount), randomColor(rowCount));
     }

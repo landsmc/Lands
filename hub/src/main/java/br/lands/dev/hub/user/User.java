@@ -36,16 +36,12 @@ public class User extends UserModel {
             Sidebar sidebar = new Sidebar(player, Constant.SERVER_TITLE);
             sidebar.setAnimated(true);
             setSidebar(sidebar);
-            player.playSound(player.getLocation(), Sound.LEVEL_UP, 1f, 1f);
             Hub.getLoader().getArchitect().join(player);
             CollectibleOperator.load(player);
             if (getAccount().isVip()) {
-                System.out.println("aa");
                 player.setAllowFlight(true);
                 player.setFlying(true);
-            } else
-                System.out.println("i");
-        } else
-            System.out.println("bb");
+            }
+        }
     }
 }

@@ -44,6 +44,7 @@ import java.util.stream.Collectors;
 @Setter
 public class Arena extends Room {
     private int deadline = 4;
+    private boolean devMode = false;
 
     public Arena(int id, ArcadeHandler arcade, Map map, Slot slot) {
         super(id, arcade, map, slot);
@@ -67,7 +68,7 @@ public class Arena extends Room {
 
     @Override
     public boolean canBeCount() {
-        return getUsers().size() >= getSlot().getMaxPlayers();
+        return getUsers().size() >= getSlot().getMaxPlayers() || isDevMode();
     }
 
     @Override
