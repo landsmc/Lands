@@ -3,6 +3,7 @@ package br.lands.dev.engine.bukkit.listener.list.user;
 import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.account.Account;
+import br.lands.dev.engine.account.metadata.toggle.Toggle;
 import br.lands.dev.engine.api.collectible.operator.CollectibleOperator;
 import br.lands.dev.engine.api.skin.Skin;
 import br.lands.dev.engine.api.skin.enums.SkinCategory;
@@ -10,6 +11,7 @@ import br.lands.dev.engine.api.skin.texture.SkinTexture;
 import br.lands.dev.engine.api.title.Title;
 import br.lands.dev.engine.backend.data.list.profile.AccountData;
 import br.lands.dev.engine.bukkit.BukkitEngine;
+import br.lands.dev.engine.bukkit.api.vanish.VanishHandler;
 import br.lands.dev.engine.bukkit.util.protocol.ProtocolHandler;
 import br.lands.dev.engine.bukkit.event.list.account.objects.AccountUpdateFieldEvent;
 import br.lands.dev.engine.bukkit.service.manager.Manager;
@@ -166,7 +168,6 @@ public class AccountListener implements Listener {
     }
 
     protected void joinCheckup(Player player, Account account) {
-
         if (Engine.getServerType().isLobby() && !account.isUsingTitle(Title.empty()))
             TitleHandler.save(player, account.getTitle());
 
@@ -186,6 +187,12 @@ public class AccountListener implements Listener {
 
         if (!Engine.isArcadeServer())
             account.setRoute(Engine.getLocalServer());
+
+        Toggle toggle = account.getToggle();
+        if (toggle != null) {
+            if (toggle.isAutoVanishEnabled())
+                VanishHandler.force(player);
+        }
 
         PermissionManager.loadPermissions(player);
     }

@@ -73,9 +73,7 @@ public class TagCommand implements CommandInheritor {
         }
 
         account.setTag(tag);
-
         account.send("§aA tag " + tag.getColoredName() + "§a foi selecionada.");
-
         account.setCooldown(CooldownType.TAG_CHANGE, TimeUnit.SECONDS.toMillis(5));
     }
 
