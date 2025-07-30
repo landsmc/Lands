@@ -10,6 +10,7 @@ import br.lands.dev.hub.Hub;
 import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.bukkit.api.sidebar.Sidebar;
 import br.lands.dev.engine.bukkit.service.user.UserModel;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
 @Getter
@@ -33,14 +34,18 @@ public class User extends UserModel {
 
         if (player != null) {
             Sidebar sidebar = new Sidebar(player, Constant.SERVER_TITLE);
-
             sidebar.setAnimated(true);
-
             setSidebar(sidebar);
-
+            player.playSound(player.getLocation(), Sound.LEVEL_UP, 1f, 1f);
             Hub.getLoader().getArchitect().join(player);
-
             CollectibleOperator.load(player);
-        }
+            if (getAccount().isVip()) {
+                System.out.println("aa");
+                player.setAllowFlight(true);
+                player.setFlying(true);
+            } else
+                System.out.println("i");
+        } else
+            System.out.println("bb");
     }
 }

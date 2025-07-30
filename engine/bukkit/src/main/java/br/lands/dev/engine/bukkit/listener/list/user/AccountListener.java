@@ -191,7 +191,7 @@ public class AccountListener implements Listener {
         Toggle toggle = account.getToggle();
         if (toggle != null) {
             if (toggle.isAutoVanishEnabled())
-                VanishHandler.force(player);
+                VanishHandler.handle(player);
         }
 
         PermissionManager.loadPermissions(player);
