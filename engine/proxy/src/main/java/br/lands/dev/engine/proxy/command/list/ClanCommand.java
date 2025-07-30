@@ -34,7 +34,7 @@ public class ClanCommand implements CommandInheritor {
 
     // Validators
     private final Pattern VALIDATE_NAME = Pattern.compile("^[a-zA-Z0-9]{2,16}$"),
-            VALIDATE_TAG = Pattern.compile("^[A-Z0-9]{3}$");
+            VALIDATE_TAG = Pattern.compile("^[A-Z0-9]{3,6}$");
 
     // Messages
     private final String ALREADY_CLAN_MESSAGE = "§cVocê já está em um clan.",
@@ -127,7 +127,7 @@ public class ClanCommand implements CommandInheritor {
 
         if (!VALIDATE_TAG.matcher(tag).matches()) {
             account.send("§cA tag do seu clã é inválida!",
-                    "§cSomente letras maiúsculas, números e com 3 caractéres.");
+                    "§cSomente letras maiúsculas, números e de 3-6 caractéres.");
             return;
         }
 
