@@ -154,28 +154,15 @@ public class RedisListener implements Listener {
 
             case ACCOUNT_TAG_CHANGE -> {
                 // Chamado quando um jogador troca de tag
-
                 AccountTagChangeMessage message = event.getRedisMessage(AccountTagChangeMessage.class);
 
-                if (message == null) {
-                    System.out.println("HERE 1");
-                    return;
-                }
-
-                if (Engine.getServerType().hasFlag(ServerFlag.NON_CHANGE_TAG)) {
-                    System.out.println("HERE 1.5");
-                    return;
-                }
+                if (message == null) return;
+                if (Engine.getServerType().hasFlag(ServerFlag.NON_CHANGE_TAG))return;
 
                 Account account = Engine.getAccountController().of(message.getId());
-
-                if (account == null || account.player() == null) {
-                    System.out.println("HERE 2");
-                    return;
-                }
+                if (account == null || account.player() == null) return;
 
                 new AccountTagChangeEvent(account, message.getOldTag(), message.getTag()).call();
-                System.out.println("HERE 3");
             }
 
             case ACCOUNT_GROUP_CHANGE -> {
