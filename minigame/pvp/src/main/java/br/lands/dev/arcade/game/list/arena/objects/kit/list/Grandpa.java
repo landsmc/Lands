@@ -19,7 +19,7 @@ public class Grandpa extends Kit implements Listener {
 
         setSpecialItems(Item.of(Material.STICK, "§aGrandpa").enchantment(Enchantment.KNOCKBACK, 2));
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(15000);
     }
 }

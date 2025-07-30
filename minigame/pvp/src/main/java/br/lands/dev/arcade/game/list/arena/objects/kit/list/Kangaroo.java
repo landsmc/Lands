@@ -36,7 +36,7 @@ public class Kangaroo extends Kit implements Listener {
 
         setCooldown(8);
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(30000);
     }
 

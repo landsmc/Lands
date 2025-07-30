@@ -26,7 +26,7 @@ public class Anchor extends Kit implements Listener {
 
         setRestrictedKits(Kangaroo.class);
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(15000);
     }
 

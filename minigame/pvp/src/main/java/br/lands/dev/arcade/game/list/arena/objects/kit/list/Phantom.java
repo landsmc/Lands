@@ -32,7 +32,7 @@ public class Phantom extends Kit implements Listener {
         setCooldown(30);
 
         setPrice(30000);
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
 
         setRestrictedKits(Stomper.class);
     }

@@ -21,7 +21,7 @@ public class Ninja extends Kit implements Listener {
 
         setCooldown(5);
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(30000);
 
         setRestrictedKits(Stomper.class);

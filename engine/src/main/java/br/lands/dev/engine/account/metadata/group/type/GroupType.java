@@ -14,7 +14,7 @@ public enum GroupType {
     DEFAULT("Membro", "", ChatColor.GRAY, GroupHierarchy.NONE, List.of()),
 
     /* Vip Groups */
-    PRO("Apex", null, ChatColor.YELLOW, GroupHierarchy.VIP, List.of()),
+    APEX("Apex", null, ChatColor.YELLOW, GroupHierarchy.VIP, List.of()),
     LANDS("Lands", "1181029824341479535", ChatColor.GOLD, GroupHierarchy.VIP, List.of()),
     AURA("Aura", "1354172943281815792", ChatColor.DARK_PURPLE, GroupHierarchy.VIP, List.of()),
     BETA("Beta", "1161883104449933374", ChatColor.DARK_BLUE, GroupHierarchy.VIP, List.of()),

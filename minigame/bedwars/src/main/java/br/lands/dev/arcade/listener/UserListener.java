@@ -131,10 +131,11 @@ public class UserListener implements Listener {
         Team team = user.getTeam();
         user.setState(PlayerState.VANISH);
         if (arena.isState(RoomState.WAITING))
-            arena.send(team.getColor() + player.getName() + "§e saiu da sala. %s (§b%s§e/§b%s§e)".formatted(
-                    arena.id(),
+            arena.send((team != null ? team.getColor() : user.getAccount().getTag().getColor()) + player.getName() + "§e saiu da sala. (§b%s§e/§b%s§e)".formatted(
                     arena.getTotalPlayers(), arena.getMaxPlayers()
             ));
+
+        arena.getArcade().handleHotbar(user);
     }
 
     @EventHandler
@@ -150,5 +151,7 @@ public class UserListener implements Listener {
         if (user.isState(PlayerState.PLAYING))
             arena.send(user.getAccount().getTag().getColor() + user.getAccount().getNickname()
                     + "§e entrou na sala. (§b" + arena.getTotalPlayers() + "§e/§b" + arena.getMaxPlayers() + "§e)");
+
+        arena.getArcade().handleHotbar(user);
     }
 }

@@ -140,8 +140,7 @@ public enum ArcadeType {
             .flags(asList(ArcadeFlag.DAMAGE, ArcadeFlag.BUILD, ArcadeFlag.NON_FULL_NAME))
             .build()),
     AQUATIC_DUO(ArcadeTypeBuilder.builder()
-            .name("Aquatic 2v2")
-            .onlySlotName(true)
+            .name("FFA")
             .iconId("WATER_BUCKET")
             .server(ServerType.AQUATIC)
             .slot(Slot.DUO)

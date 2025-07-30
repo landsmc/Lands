@@ -37,7 +37,7 @@ public class NickCommand implements CommandInheritor {
             "CanelaFinaX", "GadoCraft", "CacetadaoBR", "RatinhoPistola", "VassouraVoadora"
     );
 
-    @Command(name = "nick", aliases = {"fake"}, group = GroupType.PRO, runAsync = true)
+    @Command(name = "nick", aliases = {"fake"}, group = GroupType.APEX, runAsync = true)
     public void nick(ProxyCommandContext context) {
         Account account = context.getAccount();
 

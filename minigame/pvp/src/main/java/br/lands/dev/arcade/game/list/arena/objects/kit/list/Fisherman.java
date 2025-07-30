@@ -21,7 +21,7 @@ public class Fisherman extends Kit implements Listener {
 
         setSpecialItems(Item.of(Material.FISHING_ROD, "§aFisherman").unbreakable());
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(20000);
     }
 

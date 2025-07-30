@@ -18,7 +18,7 @@ public class Boxer extends Kit implements Listener {
         super("Boxer", Item.of(Material.QUARTZ), KitStyle.COMBAT,
                 Collections.singletonList("§7Receba menos dano."));
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(15000);
     }
 

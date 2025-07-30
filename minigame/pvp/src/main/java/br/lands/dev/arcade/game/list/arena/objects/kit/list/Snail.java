@@ -21,7 +21,7 @@ public class Snail extends Kit implements Listener {
         super("Snail", Item.of(Material.SOUL_SAND), KitStyle.COMBAT,
                 Collections.singletonList("§7Deixe os seus inimigos lentos."));
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(20000);
     }
 

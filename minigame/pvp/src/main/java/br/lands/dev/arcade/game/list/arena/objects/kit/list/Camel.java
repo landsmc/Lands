@@ -22,7 +22,7 @@ public class Camel extends Kit implements Listener {
         super("Camel", Item.of(Material.SAND), KitStyle.COMBAT,
                 Collections.singletonList("§7Seja veloz nas areias."));
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(10000);
     }
 

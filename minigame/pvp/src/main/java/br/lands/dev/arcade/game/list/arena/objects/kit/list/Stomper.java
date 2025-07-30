@@ -23,7 +23,7 @@ public class Stomper extends Kit implements Listener {
         super("Stomper", Item.of(Material.IRON_BOOTS), KitStyle.COMBAT,
                 Collections.singletonList("§7Esmague seus oponentes."));
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(45000);
 
         setRestrictedKits(AntiStomper.class, Kangaroo.class, Grappler.class, Phantom.class, Ninja.class);

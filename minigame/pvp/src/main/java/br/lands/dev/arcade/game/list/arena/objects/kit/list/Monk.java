@@ -24,7 +24,7 @@ public class Monk extends Kit implements Listener {
         setSpecialItems(Item.of(Material.BLAZE_ROD, "§aMonk"));
         setCooldown(10);
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(20000);
     }
 

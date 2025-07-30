@@ -15,7 +15,7 @@ public class Neo extends Kit {
                 "§7Seja imune à projeteis", "§7e ninja."
         ));
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(30000);
     }
 }

@@ -279,6 +279,7 @@ public class Arcade extends ArcadeHandler {
 
     public void handleSidebar(User user) {
         Sidebar sidebar = user.getSidebar();
+        if (sidebar == null) return;
 
         Arena arena = user.getArena();
 
@@ -315,7 +316,7 @@ public class Arcade extends ArcadeHandler {
                 sidebar.addRow("state", user.isVanish() ? "§cMODO VANISH" : "§eMODO ESPECTADOR");
 
             sidebar.blankRow();
-            sidebar.addRow("players", "Jogadores: §a" + arena.getUsers().size() + "/" + arena.getMaxPlayers());
+            sidebar.addRow("players", "Players: §a" + arena.getUsers().size() + "/" + arena.getMaxPlayers());
         }
 
         sidebar.blankRow();
@@ -444,6 +445,7 @@ public class Arcade extends ArcadeHandler {
             })) continue;
 
             User firstUser = arena.getFirstUser(team);
+            if (!firstUser.isPlayer() || firstUser.getLives() <= 0) continue;
 
             String prefix = (arena.isSlot(Slot.SOLO) && firstUser != null
                     ? firstUser.getColoredName()

@@ -30,7 +30,7 @@ public class Thor extends Kit implements Listener {
         setSpecialItems(Item.of(Material.WOOD_AXE, "§aThor").flags(ItemFlag.HIDE_UNBREAKABLE).unbreakable());
         setCooldown(15);
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(20000);
     }
 

@@ -22,7 +22,7 @@ public class NetworkCommands implements CommandInheritor {
         return getNameCompleterList(context, context.getPlayersNames());
     }
 
-    @Completer(name = "spec", subCommands = {"espectar"}, group = GroupType.PRO)
+    @Completer(name = "spec", subCommands = {"espectar"}, group = GroupType.APEX)
     public List<String> specCompleter(ProxyCommandContext context) {
         return getNameCompleterList(context, context.getPlayersNames());
     }
@@ -32,7 +32,7 @@ public class NetworkCommands implements CommandInheritor {
         handleRedirect(context, PlayerState.VANISH);
     }
 
-    @Command(name = "spec", aliases = {"espectar"}, group = GroupType.PRO)
+    @Command(name = "spec", aliases = {"espectar"}, group = GroupType.APEX)
     public void spectator(ProxyCommandContext context) {
         handleRedirect(context, PlayerState.SPECTATOR);
     }

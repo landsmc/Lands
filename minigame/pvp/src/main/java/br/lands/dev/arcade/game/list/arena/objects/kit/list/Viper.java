@@ -22,7 +22,7 @@ public class Viper extends Kit implements Listener {
         super("Viper", Item.of(Material.SPIDER_EYE), KitStyle.COMBAT,
                 Collections.singletonList("§7Envenene os seus inimigos."));
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(15000);
     }
 

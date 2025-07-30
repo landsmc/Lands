@@ -27,7 +27,7 @@ public class Specialist extends Kit implements Listener {
 
         setSpecialItems(Item.of(Material.BOOK, "§aSpecialist"));
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(30000);
     }
 

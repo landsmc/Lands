@@ -23,7 +23,7 @@ public class Poseidon extends Kit implements Listener {
                         "§7Fique mais forte ao entrar na água."
                 ));
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(10000);
     }
 

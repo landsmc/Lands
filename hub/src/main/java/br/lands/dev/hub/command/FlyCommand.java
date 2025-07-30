@@ -8,7 +8,7 @@ import org.bukkit.entity.Player;
 
 public class FlyCommand implements CommandInheritor {
 
-    @Command(name = "fly", aliases = {"voar"}, group = GroupType.PRO)
+    @Command(name = "fly", aliases = {"voar"}, group = GroupType.APEX)
     public void fly(BukkitCommandContext context) {
         Player player = context.getPlayer();
 

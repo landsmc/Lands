@@ -111,13 +111,13 @@ public class ArcadeMenu extends Menu {
 
         return Item.of(Material.EMPTY_MAP, "§aSelecionar mapa (" + slot.getTag() + ")",
                         "§7Disponível apenas",
-                        "§7para jogadores " + GroupType.PRO.getColoredName() + "§7,",
+                        "§7para jogadores " + GroupType.APEX.getColoredName() + "§7,",
                         "§7ou superior.",
                         "",
                         "§eClique para selecionar.")
                 .click(event -> {
 
-                    if (!account.hasGroup(GroupType.PRO)) {
+                    if (!account.hasGroup(GroupType.APEX)) {
                         sound(MenuSound.ERROR);
                         return;
                     }

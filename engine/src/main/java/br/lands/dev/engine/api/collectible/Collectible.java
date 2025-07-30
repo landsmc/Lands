@@ -54,7 +54,7 @@ public class Collectible {
     public boolean hasAccess(GroupType group) {
         if (group.ordinal() >= GroupType.AURA.ordinal()) return true;
 
-        if (group.equals(GroupType.PRO) || group.equals(GroupType.LANDS)) {
+        if (group.equals(GroupType.APEX) || group.equals(GroupType.LANDS)) {
             return category != CollectibleCategory.JOIN && category != CollectibleCategory.TITLE;
         }
 

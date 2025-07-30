@@ -38,7 +38,7 @@ public class AccountCommands implements CommandInheritor {
 
         if (!account.isVip()) {
             account.send("§cVocê não pode visualizar a estatística de outros jogadores!",
-                    "§cAdquira o rank " + GroupType.PRO.getColoredName() + "§c ou superior em: §e" + Constant.SERVER_STORE);
+                    "§cAdquira o rank " + GroupType.APEX.getColoredName() + "§c ou superior em: §e" + Constant.SERVER_STORE);
             return;
         }
 

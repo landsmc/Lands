@@ -14,7 +14,7 @@ public class AntiStomper extends Kit {
         super("AntiStomper", Item.of(Material.CHAINMAIL_BOOTS), KitStyle.STRATEGY,
                 Collections.singletonList("§7Não seja stompado."));
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(15000);
     }
 }

@@ -18,7 +18,7 @@ public class Fireman extends Kit implements Listener {
     public Fireman() {
         super("Fireman", Item.of(Material.WATER_BUCKET), KitStyle.STRATEGY, Collections.singletonList("§7Seja imune ao fogo!"));
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(10000);
     }
 

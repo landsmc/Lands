@@ -38,7 +38,7 @@ public class Kunai extends Kit implements Listener {
                         "§7até ela."
                 ));
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(30000);
 
         setSpecialItems(Item.of(Material.ARROW, "§aKunai"));

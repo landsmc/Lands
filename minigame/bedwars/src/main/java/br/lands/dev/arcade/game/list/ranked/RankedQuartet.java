@@ -25,7 +25,7 @@ public class RankedQuartet extends Arcade {
         Sidebar sidebar = user.getSidebar();
 
         sidebar.clear();
-        sidebar.setTitle("§5§lBED WARS");
+        sidebar.setTitle(" §5§lBED WARS: RANKED ");
 
         sidebar.addRow("date", "§8" + arena.id());
         sidebar.blankRow();

@@ -111,7 +111,7 @@ public class Arena extends Room {
 
         user.reset();
 
-        user.setState(route.getState());
+        user.setState(VanishHandler.has(player) ? PlayerState.VANISH : route.getState());
         user.setTag(account.getTag());
 
         player.setHealth(player.getMaxHealth());

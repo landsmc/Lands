@@ -29,7 +29,7 @@ public class Switcher extends Kit implements Listener {
         setSpecialItems(Item.of(Material.SNOW_BALL, "§aSwitcher"));
         setCooldown(10);
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(15000);
     }
 

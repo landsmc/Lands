@@ -66,7 +66,7 @@ public class SkinCommand implements CommandInheritor {
         }
 
         if (!(account.isVip() || account.hasPermission(Constant.SKIN_ACCESS_PERMISSION))) {
-            account.send("§cVocê não pode selecionar outra skin! Adquira o rank " + GroupType.PRO.getColoredName()
+            account.send("§cVocê não pode selecionar outra skin! Adquira o rank " + GroupType.APEX.getColoredName()
                     + "§c ou compre o acesso em: §e" + Constant.SERVER_STORE);
             return;
         }

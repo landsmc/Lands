@@ -12,11 +12,10 @@ import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.member.objects.arcade.stats.ArcadeStats;
 import br.lands.dev.engine.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
 import br.lands.dev.engine.member.type.aquatic.AquaticMember;
-import br.lands.dev.engine.member.type.bedwars.objects.metadata.objects.profile.ProfileType;
 import br.lands.dev.engine.server.enums.ServerType;
 import br.lands.dev.engine.util.Util;
 import br.lands.dev.hub.architect.Architect;
-import br.lands.dev.hub.architect.type.aquatic.leaderboard.AquaticFinalKillLeaderboard;
+import br.lands.dev.hub.architect.type.aquatic.leaderboard.AquaticLevelLeaderboard;
 import br.lands.dev.hub.architect.type.aquatic.leaderboard.AquaticSoloWinsLeaderboard;
 import br.lands.dev.hub.user.User;
 import net.md_5.bungee.api.ChatColor;
@@ -50,7 +49,7 @@ public class Aquatic extends Architect {
         super.join(player);
 
         CompletableFuture.runAsync(() -> {
-            new AquaticFinalKillLeaderboard(player, getLocation("finalkills")).handle();
+            new AquaticLevelLeaderboard(player, getLocation("finalkills")).handle();
             new AquaticSoloWinsLeaderboard(player, getLocation("solowins")).handle();
         });
     }

@@ -241,7 +241,7 @@ public class Account {
     }
 
     public boolean isVip() {
-        return hasGroup(GroupType.PRO);
+        return hasGroup(GroupType.APEX);
     }
 
     public boolean isStaffer() {

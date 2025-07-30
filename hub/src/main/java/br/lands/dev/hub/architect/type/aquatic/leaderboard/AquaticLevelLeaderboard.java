@@ -16,9 +16,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class AquaticFinalKillLeaderboard extends LeaderboardHologram {
+public class AquaticLevelLeaderboard extends LeaderboardHologram {
 
-    public AquaticFinalKillLeaderboard(Player player, Location location) {
+    public AquaticLevelLeaderboard(Player player, Location location) {
         super("finalkills", player, location, 10);
     }
 
@@ -38,13 +38,13 @@ public class AquaticFinalKillLeaderboard extends LeaderboardHologram {
         List<AquaticMember> members = Engine.getAquaticData().ranking("metadata.statsList", 100)
                 .stream()
                 .filter(member -> Engine.getAccountData().of(member.getId()) != null)
-                .sorted((a, b) -> Integer.compare(b.getStats(ArcadeType.AQUATIC_SOLO).getInt(ArcadeNormalStat.FINAL_KILLS), a.getStats(ArcadeType.AQUATIC_SOLO).getInt(ArcadeNormalStat.FINAL_KILLS)))
+                .sorted((a, b) -> Integer.compare(b.getLevel(), a.getLevel()))
                 .toList();
 
         // Add header
         List<String> lines = new ArrayList<>(Arrays.asList(
                 String.format("§b§lTOP 100 §7(%d/%d)", currentPage + 1, totalPages),
-                "§e§lKILLS FINAIS",
+                "§e§lNÍVEL",
                 ""
         ));
 
@@ -63,7 +63,7 @@ public class AquaticFinalKillLeaderboard extends LeaderboardHologram {
                 lines.add(String.format("§e%s. %s §7- %s",
                         i + 1,
                         account.getGroup().getColor() + account.getName() + (account.hasClan() ? " §8[" + account.getClan().getTag() + "]" : ""),
-                        Util.formatNumber(member.getStats(ArcadeType.AQUATIC_SOLO).getInt(ArcadeNormalStat.FINAL_KILLS))
+                        member.getLevelId()
                 ));
             } else {
                 lines.add(String.format("§e%s. §7...", i + 1));
@@ -91,7 +91,7 @@ public class AquaticFinalKillLeaderboard extends LeaderboardHologram {
 
         List<String> newLines = new ArrayList<>(Arrays.asList(
                 String.format("§b§lTOP 100 §7(%d/%d)", nextPage + 1, totalPages),
-                "§e§lKILLS FINAIS",
+                "§e§lNÍVEL",
                 ""));
 
         int startIdx = nextPage * itemsPerPage;
@@ -110,7 +110,7 @@ public class AquaticFinalKillLeaderboard extends LeaderboardHologram {
                 newLines.add(String.format("§e%s. %s §7- %s",
                         i + 1,
                         account.getGroup().getColor() + account.getName() + (account.hasClan() ? " §8[" + account.getClan().getTag() + "]" : ""),
-                        Util.formatNumber(member.getStats(ArcadeType.AQUATIC_SOLO).getInt(ArcadeNormalStat.FINAL_KILLS))
+                        member.getLevelId()
                 ));
             } else {
                 newLines.add(String.format("§e%s. §7...", i + 1));

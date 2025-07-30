@@ -24,7 +24,7 @@ public class Hulk extends Kit implements Listener {
 
         setCooldown(15);
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(10000);
     }
 

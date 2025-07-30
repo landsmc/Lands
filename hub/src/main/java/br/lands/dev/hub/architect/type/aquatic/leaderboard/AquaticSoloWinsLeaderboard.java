@@ -38,13 +38,13 @@ public class AquaticSoloWinsLeaderboard extends LeaderboardHologram {
         List<AquaticMember> members = Engine.getAquaticData().ranking("metadata.statsList", 100)
                 .stream()
                 .filter(member -> Engine.getAccountData().of(member.getId()) != null)
-                .sorted((a, b) -> Integer.compare(b.getStats(ArcadeType.AQUATIC_SOLO).getInt(ArcadeNormalStat.WINS), a.getStats(ArcadeType.AQUATIC_SOLO).getInt(ArcadeNormalStat.WINS)))
+                .sorted((a, b) -> Integer.compare(b.getStats(ArcadeType.AQUATIC_SOLO).getInt(ArcadeNormalStat.WIN_STREAK), a.getStats(ArcadeType.AQUATIC_SOLO).getInt(ArcadeNormalStat.WIN_STREAK)))
                 .toList();
 
         // Add header
         List<String> lines = new ArrayList<>(Arrays.asList(
                 String.format("§b§lTOP 100 §7(%d/%d)", currentPage + 1, totalPages),
-                "§e§lSOLO WINS",
+                "§e§lSOLO WINSTREAK",
                 ""
         ));
 
@@ -63,7 +63,7 @@ public class AquaticSoloWinsLeaderboard extends LeaderboardHologram {
                 lines.add(String.format("§e%s. %s §7- %s",
                         i + 1,
                         account.getGroup().getColor() + account.getName() + (account.hasClan() ? " §8[" + account.getClan().getTag() + "]" : ""),
-                        Util.formatNumber(member.getStats(ArcadeType.AQUATIC_SOLO).getInt(ArcadeNormalStat.WINS))
+                        Util.formatNumber(member.getStats(ArcadeType.AQUATIC_SOLO).getInt(ArcadeNormalStat.WIN_STREAK))
                 ));
             } else {
                 lines.add(String.format("§e%s. §7...", i + 1));
@@ -91,7 +91,7 @@ public class AquaticSoloWinsLeaderboard extends LeaderboardHologram {
 
         List<String> newLines = new ArrayList<>(Arrays.asList(
                 String.format("§b§lTOP 100 §7(%d/%d)", nextPage + 1, totalPages),
-                "§e§lSOLO WINS",
+                "§e§lSOLO WINSTREAK",
                 ""));
 
         int startIdx = nextPage * itemsPerPage;
@@ -110,7 +110,7 @@ public class AquaticSoloWinsLeaderboard extends LeaderboardHologram {
                 newLines.add(String.format("§e%s. %s §7- %s",
                         i + 1,
                         account.getGroup().getColor() + account.getName() + (account.hasClan() ? " §8[" + account.getClan().getTag() + "]" : ""),
-                        Util.formatNumber(member.getStats(ArcadeType.AQUATIC_SOLO).getInt(ArcadeNormalStat.WINS))
+                        Util.formatNumber(member.getStats(ArcadeType.AQUATIC_SOLO).getInt(ArcadeNormalStat.WIN_STREAK))
                 ));
             } else {
                 newLines.add(String.format("§e%s. §7...", i + 1));

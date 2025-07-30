@@ -169,7 +169,7 @@ public class PartyCommand implements CommandInheritor {
 
             if (!account.hasPermission(Constant.PARTY_SLOTS_PERMISSION) && !account.isVip()) {
                 account.send("§cVocê não pode alterar o número de slots da sua party!",
-                        "§cAdquira o rank " + GroupType.PRO.getColoredName() + "§c ou superior em: §e" + Constant.SERVER_STORE);
+                        "§cAdquira o rank " + GroupType.APEX.getColoredName() + "§c ou superior em: §e" + Constant.SERVER_STORE);
                 return;
             }
 

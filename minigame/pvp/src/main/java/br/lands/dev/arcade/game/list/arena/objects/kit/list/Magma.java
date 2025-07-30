@@ -23,7 +23,7 @@ public class Magma extends Kit implements Listener {
         super("Magma", Item.of(Material.MAGMA_CREAM), KitStyle.COMBAT,
                 Collections.singletonList("§7Incendeie os seus inimigos."));
 
-        setRanks(GroupType.PRO);
+        setRanks(GroupType.APEX);
         setPrice(20000);
     }
 
