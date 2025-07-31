@@ -30,8 +30,8 @@ public enum Tag {
     SPECTATOR(TagBuilder.color("Espectador", "X", "§7", ChatColor.GRAY)),
 
     /* Vip Tags */
-    APEX(TagBuilder.vip("Apex", "§e§lAPEX §r§e", "Y", GroupType.APEX, ChatColor.GOLD, new ArrayList<>(), -1)),
-    LANDS(TagBuilder.vip("Lands", "§6§lLANDS §r§6", "X", GroupType.LANDS, ChatColor.LIGHT_PURPLE, new ArrayList<>(), -1)),
+    APEX(TagBuilder.vip("Apex", "§e§lAPEX §r§e", "Y", GroupType.APEX, ChatColor.YELLOW, new ArrayList<>(), -1)),
+    LANDS(TagBuilder.vip("Lands", "§6§lLANDS §r§6", "X", GroupType.LANDS, ChatColor.GOLD, new ArrayList<>(), -1)),
 
     AURA(TagBuilder.exclusive("Aura", "§5§lAURA §r§5", "Q", GroupType.AURA, ChatColor.DARK_PURPLE, new ArrayList<>())),
     BETA(TagBuilder.exclusive("Beta", "§1§lBETA §r§1", "P", GroupType.BETA, ChatColor.DARK_BLUE, new ArrayList<>())),
