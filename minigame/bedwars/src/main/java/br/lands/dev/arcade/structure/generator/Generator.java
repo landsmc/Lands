@@ -11,6 +11,7 @@ import br.lands.dev.engine.member.type.bedwars.objects.enums.BedOre;
 import br.lands.dev.engine.util.list.StringUtil;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -41,20 +42,23 @@ public abstract class Generator {
     }
 
     public void drop(Arena arena, Location... centers) {
-        if (isFull()) return;
-
         for (Location center : centers) {
             World world = center.getWorld();
 
             if (world == null) return;
-
-            // Centraliza a localização exatamente no meio do bloco
 
             center = arena.getMap().isNormal()
                     ? center.clone().add(0.5, 0, 0.5)
                     : Cuboid.getBlockCenter(center);
 
             center = center.clone().add(0, 1.0, 0);
+            int q = 0;
+            for (Entity entity : center.getWorld().getNearbyEntities(center, 0.5, 0.5, 0.5)) {
+                if (entity instanceof Item)
+                    q++;
+            }
+
+            if (q >= getMaxDrops()) continue;
 
             ItemStack stack = getDrop();
 
