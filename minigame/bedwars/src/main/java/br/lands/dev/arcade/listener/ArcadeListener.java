@@ -8,6 +8,7 @@ import br.lands.dev.arcade.structure.generator.objects.type.forge.ForgeGenerator
 import br.lands.dev.arcade.structure.generator.objects.type.ore.OreGenerator;
 import br.lands.dev.arcade.structure.team.Team;
 import br.lands.dev.arcade.user.User;
+import br.lands.dev.arcade.util.Visibility;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.api.arcade.ArcadeHandler;
 import br.lands.dev.engine.api.arcade.objects.room.enums.PlayerState;
@@ -28,6 +29,7 @@ import br.lands.dev.engine.member.type.bedwars.objects.metadata.objects.collecti
 import br.lands.dev.engine.member.type.bedwars.objects.metadata.objects.collectible.objects.type.BedCollectibleType;
 import br.lands.dev.engine.util.list.bukkit.BukkitUtil;
 import br.lands.dev.engine.util.list.bukkit.ColorUtil;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
@@ -71,6 +73,9 @@ public class ArcadeListener implements Listener {
     @EventHandler
     public void onSyncUpdate(SyncUpdateEvent event) {
         if (event.isType(UpdateType.SECOND)) {
+            for (Player player : Bukkit.getOnlinePlayers())
+                Visibility.refresh(player);
+
             for (ArcadeHandler holder : manager.getArcade().getArcades()) {
                 if (!(holder instanceof Arcade arcade)) continue;
 

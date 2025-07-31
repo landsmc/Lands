@@ -748,71 +748,71 @@ public class Arena extends Room {
 
     @Override
     public void hideAndShow(Player player) {
-        User user = (User) User.of(player.getUniqueId());
-
-        for (Player target : Bukkit.getOnlinePlayers()) {
-            if (target == null || target.equals(player)) continue;
-
-            player.hidePlayer(target);
-            target.hidePlayer(player);
-        }
-
-        for (Player target : getPlayers()) {
-            if (target == null || target.equals(player)) continue;
-
-            User other = (User) User.of(target.getUniqueId());
-
-            if (!other.hasArena() || !other.getArena().equals(this)) continue;
-
-            // Se o jogador estiver no vanish
-            if (user.isVanish()) {
-                player.showPlayer(target);
-
-                if (other.isVanish())
-                    target.showPlayer(player);
-            }
-
-            if (user.isSpectator() && !other.isVanish()) {
-                player.showPlayer(target);
-
-                if (other.isSpectator())
-                    target.showPlayer(player);
-            }
-
-            if (user.isState(PlayerState.RESPAWNING)) {
-
-                if (other.isState(PlayerState.PLAYING) || other.isState(PlayerState.RESPAWNING))
-                    player.showPlayer(target);
-
-                if (other.isVanish() || other.isSpectator() || other.isState(PlayerState.RESPAWNING))
-                    target.showPlayer(player);
-            }
-
-            if (user.isState(PlayerState.DIED)) {
-
-                if (other.isState(PlayerState.PLAYING) || other.isState(PlayerState.DIED)) {
-                    player.showPlayer(target);
-                }
-
-                if (other.isVanish() || other.isSpectator() || other.isState(PlayerState.DIED)) {
-                    target.showPlayer(player);
-                }
-            }
-
-            if (user.isState(PlayerState.PLAYING)) {
-                if (isState(RoomState.ENDING) && other.isState(PlayerState.PLAYING)) {
-                    player.showPlayer(target);
-                    target.showPlayer(player);
-                }
-
-                if (other.isVanish() || other.isSpectator())
-                    target.showPlayer(player);
-                else if (other.isState(PlayerState.PLAYING)) {
-                    player.showPlayer(target);
-                    target.showPlayer(player);
-                }
-            }
-        }
+//        User user = (User) User.of(player.getUniqueId());
+//
+//        for (Player target : Bukkit.getOnlinePlayers()) {
+//            if (target == null || target.equals(player)) continue;
+//
+//            player.hidePlayer(target);
+//            target.hidePlayer(player);
+//        }
+//
+//        for (Player target : getPlayers()) {
+//            if (target == null || target.equals(player)) continue;
+//
+//            User other = (User) User.of(target.getUniqueId());
+//
+//            if (!other.hasArena() || !other.getArena().equals(this)) continue;
+//
+//            // Se o jogador estiver no vanish
+//            if (user.isVanish()) {
+//                player.showPlayer(target);
+//
+//                if (other.isVanish())
+//                    target.showPlayer(player);
+//            }
+//
+//            if (user.isSpectator() && !other.isVanish()) {
+//                player.showPlayer(target);
+//
+//                if (other.isSpectator())
+//                    target.showPlayer(player);
+//            }
+//
+//            if (user.isState(PlayerState.RESPAWNING)) {
+//
+//                if (other.isState(PlayerState.PLAYING) || other.isState(PlayerState.RESPAWNING))
+//                    player.showPlayer(target);
+//
+//                if (other.isVanish() || other.isSpectator() || other.isState(PlayerState.RESPAWNING))
+//                    target.showPlayer(player);
+//            }
+//
+//            if (user.isState(PlayerState.DIED)) {
+//
+//                if (other.isState(PlayerState.PLAYING) || other.isState(PlayerState.DIED)) {
+//                    player.showPlayer(target);
+//                }
+//
+//                if (other.isVanish() || other.isSpectator() || other.isState(PlayerState.DIED)) {
+//                    target.showPlayer(player);
+//                }
+//            }
+//
+//            if (user.isState(PlayerState.PLAYING)) {
+//                if (isState(RoomState.ENDING) && other.isState(PlayerState.PLAYING)) {
+//                    player.showPlayer(target);
+//                    target.showPlayer(player);
+//                }
+//
+//                if (other.isVanish() || other.isSpectator())
+//                    target.showPlayer(player);
+//                else if (other.isState(PlayerState.PLAYING)) {
+//                    player.showPlayer(target);
+//                    target.showPlayer(player);
+//                }
+//            }
+//        }
     }
 
     public void renderSidebarTeams(User user) {
