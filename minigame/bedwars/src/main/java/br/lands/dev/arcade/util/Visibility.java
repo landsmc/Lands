@@ -18,7 +18,7 @@ public class Visibility {
             return;
         }
 
-        boolean shouldHide = user.isSpectator();
+        boolean shouldHide = !user.isPlayer();
         for (Player other : Bukkit.getOnlinePlayers()) {
             User observerUser = (User) User.of(other.getUniqueId());
             Account observerAccount = observerUser.getAccount();
@@ -42,7 +42,7 @@ public class Visibility {
                     if (shouldHide)
                         other.hidePlayer(player);
 
-                    if (otherUser.isSpectator()) {
+                    if (!otherUser.isPlayer()) {
                         player.hidePlayer(other);
                         continue;
                     }
@@ -63,13 +63,13 @@ public class Visibility {
             return;
         }
 
-        boolean shouldHide = user.isSpectator();
+        boolean shouldHide = !user.isPlayer();
         for (Player other : player.getWorld().getPlayers()) {
             User otherUser = (User) User.of(other.getUniqueId());
             if (shouldHide)
                 other.hidePlayer(player);
 
-            if (otherUser.isSpectator()) {
+            if (!otherUser.isPlayer()) {
                 player.hidePlayer(other);
                 continue;
             }

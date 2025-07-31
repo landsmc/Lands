@@ -90,29 +90,16 @@ public abstract class ArcadeHandler implements Listener {
                 .filter(arena -> {
                     if (!arena.getState().equals(RoomState.WAITING) && !arena.getState().equals(RoomState.STARTING)) return false;
 
-                    if (!arena.id().equalsIgnoreCase(route.getArenaId())) {
-                        System.out.println(arena.getArcade().getType().name() + ":ID -> " + arena.getId() + " != " + route.getArenaId());
-                        return false;
+                    if (!arena.getArcade().getType().name().contains("RANKED")) {
+                        if (!arena.id().equalsIgnoreCase(route.getArenaId())) return false;
+
+                        if (route.hasMap())
+                            if (arena.getMap().getId() != route.getMapId()) return false;
                     }
 
-                    if (route.hasMap()) {
-                        if (arena.getMap().getId() != route.getMapId()) {
-                            System.out.println(arena.getArcade().getType().name() + ":MAP -> " + arena.getMap().getId() + " != " + route.getMapId());
-                            return false;
-                        }
-                    }
+                    if (arena.getSlot() != route.getSlot()) return false;
 
-                    if (arena.getSlot() != route.getSlot()) {
-                        System.out.println(arena.getArcade().getType().name() + ":SLOT -> " + arena.getSlot() + " != " + route.getSlot());
-                        return false;
-                    }
-
-                    if (arena.getPlayers().size() >= arena.getMaxPlayers()) {
-                        System.out.println(arena.getArcade().getType().name() + ":MAXPLAYERS -> " + arena.getPlayers().size() + " >= " + arena.getMaxPlayers());
-                        return false;
-                    }
-
-                    return true;
+                    return arena.getPlayers().size() < arena.getMaxPlayers();
                 })
                 .max((o1, o2) -> {
                     if (o1.getPlayers().size() == o2.getPlayers().size())
