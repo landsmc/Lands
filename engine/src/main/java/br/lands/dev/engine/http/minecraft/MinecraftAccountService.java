@@ -1,18 +1,16 @@
 package br.lands.dev.engine.http.minecraft;
 
-import br.lands.dev.engine.backend.database.type.redis.RedisDatabase;
+import br.lands.dev.engine.http.HttpRequest;
 import com.google.gson.JsonObject;
 import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.http.minecraft.objects.MinecraftStatus;
 import br.lands.dev.engine.api.skin.texture.SkinTexture;
+import com.google.gson.JsonParser;
 import com.mojang.authlib.properties.Property;
 import redis.clients.jedis.Jedis;
 
 import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
 import java.util.UUID;
 
 public class MinecraftAccountService {
@@ -37,32 +35,59 @@ public class MinecraftAccountService {
                 return UUID.fromString(jedis.get(USER_ID_KEY + userName));
             }
 
-            HttpClient client = Engine.getHttpClient();
+            UUID uniqueId = null;
+            HttpRequest httpRequest = HttpRequest.get("https://api.mojang.com/users/profiles/minecraft/" + userName)
+                    .connectTimeout(1500)
+                    .readTimeout(10000)
+                    .userAgent("Administrator/1.0.0")
+                    .acceptJson();
 
-            HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(String.format(
-                            MINECRAFT_USER_API,
-                            userName
-                    )))
-                    .header("User-Agent", Constant.REQUEST_USER_AGENT)
-                    .GET()
-                    .build();
+            if (httpRequest.wasSuccessful()) {
+                JsonObject jsonObject = new JsonParser().parse(httpRequest.reader()).getAsJsonObject();
+                String rawUuid = jsonObject.get("id").getAsString()
+                        .replaceAll("(\\w{8})(\\w{4})(\\w{4})(\\w{4})(\\w{12})", "$1-$2-$3-$4-$5");
 
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+                jedis.setex(USER_ID_KEY + userName, REQUEST_DURATION, rawUuid);
+                uniqueId = UUID.fromString(rawUuid);
+            } else if (!httpRequest.noContent() && !httpRequest.notFound()) {
+                try {
+                    HttpRequest fallback = HttpRequest.get("https://api.ashcon.app/mojang/v2/user/" + userName)
+                            .connectTimeout(1500)
+                            .readTimeout(5000)
+                            .userAgent("Administrator/1.0.0")
+                            .acceptJson();
 
-            if (response.statusCode() != 200) return null;
+                    if (fallback.wasSuccessful()) {
+                        JsonObject jsonObject = new JsonParser().parse(fallback.reader()).getAsJsonObject();
+                        String rawUuid = jsonObject.get("uuid").getAsString();
 
-            JsonObject data = Engine.getGson().fromJson(response.body(), JsonObject.class);
+                        jedis.setex(USER_ID_KEY + userName, REQUEST_DURATION, rawUuid);
+                        uniqueId = UUID.fromString(rawUuid);
+                    } else {
+                        try {
+                            HttpRequest request = HttpRequest.get("https://api.minecraftservices.com/minecraft/profile/lookup/name/" + userName)
+                                    .connectTimeout(1500)
+                                    .readTimeout(5000)
+                                    .userAgent("Administrator/1.0.0")
+                                    .acceptJson();
+                            if (request.wasSuccessful()) {
+                                JsonObject jsonObject = new JsonParser().parse(request.reader()).getAsJsonObject();
+                                String rawUuid = jsonObject.get("id").getAsString()
+                                        .replaceAll("(\\w{8})(\\w{4})(\\w{4})(\\w{4})(\\w{12})", "$1-$2-$3-$4-$5");
 
-            if (data == null || !data.has("id")) return null;
+                                jedis.setex(USER_ID_KEY + userName, REQUEST_DURATION, rawUuid);
+                                uniqueId = UUID.fromString(rawUuid);
+                            }
+                        } catch (Exception ex) {
+                            ex.printStackTrace();
+                        }
+                    }
+                } catch (Exception ex) {
+                    ex.printStackTrace();
+                }
+            }
 
-            String userId = data.get("id").getAsString()
-                    .replaceFirst("(\\w{8})(\\w{4})(\\w{4})(\\w{4})(\\w{12})",
-                            "$1-$2-$3-$4-$5");
-
-            jedis.setex(USER_ID_KEY + userName, REQUEST_DURATION, userId);
-
-            return UUID.fromString(userId);
+            return uniqueId;
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -78,22 +103,13 @@ public class MinecraftAccountService {
                 return MinecraftStatus.valueOf(jedis.get(MOJANG_STATUS_KEY + userName));
             }
 
-            HttpClient client = Engine.getHttpClient();
+            HttpRequest request = HttpRequest.get(String.format(MINECRAFT_USER_API, userName))
+                    .connectTimeout(1500)
+                    .readTimeout(5000)
+                    .userAgent("Administrator/1.0.0")
+                    .acceptJson();
 
-            HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(String.format(
-                            MINECRAFT_USER_API,
-                            userName
-                    )))
-                    .header("User-Agent", Constant.REQUEST_USER_AGENT)
-                    .GET()
-                    .build();
-
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-
-            int code = response.statusCode();
-
-            MinecraftStatus status = switch (code) {
+            MinecraftStatus status = switch (request.code()) {
                 case 200 -> MinecraftStatus.ORIGINAL;
                 case 404 -> MinecraftStatus.PIRATE;
                 default -> MinecraftStatus.ERROR;
