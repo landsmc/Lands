@@ -1,5 +1,6 @@
 package br.lands.dev.engine.api.arcade;
 
+import br.lands.dev.engine.api.arcade.objects.room.enums.RoomState;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -87,14 +88,14 @@ public abstract class ArcadeHandler implements Listener {
         return arenas.stream()
                 //.filter(arena -> arena.id().equalsIgnoreCase(route.getArenaId()) && arena.getPlayers().size() < arena.getMaxPlayers() && arena.getSlot() == route.getSlot() && arena.getMap().getId() == route.getMapId())
                 .filter(arena -> {
-                    if (!arena.getArcade().getType().name().contains("RANKED")) {
-                        if (!arena.id().equalsIgnoreCase(route.getArenaId())) {
-                            System.out.println(arena.getArcade().getType().name() + ":ID -> " + arena.getId() + " != " + route.getArenaId());
-                            return false;
-                        }
+                    if (!arena.getState().equals(RoomState.WAITING) && !arena.getState().equals(RoomState.STARTING)) return false;
+
+                    if (!arena.id().equalsIgnoreCase(route.getArenaId())) {
+                        System.out.println(arena.getArcade().getType().name() + ":ID -> " + arena.getId() + " != " + route.getArenaId());
+                        return false;
                     }
 
-                    if (route.getMapId() != -1) {
+                    if (route.hasMap()) {
                         if (arena.getMap().getId() != route.getMapId()) {
                             System.out.println(arena.getArcade().getType().name() + ":MAP -> " + arena.getMap().getId() + " != " + route.getMapId());
                             return false;
