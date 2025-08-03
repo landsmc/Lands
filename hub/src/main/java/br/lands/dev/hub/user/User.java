@@ -1,6 +1,7 @@
 package br.lands.dev.hub.user;
 
 import br.lands.dev.engine.api.collectible.operator.CollectibleOperator;
+import br.lands.dev.hub.host.Host;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -19,6 +20,7 @@ import org.bukkit.entity.Player;
 public class User extends UserModel {
 
     private final HubMember member;
+    private Host host;
 
     private boolean visiblePlayers = true;
 

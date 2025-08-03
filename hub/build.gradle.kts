@@ -9,7 +9,8 @@ dependencies {
 
     compileOnly(
         files(
-            "C://API/LandsSpigot.jar"
+            "C://API/LandsSpigot.jar",
+            "C://API/slimeworldmanager-plugin-2.2.1.jar"
         )
     )
 }
