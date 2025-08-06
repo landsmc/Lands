@@ -37,7 +37,7 @@ public class Arena extends Room {
 
         Arcade arcade = getArcade();
 
-        player.refresh();
+PlayerUtil.refresh(player);
 
         account.setArcadeRoute(this, user.getState());
         arcade.join(user);
@@ -64,7 +64,7 @@ public class Arena extends Room {
         if (user == null) return;
 
         user.setProtected(true);
-        player.refresh();
+PlayerUtil.refresh(player);
 
         BukkitEngine.getManager().getCooldown().resetCooldown(player);
 
@@ -82,7 +82,7 @@ public class Arena extends Room {
             for (Player target : Bukkit.getOnlinePlayers()) {
                 if (player.equals(target)) continue;
 
-                if (!player.inWorld(target.getWorld()) || !target.inWorld(player.getWorld())) {
+                if (!player.getWorld().equals(target.getWorld()) || !target.getWorld().equals(player.getWorld())) {
                     player.hidePlayer(target);
                     target.hidePlayer(player);
                 } else {

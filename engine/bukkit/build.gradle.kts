@@ -17,7 +17,7 @@ dependencies {
 
     compileOnly(
         files(
-            "C://API/LandsSpigot.jar",
+            "C://API/yunity.jar",
             "C://API/ProtocolLib.jar",
             "C://API/ViaVersion.jar"
         )

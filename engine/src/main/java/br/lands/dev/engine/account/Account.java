@@ -198,11 +198,11 @@ public class Account {
     }
 
     public void sound(Sound sound) {
-        player().playSound(sound);
+        player().playSound(player().getLocation(), sound, 1f, 1f);
     }
 
     public void sound(Sound sound, float volume, float pitch) {
-        player().playSound(sound, volume, pitch);
+        player().playSound(player().getLocation(), sound, volume, pitch);
     }
 
     /* Managing metadata */

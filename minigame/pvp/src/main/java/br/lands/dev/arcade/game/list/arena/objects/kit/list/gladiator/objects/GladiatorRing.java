@@ -72,7 +72,7 @@ public class GladiatorRing {
 
     public Player getAnotherPlayer(Player player) {
         return getPlayers().stream()
-                .filter(arenaPlayer -> !arenaPlayer.equals(player) && arenaPlayer.inWorld(player.getWorld()))
+                .filter(arenaPlayer -> !arenaPlayer.equals(player) && arenaplayer.getWorld().equals(player.getWorld()))
                 .findFirst()
                 .orElse(null);
     }

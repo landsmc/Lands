@@ -50,7 +50,7 @@ public class Practice extends Architect {
 
             ItemStack hand = player.getItemInHand();
 
-            if (hand != null && hand.isType(Material.BLAZE_ROD))
+            if (hand != null && hand.getType().equals(Material.BLAZE_ROD))
                 new PracticeModeMenu(player, target).build();
         }
     }
@@ -138,7 +138,8 @@ public class Practice extends Architect {
 
         PlayerInventory inv = player.getInventory();
 
-        player.clearInventory();
+        player.getInventory().clear();
+        player.getInventory().setArmorContents(null);
 
         inv.setItem(0, Item.of(Material.COMPASS, "§aSelecionar modo")
                 .interact(event -> new PracticeModeMenu(event.getPlayer(), null).build()));

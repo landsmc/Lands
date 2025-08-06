@@ -183,7 +183,7 @@ public class Arena extends Room {
 
         user.reset();
 
-        player.refresh();
+PlayerUtil.refresh(player);
         player.getEnderChest().clear();
 
         Location spawn = getLocation("spawn");

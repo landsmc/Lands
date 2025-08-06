@@ -220,7 +220,7 @@ public enum BedWarsItem {
     }
 
     public static BedWarsItem of(ItemStack stack) {
-        if (stack == null || stack.isType(Material.AIR)) return null;
+        if (stack == null || stack.getType().equals(Material.AIR)) return null;
 
         return of(item -> item.getStack().getType().equals(stack.getType()));
     }

@@ -6,10 +6,12 @@ plugins {
 dependencies {
     implementation(project(":engine"))
     implementation(project(":engine:bukkit"))
+    compileOnly(project(":engine"))
+    compileOnly(project(":engine:bukkit"))
 
     compileOnly(
         files(
-            "C://API/LandsSpigot.jar",
+            "C://API/yunity.jar",
             "C://API/slimeworldmanager-plugin-2.2.1.jar"
         )
     )

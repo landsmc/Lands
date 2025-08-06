@@ -145,7 +145,7 @@ public abstract class Arcade extends ArcadeHandler {
         user.setLauncher(true);
 
         player.setVelocity(direction);
-        player.playSound(Sound.FIREWORK_LAUNCH);
+        player.playSound(player.getLocation(), Sound.FIREWORK_LAUNCH, 1f, 1f);
     }
 
     public void buildNpcHub(Arena arena) {

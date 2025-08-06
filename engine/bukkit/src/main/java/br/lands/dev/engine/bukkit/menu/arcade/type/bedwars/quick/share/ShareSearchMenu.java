@@ -43,7 +43,7 @@ public class ShareSearchMenu extends Menu {
 
                     Player target = account.player();
 
-                    return target != null && target.inWorld(player.getWorld());
+                    return target != null && target.getWorld().equals(player.getWorld());
                 });
 
         this.favoriteItems = favoriteItems;

@@ -28,7 +28,7 @@ public class HologramListener implements Listener {
             if (hologram == null || hologram.getLocation() == null) continue;
 
             for (Player player : Bukkit.getOnlinePlayers()) {
-                if (!player.inWorld(hologram.getWorld()))
+                if (!player.getWorld().equals(hologram.getWorld()))
                     hologram.getViewers().remove(player);
 
                 if (hologram instanceof HologramClient) {

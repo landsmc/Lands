@@ -12,6 +12,7 @@ import br.lands.dev.engine.api.title.Title;
 import br.lands.dev.engine.backend.data.list.profile.AccountData;
 import br.lands.dev.engine.bukkit.BukkitEngine;
 import br.lands.dev.engine.bukkit.api.vanish.VanishHandler;
+import br.lands.dev.engine.bukkit.util.player.PlayerUtil;
 import br.lands.dev.engine.bukkit.util.protocol.ProtocolHandler;
 import br.lands.dev.engine.bukkit.event.list.account.objects.AccountUpdateFieldEvent;
 import br.lands.dev.engine.bukkit.service.manager.Manager;
@@ -128,7 +129,7 @@ public class AccountListener implements Listener {
             return;
         }
 
-        player.refresh();
+        PlayerUtil.refresh(player);
 
         joinCheckup(player, account);
 

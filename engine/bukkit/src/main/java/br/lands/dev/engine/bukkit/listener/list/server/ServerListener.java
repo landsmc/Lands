@@ -173,7 +173,7 @@ public class ServerListener implements Listener {
         if (account == null) return true;
 
         return !(account.hasGroup(GroupType.BUILDER) || account.hasGroup(GroupType.ADMIN))
-               || !player.inGameMode(GameMode.CREATIVE) || !account.getToggle().isBuildEnabled();
+               || !player.getGameMode().equals(GameMode.CREATIVE) || !account.getToggle().isBuildEnabled();
     }
 
     @EventHandler(priority = EventPriority.LOWEST)

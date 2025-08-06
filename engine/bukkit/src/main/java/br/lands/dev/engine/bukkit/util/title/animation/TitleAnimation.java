@@ -75,7 +75,7 @@ public class TitleAnimation {
 
             @Override
             public void run() {
-                if (endTime < System.currentTimeMillis() || !player.inWorld(world)) {
+                if (endTime < System.currentTimeMillis() || !player.getWorld().equals(world)) {
                     cancel();
                     return;
                 }

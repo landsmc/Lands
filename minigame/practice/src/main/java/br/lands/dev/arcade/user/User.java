@@ -100,14 +100,12 @@ public class User extends UserModel {
             case DIED: {
                 setTag(Tag.SPECTATOR.getBuilder());
 
-                player.addPotionEffects(
-                        new PotionEffect(PotionEffectType.BLINDNESS, 45, 3),
-                        new PotionEffect(PotionEffectType.INVISIBILITY, Integer.MAX_VALUE, 3)
-                );
-
+                player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 45, 3));
+                player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, Integer.MAX_VALUE, 3));
+                player.setAllowFlight(true);
                 player.setFlying(true);
 
-                player.playSound(Sound.SKELETON_DEATH);
+                player.playSound(player.getLocation(), Sound.SKELETON_DEATH, 1f, 1f);
                 break;
             }
 
@@ -116,22 +114,22 @@ public class User extends UserModel {
 
                 setRespawn(time);
 
-                player.clearInventory();
+                player.getInventory().clear();
+                player.getInventory().setArmorContents(null);
                 arcade.handleDefaultHotbar(player);
 
-                player.addPotionEffects(
-                        new PotionEffect(PotionEffectType.BLINDNESS, 45, 3),
-                        new PotionEffect(PotionEffectType.INVISIBILITY, (time * 20) + 20, 3)
-                );
-
+                player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 45, 3));
+                player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, (time * 20) + 20, 3));
+                player.setAllowFlight(true);
                 player.setFlying(true);
 
-                player.playSound(Sound.BLAZE_DEATH);
+                player.playSound(player.getLocation(), Sound.BLAZE_DEATH, 1f, 1f);
                 break;
             }
 
             case SPECTATOR:
             case VANISH: {
+                player.setAllowFlight(true);
                 player.setFlying(true);
 
                 player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, Integer.MAX_VALUE, 3));

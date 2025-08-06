@@ -43,14 +43,14 @@ public enum TrapType {
         for (Player player : team.getPlayers()) {
             if (player.equals(executor) || !team.inIsland(player)) continue;
 
-            player.addPotionEffects(
+            player.addPotionEffects(Arrays.asList(
                     new PotionEffect(PotionEffectType.SPEED, 20 * 5, 1),
                     new PotionEffect(PotionEffectType.JUMP, 20 * 5, 0),
                     new PotionEffect(PotionEffectType.INCREASE_DAMAGE, 20 * 5, 0)
-            );
+            ));
 
             player.sendMessage("§c§lContra-ofensiva: §cA sua ilha foi invadida. Você ficou mais forte!");
-            player.playSound(Sound.AMBIENCE_THUNDER);
+            player.playSound(player.getLocation(), Sound.AMBIENCE_THUNDER, 1f, 1f);
         }
     }),
 

@@ -71,7 +71,7 @@ public class BukkitUtil {
 
     public static boolean isInventoryFull(Player player) {
         for (ItemStack item : player.getInventory().getContents()) {
-            if (item != null && !item.isType(Material.AIR))
+            if (item != null && !item.getType().equals(Material.AIR))
                 return false;
         }
 
@@ -129,7 +129,7 @@ public class BukkitUtil {
         PlayerInventory inv = player.getInventory();
 
         for (ItemStack content : inv.getContents()) {
-            if (content != null && content.isType(material))
+            if (content != null && content.getType().equals(material))
                 return content;
         }
 
@@ -310,13 +310,13 @@ public class BukkitUtil {
 
         for (ItemStack content : inv.getArmorContents()) {
 
-            if (content != null && !content.isType(Material.AIR))
+            if (content != null && !content.getType().equals(Material.AIR))
                 makeItemUnbreakable(content);
         }
 
         for (ItemStack content : inv.getContents()) {
 
-            if (content != null && !content.isType(Material.AIR) && !content.isBlock())
+            if (content != null && !content.getType().equals(Material.AIR) && !content.getType().isSolid())
                 makeItemUnbreakable(content);
         }
 

@@ -27,7 +27,7 @@ public class QuickDropper extends Kit implements Listener {
         if (isUsingKit(player)) {
             ItemStack item = player.getItemInHand();
 
-            if (item == null || item.isType(Material.AIR)) return;
+            if (item == null || item.getType().equals(Material.AIR)) return;
 
             if (item.getType().equals(Material.BOWL)) {
                 player.getInventory().remove(item);

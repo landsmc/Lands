@@ -40,7 +40,7 @@ public class Thor extends Kit implements Listener {
 
         ItemStack item = player.getItemInHand();
 
-        if (item == null || item.isType(Material.AIR)) return;
+        if (item == null || item.getType().equals(Material.AIR)) return;
 
         if (event.getAction().name().contains("RIGHT") && isUsingKit(player) && withSpecial(item)) {
             if (hasCooldown(player)) return;

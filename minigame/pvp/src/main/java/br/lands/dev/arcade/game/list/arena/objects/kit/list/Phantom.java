@@ -77,7 +77,7 @@ public class Phantom extends Kit implements Listener {
             player.setFlying(true);
 
             player.sendMessage("§aAgora você pode voar por 5 segundos.");
-            player.playSound(Sound.CLICK);
+            player.playSound(player.getLocation(), Sound.CLICK, 1f, 1f);
 
             player.teleport(player.getLocation().clone().add(1.5, 1.5, 1.5));
 
@@ -96,7 +96,7 @@ public class Phantom extends Kit implements Listener {
                     if (time <= 3 && time >= 1) {
                         player.sendMessage("§c" + time + "...");
 
-                        player.playSound(Sound.NOTE_PLING);
+                        player.playSound(player.getLocation(), Sound.NOTE_PLING, 1f, 1f);
                     }
 
                     if (time == 0) {
@@ -106,7 +106,7 @@ public class Phantom extends Kit implements Listener {
                         player.setFlying(false);
 
                         player.sendMessage("§cSeu tempo de voo chegou ao fim.");
-                        player.playSound(Sound.AMBIENCE_CAVE);
+                        player.playSound(player.getLocation(), Sound.AMBIENCE_CAVE, 1f, 1f);
 
                         cancel();
                     }

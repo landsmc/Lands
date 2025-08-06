@@ -19,101 +19,44 @@ import java.util.List;
 
 public class Serialization {
 
-    /**
-     * Converts the player inventory to a Base64 encoded string.
-     *
-     * @param playerInventory to turn into an array of strings.
-     * @return string with serialized Inventory
-     */
     @SneakyThrows
     public static String playerInventoryToBase64(PlayerInventory playerInventory) {
-        // This contains contents, armor and offhand (contents are indexes 0 - 35, armor 36 - 39, offhand - 40)
         return itemStackArrayToBase64(playerInventory.getContents());
     }
 
-    /**
-     * A method to serialize an {@link ItemStack} array to Base64 String.
-     *
-     * @param items to turn into a Base64 String.
-     * @return Base64 string of the items.
-     */
     @SneakyThrows
     public static String itemStackArrayToBase64(List<ItemStack> items) {
-        try {
-            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-            BukkitObjectOutputStream dataOutput = new BukkitObjectOutputStream(outputStream);
+        try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+             BukkitObjectOutputStream dataOutput = new BukkitObjectOutputStream(outputStream)) {
 
             dataOutput.writeInt(items.size());
 
             for (ItemStack item : items) {
-                if (item != null) {
-                    dataOutput.writeObject(item.serializeAsBytes());
-                } else {
-                    dataOutput.writeObject(null);
-                }
+                dataOutput.writeObject(item); // grava diretamente o ItemStack
             }
 
-            dataOutput.close();
             return Base64Coder.encodeLines(outputStream.toByteArray());
         } catch (Exception e) {
             throw new IllegalStateException("Unable to save item stacks.", e);
         }
     }
 
-    /**
-     * A method to serialize an {@link ItemStack} array to Base64 String.
-     *
-     * @param items to turn into a Base64 String.
-     * @return Base64 string of the items.
-     */
     @SneakyThrows
     public static String itemStackArrayToBase64(ItemStack... items) {
-        try {
-            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-            BukkitObjectOutputStream dataOutput = new BukkitObjectOutputStream(outputStream);
-
-            dataOutput.writeInt(items.length);
-
-            for (ItemStack item : items) {
-                if (item != null) {
-                    dataOutput.writeObject(item.serializeAsBytes());
-                } else {
-                    dataOutput.writeObject(null);
-                }
-            }
-
-            dataOutput.close();
-            return Base64Coder.encodeLines(outputStream.toByteArray());
-        } catch (Exception e) {
-            throw new IllegalStateException("Unable to save item stacks.", e);
-        }
+        return itemStackArrayToBase64(Arrays.asList(items));
     }
 
-    /**
-     * Gets an array of ItemStacks from Base64 string.
-     *
-     * @param base64 Base64 string to convert to ItemStack array.
-     * @return ItemStack array created from the Base64 string.
-     */
     @SneakyThrows
     public static List<ItemStack> itemStackArrayFromBase64(String base64) {
-        try {
-            ByteArrayInputStream inputStream = new ByteArrayInputStream(Base64Coder.decodeLines(base64));
-            BukkitObjectInputStream dataInput = new BukkitObjectInputStream(inputStream);
+        try (ByteArrayInputStream inputStream = new ByteArrayInputStream(Base64Coder.decodeLines(base64));
+             BukkitObjectInputStream dataInput = new BukkitObjectInputStream(inputStream)) {
 
-            ItemStack[] items = new ItemStack[dataInput.readInt()];
+            int size = dataInput.readInt();
+            ItemStack[] items = new ItemStack[size];
 
-            for (int Index = 0; Index < items.length; Index++) {
-                byte[] stack = (byte[]) dataInput.readObject();
-
-                if (stack != null) {
-                    items[Index] = ItemStack.deserializeBytes(stack);
-                } else {
-                    items[Index] = null;
-                }
+            for (int i = 0; i < size; i++) {
+                items[i] = (ItemStack) dataInput.readObject();
             }
-
-            dataInput.close();
 
             return Arrays.asList(items);
         } catch (ClassNotFoundException e) {
@@ -128,7 +71,7 @@ public class Serialization {
         try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
              BukkitObjectOutputStream dataOutput = new BukkitObjectOutputStream(outputStream)) {
 
-            dataOutput.writeObject(item.serializeAsBytes());
+            dataOutput.writeObject(item); // grava diretamente o ItemStack
             return Base64Coder.encodeLines(outputStream.toByteArray());
         } catch (IOException e) {
             throw new IllegalStateException("Não foi possível salvar o item.", e);
@@ -142,8 +85,7 @@ public class Serialization {
         try (ByteArrayInputStream inputStream = new ByteArrayInputStream(Base64Coder.decodeLines(base64));
              BukkitObjectInputStream dataInput = new BukkitObjectInputStream(inputStream)) {
 
-            byte[] stack = (byte[]) dataInput.readObject();
-            return ItemStack.deserializeBytes(stack);
+            return (ItemStack) dataInput.readObject(); // lê diretamente o ItemStack
         } catch (IOException | ClassNotFoundException e) {
             throw new IllegalStateException("Não foi possível carregar o item.", e);
         }
@@ -151,12 +93,12 @@ public class Serialization {
 
     public static List<ItemStack> itemStackFromData(String data) {
         List<ItemStack> items = new ArrayList<>();
-
         String[] base64 = data.split(" @ ");
 
         String hotBarData = base64[0], internalData = base64[1];
 
-        List<ItemStack> hotbar = itemStackArrayFromBase64(hotBarData), internal = itemStackArrayFromBase64(internalData);
+        List<ItemStack> hotbar = itemStackArrayFromBase64(hotBarData);
+        List<ItemStack> internal = itemStackArrayFromBase64(internalData);
 
         items.addAll(hotbar);
         items.addAll(internal);
@@ -166,45 +108,38 @@ public class Serialization {
 
     public static void sendInventoryToPlayerFromBase64WithColor(Player player, String base64, Material material, int colorId) {
         PlayerInventory inv = player.getInventory();
-
         inv.clear();
 
         String[] data = base64.split(" @ ");
-
-        if (data.length < 1) {
+        if (data.length < 2) {
             player.sendMessage("§cNão foi possível renderizar o seu inventário!");
             return;
         }
 
         String internal = data[0], hotBar = data[1];
-
         List<ItemStack> internalContents = itemStackArrayFromBase64(internal);
         List<ItemStack> hotBarContents = itemStackArrayFromBase64(hotBar);
 
         int slot = 9;
         for (ItemStack content : internalContents) {
             if (content == null) continue;
-
             if (slot > 35) break;
 
             if (content.getType().equals(material))
                 content.setDurability((short) colorId);
 
-            inv.setItem(slot, content);
-            slot++;
+            inv.setItem(slot++, content);
         }
 
         slot = 0;
         for (ItemStack content : hotBarContents) {
             if (content == null) continue;
-
-            if (slot > 9) break;
+            if (slot > 8) break;
 
             if (content.getType().equals(material))
                 content.setDurability((short) colorId);
 
-            inv.setItem(slot, content);
-            slot++;
+            inv.setItem(slot++, content);
         }
     }
 
@@ -212,20 +147,16 @@ public class Serialization {
         List<ItemStack> items = Arrays.asList(player.getInventory().getContents());
 
         List<ItemStack> hotBar = items.subList(0, 9);
-
         String hotbarSerialized = Serialization.itemStackArrayToBase64(hotBar);
 
-        List<ItemStack> internalItems = items.subList(9, 36); // Ajustado o índice inicial para 9
-
+        List<ItemStack> internalItems = items.subList(9, 36);
         String internalSerialized = Serialization.itemStackArrayToBase64(internalItems);
 
         String result = "%s @ %s".formatted(internalSerialized, hotbarSerialized);
 
         if (!BukkitUtil.isNotUsingArmors(player)) {
-            ItemStack[] armor = player.getInventory().getArmorContents(); // Armadura completa
-
+            ItemStack[] armor = player.getInventory().getArmorContents();
             String armorSerialized = Serialization.itemStackArrayToBase64(Arrays.asList(armor));
-
             result = result + " @ " + armorSerialized;
         }
 
@@ -234,62 +165,48 @@ public class Serialization {
 
     public static void sendInventoryToPlayerFromBase64(Player player, String base64) {
         PlayerInventory inv = player.getInventory();
-
         inv.clear();
 
         String[] data = base64.split(" @ ");
-
-        if (data.length < 1) {
+        if (data.length < 2) {
             player.sendMessage("§cNão foi possível renderizar o seu inventário!");
             return;
         }
 
         String internal = data[0], hotBar = data[1];
-
         List<ItemStack> internalContents = itemStackArrayFromBase64(internal);
         List<ItemStack> hotBarContents = itemStackArrayFromBase64(hotBar);
 
         int slot = 9;
         for (ItemStack content : internalContents) {
             if (slot > 35) break;
-
-            inv.setItem(slot, content);
-            slot++;
+            inv.setItem(slot++, content);
         }
 
         slot = 0;
         for (ItemStack content : hotBarContents) {
-            if (slot > 9) break;
-
-            inv.setItem(slot, content);
-            slot++;
+            if (slot > 8) break;
+            inv.setItem(slot++, content);
         }
 
         if (data.length > 2) {
             String armorData = data[2];
-
             List<ItemStack> armorContents = itemStackArrayFromBase64(armorData);
-
             inv.setArmorContents(armorContents.toArray(new ItemStack[0]));
         }
     }
 
     public static boolean isValidInventory(String base64) {
         if (base64 == null || !base64.contains(" @ ")) return false;
-
         String[] parts = base64.split(" @ ");
-
-        if (parts.length != 2) return false;
+        if (parts.length < 2) return false;
 
         try {
-            // Tenta decodificar cada parte
             List<ItemStack> internalContents = itemStackArrayFromBase64(parts[0]);
             List<ItemStack> hotBarContents = itemStackArrayFromBase64(parts[1]);
-
-            // Verifica se há pelo menos um item em algum dos arrays
             return !internalContents.isEmpty() || !hotBarContents.isEmpty();
         } catch (Exception e) {
-            return false; // Se ocorrer qualquer erro, a string é inválida
+            return false;
         }
     }
 }

@@ -51,7 +51,7 @@ public class PotPvP extends Arcade {
         Player player = event.getPlayer();
 
         if (isAllowedToReceive(player) && event.getCooldown().getName().equalsIgnoreCase(ENDER_PEARL_KEY)) {
-            player.playSound(Sound.LEVEL_UP);
+            player.playSound(player.getLocation(), Sound.LEVEL_UP, 1f, 1f);
 
             player.sendMessage("§aAgora você pode usar a '" + ENDER_PEARL_KEY + "'.");
         }

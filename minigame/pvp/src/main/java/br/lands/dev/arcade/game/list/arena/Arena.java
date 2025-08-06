@@ -396,7 +396,7 @@ public class Arena extends Arcade {
             if (event.hasItem() && event.getAction().name().contains("RIGHT")) {
                 ItemStack item = event.getItem();
 
-                if (item.isType(Material.COMPASS)) {
+                if (item.getType().equals(Material.COMPASS)) {
                     boolean searched = false;
 
                     for (Entity entity : player.getNearbyEntities(150, 200, 150)) {
@@ -483,7 +483,7 @@ public class Arena extends Arcade {
         if (isValid(player)) {
             ItemStack stack = event.getItemDrop().getItemStack();
 
-            if (stack == null || stack.isType(Material.AIR)) return;
+            if (stack == null || stack.getType().equals(Material.AIR)) return;
 
             ArenaUser user = (ArenaUser) ArenaUser.of(player.getUniqueId());
 

@@ -108,9 +108,9 @@ public class ServerListener implements Listener {
 
         Material down = location.subtract(0.0, 1.0, 0.0).getBlock().getType();
 
-        if (down.isType(Material.SLIME_BLOCK)) {
+        if (down.equals(Material.SLIME_BLOCK)) {
             player.setVelocity(architect.getSlimeJump(location.getDirection()));
-            player.playSound(Sound.FIREWORK_LAUNCH, 2, 1);
+            player.playSound(player.getLocation(), Sound.FIREWORK_LAUNCH, 2, 1);
         }
     }
 
@@ -132,7 +132,7 @@ public class ServerListener implements Listener {
 
             ItemStack item = event.getItem();
 
-            if (item != null && item.isType(Material.INK_SACK)) {
+            if (item != null && item.getType().equals(Material.INK_SACK)) {
 
                 user.setVisiblePlayers(!user.isVisiblePlayers());
 

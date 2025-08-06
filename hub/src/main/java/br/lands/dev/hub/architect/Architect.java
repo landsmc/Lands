@@ -2,7 +2,7 @@ package br.lands.dev.hub.architect;
 
 import br.lands.dev.engine.api.collectible.CollectibleCategory;
 import br.lands.dev.engine.api.collectible.type.join.JoinCollectible;
-import br.lands.dev.engine.bukkit.api.bossbar.BossBarAPI;
+import br.lands.dev.engine.bukkit.util.bossbar.Bossbar;
 import br.lands.dev.hub.architect.objects.JoinMessage;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -38,6 +38,7 @@ import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
@@ -99,6 +100,7 @@ public abstract class Architect implements Listener {
         handleHotbar(player);
 
         if (account.isVip()) {
+            player.setAllowFlight(true);
             player.setFlying(true);
 
             TagBuilder tag = account.getTag();
@@ -122,7 +124,23 @@ public abstract class Architect implements Listener {
 
         account.title(Constant.SERVER_TITLE, welcomeSubTitle);
 
-        BossBarAPI.setInfiniteBar(player, "§dAdquira ranks e tags em §7» §b" + Constant.SERVER_WEBSITE);
+        Bukkit.getScheduler().runTaskLater(Hub.getInstance(), () -> {
+            String[] colorSequence = new String[]{"§d§l", "§e§l", "§6§l", "§a§l"};
+            new BukkitRunnable() {
+                int index = 0;
+
+                @Override
+                public void run() {
+                    if (index >= colorSequence.length)
+                        index = 0;
+
+                    String color = colorSequence[index++];
+                    Bossbar bossbar = BukkitEngine.getInstance().getBossbarController().getBossbar(player);
+                    if (bossbar != null)
+                        bossbar.setMessage(color + "Adquira ranks e tags em §7» §b" + Constant.SERVER_WEBSITE);
+                }
+            }.runTaskTimer(Hub.getInstance(), 0L, 20L);
+        }, 20L);
 
         joinMessages.stream().filter(JoinMessage::isEnabled).forEach(message -> account.send(Util.color(message.getContent())));
 
@@ -209,7 +227,7 @@ public abstract class Architect implements Listener {
 
         PlayerInventory inv = player.getInventory();
 
-        player.clearInventory();
+        player.getInventory().clear();
 
         inv.setItem(0, Item.of(Material.COMPASS, "§aSelecionar modo")
                 .interact(event -> new ModeSelectorMenu(event.getPlayer()).build()));

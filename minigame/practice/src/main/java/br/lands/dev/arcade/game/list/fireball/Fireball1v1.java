@@ -128,7 +128,7 @@ public class Fireball1v1 extends Arcade {
             if (hand == null || hand.getType() == Material.AIR) return;
 
             // Fireball
-            if (hand.isType(Material.FIREBALL)) {
+            if (hand.getType().equals(Material.FIREBALL)) {
 
                 if (hasCooldown(player, "Fireball")) return;
 

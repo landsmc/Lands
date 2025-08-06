@@ -163,18 +163,18 @@ public class ModeratorCommands implements CommandInheritor {
             return;
         }
 
-        GameMode mode = GameMode.getByObject(args[0]);
+        GameMode mode = getGameMode(args[0]);
 
         if (mode == null) {
             player.sendMessage("§cO modo solicitado não foi encontrado.");
             return;
         }
 
-        String name = mode.getAliases().get(0);
+        String name = mode.name();
 
         if (args.length == 1) {
 
-            if (player.inGameMode(mode)) {
+            if (player.getGameMode().equals(mode)) {
                 player.sendMessage("§cVocê já está no modo " + name + "!");
                 return;
             }
@@ -198,7 +198,7 @@ public class ModeratorCommands implements CommandInheritor {
                 return;
             }
 
-            if (target.inGameMode(mode)) {
+            if (target.getGameMode().equals(mode)) {
                 player.sendMessage("§cO jogador " + target.getName() + " já está no modo " + name + "!");
                 return;
             }
@@ -211,7 +211,27 @@ public class ModeratorCommands implements CommandInheritor {
             log(player.getName() + " alterou o modo de " + target.getName() + " para " + name);
 
         }
+    }
 
+    private GameMode getGameMode(String input) {
+        if (multiEqualsIgnoreCase(input, "0", "s", "survival"))
+            return GameMode.SURVIVAL;
+        if (multiEqualsIgnoreCase(input, "1", "c", "creative"))
+            return GameMode.CREATIVE;
+        if (multiEqualsIgnoreCase(input, "2", "a", "adventure"))
+            return GameMode.ADVENTURE;
+        if (multiEqualsIgnoreCase(input, "3", "sp", "spectator"))
+            return GameMode.SPECTATOR;
+        return null;
+    }
+
+    public boolean multiEqualsIgnoreCase(String input, String... values) {
+        for (String value : values) {
+            if (input.equalsIgnoreCase(value)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Command(name = "teleport", aliases = {"tp"}, group = GroupType.TRIAL, onlyPlayer = false)
@@ -321,7 +341,8 @@ public class ModeratorCommands implements CommandInheritor {
             if (BukkitUtil.isInventoryEmpty(player))
                 player.sendMessage("§cO seu inventário já está vázio.");
             else {
-                player.clearInventory();
+                player.getInventory().clear();
+                player.getInventory().setArmorContents(null);
 
                 player.sendMessage("§aO seu inventário foi limpo.");
             }
@@ -341,7 +362,8 @@ public class ModeratorCommands implements CommandInheritor {
             return;
         }
 
-        target.clearInventory();
+        target.getInventory().clear();
+        target.getInventory().setArmorContents(null);
 
         target.sendMessage("§eO seu inventário foi limpo por " + player.getName());
 

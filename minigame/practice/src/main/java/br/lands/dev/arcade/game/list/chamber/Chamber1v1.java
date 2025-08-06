@@ -128,7 +128,7 @@ public class Chamber1v1 extends Arcade {
         if (isAllowedToReceive(player) && cooldown.getName().equalsIgnoreCase(ARROW_COOLDOWN_KEY)) {
             player.getInventory().addItem(Item.of(Material.ARROW));
 
-            player.playSound(Sound.ARROW_HIT);
+            player.playSound(player.getLocation(), Sound.ARROW_HIT, 1f, 1f);
         }
     }
 

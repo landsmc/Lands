@@ -20,6 +20,7 @@ dependencies {
     implementation("net.dv8tion:JDA:5.6.1")
     implementation("club.minnced:discord-webhooks:0.8.2")
     implementation("org.springframework.boot:spring-boot-starter-web:3.5.3")
+    implementation("com.mojang:authlib:1.5.25")
 }
 
 tasks.register<Copy>("copyJar") {

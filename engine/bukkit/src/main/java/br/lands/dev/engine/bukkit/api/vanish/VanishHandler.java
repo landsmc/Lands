@@ -23,7 +23,7 @@ public class VanishHandler {
             // Entrou
 
             player.setGameMode(GameMode.CREATIVE);
-
+            player.setAllowFlight(true);
             player.setFlying(true);
 
             hideOrShow(player, false);

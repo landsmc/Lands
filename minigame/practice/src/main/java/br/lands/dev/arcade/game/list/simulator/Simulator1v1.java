@@ -121,7 +121,7 @@ public class Simulator1v1 extends Arcade {
 
                     ItemStack index = player.getInventory().getItem(initialSlot);
 
-                    if (index == null || index.isType(Material.AIR) || index.isType(Material.MUSHROOM_SOUP))
+                    if (index == null || index.getType().equals(Material.AIR) || index.getType().equals(Material.MUSHROOM_SOUP))
                         player.getInventory().setItem(initialSlot, item);
 
                     initialSlot++;

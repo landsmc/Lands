@@ -81,7 +81,7 @@ public class AquaticLevelLeaderboard extends LeaderboardHologram {
             hologram.writeProperty("page", nextPage); // Store the new page number
 
             updateHologram(memberList, itemsPerPage, totalPages, nextPage); // Update the hologram text for the new page
-            player.playSound(Sound.CLICK);
+            player.playSound(player.getLocation(), Sound.CLICK, 1f, 1f);
         });
     }
 

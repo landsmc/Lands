@@ -21,6 +21,7 @@ import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
@@ -163,22 +164,57 @@ public class ItemListener implements Listener {
         }
     }
 
+//    @EventHandler
+//    public void onProjectileHit(ProjectileHitEvent event) {
+//        Projectile projectile = event.getEntity();
+//
+//        if (projectile instanceof Fireball) {
+//            if (event.getHitEntity() instanceof Fireball) return;
+//
+//            World world = projectile.getWorld();
+//            Location location = projectile.getLocation();
+//            int yield = 3;
+//            world.createExplosion(location.getX(), location.getY(), location.getZ(), yield, false, false);
+////            List<Block> blocks = new ArrayList<>(Cuboid.getBlocksFromCenter(projectile, yield));
+////            blocks.removeIf(block -> block.getType().isOre());
+//            EntityExplodeEvent entityExplodeEvent = new EntityExplodeEvent(projectile, location, new ArrayList<>(), yield);
+//            Bukkit.getPluginManager().callEvent(entityExplodeEvent);
+//        }
+//    }
+
+@EventHandler
+public void onProjectileHit(ProjectileHitEvent event) {
+    Projectile projectile = event.getEntity();
+
+    if (!(projectile instanceof Fireball)) return;
+
+    World world = projectile.getWorld();
+    Location location = projectile.getLocation();
+    int yield = 3;
+
+    world.createExplosion(location.getX(), location.getY(), location.getZ(), yield, false, false);
+
+    EntityExplodeEvent entityExplodeEvent =
+            new EntityExplodeEvent(projectile, location, new ArrayList<>(), yield);
+    Bukkit.getPluginManager().callEvent(entityExplodeEvent);
+}
+
     @EventHandler
-    public void onProjectileHit(ProjectileHitEvent event) {
-        Projectile projectile = event.getEntity();
+    public void onProjectileDamage(EntityDamageByEntityEvent event) {
+        if (!(event.getDamager() instanceof Fireball)) return;
 
-        if (projectile instanceof Fireball) {
-            if (event.getHitEntity() instanceof Fireball) return;
+        Fireball fireball = (Fireball) event.getDamager();
+        Entity hitEntity = event.getEntity();
 
-            World world = projectile.getWorld();
-            Location location = projectile.getLocation();
-            int yield = 3;
-            world.createExplosion(location.getX(), location.getY(), location.getZ(), yield, false, false);
-//            List<Block> blocks = new ArrayList<>(Cuboid.getBlocksFromCenter(projectile, yield));
-//            blocks.removeIf(block -> block.getType().isOre());
-            EntityExplodeEvent entityExplodeEvent = new EntityExplodeEvent(projectile, location, new ArrayList<>(), yield);
-            Bukkit.getPluginManager().callEvent(entityExplodeEvent);
-        }
+        World world = fireball.getWorld();
+        Location location = hitEntity.getLocation();
+        int yield = 3;
+
+        world.createExplosion(location.getX(), location.getY(), location.getZ(), yield, false, false);
+
+        EntityExplodeEvent entityExplodeEvent =
+                new EntityExplodeEvent(fireball, location, new ArrayList<>(), yield);
+        Bukkit.getPluginManager().callEvent(entityExplodeEvent);
     }
 
     @EventHandler
@@ -196,7 +232,6 @@ public class ItemListener implements Listener {
 
         Item item = Item.convertItem(event.getItem());
 
-        // Poção de Força 1 (15s)
         if (item.hasTag("strength_potion")) {
             event.setCancelled(true);
 
@@ -206,7 +241,6 @@ public class ItemListener implements Listener {
             return;
         }
 
-        // Poção de agilidade I (8s)
         if (item.hasTag("speed_potion")) {
             event.setCancelled(true);
 
@@ -244,7 +278,7 @@ public class ItemListener implements Listener {
 
             List<Block> blocks = new ArrayList<>(Cuboid.getBlocksFromCenter(entity, yield));
 
-            blocks.removeIf(block -> block.getType().isOre());
+            blocks.removeIf(block -> block.getType().name().contains("_ORE"));
 
             EntityExplodeEvent entityExplodeEvent = new EntityExplodeEvent(entity, location, blocks, yield);
 

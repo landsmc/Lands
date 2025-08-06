@@ -77,7 +77,7 @@ public class NpcListener implements Listener {
         Location playerLocation = player.getLocation();
 
         for (Npc npc : manager.getNPCs()) {
-            if (!npc.isSpawned() || !player.inWorld(npc.getWorld()) || npc.isContact()) continue;
+            if (!npc.isSpawned() || !player.getWorld().equals(npc.getWorld()) || npc.isContact()) continue;
 
             Location npcLocation = npc.getLocation();
 
@@ -87,7 +87,7 @@ public class NpcListener implements Listener {
 
                 player.setVelocity(push.multiply(0.4));
 
-                player.playSound(Sound.PISTON_EXTEND, 1, 1);
+                player.playSound(player.getLocation(), Sound.PISTON_EXTEND, 1, 1);
             }
         }
     }
@@ -105,7 +105,7 @@ public class NpcListener implements Listener {
         for (Npc npc : manager.getNPCs()) {
             if (!npc.isSpawned()) continue;
 
-            if (!viewer.inWorld(npc.getWorld()) || (npc instanceof NpcClient && !((NpcClient) npc).getReceiver().equals(viewer)))
+            if (!viewer.getWorld().equals(npc.getWorld()) || (npc instanceof NpcClient && !((NpcClient) npc).getReceiver().equals(viewer)))
                 npc.getViewers().remove(viewer);
             else if (!manager.canSpawn(viewer.getLocation(), npc.getLocation())) {
                 npc.despawnTo(viewer);

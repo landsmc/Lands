@@ -99,7 +99,7 @@ public class ArcadeListener implements Listener {
 
         ItemStack stack = event.getItemDrop().getItemStack();
 
-        if (stack == null || (stack.isType(Material.AIR) || stack.isType(Material.WOOD_SWORD))) {
+        if (stack == null || (stack.getType().equals(Material.AIR) || stack.getType().equals(Material.WOOD_SWORD))) {
             event.setCancelled(true);
             return;
         }
@@ -185,7 +185,7 @@ public class ArcadeListener implements Listener {
     public void onSeeds(ItemSpawnEvent event) {
         ItemStack stack = event.getEntity().getItemStack();
 
-        if (stack != null && stack.isType(Material.SEEDS))
+        if (stack != null && stack.getType().equals(Material.SEEDS))
             event.setCancelled(true);
     }
 
@@ -414,7 +414,7 @@ public class ArcadeListener implements Listener {
             boolean hasWoodSword = BukkitUtil.hasItemInInventory(player, Material.WOOD_SWORD);
 
             // Não é uma espada de madeira
-            if (!stack.isType(Material.WOOD_SWORD)) {
+            if (!stack.getType().equals(Material.WOOD_SWORD)) {
                 if (hasWoodSword)
                     player.getInventory().remove(Material.WOOD_SWORD);
             } else {
@@ -429,7 +429,7 @@ public class ArcadeListener implements Listener {
             return;
         }
 
-        if (stack.isType(Material.WOOL) || stack.isType(Material.STAINED_CLAY)) {
+        if (stack.getType().equals(Material.WOOL) || stack.getType().equals(Material.STAINED_CLAY)) {
             int hexColor = ColorUtil.getIdByColor(team.getColor());
 
             if (stack.getDurability() != hexColor)

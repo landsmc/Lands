@@ -75,7 +75,7 @@ public class Gladiator extends Kit implements Listener {
                             player.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, Integer.MAX_VALUE, 3));
 
                             player.sendMessage("§4§lRINGUE §cChegou a hora de ver quem é o mais forte!");
-                            player.playSound(Sound.WITHER_HURT);
+                            player.playSound(player.getLocation(), Sound.WITHER_HURT, 1f, 1f);
                         });
                     }
                 } else {

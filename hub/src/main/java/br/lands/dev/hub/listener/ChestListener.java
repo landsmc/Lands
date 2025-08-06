@@ -59,7 +59,7 @@ public class ChestListener {
             chestLoc = chestLoc.clone().add(0.5, -1, 0.5);
 
             ItemStack stack = p.getInventory().getItem(e.getNewSlot());
-            boolean show = stack != null && !stack.getType().isType(Material.AIR)
+            boolean show = stack != null && !stack.getType().equals(Material.AIR)
                     && p.getLocation().distanceSquared(chestLoc) <= 400;
 
             if (!show) { removeHolo(p); return; }
@@ -101,7 +101,7 @@ public class ChestListener {
 
             ItemStack hand = player.getItemInHand();
 
-            if (hand == null || hand.isType(Material.AIR)) return;
+            if (hand == null || hand.getType().equals(Material.AIR)) return;
 
             Block clicked = event.getClickedBlock();
 

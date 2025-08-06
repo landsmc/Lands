@@ -72,7 +72,7 @@ public class LevelLeaderboard extends LeaderboardHologram {
             client.writeProperty("page", nextPage);
 
             updateHologram(memberList, itemsPerPage, totalPages, nextPage);
-            player.playSound(Sound.CLICK);
+            player.playSound(player.getLocation(), Sound.CLICK, 1f, 1f);
         });
     }
 

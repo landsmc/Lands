@@ -38,7 +38,7 @@ public class DevCommands implements CommandInheritor {
 
         ItemStack hand = player.getItemInHand();
 
-        if (hand == null || hand.isType(Material.AIR)) {
+        if (hand == null || hand.getType().equals(Material.AIR)) {
             player.sendMessage("§cVocê não está segurando nenhum item.");
             return;
         }

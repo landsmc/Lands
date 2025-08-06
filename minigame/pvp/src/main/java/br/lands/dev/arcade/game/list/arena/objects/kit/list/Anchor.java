@@ -43,7 +43,7 @@ public class Anchor extends Kit implements Listener {
             @Override
             public void run() {
                 player.setVelocity(new Vector(0.0, -1, 0.0));
-                player.playSound(Sound.ANVIL_USE);
+                player.playSound(player.getLocation(), Sound.ANVIL_USE, 1f, 1f);
 
                 cancel();
             }

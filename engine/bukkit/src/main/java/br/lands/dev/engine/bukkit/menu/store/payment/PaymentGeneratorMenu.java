@@ -72,7 +72,7 @@ public class PaymentGeneratorMenu extends Menu {
                     int actualSlot = animationSlots.get(slot);
 
                     set(actualSlot, green);
-                    getPlayer().playSound(Sound.NOTE_PLING, 1, 1);
+                    getPlayer().playSound(getPlayer().getLocation(), Sound.NOTE_PLING, 1, 1);
 
                     slot++;
                 } else {

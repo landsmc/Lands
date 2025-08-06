@@ -603,7 +603,7 @@ public class ItemListener implements Listener {
                 player.setFallDistance(-1.0F);
                 player.setVelocity(vector);
 
-                player.playSound(Sound.NOTE_PLING);
+                player.playSound(player.getLocation(), Sound.NOTE_PLING, 1f, 1f);
             }
         }
     }

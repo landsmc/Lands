@@ -89,40 +89,42 @@ public class User extends UserModel {
                 player.clearPotionEffects();
 
                 player.setHealth(player.getMaxHealth());
-
+                player.setAllowFlight(true);
                 player.setFlying(true);
 
-                player.addPotionEffects(new PotionEffect(PotionEffectType.BLINDNESS, 45, 3),
-                        new PotionEffect(PotionEffectType.INVISIBILITY, Integer.MAX_VALUE, 3));
+                player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 45, 3));
+                player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, Integer.MAX_VALUE, 3));
 
-                player.playSound(Sound.ZOMBIE_UNFECT, 2, 2);
+                player.playSound(player.getLocation(), Sound.ZOMBIE_UNFECT, 2, 2);
 
                 setRespawnTime(5);
             }
 
             case DIED -> {
-                player.clearPotionEffects();
+                player.getActivePotionEffects().clear();
 
                 player.setHealth(player.getMaxHealth());
+                player.setAllowFlight(true);
                 player.setFlying(true);
 
-                player.addPotionEffects(new PotionEffect(PotionEffectType.BLINDNESS, 45, 3),
-                        new PotionEffect(PotionEffectType.INVISIBILITY, Integer.MAX_VALUE, 3));
+                player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 45, 3));
+                player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, Integer.MAX_VALUE, 3));
 
-                player.playSound(Sound.ZOMBIE_UNFECT, 2, 2);
+                player.playSound(player.getLocation(), Sound.ZOMBIE_UNFECT, 2, 2);
             }
 
             case VANISH, SPECTATOR -> {
-                player.clearPotionEffects();
+                player.getActivePotionEffects().clear();
 
                 player.setHealth(player.getMaxHealth());
+                player.setAllowFlight(true);
                 player.setFlying(true);
             }
 
             default -> {
                 context.setProtectionTime(System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(1) + TimeUnit.MILLISECONDS.toMillis(5));
 
-                player.clearPotionEffects();
+                player.getActivePotionEffects().clear();
 
                 player.setHealth(player.getMaxHealth());
                 player.setFlying(false);

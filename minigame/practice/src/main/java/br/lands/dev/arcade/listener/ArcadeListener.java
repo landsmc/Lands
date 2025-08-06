@@ -141,7 +141,7 @@ public class ArcadeListener implements Listener {
 
         ItemStack stack = event.getItemDrop().getItemStack();
 
-        if (stack == null || stack.isType(Material.AIR)) return;
+        if (stack == null || stack.getType().equals(Material.AIR)) return;
 
         Arcade arcade = arena.getArcade();
 
@@ -211,7 +211,7 @@ public class ArcadeListener implements Listener {
 
         Block block = event.getBlock();
 
-        if (block.getType().isType(Material.SKULL)) {
+        if (block.getType().getType().equals(Material.SKULL)) {
             event.setCancelled(true);
             return;
         }

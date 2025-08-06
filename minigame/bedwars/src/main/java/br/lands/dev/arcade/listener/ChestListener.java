@@ -54,7 +54,7 @@ public class ChestListener implements Listener {
 
                 ItemStack hand = player.getItemInHand();
 
-                if (hand == null || hand.isType(Material.AIR)) return;
+                if (hand == null || hand.getType().equals(Material.AIR)) return;
 
                 if (!isEnder) {
 
@@ -98,7 +98,7 @@ public class ChestListener implements Listener {
 
         ItemStack hand = player.getItemInHand();
 
-        if (hand == null || hand.isType(Material.AIR)) return;
+        if (hand == null || hand.getType().equals(Material.AIR)) return;
 
         BedWarsItem item = BedWarsItem.of(hand);
 

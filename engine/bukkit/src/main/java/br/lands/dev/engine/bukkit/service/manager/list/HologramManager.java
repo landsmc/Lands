@@ -109,7 +109,7 @@ public class HologramManager {
             if (!hologramWorld.equals(world)) continue;
 
             Bukkit.getOnlinePlayers().stream()
-                    .filter(player -> player.inWorld(hologramWorld))
+                    .filter(player -> player.getWorld().equals(hologramWorld))
                     .forEach(hologram::despawnTo);
         }
     }

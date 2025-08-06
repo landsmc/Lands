@@ -317,7 +317,7 @@ public class Game {
     }
 
     public void sound(Sound sound) {
-        getWorld().getPlayers().forEach(player -> player.playSound(sound));
+        getWorld().getPlayers().forEach(player -> player.playSound(player.getLocation(), sound, 1f, 1f));
     }
 
     public void title(String title, String subTitle) {

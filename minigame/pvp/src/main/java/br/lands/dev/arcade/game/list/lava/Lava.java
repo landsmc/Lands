@@ -171,7 +171,7 @@ public class Lava extends Arcade {
 
                 user.conclude(level);
 
-                player.playSound(Sound.LEVEL_UP);
+                player.playSound(player.getLocation(), Sound.LEVEL_UP, 1f, 1f);
             }
         });
 

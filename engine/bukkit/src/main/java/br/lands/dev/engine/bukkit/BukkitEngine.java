@@ -2,6 +2,7 @@ package br.lands.dev.engine.bukkit;
 
 import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.bukkit.service.packet.PacketHandler;
+import br.lands.dev.engine.bukkit.util.bossbar.controller.BossbarController;
 import br.lands.dev.engine.util.list.WorldUtil;
 import br.lands.dev.engine.util.list.bukkit.BukkitUtil;
 import lombok.Getter;
@@ -21,6 +22,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.concurrent.CompletableFuture;
 
+@Getter
 public class BukkitEngine extends JavaPlugin {
 
     @Getter
@@ -28,6 +30,8 @@ public class BukkitEngine extends JavaPlugin {
 
     @Getter
     private static Manager manager;
+
+    private BossbarController bossbarController;
 
     private final String[] COMMANDS_TO_DISABLE = new String[]{
             "minecraft:",
@@ -67,6 +71,7 @@ public class BukkitEngine extends JavaPlugin {
         WorldUtil.removeWorldsData(this);
 
         manager = new Manager();
+        bossbarController = new BossbarController(this);
 
         Bukkit.getWorlds().forEach(WorldUtil::setup);
 

@@ -1,6 +1,7 @@
 package br.lands.dev.engine.bukkit.service.manager;
 
 import br.lands.dev.engine.bukkit.service.manager.list.*;
+import br.lands.dev.engine.bukkit.util.bossbar.controller.BossbarController;
 import com.comphenix.protocol.ProtocolLibrary;
 import com.comphenix.protocol.ProtocolManager;
 import lombok.Getter;
@@ -16,7 +17,6 @@ public class Manager {
 
     private final NpcManager npc = new NpcManager();
     private final HologramManager hologram = new HologramManager();
-
     private final CooldownManager cooldown = new CooldownManager();
 
     private final ProtocolManager protocol = ProtocolLibrary.getProtocolManager();

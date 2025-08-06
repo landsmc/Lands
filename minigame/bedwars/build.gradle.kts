@@ -18,7 +18,7 @@ dependencies {
 
     compileOnly(
         files(
-            "C://API/LandsSpigot.jar",
+            "C://API/yunity.jar",
             "C://API/ProtocolLib.jar",
             "C://API/slimeworldmanager-plugin-2.2.1.jar"
         )

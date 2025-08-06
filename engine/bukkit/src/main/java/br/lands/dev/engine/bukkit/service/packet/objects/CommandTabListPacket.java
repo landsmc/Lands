@@ -87,7 +87,7 @@ public class CommandTabListPacket extends PacketAdapter {
 
     private List<String> getPlayerNames(Player player) {
         return Bukkit.getOnlinePlayers().stream()
-                .filter(target -> !player.equals(target) && player.inWorld(target.getWorld()))
+                .filter(target -> !player.equals(target) && player.getWorld().equals(target.getWorld()))
                 .map(Player::getName)
                 .collect(Collectors.toList());
     }

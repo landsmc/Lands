@@ -45,6 +45,7 @@ public class User extends UserModel {
         switch (state) {
             case PLAYING -> player.setFlying(false);
             case VANISH, SPECTATOR -> {
+                player.setAllowFlight(true);
                 player.setFlying(true);
                 player.setHealth(player.getMaxHealth());
             }

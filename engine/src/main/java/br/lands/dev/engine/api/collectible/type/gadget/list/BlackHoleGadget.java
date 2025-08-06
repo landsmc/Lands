@@ -63,7 +63,7 @@ public class BlackHoleGadget extends GadgetCollectible {
 
         nearByEntities.forEach(player -> {
             player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 40, 1));
-            player.playSound(Sound.PORTAL_TRAVEL, 1.5f, 2);
+            player.playSound(player.getLocation(), Sound.PORTAL_TRAVEL, 1.5f, 2);
         });
 
         setCooldown(host, TimeUnit.SECONDS.toMillis(30));

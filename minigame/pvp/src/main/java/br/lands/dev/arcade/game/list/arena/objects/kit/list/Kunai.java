@@ -107,7 +107,7 @@ public class Kunai extends Kit implements Listener {
                 player.teleport(new Location(arrowLocation.getWorld(), arrowLocation.getX(), arrowLocation.getY(), arrowLocation.getZ(),
                         playerLocation.getYaw(), playerLocation.getPitch()));
 
-                player.playSound(Sound.SUCCESSFUL_HIT);
+                player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 1f, 1f);
 
                 arrow.remove();
                 arrowMap.remove(player.getUniqueId());

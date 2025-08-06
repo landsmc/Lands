@@ -19,7 +19,6 @@ public class JsonAPI {
             }
 
             JsonElement jsonElement = Engine.getParser().parse(new InputStreamReader(input));
-
             return jsonElement.isJsonArray() ? jsonElement.getAsJsonArray() : null;
 
         } catch (Exception e) {
@@ -36,7 +35,6 @@ public class JsonAPI {
             }
 
             JsonElement jsonElement = Engine.getParser().parse(new InputStreamReader(input));
-
             return jsonElement.isJsonObject() ? jsonElement.getAsJsonObject() : null;
 
         } catch (Exception e) {
@@ -48,13 +46,11 @@ public class JsonAPI {
     public static JsonArray getArrayFromResource(JavaPlugin plugin, String resourcePath) {
         File file = new File(plugin.getDataFolder(), resourcePath);
 
-        // Se o arquivo não existe na pasta plugins, tenta copiar dos resources
         if (!file.exists()) {
             try (InputStream resourceStream = plugin.getResource(resourcePath)) {
                 file.getParentFile().mkdirs();
 
                 if (resourceStream != null) {
-                    // Copia o arquivo do resource para a pasta plugins
                     try (FileOutputStream outputStream = new FileOutputStream(file)) {
                         byte[] buffer = new byte[1024];
                         int length;
@@ -63,7 +59,6 @@ public class JsonAPI {
                         }
                     }
                 } else {
-                    // Se nem nos resources existir, cria um JSON array vazio
                     try (FileWriter writer = new FileWriter(file)) {
                         writer.write("[]");
                     }
@@ -74,7 +69,6 @@ public class JsonAPI {
             }
         }
 
-        // Agora tenta ler o arquivo JSON
         try (Reader reader = new FileReader(file)) {
             JsonElement jsonElement = Engine.getParser().parse(reader);
             return jsonElement.isJsonArray() ? jsonElement.getAsJsonArray() : new JsonArray();
@@ -86,12 +80,9 @@ public class JsonAPI {
 
     public static boolean updateJsonArrayFile(JavaPlugin plugin, String resourcePath, JsonArray data) {
         File file = new File(plugin.getDataFolder(), resourcePath);
-
-        // Garante que a pasta existe
         file.getParentFile().mkdirs();
 
         try (FileWriter writer = new FileWriter(file)) {
-            // Escreve o JSON no arquivo, formatado corretamente
             writer.write(Engine.getGson().toJson(data));
             writer.flush();
             return true;
@@ -103,11 +94,6 @@ public class JsonAPI {
 
     public static boolean updateJsonArrayObject(JavaPlugin plugin, String resourcePath, int index, JsonObject newData) {
         File file = new File(plugin.getDataFolder(), resourcePath);
-
-        // Garante que a pasta existe
-        file.getParentFile().mkdirs();
-
-        // Se o arquivo não existir, não tem como atualizar
         if (!file.exists()) {
             plugin.getLogger().log(Level.SEVERE, "Arquivo JSON não encontrado: " + file.getAbsolutePath());
             return false;
@@ -115,27 +101,24 @@ public class JsonAPI {
 
         try (Reader reader = new FileReader(file)) {
             JsonElement element = Engine.getParser().parse(reader);
-
-            // Verifica se é um array válido
             if (!element.isJsonArray()) {
                 plugin.getLogger().log(Level.SEVERE, "Arquivo JSON não é um array: " + file.getAbsolutePath());
                 return false;
             }
 
-            JsonArray array = element.getAsJsonArray();
-
-            // Verifica se o índice é válido
-            if (index < 0 || index >= array.size()) {
+            JsonArray original = element.getAsJsonArray();
+            if (index < 0 || index >= original.size()) {
                 plugin.getLogger().log(Level.SEVERE, "Índice inválido: " + index + " para o arquivo: " + file.getAbsolutePath());
                 return false;
             }
 
-            // Atualiza o objeto no índice
-            array.set(index, newData);
+            JsonArray updated = new JsonArray();
+            for (int i = 0; i < original.size(); i++) {
+                updated.add(i == index ? newData : original.get(i));
+            }
 
-            // Salva o arquivo com o JSON atualizado
             try (FileWriter writer = new FileWriter(file)) {
-                writer.write(Engine.getGson().toJson(array));
+                writer.write(Engine.getGson().toJson(updated));
                 writer.flush();
                 return true;
             }
@@ -148,11 +131,6 @@ public class JsonAPI {
 
     public static boolean removeObjectFromArray(JavaPlugin plugin, String resourcePath, int index) {
         File file = new File(plugin.getDataFolder(), resourcePath);
-
-        // Garante que a pasta existe
-        file.getParentFile().mkdirs();
-
-        // Se o arquivo não existir, não tem como atualizar
         if (!file.exists()) {
             plugin.getLogger().log(Level.SEVERE, "Arquivo JSON não encontrado: " + file.getAbsolutePath());
             return false;
@@ -160,33 +138,30 @@ public class JsonAPI {
 
         try (Reader reader = new FileReader(file)) {
             JsonElement element = Engine.getParser().parse(reader);
-
-            // Verifica se é um array válido
             if (!element.isJsonArray()) {
                 plugin.getLogger().log(Level.SEVERE, "Arquivo JSON não é um array: " + file.getAbsolutePath());
                 return false;
             }
 
-            JsonArray array = element.getAsJsonArray();
-
-            // Verifica se o índice é válido
-            if (index < 0 || index >= array.size()) {
+            JsonArray original = element.getAsJsonArray();
+            if (index < 0 || index >= original.size()) {
                 plugin.getLogger().log(Level.SEVERE, "Índice inválido: " + index + " para o arquivo: " + file.getAbsolutePath());
                 return false;
             }
 
-            // Remove o objeto no índice
-            array.remove(index);
+            JsonArray updated = new JsonArray();
+            for (int i = 0; i < original.size(); i++) {
+                if (i != index) updated.add(original.get(i));
+            }
 
-            // Salva o arquivo com o JSON atualizado
             try (FileWriter writer = new FileWriter(file)) {
-                writer.write(Engine.getGson().toJson(array));
+                writer.write(Engine.getGson().toJson(updated));
                 writer.flush();
                 return true;
             }
 
         } catch (Exception e) {
-            plugin.getLogger().log(Level.SEVERE, "Erro ao atualizar objeto no arquivo JSON: " + file.getAbsolutePath(), e);
+            plugin.getLogger().log(Level.SEVERE, "Erro ao remover objeto do arquivo JSON: " + file.getAbsolutePath(), e);
             return false;
         }
     }
@@ -194,15 +169,11 @@ public class JsonAPI {
     public static JsonObject getObjectFromResource(JavaPlugin plugin, String resourcePath) {
         File file = new File(plugin.getDataFolder(), resourcePath);
 
-        // Se o arquivo não existe na pasta plugins, tenta copiar dos resources
         if (!file.exists()) {
             try (InputStream resourceStream = plugin.getResource(resourcePath)) {
                 file.getParentFile().mkdirs();
 
                 if (resourceStream != null) {
-                    // Garante que a pasta existe
-
-                    // Copia o arquivo do resource para a pasta plugins
                     try (FileOutputStream outputStream = new FileOutputStream(file)) {
                         byte[] buffer = new byte[1024];
                         int length;
@@ -210,10 +181,8 @@ public class JsonAPI {
                             outputStream.write(buffer, 0, length);
                         }
                     }
-
                     plugin.getLogger().log(Level.INFO, "Arquivo copiado dos resources para: " + file.getAbsolutePath());
                 } else {
-                    // Se nem nos resources existir, cria um JSON vazio
                     try (FileWriter writer = new FileWriter(file)) {
                         writer.write("{}");
                     }
@@ -224,7 +193,6 @@ public class JsonAPI {
             }
         }
 
-        // Agora tenta ler o arquivo JSON
         try (Reader reader = new FileReader(file)) {
             JsonElement jsonElement = Engine.getParser().parse(reader);
             return jsonElement.isJsonObject() ? jsonElement.getAsJsonObject() : new JsonObject();
@@ -236,15 +204,11 @@ public class JsonAPI {
 
     public static boolean updateJsonObjectFile(JavaPlugin plugin, String resourcePath, JsonObject data) {
         File file = new File(plugin.getDataFolder(), resourcePath);
-
-        // Garante que a pasta existe
         file.getParentFile().mkdirs();
 
         try (FileWriter writer = new FileWriter(file)) {
-            // Escreve o JSON no arquivo, formatado corretamente
             writer.write(Engine.getGson().toJson(data));
             writer.flush();
-
             return true;
         } catch (IOException e) {
             plugin.getLogger().log(Level.SEVERE, "Erro ao atualizar o arquivo JSON: " + file.getAbsolutePath(), e);
