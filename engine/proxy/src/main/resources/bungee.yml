@@ -1,4 +1,4 @@
 name: engine
-author: Cássio Martim
+author: gabriaum
 version: 1.0.0
 main: br.lands.dev.engine.proxy.ProxyEngine

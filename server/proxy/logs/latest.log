@@ -9,14 +9,14 @@
 [05:29:52] [main/INFO] [engine]: Iniciando conexão com o Redis...
 [05:29:52] [cluster-ClusterId{value='67cea3001d4ff846cd10075a', description='mongosh 2.3.8'}-166.0.189.26:27017/INFO] [org.mongodb.driver.cluster]: Monitor thread successfully connected to server with description ServerDescription{address=166.0.189.26:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=17, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=37755100}
 [05:29:53] [main/INFO] [engine]: Conexão com Redis efetuada com sucesso. (Tempo médio: 198ms)
-[05:29:53] [main/INFO]: Loaded plugin engine version 1.0.0 by Cássio Martim
+[05:29:53] [main/INFO]: Loaded plugin engine version 1.0.0 by gabriaum
 [05:29:53] [main/WARN]: Forced host server lobby is not defined
 [05:29:53] [main/INFO] [engine]: [Command] Registrando comandos...
 [05:29:53] [main/INFO] [engine]: [Command] Registro de comandos concluído. (Total: 27 em 23ms)
 [05:29:53] [main/INFO] [engine]: [Listener] Registrando eventos...
 [05:29:53] [main/INFO] [engine]: [Listener] Registro de eventos concluído. (Total: 11 em 25ms)
 [05:29:53] [main/INFO] [engine]: Proxy inicializado com sucesso.
-[05:29:53] [main/INFO]: Enabled plugin engine version 1.0.0 by Cássio Martim
+[05:29:53] [main/INFO]: Enabled plugin engine version 1.0.0 by gabriaum
 [05:29:54] [Netty Boss IO Thread #0/INFO]: Listening on /0.0.0.0:25565
 [05:30:41] [Netty Worker IO Thread #0/INFO]: [/127.0.0.1:57700] <-> InitialHandler has pinged
 [05:30:43] [Netty Worker IO Thread #1/INFO]: [/127.0.0.1:57706] <-> InitialHandler has connected

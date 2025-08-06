@@ -28,7 +28,7 @@ dependencies {
 bukkit {
     name = "Arcade"
     main = "br.lands.dev.arcade.BedWars"
-    author = "Cássio Martim"
+    author = "gabriaum"
     version = project.version as String
     apiVersion = "1.8.8"
     depend = listOf("SlimeWorldManager")

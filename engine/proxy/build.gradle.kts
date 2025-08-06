@@ -2,6 +2,10 @@ plugins {
     id("java")
 }
 
+repositories {
+    maven("https://libraries.minecraft.net/")
+}
+
 dependencies {
     implementation(project(":engine"))
 

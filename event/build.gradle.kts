@@ -18,7 +18,7 @@ dependencies {
 bukkit {
     name = "lands-event"
     main = "br.lands.dev.event.Event"
-    author = "Cássio Martim"
+    author = "gabriaum"
     version = project.version as String
     apiVersion = "1.8.8"
     depend = listOf("SlimeWorldManager")

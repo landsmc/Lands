@@ -18,7 +18,7 @@ dependencies {
 bukkit {
     name = "hub"
     main = "br.lands.dev.hub.Hub"
-    author = "Cássio Martim"
+    author = "gabriaum"
     version = project.version as String
     apiVersion = "1.8.8"
 }
