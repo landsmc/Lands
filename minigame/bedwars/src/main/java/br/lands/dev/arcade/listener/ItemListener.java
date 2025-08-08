@@ -227,13 +227,12 @@ public class ItemListener implements Listener {
                 List<Player> protectedPlayers = (List<Player>) snowball.getMetadata(SPAWNED_BY_KEY).stream()
                         .findFirst().map(MetadataValue::value).orElse(null);
 
-                // Vendo se a bola de neve ainda é válida, e spawnando traças
                 Location location = snowball.getLocation();
 
                 for (int i = 0; i < 3; i++) {
                     Silverfish silverFish = (Silverfish) location.getWorld().spawnEntity(location, EntityType.SILVERFISH);
 
-                    silverFish.setCustomName("§eTraça (" + TimeUtil.time(15) + ")");
+                    silverFish.setCustomName("§eTraça (" + 15 + "s)");
                     silverFish.setCustomNameVisible(true);
 
                     silverFish.setTarget(null);
@@ -249,31 +248,33 @@ public class ItemListener implements Listener {
                     public void run() {
                         time--;
 
-                        List<Silverfish> entities = new ArrayList<>(snowball.getWorld().getEntitiesByClass(Silverfish.class))
-                                .stream()
-                                .filter(entity -> isSilverfishFromSnowball(entity, snowball))
-                                .toList();
+                        List<Silverfish> entities = new ArrayList<>(snowball.getWorld().getEntitiesByClass(Silverfish.class));
+
+                        entities.removeIf(entity -> !isSilverfishFromSnowball(entity, snowball));
 
                         if (time <= 0) {
                             entities.forEach(Entity::remove);
-
                             cancel();
                             return;
                         }
 
-                        entities.forEach(entity -> entity.setCustomName("§eTraça (" + TimeUtil.time(time) + ")"));
+                        entities.forEach(entity -> entity.setCustomName("§eTraça (" + time + "s)"));
                     }
-                }.runTaskTimer(plugin, 0, 20);
+                }.runTaskTimer(plugin, 0L, 20L);
             }
         }
 
         if (projectile instanceof Fireball) {
 
-            if (event.getHitEntity() instanceof Fireball)
-                return;
+            // Verifica se algum Fireball está próximo do impacto para evitar efeito duplicado
+            List<Entity> nearbyEntities = projectile.getNearbyEntities(0.5, 0.5, 0.5);
+            for (Entity entity : nearbyEntities) {
+                if (entity instanceof Fireball) {
+                    return;
+                }
+            }
 
             World world = projectile.getWorld();
-
             Location location = projectile.getLocation();
 
             int yield = 3;
@@ -282,7 +283,7 @@ public class ItemListener implements Listener {
 
             List<Block> blocks = new ArrayList<>(Cuboid.getBlocksFromCenter(projectile, yield));
 
-            blocks.removeIf(block -> block.getType().isOre());
+            blocks.removeIf(block -> block.getType().name().contains("ORE"));
 
             EntityExplodeEvent entityExplodeEvent = new EntityExplodeEvent(projectile, location, blocks, yield);
 
@@ -634,7 +635,7 @@ public class ItemListener implements Listener {
 
             List<Block> blocks = new ArrayList<>(Cuboid.getBlocksFromCenter(entity, yield));
 
-            blocks.removeIf(block -> block.getType().isOre());
+            blocks.removeIf(block -> block.getType().name().contains("ORE"));
 
             EntityExplodeEvent entityExplodeEvent = new EntityExplodeEvent(entity, location, blocks, yield);
 

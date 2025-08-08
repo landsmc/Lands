@@ -25,10 +25,10 @@ public enum TrapType {
             "§7Aplique os efeitos Cegueira",
             "§7e Lentidão por 8 segundos."
     ), (executor, team) -> {
-        executor.addPotionEffects(
+        executor.addPotionEffects(Arrays.asList(
                 new PotionEffect(PotionEffectType.BLINDNESS, 20 * 8, 0),
                 new PotionEffect(PotionEffectType.SLOW, 20 * 8, 0)
-        );
+        ));
     }),
 
     FATIGUE("Fadiga", Material.GOLD_PICKAXE, BedOre.DIAMOND, 1, Collections.singletonList(

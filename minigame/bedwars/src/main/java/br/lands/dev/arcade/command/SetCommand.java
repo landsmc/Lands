@@ -89,22 +89,24 @@ public class SetCommand implements CommandInheritor {
             loc.addProperty("pitch", location.getPitch());
         }
 
+        JsonArray newLocations = new JsonArray();
         boolean updated = false;
 
         for (int i = 0; i < locations.size(); i++) {
             JsonObject obj = locations.get(i).getAsJsonObject();
             if (obj.get("name").getAsString().equalsIgnoreCase(id)) {
-                locations.set(i, loc);
+                newLocations.add(loc);
                 updated = true;
-                break;
+            } else {
+                newLocations.add(obj);
             }
         }
 
         if (!updated) {
-            locations.add(loc);
+            newLocations.add(loc);
         }
 
-        json.add("locations", locations);
+        json.add("locations", newLocations);
 
         try (FileWriter writer = new FileWriter(config)) {
             Engine.getGson().toJson(json, writer);
@@ -114,7 +116,7 @@ public class SetCommand implements CommandInheritor {
 
         map.getLocations().clear();
 
-        locations.forEach(element -> map.getLocations().add(getSignedLocation(element)));
+        newLocations.forEach(element -> map.getLocations().add(getSignedLocation(element)));
 
         if (updated) {
             player.sendMessage("§aLocalização §f'" + id + "'§a substituída com sucesso.");
@@ -122,5 +124,4 @@ public class SetCommand implements CommandInheritor {
             player.sendMessage("§aLocalização §f'" + id + "'§a adicionada com sucesso.");
         }
     }
-
 }

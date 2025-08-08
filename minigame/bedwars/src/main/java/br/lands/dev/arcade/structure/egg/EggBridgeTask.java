@@ -49,7 +49,7 @@ public class EggBridgeTask implements Runnable {
 
                 arena.addRollBack(block, RollbackBlock.RollbackType.PLACE_BLOCK);
 
-                shooter.playSound(Sound.CHICKEN_EGG_POP);
+                shooter.playSound(shooter.getLocation(), Sound.CHICKEN_EGG_POP, 1f, 1f);
             }
         }
     }

@@ -348,7 +348,7 @@ public class ShopMenu extends Menu {
                         }
 
                         handleToolPurchase(item);
-                    } else if (stack.isSword()) {
+                    } else if (stack.getType().name().contains("SWORD")) {
                         // Substituir a espada do inventário
                         if (BukkitUtil.hasItemInInventory(getPlayer(), Material.WOOD_SWORD))
                             BukkitUtil.replaceItemByType(getPlayer(), Material.WOOD_SWORD, stack);

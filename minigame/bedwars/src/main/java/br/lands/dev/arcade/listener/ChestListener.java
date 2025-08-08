@@ -103,7 +103,9 @@ public class ChestListener implements Listener {
         BedWarsItem item = BedWarsItem.of(hand);
 
         boolean forbiddenKeep = (item != null && item.isForbiddenKeep())
-                || hand.isSword() || hand.isAxe() || hand.isArmor() || hand.isPickaxe() || hand.isShovel();
+                || hand.getType().name().contains("SWORD") || hand.getType().name().contains("AXE") || hand.getType().name().contains("HELMET") || hand.getType().name().contains("CHESTPLATE")
+                || hand.getType().name().contains("LEGGINGS") || hand.getType().name().contains("BOOTS")
+                || hand.getType().name().contains("PICKAXE") || hand.getType().name().contains("SPADE");
 
         if (forbiddenKeep) {
             player.sendMessage("§cVocê não pode guardar este item.");

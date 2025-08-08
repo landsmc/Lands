@@ -85,8 +85,9 @@ public class User extends UserModel {
 
         switch (state) {
             case RESPAWNING -> {
-                player.clearInventory();
-                player.clearPotionEffects();
+                player.getInventory().clear();
+                player.getInventory().setArmorContents(null);
+                player.getActivePotionEffects().clear();
 
                 player.setHealth(player.getMaxHealth());
                 player.setAllowFlight(true);
