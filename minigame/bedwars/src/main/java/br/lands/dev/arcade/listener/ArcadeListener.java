@@ -56,6 +56,7 @@ import org.github.paperspigot.Title;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 public class ArcadeListener implements Listener {
 
@@ -73,15 +74,20 @@ public class ArcadeListener implements Listener {
     @EventHandler
     public void onSyncUpdate(SyncUpdateEvent event) {
         if (event.isType(UpdateType.SECOND)) {
-            for (Player player : Bukkit.getOnlinePlayers())
+            for (Player player : Bukkit.getOnlinePlayers()) {
+                if (player == null || !player.isOnline()) continue;
+
                 Visibility.refresh(player);
+            }
 
             for (ArcadeHandler holder : manager.getArcade().getArcades()) {
                 if (!(holder instanceof Arcade arcade)) continue;
 
                 List<Arena> arenaList = arcade.getArenas().stream().map(room -> (Arena) room).toList();
 
-                arenaList.forEach(Arena::handleTimer);
+                arenaList.stream()
+                        .filter(Objects::nonNull)
+                        .forEach(Arena::handleTimer);
             }
         }
     }
@@ -111,7 +117,7 @@ public class ArcadeListener implements Listener {
             return;
         }
 
-        if (stack.isOre() || stack.getType().isBlock()) {
+        if (stack.getType().name().contains("ORE") || stack.getType().isBlock()) {
             event.setCancelled(false);
             return;
         }
@@ -331,7 +337,9 @@ public class ArcadeListener implements Listener {
 
         bedTeam.destructBed();
 
-        bedTeam.getPlayers().forEach(target -> target.sendTitle(new Title(
+        bedTeam.getPlayers().stream()
+                .filter(Objects::nonNull)
+                .forEach(target -> target.sendTitle(new Title(
                 bedTeam.getColor() + "§lCAMA DESTRUÍDA",
                 "§7Você não vai mais renascer!",
                 0, 40, 90)));
@@ -359,7 +367,7 @@ public class ArcadeListener implements Listener {
         ItemStack stack = item.getItemStack();
 
         // Item é um minério
-        if (stack.isOre()) {
+        if (stack.getType().name().contains("ORE")) {
             ItemMeta meta = stack.getItemMeta();
 
             if (meta != null && meta.hasDisplayName()) {
@@ -409,7 +417,7 @@ public class ArcadeListener implements Listener {
             return;
         }
 
-        if (stack.isSword()) {
+        if (stack.getType().name().contains("SWORD")) {
 
             boolean hasWoodSword = BukkitUtil.hasItemInInventory(player, Material.WOOD_SWORD);
 

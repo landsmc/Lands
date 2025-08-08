@@ -346,7 +346,8 @@ public abstract class Arcade extends ArcadeHandler {
         PlayerInventory inv = player.getInventory();
 
         if (arena.isState(RoomState.PLAYING)) {
-            player.clearInventory();
+            player.getInventory().clear();
+            player.getInventory().setArmorContents(null);
 
             if (user.isPlayer()) {
                 Team team = user.getTeam();
@@ -390,7 +391,8 @@ public abstract class Arcade extends ArcadeHandler {
 
         } else {
             if (user.isPlayer() && arena.isPreGame()) {
-                player.clearInventory();
+                player.getInventory().clear();
+                player.getInventory().setArmorContents(null);
 
                 inv.setItem(0, new Item(Material.EMERALD)
                         .name("§aMenu do " + ServerType.BEDWARS.getName())
@@ -437,7 +439,7 @@ public abstract class Arcade extends ArcadeHandler {
 
         boolean hasKiller = killer != null;
 
-        player.clearPotionEffects();
+        player.getActivePotionEffects().clear();
 
         if (player.getHealth() < player.getMaxHealth())
             player.setHealth(player.getMaxHealth());
@@ -465,7 +467,7 @@ public abstract class Arcade extends ArcadeHandler {
             List<ItemStack> ores = new ArrayList<>();
 
             for (ItemStack content : player.getInventory().getContents()) {
-                if (content != null && content.isOre())
+                if (content != null && content.getType().name().contains("ORE"))
                     ores.add(content);
             }
 
