@@ -283,7 +283,7 @@ public class ItemListener implements Listener {
 
             List<Block> blocks = new ArrayList<>(Cuboid.getBlocksFromCenter(projectile, yield));
 
-            blocks.removeIf(block -> block.getType().name().contains("ORE"));
+            blocks.removeIf(block -> block.getType().name().contains("ORE") || block.getType().equals(Material.EMERALD) || block.getType().equals(Material.DIAMOND) || block.getType().name().contains("INGOT"));
 
             EntityExplodeEvent entityExplodeEvent = new EntityExplodeEvent(projectile, location, blocks, yield);
 
@@ -635,7 +635,7 @@ public class ItemListener implements Listener {
 
             List<Block> blocks = new ArrayList<>(Cuboid.getBlocksFromCenter(entity, yield));
 
-            blocks.removeIf(block -> block.getType().name().contains("ORE"));
+            blocks.removeIf(block -> block.getType().name().contains("ORE") || block.getType().equals(Material.EMERALD) || block.getType().equals(Material.DIAMOND) || block.getType().name().contains("INGOT"));
 
             EntityExplodeEvent entityExplodeEvent = new EntityExplodeEvent(entity, location, blocks, yield);
 

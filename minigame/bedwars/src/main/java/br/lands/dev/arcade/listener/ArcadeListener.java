@@ -117,7 +117,7 @@ public class ArcadeListener implements Listener {
             return;
         }
 
-        if (stack.getType().name().contains("ORE") || stack.getType().isBlock()) {
+        if (stack.getType().name().contains("ORE") ||  stack.getType().equals(Material.EMERALD) || stack.getType().equals(Material.DIAMOND) || stack.getType().name().contains("INGOT") || stack.getType().isBlock()) {
             event.setCancelled(false);
             return;
         }
@@ -367,7 +367,7 @@ public class ArcadeListener implements Listener {
         ItemStack stack = item.getItemStack();
 
         // Item é um minério
-        if (stack.getType().name().contains("ORE")) {
+        if (stack.getType().name().contains("_ORE") || stack.getType().equals(Material.EMERALD) || stack.getType().equals(Material.DIAMOND) || stack.getType().name().contains("_INGOT")) {
             ItemMeta meta = stack.getItemMeta();
 
             if (meta != null && meta.hasDisplayName()) {
@@ -417,7 +417,7 @@ public class ArcadeListener implements Listener {
             return;
         }
 
-        if (stack.getType().name().contains("SWORD")) {
+        if (stack.getType().name().contains("_SWORD")) {
 
             boolean hasWoodSword = BukkitUtil.hasItemInInventory(player, Material.WOOD_SWORD);
 

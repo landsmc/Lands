@@ -467,7 +467,7 @@ public abstract class Arcade extends ArcadeHandler {
             List<ItemStack> ores = new ArrayList<>();
 
             for (ItemStack content : player.getInventory().getContents()) {
-                if (content != null && content.getType().name().contains("ORE"))
+                if (content != null && content.getType().name().contains("ORE") || content.getType().equals(Material.EMERALD) || content.getType().equals(Material.DIAMOND) || content.getType().name().contains("INGOT"))
                     ores.add(content);
             }
 
