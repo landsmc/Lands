@@ -1,5 +1,6 @@
 package br.lands.dev.arcade.game.arena;
 
+import br.lands.dev.engine.bukkit.service.user.UserModel;
 import com.google.gson.JsonObject;
 import lombok.Getter;
 import net.md_5.bungee.api.ChatColor;
@@ -509,13 +510,18 @@ PlayerUtil.refresh(player);
                 Player player = teamMember.getPlayer();
 
                 if (player != null) {
-                    player.sendMessage((!user.isState(PlayerState.DIED) ? team.getBrackets() + " " : "")
+                    String m = (!user.isState(PlayerState.DIED) ? team.getBrackets() + " " : "")
                             + prefix
                             + (!medal.isNone() ? medal.getColoredSymbol() + " " : "")
                             + rank
                             + account.getTag().getByPrefix(teamMember.getAccount().getTagPrefix())
                             + account.getNickname()
-                            + ": §f" + message);
+                            + ": §f" + message;
+
+                    player.sendMessage(m);
+                    getAllUsers().stream()
+                            .filter(UserModel::isSpectator)
+                            .forEach(u -> u.getPlayer().sendMessage(m));
                 }
             });
 

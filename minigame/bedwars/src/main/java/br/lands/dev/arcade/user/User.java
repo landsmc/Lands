@@ -87,7 +87,8 @@ public class User extends UserModel {
             case RESPAWNING -> {
                 player.getInventory().clear();
                 player.getInventory().setArmorContents(null);
-                player.getActivePotionEffects().clear();
+        for (PotionEffect effect : player.getActivePotionEffects())
+    player.removePotionEffect(effect.getType());
 
                 player.setHealth(player.getMaxHealth());
                 player.setAllowFlight(true);
@@ -102,7 +103,8 @@ public class User extends UserModel {
             }
 
             case DIED -> {
-                player.getActivePotionEffects().clear();
+        for (PotionEffect effect : player.getActivePotionEffects())
+    player.removePotionEffect(effect.getType());
 
                 player.setHealth(player.getMaxHealth());
                 player.setAllowFlight(true);
@@ -115,7 +117,8 @@ public class User extends UserModel {
             }
 
             case VANISH, SPECTATOR -> {
-                player.getActivePotionEffects().clear();
+        for (PotionEffect effect : player.getActivePotionEffects())
+    player.removePotionEffect(effect.getType());
 
                 player.setHealth(player.getMaxHealth());
                 player.setAllowFlight(true);
@@ -125,7 +128,8 @@ public class User extends UserModel {
             default -> {
                 context.setProtectionTime(System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(1) + TimeUnit.MILLISECONDS.toMillis(5));
 
-                player.getActivePotionEffects().clear();
+        for (PotionEffect effect : player.getActivePotionEffects())
+    player.removePotionEffect(effect.getType());
 
                 player.setHealth(player.getMaxHealth());
                 player.setFlying(false);

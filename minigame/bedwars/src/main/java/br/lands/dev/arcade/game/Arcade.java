@@ -44,12 +44,14 @@ import br.lands.dev.engine.server.enums.ServerType;
 import br.lands.dev.engine.util.Util;
 import br.lands.dev.engine.util.list.TimeUtil;
 import br.lands.dev.engine.util.list.bukkit.BukkitUtil;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.potion.PotionEffect;
 import org.github.paperspigot.Title;
 
 import java.io.File;
@@ -285,6 +287,8 @@ public abstract class Arcade extends ArcadeHandler {
     }
 
     public void load(User user) {
+        Player player = user.getPlayer();
+        player.setGameMode(GameMode.SURVIVAL);
         handleSidebar(user);
         handleHotbar(user);
     }
@@ -439,7 +443,8 @@ public abstract class Arcade extends ArcadeHandler {
 
         boolean hasKiller = killer != null;
 
-        player.getActivePotionEffects().clear();
+        for (PotionEffect effect : player.getActivePotionEffects())
+            player.removePotionEffect(effect.getType());
 
         if (player.getHealth() < player.getMaxHealth())
             player.setHealth(player.getMaxHealth());
@@ -467,7 +472,7 @@ public abstract class Arcade extends ArcadeHandler {
             List<ItemStack> ores = new ArrayList<>();
 
             for (ItemStack content : player.getInventory().getContents()) {
-                if (content != null && content.getType().name().contains("ORE") || content.getType().equals(Material.EMERALD) || content.getType().equals(Material.DIAMOND) || content.getType().name().contains("INGOT"))
+                if (content != null && (content.getType().name().contains("ORE") || content.getType().equals(Material.EMERALD) || content.getType().equals(Material.DIAMOND) || content.getType().name().contains("INGOT")))
                     ores.add(content);
             }
 
