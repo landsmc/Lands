@@ -18,14 +18,12 @@ import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.imanity.imanityspigot.movement.MovementHandler;
-import org.imanity.imanityspigot.packet.wrappers.MovementPacketWrapper;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-public final class BossbarController implements Listener, BossbarHandler, MovementHandler {
+public final class BossbarController implements Listener, BossbarHandler {
 
     static {
         NMS.registerCustomEntity("WitherBoss", BossbarWither.class, 64);
@@ -48,7 +46,7 @@ public final class BossbarController implements Listener, BossbarHandler, Moveme
             }
         }.runTaskTimer(plugin, 20, 20);
 
-        Bukkit.imanity().registerMovementHandler(plugin, this);
+//        Bukkit.imanity().registerMovementHandler(plugin, this);
     }
 
     @Override
@@ -126,25 +124,25 @@ public final class BossbarController implements Listener, BossbarHandler, Moveme
         NMS.sendPacket(player, bossbar.getDespawnPacket());
     }
 
-    @Override
-    public void onUpdateLocation(Player player, Location location, Location location1, MovementPacketWrapper movementPacketWrapper) {
-
-        if (!hasBossbar(player)) {
-            return;
-        }
-
-        updateLocation(player, location);
-    }
-
-    @Override
-    public void onUpdateRotation(Player player, Location location, Location location1, MovementPacketWrapper movementPacketWrapper) {
-
-        if (!hasBossbar(player)) {
-            return;
-        }
-
-        updateLocation(player, location);
-    }
+//    @Override
+//    public void onUpdateLocation(Player player, Location location, Location location1, MovementPacketWrapper movementPacketWrapper) {
+//
+//        if (!hasBossbar(player)) {
+//            return;
+//        }
+//
+//        updateLocation(player, location);
+//    }
+//
+//    @Override
+//    public void onUpdateRotation(Player player, Location location, Location location1, MovementPacketWrapper movementPacketWrapper) {
+//
+//        if (!hasBossbar(player)) {
+//            return;
+//        }
+//
+//        updateLocation(player, location);
+//    }
 
     public void handleTeleport(Player player) {
         Bukkit.getScheduler().scheduleSyncDelayedTask(plugin, () -> {

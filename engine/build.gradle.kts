@@ -15,7 +15,7 @@ dependencies {
 
     compileOnly(
         files(
-            "C://API/yunity.jar",
+            "C://API/spigot.jar",
             "C://API/Zartema.jar",
             "C://API/slimeworldmanager-plugin-2.2.1.jar",
         )

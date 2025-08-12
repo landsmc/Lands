@@ -339,7 +339,7 @@ public class ShopMenu extends Menu {
                     if (item.isType(BedShop.ARMOR)) {
                         if (!handleArmorPurchase(inv, item))
                             return;
-                    } else if (item.isToolPickaxe() || item.isToolAxe()) {
+                    } else if (item.isPickaxe() || item.isAxe()) {
                         if ((item.isPickaxe() && context.getPickaxeItem() != null && context.getPickaxeItem().equals(BedWarsItem.TOOLS_DIAMOND_PICKAXE)
                                 || item.isAxe() && context.getAxeItem() != null && context.getAxeItem().equals(BedWarsItem.TOOLS_DIAMOND_AXE))) {
                             sound(MenuSound.ERROR);
@@ -419,13 +419,13 @@ public class ShopMenu extends Menu {
     }
 
     protected void handleToolPurchase(BedWarsItem item) {
-        if (item.isToolPickaxe()) {
+        if (item.isPickaxe()) {
             Material pickaxe = user.getContext().getPickaxeItem() == null ? Material.WOOD_PICKAXE : user.getContext().getPickaxeItem().getStack().getType();
 
             BukkitUtil.replaceItemByType(getPlayer(), pickaxe, Item.fromStack(item.getStack()).unbreakable());
 
             user.getContext().setPickaxeItem(item);
-        } else if (item.isToolAxe()) {
+        } else if (item.isAxe()) {
             Material axe = user.getContext().getAxeItem() == null ? Material.WOOD_AXE : user.getContext().getAxeItem().getStack().getType();
 
             BukkitUtil.replaceItemByType(getPlayer(), axe, Item.fromStack(item.getStack()).unbreakable());

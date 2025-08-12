@@ -18,8 +18,10 @@ import br.lands.dev.engine.member.type.bedwars.objects.enums.BedShop;
 import br.lands.dev.engine.member.type.bedwars.objects.enums.item.BedWarsItem;
 import br.lands.dev.engine.member.type.bedwars.objects.metadata.objects.stats.BedStats;
 import br.lands.dev.engine.util.list.bukkit.BukkitUtil;
+import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -87,8 +89,9 @@ public class User extends UserModel {
             case RESPAWNING -> {
                 player.getInventory().clear();
                 player.getInventory().setArmorContents(null);
-        for (PotionEffect effect : player.getActivePotionEffects())
-    player.removePotionEffect(effect.getType());
+
+                for (PotionEffect effect : player.getActivePotionEffects())
+                    player.removePotionEffect(effect.getType());
 
                 player.setHealth(player.getMaxHealth());
                 player.setAllowFlight(true);
@@ -103,8 +106,8 @@ public class User extends UserModel {
             }
 
             case DIED -> {
-        for (PotionEffect effect : player.getActivePotionEffects())
-    player.removePotionEffect(effect.getType());
+                for (PotionEffect effect : player.getActivePotionEffects())
+                    player.removePotionEffect(effect.getType());
 
                 player.setHealth(player.getMaxHealth());
                 player.setAllowFlight(true);
@@ -117,8 +120,8 @@ public class User extends UserModel {
             }
 
             case VANISH, SPECTATOR -> {
-        for (PotionEffect effect : player.getActivePotionEffects())
-    player.removePotionEffect(effect.getType());
+                for (PotionEffect effect : player.getActivePotionEffects())
+                    player.removePotionEffect(effect.getType());
 
                 player.setHealth(player.getMaxHealth());
                 player.setAllowFlight(true);
@@ -128,8 +131,8 @@ public class User extends UserModel {
             default -> {
                 context.setProtectionTime(System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(1) + TimeUnit.MILLISECONDS.toMillis(5));
 
-        for (PotionEffect effect : player.getActivePotionEffects())
-    player.removePotionEffect(effect.getType());
+                for (PotionEffect effect : player.getActivePotionEffects())
+                    player.removePotionEffect(effect.getType());
 
                 player.setHealth(player.getMaxHealth());
                 player.setFlying(false);
@@ -258,13 +261,40 @@ public class User extends UserModel {
         BukkitUtil.removeItemByAmount(getPlayer(), ore.getMaterial(), price);
     }
 
+    /**
+     * Verifica se o jogador está segurando o item especial do BedWars.
+     *
+     * @param item Item especial do BedWars.
+     * @return true se o jogador estiver segurando o item, false caso contrário.
+     */
+    public boolean isHoldingItem(BedWarsItem item) {
+
+        ItemStack hand = getPlayer().getItemInHand();
+
+        return hand != null && hand.isSimilar(item.getStack());
+    }
+
+    /**
+     *
+     * @return Retorna o item especial do BedWars que estiver nas mãos do jogador.
+     */
+    public BedWarsItem getHoldingItem() {
+
+        ItemStack hand = getPlayer().getItemInHand();
+
+        if (hand == null || hand.getType().equals(Material.AIR)) return null;
+
+        return BedWarsItem.of(hand);
+
+    }
+
     public boolean hasTool(BedWarsItem item) {
         if (!item.isType(BedShop.TOOLS)) return false;
 
         BedWarsItem pickaxe = context.getPickaxeItem(),
                 axe = context.getAxeItem();
 
-        return item.isToolPickaxe() && item.isInferior(pickaxe) || item.isToolAxe() && item.isInferior(axe);
+        return item.isPickaxe() && item.isInferior(pickaxe) || item.isAxe() && item.isInferior(axe);
     }
 
     public boolean hasArmor(BedWarsItem item) {

@@ -11,7 +11,7 @@ dependencies {
 
     compileOnly(
         files(
-            "C://API/yunity.jar"
+            "C://API/spigot.jar"
         )
     )
 }

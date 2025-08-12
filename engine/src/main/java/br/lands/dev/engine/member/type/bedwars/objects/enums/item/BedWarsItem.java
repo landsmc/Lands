@@ -14,6 +14,8 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
@@ -98,19 +100,19 @@ public enum BedWarsItem {
     POTIONS_AGILITY("Poção Agilidade II", BedShop.POTION, BedOre.EMERALD, new Item(Material.POTION, 1, 2)
             .name("§ePoção Agilidade II (45 segundos)")
             .flags(ItemFlag.values())
-            .lore(new ArrayList<>()), 1, singletonList("§745 segundos ágil.")),
+            .lore(List.of()), 1, singletonList("§745 segundos ágil.")),
     POTIONS_SUPER_JUMP("Poção Super Pulo V", BedShop.POTION, BedOre.EMERALD, new Item(Material.POTION, 1, 11)
             .name("§aPoção Super Pulo V (45 segundos)")
             .flags(ItemFlag.values())
-            .lore(new ArrayList<>()), 2, singletonList("§745 segundos pulando alto.")),
+            .lore(List.of()), 2, singletonList("§745 segundos pulando alto.")),
     POTIONS_INVISIBILITY("Poção Invisibilidade", BedShop.POTION, BedOre.EMERALD, new Item(Material.POTION, 1, 14)
             .name("§bPoção Invisibilidade (30 segundos)")
             .flags(ItemFlag.values())
-            .lore(new ArrayList<>()), 2, singletonList("§730 segundos invisível.")),
+            .lore(List.of()), 2, singletonList("§730 segundos invisível.")),
     POTIONS_SLOWNESS("Poção Lentidão Arremessável", BedShop.POTION, BedOre.EMERALD, new Item(Material.POTION, 1, 16394)
             .name("§6Poção Lentidão II (5 segundos)")
             .flags(ItemFlag.values())
-            .lore(new ArrayList<>()), 1, singletonList("§75 segundos lento")),
+            .lore(List.of()), 1, singletonList("§75 segundos lento")),
 
     /* Util Item List */
     UTIL_GOLD_APPLE("Maçã Dourada", BedShop.UTIL, BedOre.GOLD, Item.of(Material.GOLDEN_APPLE), 3, new ArrayList<>()),
@@ -146,7 +148,9 @@ public enum BedWarsItem {
     UTIL_TRACKING("Rastreador", BedShop.UTIL, BedOre.EMERALD, Item.of(Material.COMPASS, "§cRastreador"), 2,
             asList(RoomType.CASUAL, RoomType.RANKED),
             asList("§7Localize os times inimigos.", "§7Uso único."),
-            singletonList(BedItemFlag.CAN_BUY_AFTER_BED_BREAK));
+            singletonList(BedItemFlag.CAN_BUY_AFTER_BED_BREAK)),
+    UTIL_HOOK("Gancho", BedShop.UTIL, BedOre.GOLD, Item.of(Material.LEASH, "§eGancho"), 6,
+            asList("§7Atire um projétil de pesca", "§7e puxe o inimigo para perto."));
 
     private final String name;
 
@@ -162,6 +166,15 @@ public enum BedWarsItem {
 
     private final List<BedItemFlag> flags;
 
+    private static final Map<String, BedWarsItem> ITEM_CACHE = new ConcurrentHashMap<>();
+
+    static {
+        for (BedWarsItem item : BedWarsItem.values()) {
+            ITEM_CACHE.put(item.getName().toLowerCase(), item);
+            ITEM_CACHE.put(item.name().toLowerCase(), item);
+        }
+    }
+
     BedWarsItem(String name, BedShop shop, BedOre ore, ItemStack stack, int price) {
         this(name, shop, ore, stack, price, asList(RoomType.CASUAL, RoomType.RANKED), new ArrayList<>(), new ArrayList<>());
     }
@@ -174,41 +187,60 @@ public enum BedWarsItem {
         this(name, shop, ore, stack, price, types, lore, new ArrayList<>());
     }
 
+    private static final Map<BedWarsItem, Integer> PICKAXE_LEVELS = Map.of(
+            TOOLS_WOOD_PICKAXE, 0,
+            TOOLS_IRON_PICKAXE, 1,
+            TOOLS_GOLD_PICKAXE, 2,
+            TOOLS_DIAMOND_PICKAXE, 3
+    );
+
+    private static final Map<BedWarsItem, Integer> AXE_LEVELS = Map.of(
+            TOOLS_WOOD_AXE, 0,
+            TOOLS_IRON_AXE, 1,
+            TOOLS_GOLD_AXE, 2,
+            TOOLS_DIAMOND_AXE, 3
+    );
+
     private static final List<BedWarsItem> PICKAXES = List.of(
-            TOOLS_WOOD_PICKAXE, TOOLS_IRON_PICKAXE, TOOLS_GOLD_PICKAXE, TOOLS_DIAMOND_PICKAXE);
+            TOOLS_WOOD_PICKAXE,
+            TOOLS_IRON_PICKAXE,
+            TOOLS_GOLD_PICKAXE,
+            TOOLS_DIAMOND_PICKAXE
+    );
 
     private static final List<BedWarsItem> AXES = List.of(
-            TOOLS_WOOD_AXE, TOOLS_IRON_AXE, TOOLS_GOLD_AXE, TOOLS_DIAMOND_AXE);
+            TOOLS_WOOD_AXE,
+            TOOLS_IRON_AXE,
+            TOOLS_GOLD_AXE,
+            TOOLS_DIAMOND_AXE
+    );
 
     public boolean isPickaxe() {
-        return PICKAXES.contains(this);
+        return shop == BedShop.TOOLS && stack.getType().name().endsWith("_PICKAXE");
     }
 
     public boolean isAxe() {
-        return AXES.contains(this);
+        return shop == BedShop.TOOLS && stack.getType().name().endsWith("_AXE");
     }
-
+    
     public int level() {
-        if (isPickaxe()) return PICKAXES.indexOf(this);
-        if (isAxe()) return AXES.indexOf(this);
-
-        return -1;
+        return PICKAXE_LEVELS.getOrDefault(this, AXE_LEVELS.getOrDefault(this, -1));
     }
 
     public BedWarsItem nextLevel() {
-        if (isPickaxe()) {
-            int i = level();
-            return (i + 1 < PICKAXES.size()) ? PICKAXES.get(i + 1) : null;
+        Integer level = PICKAXE_LEVELS.get(this);
+        if (level != null && level + 1 < PICKAXES.size()) {
+            return PICKAXES.get(level + 1);
         }
-        if (isAxe()) {
-            int i = level();
-            return (i + 1 < AXES.size()) ? AXES.get(i + 1) : null;
+        level = AXE_LEVELS.get(this);
+        if (level != null && level + 1 < AXES.size()) {
+            return AXES.get(level + 1);
         }
         return null;
     }
 
     public static List<BedWarsItem> list() {
-        return new ArrayList<>(asList(values()));
+        return ITEM_CACHE.values().stream().distinct().toList();
     }
 
     public static List<BedWarsItem> list(BedShop shop) {
@@ -216,7 +248,7 @@ public enum BedWarsItem {
     }
 
     public static BedWarsItem of(String name) {
-        return of(item -> item.name().equalsIgnoreCase(name) || item.getName().equalsIgnoreCase(name));
+        return ITEM_CACHE.get(name.toLowerCase());
     }
 
     public static BedWarsItem of(ItemStack stack) {
@@ -249,18 +281,6 @@ public enum BedWarsItem {
 
     public boolean isColored() {
         return isType(BedShop.BLOCKS) && (this == BLOCKS_WOOL || this == BLOCKS_GLASS || this == BLOCK_CLAY);
-    }
-
-    public boolean isToolPickaxe() {
-        String name = stack.getType().name();
-
-        return shop == BedShop.TOOLS && name.endsWith("_PICKAXE");
-    }
-
-    public boolean isToolAxe() {
-        String name = stack.getType().name();
-
-        return shop == BedShop.TOOLS && name.endsWith("_AXE");
     }
 
     public boolean isInferior(BedWarsItem item) {

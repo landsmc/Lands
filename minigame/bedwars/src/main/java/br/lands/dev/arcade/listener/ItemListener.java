@@ -4,6 +4,7 @@ import br.lands.dev.arcade.BedWars;
 import br.lands.dev.arcade.game.arena.Arena;
 import br.lands.dev.arcade.structure.egg.EggBridgeManager;
 import br.lands.dev.arcade.structure.egg.EggBridgeTask;
+import br.lands.dev.arcade.structure.hook.FishermanHook;
 import br.lands.dev.arcade.structure.team.Team;
 import br.lands.dev.arcade.user.User;
 import br.lands.dev.engine.Engine;
@@ -20,20 +21,26 @@ import br.lands.dev.engine.bukkit.event.list.update.type.UpdateType;
 import br.lands.dev.engine.bukkit.event.list.update.type.list.SyncUpdateEvent;
 import br.lands.dev.engine.bukkit.service.manager.list.CooldownManager;
 import br.lands.dev.engine.bukkit.util.protocol.ProtocolHandler;
+import br.lands.dev.engine.member.type.bedwars.objects.enums.item.BedWarsItem;
 import br.lands.dev.engine.util.list.StringUtil;
 import br.lands.dev.engine.util.list.TimeUtil;
+import br.lands.dev.engine.util.list.bukkit.BukkitUtil;
+import net.minecraft.server.v1_8_R3.EntityFishingHook;
+import net.minecraft.server.v1_8_R3.EntityPlayer;
+import net.minecraft.server.v1_8_R3.WorldServer;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.craftbukkit.v1_8_R3.CraftWorld;
+import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
+import org.bukkit.craftbukkit.v1_8_R3.inventory.CraftItemStack;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.*;
-import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.event.player.PlayerItemConsumeEvent;
-import org.bukkit.event.player.PlayerMoveEvent;
+import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.metadata.MetadataValue;
@@ -61,6 +68,8 @@ public class ItemListener implements Listener {
 
     private final List<EntityDamageEvent.DamageCause> causes;
 
+    private final Map<UUID, FishermanHook> activeHooks = new HashMap<>();
+
     private final Set<Material> BLOCKS_PERMITTED_TO_EXPLODE = Stream
             .of(Material.ENDER_STONE, Material.WOOD, Material.WOOL, Material.STAINED_CLAY)
             .collect(Collectors.toSet());
@@ -74,7 +83,6 @@ public class ItemListener implements Listener {
         );
     }
 
-    /* Handle all utility items */
     @EventHandler
     public void onUtilityItems(PlayerInteractEvent event) {
         Player player = event.getPlayer();
@@ -89,127 +97,200 @@ public class ItemListener implements Listener {
 
         ItemStack hand = player.getItemInHand();
 
-        if (arena.isState(RoomState.PLAYING) && hand != null && !hand.getType().equals(Material.AIR) && event.getAction().name().contains("RIGHT")) {
+        if (arena.isState(RoomState.PLAYING) && hand != null && !hand.getType().equals(Material.AIR)) {
 
-            switch (hand.getType()) {
-                case COMPASS: {
-                    player.performCommand("bussola");
-                    break;
-                }
+            BedWarsItem holding = user.getHoldingItem();
 
-                case MAGMA_CREAM: {
-                    /* Cooldowns Keys */
-                    String SLINGSHOT_COOLDOWN = "Estilingue";
+            if (holding == null) return;
 
-                    if (arena.isType(RoomType.RANKED)) return;
+            /*
+             Ações com o clique direito
+             */
+            if (event.getAction().name().contains("RIGHT")) {
 
-                    if (hasCooldown(player, SLINGSHOT_COOLDOWN)) return;
+                switch (holding) {
+                    case UTIL_HOOK -> {
 
-                    consumeItem(player);
+                        String HOOK_COOLDOWN_KEY = "Gancho";
 
-                    Vector vector = player.getEyeLocation().getDirection().multiply(1.1F).setY(1.2F);
+                        if (hasCooldown(player, HOOK_COOLDOWN_KEY)) {
+                            event.setCancelled(true);
+                            return;
+                        }
 
-                    player.setFallDistance(-1.0F);
-                    player.setVelocity(vector);
+                        if (activeHooks.containsKey(player.getUniqueId())) {
+                            FishermanHook hook = activeHooks.get(player.getUniqueId());
 
-                    playSlimeSounds(player);
-
-                    setCooldown(player, SLINGSHOT_COOLDOWN, 3);
-                    break;
-                }
-
-                case FIREBALL: {
-                    if (hasCooldown(player, "Fireball")) return;
-
-                    consumeItem(player);
-
-                    Fireball fireball = player.launchProjectile(Fireball.class);
-
-                    fireball.getWorld().playSound(fireball.getLocation(), Sound.GHAST_FIREBALL, 1, 1);
-
-                    fireball.setYield(0);
-                    fireball.setFireTicks(0);
-                    fireball.setIsIncendiary(false);
-
-                    setCooldown(player, "Fireball", 1);
-                    break;
-                }
-
-                case SNOW_BALL: {
-                    String MOTH_COOLDOWN_KEY = "Traças";
-
-                    if (hasCooldown(player, MOTH_COOLDOWN_KEY)) {
-                        event.setCancelled(true);
-                        return;
-                    }
-
-                    Snowball snowball = player.launchProjectile(Snowball.class);
-
-                    snowball.setVelocity(snowball.getVelocity().multiply(1.5));
-
-                    snowball.setMetadata(SPAWNED_BY_KEY, new FixedMetadataValue(plugin, team.getPlayers()));
-
-                    setCooldown(player, MOTH_COOLDOWN_KEY, 15);
-                    break;
-                }
-
-                case MONSTER_EGG: {
-                    String GOLEM_COOLDOWN_KEY = "Golem";
-
-                    if (hasCooldown(player, GOLEM_COOLDOWN_KEY)) return;
-
-                    consumeItem(player);
-
-                    IronGolem golem = (IronGolem) player.getLocation().getWorld().spawnEntity(player.getLocation(), EntityType.IRON_GOLEM);
-
-                    golem.setCustomName("§cDefensor (" + TimeUtil.time(60 * 4) + ")");
-                    golem.setCustomNameVisible(true);
-
-                    golem.setMetadata(SPAWNED_BY_KEY, new FixedMetadataValue(plugin, team.getPlayers()));
-
-                    new BukkitRunnable() {
-                        int time = 60 * 4;
-
-                        @Override
-                        public void run() {
-                            time--;
-
-                            if (time <= 0 && golem.isValid()) {
-                                golem.remove();
-
-                                cancel();
+                            if (hook == null || !hook.isHooked()) {
+                                player.sendMessage("§cVocê não fisgou ninguém para puxar!");
                                 return;
                             }
 
-                            golem.setCustomName("§cDefensor (" + TimeUtil.time(time) + ")");
-                        }
-                    }.runTaskTimer(plugin, 0, 20);
+                            Entity hookedEntity = hook.hooked;
 
-                    setCooldown(player, GOLEM_COOLDOWN_KEY, 120);
-                    break;
+                            if (!(hookedEntity instanceof Player target)) {
+                                player.sendMessage("§cA entidade fisgada não é um jogador!");
+                                return;
+                            }
+
+                            Vector pull = player.getLocation().toVector()
+                                    .subtract(target.getLocation().toVector())
+                                    .normalize()
+                                    .multiply(1.75);
+
+                            pull.setY(0.2);
+
+                            target.setVelocity(pull);
+
+                            consumeItem(player);
+
+                            player.sendMessage("§aVocê puxou o jogador!");
+                            target.sendMessage("§eVocê está sendo puxado!");
+
+                            hook.remove();
+
+                            activeHooks.remove(player.getUniqueId());
+                            return;
+                        }
+
+                        FishermanHook hook = new FishermanHook(player.getWorld(), ((CraftPlayer) player).getHandle());
+
+                        hook.spawn(player.getLocation());
+
+                        // Define a velocidade
+                        hook.motX = player.getLocation().getDirection().getX() * 1.5;
+                        hook.motY = player.getLocation().getDirection().getY() * 1.5;
+                        hook.motZ = player.getLocation().getDirection().getZ() * 1.5;
+
+                        activeHooks.put(player.getUniqueId(), hook);
+
+                        BukkitUtil.playCustomMultipleSound(player, Sound.NOTE_PLING, new float[]{3f, 2f, 1f});
+
+                        // Tarefa que checa se o gancho sumiu sozinho
+                        new BukkitRunnable() {
+                            @Override
+                            public void run() {
+
+                                if (!player.isOnline() || hook.shouldRemove()) {
+                                    hook.remove();
+
+                                    activeHooks.remove(player.getUniqueId());
+                                    cancel();
+                                    return;
+                                }
+
+
+                            }
+                        }.runTaskTimer(plugin, 1L, 5L);
+
+                        setCooldown(player, HOOK_COOLDOWN_KEY, 5);
+                    }
+
+                    case UTIL_TRACKING -> player.performCommand("bussola");
+
+                    case UTIL_SLINGSHOT -> {
+                        String SLINGSHOT_COOLDOWN = "Estilingue";
+
+                        if (arena.isType(RoomType.RANKED)) return;
+
+                        if (hasCooldown(player, SLINGSHOT_COOLDOWN)) return;
+
+                        consumeItem(player);
+
+                        Vector vector = player.getEyeLocation().getDirection().multiply(1.1F).setY(1.2F);
+
+                        player.setFallDistance(-1.0F);
+                        player.setVelocity(vector);
+
+                        BukkitUtil.playCustomMultipleSound(player, Sound.SLIME_WALK, new float[]{1f, 2f, 3f, 4f});
+
+                        setCooldown(player, SLINGSHOT_COOLDOWN, 3);
+                    }
+
+                    case UTIL_FIREBALL -> {
+                        if (hasCooldown(player, "Fireball")) return;
+
+                        consumeItem(player);
+
+                        Fireball fireball = player.launchProjectile(Fireball.class);
+
+                        fireball.getWorld().playSound(fireball.getLocation(), Sound.GHAST_FIREBALL, 1, 1);
+
+                        fireball.setYield(0);
+                        fireball.setFireTicks(0);
+                        fireball.setIsIncendiary(false);
+                    }
+
+                    case UTIL_MOTH_BALL -> {
+                        String MOTH_COOLDOWN_KEY = "Traças";
+
+                        if (hasCooldown(player, MOTH_COOLDOWN_KEY)) {
+                            event.setCancelled(true);
+                            return;
+                        }
+
+                        Snowball snowball = player.launchProjectile(Snowball.class);
+
+                        snowball.setVelocity(snowball.getVelocity().multiply(1.5));
+
+                        snowball.setMetadata(SPAWNED_BY_KEY, new FixedMetadataValue(plugin, team.getPlayers()));
+
+                        setCooldown(player, MOTH_COOLDOWN_KEY, 15);
+                    }
+
+                    case UTIL_DEFENSE -> {
+                        String GOLEM_COOLDOWN_KEY = "Golem";
+
+                        if (hasCooldown(player, GOLEM_COOLDOWN_KEY)) return;
+
+                        consumeItem(player);
+
+                        IronGolem golem = (IronGolem) player.getLocation().getWorld().spawnEntity(player.getLocation(), EntityType.IRON_GOLEM);
+
+                        golem.setCustomName("§cDefensor (" + TimeUtil.time(60 * 4) + ")");
+                        golem.setCustomNameVisible(true);
+
+                        golem.setMetadata(SPAWNED_BY_KEY, new FixedMetadataValue(plugin, team.getPlayers()));
+
+                        new BukkitRunnable() {
+                            int time = 60 * 4;
+
+                            @Override
+                            public void run() {
+                                time--;
+
+                                if (time <= 0 && golem.isValid()) {
+                                    golem.remove();
+
+                                    cancel();
+                                    return;
+                                }
+
+                                golem.setCustomName("§cDefensor (" + TimeUtil.time(time) + ")");
+                            }
+                        }.runTaskTimer(plugin, 0, 20);
+
+                        setCooldown(player, GOLEM_COOLDOWN_KEY, 120);
+                    }
                 }
             }
         }
     }
 
-    public void playSlimeSounds(Player player) {
-        float[] pitches = {1.0f, 2.0f, 3.0f, 4.0f};
+    @EventHandler
+    public void onItemHeld(PlayerItemHeldEvent event) {
+        if (activeHooks.containsKey(event.getPlayer().getUniqueId())) {
+            activeHooks.get(event.getPlayer().getUniqueId()).remove();
+            activeHooks.remove(event.getPlayer().getUniqueId());
+        }
+    }
 
-        new BukkitRunnable() {
-            int index = 0;
-
-            @Override
-            public void run() {
-                if (index >= pitches.length) {
-                    cancel();
-                    return;
-                }
-
-                float pitch = pitches[index];
-                player.playSound(player.getLocation(), Sound.SLIME_WALK, 1.5f, pitch);
-                index++;
-            }
-        }.runTaskTimer(BedWars.getInstance(), 0L, 3L);
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        if (activeHooks.containsKey(event.getPlayer().getUniqueId())) {
+            activeHooks.get(event.getPlayer().getUniqueId()).remove();
+            activeHooks.remove(event.getPlayer().getUniqueId());
+        }
     }
 
     @SuppressWarnings("unchecked")
