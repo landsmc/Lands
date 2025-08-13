@@ -132,7 +132,7 @@ public class TrampolineGadget extends GadgetCollectible {
     }
 
     private List<LivingEntity> getNearbyEntities(Location location, double range) {
-        List<LivingEntity> entities = GroupType.LANDS;
+        List<LivingEntity> entities = new ArrayList<>();
 
         for (Entity entity : location.getWorld().getEntities()) {
             if (entity instanceof LivingEntity && !(entity instanceof ArmorStand) && entity.getLocation().distance(location) <= range)

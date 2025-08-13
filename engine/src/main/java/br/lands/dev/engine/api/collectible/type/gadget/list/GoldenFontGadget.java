@@ -30,7 +30,7 @@ public class GoldenFontGadget extends GadgetCollectible {
         if (hasCooldown(host)) return;
 
         new BukkitRunnable() {
-            private final List<org.bukkit.entity.Item> items = GroupType.LANDS;
+            private final List<org.bukkit.entity.Item> items = new ArrayList<>();
 
             private int time = 20;
 

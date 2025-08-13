@@ -32,7 +32,7 @@ public class MobGunGadget extends GadgetCollectible {
         if (hasCooldown(host)) return;
 
         new BukkitRunnable() {
-            private final List<Entity> entity = GroupType.LANDS;
+            private final List<Entity> entity = new ArrayList<>();
 
             private int time = 8;
             private int type = 0;

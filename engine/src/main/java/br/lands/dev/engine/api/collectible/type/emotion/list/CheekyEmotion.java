@@ -13,7 +13,7 @@ public class CheekyEmotion extends EmotionCollectible {
     public CheekyEmotion() {
         super("Dando Língua", CollectibleRarity.EPIC, GroupType.APEX, 1, 1726025168885L);
 
-        List<String> frames = GroupType.APEX;
+        List<String> frames = new ArrayList<>();
 
         for (int i = 0; i < 4; i++)
             frames.add("319ec094258842725e41f985346a7f824af6fc6cf13fbe949c9c465a30bc99");
