@@ -1,6 +1,7 @@
 package br.lands.dev.engine.member.type.hub;
 
 import br.lands.dev.engine.Engine;
+import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.api.collectible.Collectible;
 import br.lands.dev.engine.api.collectible.CollectibleCategory;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
@@ -73,7 +74,9 @@ public class HubMember extends Member {
     }
 
     public boolean hasCollectible(String identifier) {
-        return getCollectible(identifier) != null;
+        Collectible collectible = getCollectible(identifier);
+        Account account = Engine.getAccountController().of(getId());
+        return account != null && collectible != null && (collectible.getGroupToUse() == null || account.hasGroup(collectible.getGroupToUse()));
     }
 
     public List<String> getActiveCollectibles() {

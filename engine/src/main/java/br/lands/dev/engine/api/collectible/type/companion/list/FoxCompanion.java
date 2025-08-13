@@ -1,5 +1,6 @@
 package br.lands.dev.engine.api.collectible.type.companion.list;
 
+import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
 import br.lands.dev.engine.api.collectible.type.companion.CompanionCollectible;
 import br.lands.dev.engine.api.collectible.type.companion.objects.CompanionAnimation;
@@ -11,7 +12,7 @@ import java.util.Arrays;
 public class FoxCompanion {
 
     public FoxCompanion() {
-//        super("Raposa", CollectibleRarity.RARE, new ArrayList<>(), 3, 1726515756782L,
+//        super("Raposa", CollectibleRarity.RARE, GroupType.APEX, 3, 1726515756782L,
 //                "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTJhOTExM2IzMDFmZDRiZDhlYTlhMjQ0OTY4ZWFkM2M1ZGM5MDQ3MjE1ODg1MDc5MDI4YjdlOTg4NzBiNTBjZiJ9fX0=");
 //
 //        this.frames.createKeyFrame(0, Arrays.asList(

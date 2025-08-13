@@ -19,7 +19,7 @@ public abstract class CompanionCollectible extends Collectible {
 
     protected CompanionFrames frames;
 
-    public CompanionCollectible(String name, CollectibleRarity rarity, List<GroupType> groups, int quality, long releasedAt, String headValue) {
+    public CompanionCollectible(String name, CollectibleRarity rarity, GroupType groups, int quality, long releasedAt, String headValue) {
         super(name, CollectibleCategory.COMPANION, rarity, groups, releasedAt);
 
         this.frames = new CompanionFrames(quality);

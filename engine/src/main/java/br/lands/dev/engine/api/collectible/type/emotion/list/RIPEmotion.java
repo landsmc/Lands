@@ -1,5 +1,6 @@
 package br.lands.dev.engine.api.collectible.type.emotion.list;
 
+import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
 import br.lands.dev.engine.api.collectible.type.emotion.EmotionCollectible;
 
@@ -8,7 +9,7 @@ import java.util.ArrayList;
 public class RIPEmotion extends EmotionCollectible {
 
     public RIPEmotion() {
-        super("RIP", CollectibleRarity.RARE, new ArrayList<>(), 2, 1726025168885L);
+        super("RIP", CollectibleRarity.RARE, GroupType.APEX, 2, 1726025168885L);
 
         addFrames("30e78285d5aee0b28787ad88a5d58fb05ccf22918daa516ead85a6bf4fe068",
                 "63611b5724e091854e79926fd11e486bfd0f99042721c3b34177f818639c19d",

@@ -2,6 +2,7 @@ package br.lands.dev.engine.api.collectible.type.gadget.list;
 
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.api.arcade.objects.room.map.area.Cuboid;
+import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
 import br.lands.dev.engine.api.collectible.type.gadget.GadgetCollectible;
 import br.lands.dev.engine.api.item.Item;
@@ -27,7 +28,7 @@ public class TrampolineGadget extends GadgetCollectible {
     private final transient String BLOCK_METADATA = "trampoline_artifact";
 
     public TrampolineGadget() {
-        super("Trampolim", CollectibleRarity.EPIC, new ArrayList<>(), 1726524324887L);
+        super("Trampolim", CollectibleRarity.EPIC, GroupType.LANDS, 1726524324887L);
 
         setIcon(Item.of(Material.SLIME_BLOCK));
         setLore(Arrays.asList("§7Construa um trampolim", "§7para pular a vontade."));
@@ -131,7 +132,7 @@ public class TrampolineGadget extends GadgetCollectible {
     }
 
     private List<LivingEntity> getNearbyEntities(Location location, double range) {
-        List<LivingEntity> entities = new ArrayList<>();
+        List<LivingEntity> entities = GroupType.LANDS;
 
         for (Entity entity : location.getWorld().getEntities()) {
             if (entity instanceof LivingEntity && !(entity instanceof ArmorStand) && entity.getLocation().distance(location) <= range)

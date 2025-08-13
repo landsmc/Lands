@@ -1,6 +1,7 @@
 package br.lands.dev.engine.api.collectible.type.gadget.list;
 
 import br.lands.dev.engine.Engine;
+import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
 import br.lands.dev.engine.api.collectible.type.gadget.GadgetCollectible;
 import br.lands.dev.engine.api.item.Item;
@@ -21,7 +22,7 @@ public class GhostGadget extends GadgetCollectible {
     private final Map<Bat, ArmorStand> ghostMap;
 
     public GhostGadget() {
-        super("Fantasmas", CollectibleRarity.EPIC, new ArrayList<>(), 1726601469158L);
+        super("Fantasmas", CollectibleRarity.EPIC, GroupType.LANDS, 1726601469158L);
 
         this.ghostMap = new HashMap<>();
 

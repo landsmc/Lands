@@ -1,5 +1,6 @@
 package br.lands.dev.engine.api.collectible.type.banner.list;
 
+import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
 import br.lands.dev.engine.api.collectible.type.banner.BannerCollectible;
 import org.bukkit.DyeColor;
@@ -11,7 +12,7 @@ import java.util.ArrayList;
 public class SkyBlockBanner extends BannerCollectible {
 
     public SkyBlockBanner() {
-        super("Sky Block", CollectibleRarity.COMUM, DyeColor.CYAN, new ArrayList<>(), 1726526700284L);
+        super("Sky Block", CollectibleRarity.COMUM, DyeColor.CYAN, GroupType.APEX, 1726526700284L);
 
         setPatterns(new Pattern(DyeColor.BROWN, PatternType.STRAIGHT_CROSS),
                 new Pattern(DyeColor.LIME, PatternType.STRIPE_MIDDLE),

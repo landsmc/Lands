@@ -12,7 +12,7 @@ import java.util.List;
 
 public abstract class JoinCollectible extends Collectible {
 
-    public JoinCollectible(String name, CollectibleRarity rarity, List<GroupType> ranks, long releasedAt) {
+    public JoinCollectible(String name, CollectibleRarity rarity, GroupType ranks, long releasedAt) {
         super(name, CollectibleCategory.JOIN, rarity, ranks, releasedAt);
 
         setIcon(Item.of(Material.NAME_TAG));

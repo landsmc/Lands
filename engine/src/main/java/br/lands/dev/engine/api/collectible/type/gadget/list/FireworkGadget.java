@@ -1,5 +1,6 @@
 package br.lands.dev.engine.api.collectible.type.gadget.list;
 
+import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
 import br.lands.dev.engine.api.collectible.type.gadget.GadgetCollectible;
 import br.lands.dev.engine.api.collectible.util.firework.FireworkUtil;
@@ -16,7 +17,7 @@ import java.util.concurrent.TimeUnit;
 public class FireworkGadget extends GadgetCollectible {
 
     public FireworkGadget() {
-        super("Foguete", CollectibleRarity.EPIC, new ArrayList<>(), 1726529495972L);
+        super("Foguete", CollectibleRarity.EPIC, GroupType.LANDS, 1726529495972L);
 
         setIcon(Item.of(Material.FIREWORK));
         setLore(Arrays.asList("§7Vá até o céu", "§7com o seu foguete."));

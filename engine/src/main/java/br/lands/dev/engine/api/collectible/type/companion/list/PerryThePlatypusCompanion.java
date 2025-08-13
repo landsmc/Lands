@@ -1,5 +1,6 @@
 package br.lands.dev.engine.api.collectible.type.companion.list;
 
+import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
 import br.lands.dev.engine.api.collectible.type.companion.CompanionCollectible;
 import br.lands.dev.engine.api.collectible.type.companion.objects.CompanionAnimation;
@@ -11,7 +12,7 @@ import java.util.Arrays;
 public class PerryThePlatypusCompanion extends CompanionCollectible {
 
     public PerryThePlatypusCompanion() {
-        super("Perry o Ornitorrinco", CollectibleRarity.EPIC, new ArrayList<>(), 8, 1726517599029L,
+        super("Perry o Ornitorrinco", CollectibleRarity.EPIC, GroupType.APEX, 8, 1726517599029L,
                 "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2U3YzE4MWExOWYzNjdmMWFjOTQ5NWEyYmU3NjFhZDBkOTE1NzRiNzVlZDc5OGY3NjVhMWVlNmJlNDFhODcxIn19fQ==");
 
         this.frames.createKeyFrame(0, Arrays.asList(

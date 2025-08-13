@@ -17,7 +17,7 @@ public class HatCollectible extends Collectible {
 
     private final String value;
 
-    public HatCollectible(String name, CollectibleRarity rarity, List<GroupType> groups, String value, long releasedAt) {
+    public HatCollectible(String name, CollectibleRarity rarity, GroupType groups, String value, long releasedAt) {
         super(name, CollectibleCategory.HAT, rarity, groups, releasedAt);
 
         this.value = value;

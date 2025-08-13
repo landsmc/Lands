@@ -18,7 +18,7 @@ public class Collectible {
     private final CollectibleCategory category;
     private final CollectibleRarity rarity;
 
-    private final List<GroupType> ranks;
+    private final GroupType groupToUse;
 
     private final long releasedAt;
 
@@ -27,13 +27,13 @@ public class Collectible {
     private String headValue;
     private Item icon;
 
-    public Collectible(String name, CollectibleCategory category, CollectibleRarity rarity, List<GroupType> ranks, long releasedAt) {
+    public Collectible(String name, CollectibleCategory category, CollectibleRarity rarity, GroupType groupToUse, long releasedAt) {
         this.name = name;
 
         this.category = category;
         this.rarity = rarity;
 
-        this.ranks = ranks;
+        this.groupToUse = groupToUse;
         this.releasedAt = releasedAt;
     }
 

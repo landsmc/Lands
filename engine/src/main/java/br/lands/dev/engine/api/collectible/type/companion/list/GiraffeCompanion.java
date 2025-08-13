@@ -1,5 +1,6 @@
 package br.lands.dev.engine.api.collectible.type.companion.list;
 
+import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
 import br.lands.dev.engine.api.collectible.type.companion.CompanionCollectible;
 import br.lands.dev.engine.api.collectible.type.companion.objects.CompanionAnimation;
@@ -11,7 +12,7 @@ import java.util.Arrays;
 public class GiraffeCompanion {
 
     public GiraffeCompanion() {
-//        super("Girafa", CollectibleRarity.EPIC, new ArrayList<>(), 5, 1726514967370L,
+//        super("Girafa", CollectibleRarity.EPIC, GroupType.APEX, 5, 1726514967370L,
 //                "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTZkZDdiYmNlYWMxMzQ2NDE4Njg0YjFmYTgzMzc3ZDU3OTZjZjMxNTRkYjI5OWYyZDk5OTFiOTZlM2MzZDk5In19fQ==");
 //
 //        this.frames.createKeyFrame(0, Arrays.asList(

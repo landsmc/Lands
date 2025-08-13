@@ -1,5 +1,6 @@
 package br.lands.dev.engine.api.collectible.type.companion.list;
 
+import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
 import br.lands.dev.engine.api.collectible.type.companion.CompanionCollectible;
 import br.lands.dev.engine.api.collectible.type.companion.objects.CompanionAnimation;
@@ -11,7 +12,7 @@ import java.util.Arrays;
 public class MagicDragonCompanion {
 
     public MagicDragonCompanion() {
-//        super("Dragão Mágico", CollectibleRarity.MYTHICAL, new ArrayList<>(), 5, 1726514967370L,
+//        super("Dragão Mágico", CollectibleRarity.MYTHICAL, GroupType.APEX, 5, 1726514967370L,
 //                "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzA2ZjQ3ZDNiNzUxNTdjNDU1Njk0MjE2YWU0OGM0NjE5ZGJkNTZjMTMxOWFiYTdiYTY2OWU0NTQxMDkwIn19fQ==");
 //
 //        this.frames.createKeyFrame(0, Arrays.asList(

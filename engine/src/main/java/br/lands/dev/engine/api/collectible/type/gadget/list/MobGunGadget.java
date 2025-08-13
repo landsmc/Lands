@@ -1,6 +1,7 @@
 package br.lands.dev.engine.api.collectible.type.gadget.list;
 
 import br.lands.dev.engine.Engine;
+import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
 import br.lands.dev.engine.api.collectible.type.gadget.GadgetCollectible;
 import br.lands.dev.engine.api.collectible.util.particle.EnumSound;
@@ -20,7 +21,7 @@ import java.util.concurrent.TimeUnit;
 public class MobGunGadget extends GadgetCollectible {
 
     public MobGunGadget() {
-        super("Mob Gun", CollectibleRarity.EPIC, new ArrayList<>(), 1726603463478L);
+        super("Mob Gun", CollectibleRarity.EPIC, GroupType.LANDS, 1726603463478L);
 
         setIcon(Item.of(Material.ARROW));
         setLore(Collections.singletonList("§7Atira, atira!"));
@@ -31,7 +32,7 @@ public class MobGunGadget extends GadgetCollectible {
         if (hasCooldown(host)) return;
 
         new BukkitRunnable() {
-            private final List<Entity> entity = new ArrayList<>();
+            private final List<Entity> entity = GroupType.LANDS;
 
             private int time = 8;
             private int type = 0;

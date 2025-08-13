@@ -1,5 +1,6 @@
 package br.lands.dev.engine.api.collectible.type.emotion.list;
 
+import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
 import br.lands.dev.engine.api.collectible.type.emotion.EmotionCollectible;
 
@@ -8,7 +9,7 @@ import java.util.ArrayList;
 public class TDFWEmotion extends EmotionCollectible {
 
     public TDFWEmotion() {
-        super("TDFW", CollectibleRarity.MYTHICAL, new ArrayList<>(), 3, 1726024742401L);
+        super("TDFW", CollectibleRarity.MYTHICAL, GroupType.APEX, 3, 1726024742401L);
 
         addFrames("72bb8ba79648718fe80687ed4df2b9e284e732583e05658e227efd7fdf80f4",
                 "29b5b1f2c92a1283456f608b29ec3617191aba2bd31bd4b4b08e6cba6806227",

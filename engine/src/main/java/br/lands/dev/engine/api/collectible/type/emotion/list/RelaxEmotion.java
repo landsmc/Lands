@@ -1,5 +1,6 @@
 package br.lands.dev.engine.api.collectible.type.emotion.list;
 
+import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
 import br.lands.dev.engine.api.collectible.type.emotion.EmotionCollectible;
 
@@ -10,7 +11,7 @@ import java.util.List;
 public class RelaxEmotion extends EmotionCollectible {
 
     public RelaxEmotion() {
-        super("Relaxado", CollectibleRarity.MYTHICAL, new ArrayList<>(), 3, 1726024994311L);
+        super("Relaxado", CollectibleRarity.MYTHICAL, GroupType.APEX, 3, 1726024994311L);
 
         List<String> frames = new ArrayList<>(Arrays.asList(
                 "927ebbf5c2535fe6b5cef8b8a7e1e7067a39ed21ba547f83fce4472184d80c7",

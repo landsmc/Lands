@@ -23,7 +23,7 @@ public class EmotionCollectible extends Collectible {
 
     private final int ticksPerFrame;
 
-    public EmotionCollectible(String name, CollectibleRarity rarity, List<GroupType> groups, int ticksPerFrame, long releasedAt) {
+    public EmotionCollectible(String name, CollectibleRarity rarity, GroupType groups, int ticksPerFrame, long releasedAt) {
         super(name, CollectibleCategory.EMOTION, rarity, groups, releasedAt);
 
         this.frames = new ArrayList<>();

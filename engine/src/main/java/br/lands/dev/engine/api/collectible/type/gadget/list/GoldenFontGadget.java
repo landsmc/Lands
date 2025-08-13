@@ -1,6 +1,7 @@
 package br.lands.dev.engine.api.collectible.type.gadget.list;
 
 import br.lands.dev.engine.Engine;
+import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
 import br.lands.dev.engine.api.collectible.type.gadget.GadgetCollectible;
 import br.lands.dev.engine.api.collectible.util.particle.EnumSound;
@@ -18,7 +19,7 @@ import java.util.concurrent.TimeUnit;
 public class GoldenFontGadget extends GadgetCollectible {
 
     public GoldenFontGadget() {
-        super("Fonte Dourada", CollectibleRarity.COMUM, new ArrayList<>(), 1726599947258L);
+        super("Fonte Dourada", CollectibleRarity.COMUM, GroupType.LANDS, 1726599947258L);
 
         setIcon(Item.of(Material.GOLD_INGOT));
         setLore(Collections.singletonList("§7Dinheiro, Dinheiro, Dinheiro!"));
@@ -29,7 +30,7 @@ public class GoldenFontGadget extends GadgetCollectible {
         if (hasCooldown(host)) return;
 
         new BukkitRunnable() {
-            private final List<org.bukkit.entity.Item> items = new ArrayList<>();
+            private final List<org.bukkit.entity.Item> items = GroupType.LANDS;
 
             private int time = 20;
 

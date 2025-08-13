@@ -1,5 +1,6 @@
 package br.lands.dev.engine.api.collectible.type.gadget.list;
 
+import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.engine.api.collectible.rarity.CollectibleRarity;
 import br.lands.dev.engine.api.collectible.type.gadget.GadgetCollectible;
 import br.lands.dev.engine.api.collectible.util.particle.ParticleEffect;
@@ -20,7 +21,7 @@ import java.util.stream.Collectors;
 public class BlackHoleGadget extends GadgetCollectible {
 
     public BlackHoleGadget() {
-        super("Buraco Negro", CollectibleRarity.EPIC, new ArrayList<>(), 1726526700284L);
+        super("Buraco Negro", CollectibleRarity.EPIC, GroupType.LANDS, 1726526700284L);
 
         setIcon(Item.of(Material.OBSIDIAN));
         setLore(Arrays.asList("§7Faça surgir um", "§7buraco negro no mapa."));

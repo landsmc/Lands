@@ -19,7 +19,7 @@ import java.util.List;
 @Getter
 public abstract class GadgetCollectible extends Collectible implements Listener {
 
-    public GadgetCollectible(String name, CollectibleRarity rarity, List<GroupType> groups, long releasedAt) {
+    public GadgetCollectible(String name, CollectibleRarity rarity, GroupType groups, long releasedAt) {
         super(name, CollectibleCategory.GADGET, rarity, groups, releasedAt);
 
         Bukkit.getPluginManager().registerEvents(this, Engine.getJavaPlugin());

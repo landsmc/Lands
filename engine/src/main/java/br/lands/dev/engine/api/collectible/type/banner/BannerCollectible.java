@@ -23,7 +23,7 @@ public class BannerCollectible extends Collectible {
     private final DyeColor color;
     private final List<Pattern> patterns;
 
-    public BannerCollectible(String name, CollectibleRarity rarity, DyeColor color, List<GroupType> groups, long releasedAt) {
+    public BannerCollectible(String name, CollectibleRarity rarity, DyeColor color, GroupType groups, long releasedAt) {
         super(name, CollectibleCategory.BANNER, rarity, groups, releasedAt);
 
         this.color = color;
