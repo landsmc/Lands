@@ -147,6 +147,8 @@ public class ItemListener implements Listener {
                             player.sendMessage("§aVocê puxou o jogador!");
                             target.sendMessage("§eVocê está sendo puxado!");
 
+                            setCooldown(player, HOOK_COOLDOWN_KEY, 2);
+
                             hook.remove();
 
                             activeHooks.remove(player.getUniqueId());
@@ -182,8 +184,6 @@ public class ItemListener implements Listener {
 
                             }
                         }.runTaskTimer(plugin, 1L, 5L);
-
-                        setCooldown(player, HOOK_COOLDOWN_KEY, 5);
                     }
 
                     case UTIL_TRACKING -> player.performCommand("bussola");
