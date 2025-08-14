@@ -1,6 +1,7 @@
 package br.lands.dev.engine.bukkit.api.vanish;
 
 import br.lands.dev.engine.Engine;
+import br.lands.dev.engine.bukkit.BukkitEngine;
 import br.lands.dev.engine.bukkit.event.list.player.objects.PlayerVanishEnterEvent;
 import br.lands.dev.engine.bukkit.event.list.player.objects.PlayerVanishQuitEvent;
 import br.lands.dev.engine.account.Account;
@@ -22,7 +23,7 @@ public class VanishHandler {
         if (!has(player)) {
             // Entrou
 
-            player.setGameMode(GameMode.CREATIVE);
+            Bukkit.getScheduler().runTaskLater(BukkitEngine.getInstance(), () -> player.setGameMode(GameMode.CREATIVE), 10L);
             player.setAllowFlight(true);
             player.setFlying(true);
 
