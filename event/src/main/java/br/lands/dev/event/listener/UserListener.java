@@ -93,7 +93,7 @@ public class UserListener implements Listener {
         if (user != null) {
             Account account = user.getAccount();
             Game game = Event.getGame();
-            if (game != null)
+            if (game != null && user.getState().equals(PlayerState.PLAYING))
                 game.send(account.getColoredName() + "§e saiu! (§b" + game.getOnlineCount() + "§e/§b" + game.getMaxPlayers() + "§e)");
 //            event.setQuitMessage(account.getColoredName() + "§e desistiu do evento.");
         }
