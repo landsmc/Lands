@@ -8,6 +8,7 @@ import br.lands.dev.engine.bukkit.service.user.UserModel;
 import br.lands.dev.event.Event;
 import br.lands.dev.event.game.Game;
 import br.lands.dev.event.variable.Variable;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 import java.util.UUID;
@@ -48,6 +49,14 @@ public class User extends UserModel {
                 player.setAllowFlight(true);
                 player.setFlying(true);
                 player.setHealth(player.getMaxHealth());
+            }
+        }
+
+        if (state.equals(PlayerState.SPECTATOR)) {
+            Game game = Event.getGame();
+            if (game != null && game.isDie() && game.getDieLocation() != null) {
+                Location location = game.getDieLocation();
+                player.teleport(location);
             }
         }
     }

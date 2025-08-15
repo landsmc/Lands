@@ -45,6 +45,8 @@ public class Game {
 
     private int time, minPlayers, maxPlayers;
     private boolean spec = true;
+    private boolean die = true;
+    private Location dieLocation = null;
 
     public Game() {
         this.loadWorld();
