@@ -54,7 +54,7 @@ public class User extends UserModel {
 
         if (state.equals(PlayerState.SPECTATOR)) {
             Game game = Event.getGame();
-            if (game != null && game.isDie() && game.getDieLocation() != null) {
+            if (game != null && !game.isDie() && game.getDieLocation() != null) {
                 Location location = game.getDieLocation();
                 player.teleport(location);
             }
