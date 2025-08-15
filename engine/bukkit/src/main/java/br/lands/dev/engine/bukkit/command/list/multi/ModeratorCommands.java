@@ -400,6 +400,26 @@ public class ModeratorCommands implements CommandInheritor {
             group = GroupType.PRIME
     )
     public void vanish(BukkitCommandContext context) {
+        Player player = context.getPlayer();
+        String[] args = context.getArgs();
+        if (args.length >= 1) {
+            String argument = args[0].toLowerCase();
+            Account account = context.getAccount();
+            if (account != null) {
+                boolean value = argument.equalsIgnoreCase("on");
+                if (account.getToggle().isSeeVanishUsers() == value) {
+                    player.sendMessage("§cVocê já está " + (value ? "vendo" : "escondendo") + " os jogadores que estão no vanish.");
+                    return;
+                }
+
+                account.getToggle().setSeeVanishUsers(value);
+                account.updateToggle(account.getToggle());
+                player.sendMessage("§aVocê agora está " + (value ? "vendo" : "escondendo") + " os jogadores que estão no vanish.");
+            }
+
+            return;
+        }
+
         VanishHandler.handle(context.getPlayer());
     }
 }

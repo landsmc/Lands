@@ -28,7 +28,7 @@ public class Visibility {
 
                         GroupType groupType = observerAccount.getGroupType();
 
-                        if (account.hasGroup(groupType)) {
+                        if (account.hasGroup(groupType) && account.getToggle().isSeeVanishUsers()) {
 
                             player.showPlayer(observer.getPlayer());
                         } else {
@@ -48,7 +48,7 @@ public class Visibility {
 
                     GroupType rank = account.getGroupType();
 
-                    if (observerAccount.hasGroup(rank)) {
+                    if (observerAccount.hasGroup(rank) && observerAccount.getToggle().isSeeVanishUsers()) {
                         observer.getPlayer().showPlayer(player);
                     } else {
 

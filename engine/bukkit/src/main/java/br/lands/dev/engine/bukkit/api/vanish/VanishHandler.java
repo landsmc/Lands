@@ -74,7 +74,7 @@ public class VanishHandler {
 
             // Esconder o jogador 'player' de todos os que tem um grupo abaixo do dele
             Engine.getAccountController()
-                    .list(search -> search.player() != null && !search.hasGroup(bellowGroup))
+                    .list(search -> search.player() != null && (!search.hasGroup(bellowGroup) || !search.getToggle().isSeeVanishUsers()))
                     .forEach(search -> search.player().hidePlayer(player));
 
             account.send("",

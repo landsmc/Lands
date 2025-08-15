@@ -25,6 +25,7 @@ public class Toggle {
     private boolean commandLogsEnabled = true, staffChatEnabled = false, staffChatMessagesEnabled = true;
 
     private boolean autoVanishEnabled = false;
+    private boolean seeVanishUsers = true;
 
     private boolean buildEnabled = false, reportNotifyEnabled = true;
 }
