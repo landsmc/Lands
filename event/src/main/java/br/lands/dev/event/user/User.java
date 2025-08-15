@@ -32,6 +32,9 @@ public class User extends UserModel {
 
             Game game = Event.getGame();
 
+            if (getState().equals(PlayerState.PLAYING))
+                game.send(getAccount().getColoredName() + " §eentrou! (§b" + game.getOnlineCount() + "§e/§b" + game.getMaxPlayers() + "§e)");
+
             game.handleSidebar(this);
             game.handleHotbar(player);
         }
