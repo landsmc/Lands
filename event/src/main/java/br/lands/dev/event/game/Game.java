@@ -44,6 +44,7 @@ public class Game {
     private UUID winner;
 
     private int time, minPlayers, maxPlayers;
+    private boolean spec = true;
 
     public Game() {
         this.loadWorld();

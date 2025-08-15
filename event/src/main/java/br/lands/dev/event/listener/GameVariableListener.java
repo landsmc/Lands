@@ -5,9 +5,11 @@ import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.api.arcade.objects.room.enums.PlayerState;
 import br.lands.dev.engine.api.medal.Medal;
 import br.lands.dev.engine.backend.database.type.redis.message.channel.RedisChannel;
+import br.lands.dev.engine.bukkit.api.vanish.VanishHandler;
 import br.lands.dev.engine.bukkit.event.list.player.objects.PlayerVanishEnterEvent;
 import br.lands.dev.engine.bukkit.event.list.redis.RedisMessageEvent;
 import br.lands.dev.engine.server.Server;
+import br.lands.dev.engine.server.enums.ServerType;
 import br.lands.dev.engine.util.Util;
 import br.lands.dev.event.Event;
 import br.lands.dev.event.game.Game;
@@ -70,6 +72,7 @@ public class GameVariableListener implements Listener {
         }
 
         User user = (User) User.of(player.getUniqueId());
+        Account account = user.getAccount();
 
         if (user.isSpectator()) {
             event.setCancelled(true);
@@ -79,7 +82,15 @@ public class GameVariableListener implements Listener {
         if (event.died()) {
             event.setCancelled(true);
 
-            user.setState(PlayerState.SPECTATOR);
+            if (game.isSpec())
+                user.setState(PlayerState.SPECTATOR);
+            else {
+                if (account.isStaffer()) {
+                    user.setState(PlayerState.VANISH);
+                    VanishHandler.handle(player);
+                } else
+                    account.redirectTo(ServerType.HUB);
+            }
 
             game.handleHotbar(player);
             game.hideAndShow(player);
@@ -116,7 +127,15 @@ public class GameVariableListener implements Listener {
         if (event.died()) {
             event.setCancelled(true);
 
-            user.setState(PlayerState.SPECTATOR);
+            if (game.isSpec())
+                user.setState(PlayerState.SPECTATOR);
+            else {
+                if (user.getAccount().isStaffer()) {
+                    user.setState(PlayerState.VANISH);
+                    VanishHandler.handle(target);
+                } else
+                    user.getAccount().redirectTo(ServerType.HUB);
+            }
 
             damagerUser.setKills(damagerUser.getKills() + 1);
 
@@ -149,7 +168,15 @@ public class GameVariableListener implements Listener {
         if (!user.isSpectator() && Boolean.TRUE.equals(Variable.WATER_KILL.getValueAs(Boolean.class))
                 && self.getType().equals(Material.STATIONARY_WATER)) {
 
-            user.setState(PlayerState.SPECTATOR);
+            if (game.isSpec())
+                user.setState(PlayerState.SPECTATOR);
+            else {
+                if (user.getAccount().isStaffer()) {
+                    user.setState(PlayerState.VANISH);
+                    VanishHandler.handle(player);
+                } else
+                    user.getAccount().redirectTo(ServerType.HUB);
+            }
 
             game.handleHotbar(player);
             game.hideAndShow(player);
@@ -227,7 +254,6 @@ public class GameVariableListener implements Listener {
 
             game.hideAndShow(player);
         }
-
     }
 
     @EventHandler

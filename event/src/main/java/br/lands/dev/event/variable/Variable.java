@@ -73,7 +73,14 @@ public enum Variable {
     DAMAGE_NORMAL("damage_normal", Boolean.class, false),
     WATER_KILL("water_kill", Boolean.class, false),
     PHYSICS("physics", Boolean.class, false, value -> ServerOptions.BLOCK_PHYSICS = (boolean) value),
-    BUCKET("bucket", Boolean.class, false, value -> ServerOptions.BUCKET_ENABLED = (boolean) value);
+    BUCKET("bucket", Boolean.class, false, value -> ServerOptions.BUCKET_ENABLED = (boolean) value),
+    SPEC("Spec", Boolean.class, true, value -> {
+        Game game = Event.getGame();
+
+        if (game != null)
+            game.setSpec((Boolean) value);
+    })
+    ;
 
     private final String name;
 
