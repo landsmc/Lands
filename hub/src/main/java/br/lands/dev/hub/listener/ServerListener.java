@@ -20,6 +20,7 @@ import br.lands.dev.engine.util.Util;
 import br.lands.dev.hub.Hub;
 import br.lands.dev.hub.architect.Architect;
 import br.lands.dev.hub.user.User;
+import br.lands.dev.hub.util.Visibility;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -49,6 +50,9 @@ public class ServerListener implements Listener {
         }
 
         if (event.isType(UpdateType.SECOND)) {
+            for (Player player : Bukkit.getOnlinePlayers())
+                Visibility.handlePulse(player);
+
             ServerType realServer = architect.getServer().getRealServer();
 
             if (realServer != null) {
