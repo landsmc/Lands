@@ -1,14 +1,18 @@
 package br.lands.dev.engine.api.arcade.slime;
 
-import com.grinderwolf.swm.api.exceptions.WorldAlreadyExistsException;
+import com.google.common.util.concurrent.ThreadFactoryBuilder;
+import com.grinderwolf.swm.api.exceptions.*;
 import com.grinderwolf.swm.api.loaders.SlimeLoader;
 import com.grinderwolf.swm.api.world.SlimeWorld;
 import com.grinderwolf.swm.api.world.properties.SlimeProperties;
 import com.grinderwolf.swm.api.world.properties.SlimePropertyMap;
+import com.grinderwolf.swm.nms.CraftSlimeWorld;
 import com.grinderwolf.swm.plugin.SWMPlugin;
 import com.grinderwolf.swm.plugin.config.ConfigManager;
 import com.grinderwolf.swm.plugin.config.WorldData;
 import com.grinderwolf.swm.plugin.config.WorldsConfig;
+import com.grinderwolf.swm.plugin.loaders.LoaderUtils;
+import com.grinderwolf.swm.plugin.log.Logging;
 import lombok.SneakyThrows;
 import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.Engine;
@@ -19,15 +23,23 @@ import org.bukkit.Bukkit;
 import org.bukkit.World;
 
 import java.io.File;
+import java.io.IOException;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.logging.Level;
 
 public class SlimeWorldApi {
 
     private static final Map<String, SlimeWorld> templateCache = new ConcurrentHashMap<>();
+    private static final ExecutorService worldGeneratorService =
+            Executors.newSingleThreadExecutor(new ThreadFactoryBuilder()
+                    .setNameFormat("Arcade Worlds").setDaemon(true).build());
 
     public static void cloneWorldFromTemplate(SWMPlugin plugin, String templateWorld, String worldName) {
         cloneWorldFromTemplate(plugin, templateWorld, worldName, () -> {
@@ -194,6 +206,33 @@ public class SlimeWorldApi {
             e.printStackTrace();
         }
     }
+
+    public static SlimeWorld loadWorld(SlimeLoader loader, String worldName, boolean readOnly, SlimePropertyMap propertyMap) throws UnknownWorldException, IOException, CorruptedWorldException, NewerFormatException, WorldInUseException {
+        Objects.requireNonNull(loader, "Loader cannot be null");
+        Objects.requireNonNull(worldName, "World name cannot be null");
+        Objects.requireNonNull(propertyMap, "Properties cannot be null");
+
+        long start = System.currentTimeMillis();
+
+        Logging.info("Loading world " + worldName + ".");
+        byte[] serializedWorld = loader.loadWorld(worldName, readOnly);
+        CraftSlimeWorld world;
+
+        try {
+            world = LoaderUtils.deserializeWorld(loader, worldName, serializedWorld, propertyMap, readOnly);
+        } catch (Exception ex) {
+            if (!readOnly) {
+                loader.unlockWorld(worldName);
+            }
+
+            throw ex;
+        }
+
+        Logging.info("World " + worldName + " deserialized and loaded in " + (System.currentTimeMillis() - start) + "ms.");
+
+        return world;
+    }
+
 
     @SneakyThrows
     public static void removeWorldsFromFileLoader() {

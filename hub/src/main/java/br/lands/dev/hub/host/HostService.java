@@ -3,11 +3,13 @@ package br.lands.dev.hub.host;
 import br.lands.dev.engine.Constant;
 import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.engine.api.arcade.objects.route.ArcadeRoute;
+import br.lands.dev.engine.api.arcade.slime.SlimeWorldApi;
 import br.lands.dev.hub.Hub;
 import br.lands.dev.hub.host.assets.HostInfo;
 import br.lands.dev.hub.user.User;
 import com.grinderwolf.swm.api.world.SlimeWorld;
 import com.grinderwolf.swm.plugin.config.WorldData;
+import com.grinderwolf.swm.plugin.loaders.LoaderUtils;
 import com.grinderwolf.swm.plugin.loaders.file.FileLoader;
 import lombok.Getter;
 import org.apache.commons.lang3.RandomStringUtils;
@@ -27,15 +29,11 @@ public class HostService {
     private final List<Host> hostList = new ArrayList<>();
 
     public HostService() {
-
-        //FileLoader fileLoader = (FileLoader) Arcade.getInstance().getLoader("file");
-
+        FileLoader fileLoader = (FileLoader) LoaderUtils.getLoader("file");
         WorldData worldData = new WorldData();
-
         worldData.setWorldType("VOID");
-
         try {
-            //this.arcadeWorld = Arcade.getInstance().loadWorld(fileLoader, "map", true, worldData.toPropertyMap());
+            this.arcadeWorld = SlimeWorldApi.loadWorld(fileLoader, "map", true, worldData.toPropertyMap());
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -49,7 +47,7 @@ public class HostService {
 
             String worldName = RandomStringUtils.randomAlphabetic(5).substring(0, 2)  + RandomStringUtils.randomAlphanumeric(4).toLowerCase();
 
-            //Arcade.getInstance().generateWorld(arcadeWorld.clone(worldName), false);
+            //SlimeWorldApi.generateWorld(arcadeWorld.clone(worldName), false);
 
             World world = Bukkit.getWorld(worldName);
 
