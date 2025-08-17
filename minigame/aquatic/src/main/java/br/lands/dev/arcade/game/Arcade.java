@@ -439,7 +439,7 @@ public class Arcade extends ArcadeHandler {
         for (TeamPreset team : arena.getTeamsList()) {
             if (arena.isSlot(Slot.SOLO)) {
                 User firstUser = arena.getFirstUser(team);
-                if (firstUser == null || !firstUser.getState().equals(PlayerState.PLAYING) || firstUser.getLives() <= 0) continue;
+                if (firstUser == null || !firstUser.isParcialPlayer() || firstUser.getLives() <= 0) continue;
 
                 String prefix = firstUser.getColoredName() + ": ";
                 String suffix = "§4§l" + Constant.HEART_SYMBOL + "§r" + (arena.isSlot(Slot.SOLO)
@@ -460,7 +460,7 @@ public class Arcade extends ArcadeHandler {
         for (TeamPreset team : arena.getTeamsList()) {
             if (arena.isSlot(Slot.SOLO)) {
                 User firstUser = arena.getFirstUser(team);
-                if (firstUser == null || !firstUser.getState().equals(PlayerState.PLAYING) || firstUser.getLives() <= 0) {
+                if (firstUser == null || !firstUser.isParcialPlayer() || firstUser.getLives() <= 0) {
                     sidebar.removeRow(team.getName());
                     continue;
                 }
