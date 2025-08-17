@@ -61,7 +61,7 @@ public class BedRankLeaderboard extends LeaderboardHologram {
                 lines.add(String.format("§e%s. %s §7- %s",
                         i + 1,
                         account.getGroup().getColor() + account.getName() + (account.hasClan() ? " §8[" + account.getClan().getTag() + "]" : ""),
-                        member.getElo().getColoredSymbol()
+                        member.getElo().getColoredName() + "§r " + member.getElo().getColoredSymbol()
                 ));
             } else {
                 lines.add(String.format("§e%s. §7...", i + 1));
