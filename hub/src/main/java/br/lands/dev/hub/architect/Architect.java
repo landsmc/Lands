@@ -2,8 +2,10 @@ package br.lands.dev.hub.architect;
 
 import br.lands.dev.engine.api.collectible.CollectibleCategory;
 import br.lands.dev.engine.api.collectible.type.join.JoinCollectible;
+import br.lands.dev.engine.bukkit.api.hologram.type.client.HologramClient;
 import br.lands.dev.engine.bukkit.util.bossbar.Bossbar;
 import br.lands.dev.hub.architect.objects.JoinMessage;
+import br.lands.dev.hub.host.Host;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import br.lands.dev.engine.Constant;
@@ -23,10 +25,8 @@ import br.lands.dev.hub.menu.navigation.room.RoomSelectorMenu;
 import br.lands.dev.hub.user.User;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.bukkit.BukkitEngine;
-import br.lands.dev.engine.bukkit.api.hologram.type.server.HologramServer;
 import br.lands.dev.engine.bukkit.api.npc.touch.Touch;
 import br.lands.dev.engine.bukkit.api.npc.list.client.NpcClient;
-import br.lands.dev.engine.bukkit.api.npc.list.server.NpcServer;
 import br.lands.dev.engine.event.IgnoreEvent;
 import br.lands.dev.engine.account.metadata.tag.builder.TagBuilder;
 import br.lands.dev.engine.account.metadata.tag.builder.enums.TagCategory;
@@ -77,11 +77,7 @@ public abstract class Architect implements Listener {
     );
 
     public void load() {
-        WorldUtil.setup(getWorld());
-
-        handleEntities();
-        handleSlimeEffects();
-
+//        handleEntities(User user);
         Bukkit.getPluginManager().registerEvents(this, Hub.getInstance());
     }
 
@@ -91,6 +87,16 @@ public abstract class Architect implements Listener {
 
     public void join(Player player) {
         User user = (User) User.of(player.getUniqueId());
+        Host host = user.getHost();
+        if (host == null) {
+            player.kickPlayer(ChatColor.RED + "Nenhum hub disponível no momento. (Host não identificado)");
+            return;
+        }
+
+        if (host.getWorld() == null) {
+            player.kickPlayer(ChatColor.RED + "Nenhum hub disponível no momento. (Mundo não identificado)");
+            return;
+        }
 
         Account account = user.getAccount();
 
@@ -98,6 +104,7 @@ public abstract class Architect implements Listener {
 
         handleSidebar(user);
         handleHotbar(player);
+        handleEntities(user);
 
         if (account.isVip()) {
             player.setAllowFlight(true);
@@ -144,7 +151,7 @@ public abstract class Architect implements Listener {
 
         joinMessages.stream().filter(JoinMessage::isEnabled).forEach(message -> account.send(Util.color(message.getContent())));
 
-        Location location = getLocation("npc_stats");
+        Location location = getLocation(host.getWorld(), "npc_stats");
 
         /* Renderizar NPC de suas estatísticas */
         if (location != null) {
@@ -178,25 +185,21 @@ public abstract class Architect implements Listener {
     public void chat(Player player, String message) {
     }
 
-    public void handleEntities() {
+    public void handleEntities(User user) {
     }
 
     public Vector getSlimeJump(Vector direction) {
         return new Vector(0, 0, 0);
     }
 
-    public World getWorld() {
-        return Bukkit.getWorlds().get(0);
+    public Location getSpawn(World world) {
+        return getLocation(world, "spawn");
     }
 
-    public Location getSpawn() {
-        return getLocation("spawn");
-    }
-
-    public Location getLocation(String name) {
+    public Location getLocation(World world, String name) {
         return locations.stream()
                 .filter(location -> location.name().equalsIgnoreCase(name))
-                .map(location -> location.synthetic().of(getWorld()))
+                .map(location -> location.synthetic().of(world))
                 .findFirst()
                 .orElse(null);
     }
@@ -207,11 +210,11 @@ public abstract class Architect implements Listener {
                 .collect(Collectors.toList());
     }
 
-    public List<Location> getLocationsByKey(String... names) {
+    public List<Location> getLocationsByKey(World world, String... names) {
         List<Location> list = new ArrayList<>();
 
         for (String name : names) {
-            Location location = getLocation(name);
+            Location location = getLocation(world, name);
 
             if (location != null)
                 list.add(location);
@@ -246,8 +249,8 @@ public abstract class Architect implements Listener {
                 .interact(event -> new RoomSelectorMenu(event.getPlayer()).build()));
     }
 
-    public void handleStatsNpc(Location location) {
-        HologramServer hologram = BukkitEngine.getManager().getHologram().spawnServer("stats_" + getServer().name().toLowerCase(), location);
+    public void handleStatsNpc(Player player, Location location) {
+        HologramClient hologram = BukkitEngine.getManager().getHologram().spawnClient(player, "stats_" + getServer().name().toLowerCase(), location);
 
         hologram.setText(Arrays.asList(
                 "§6§lSUAS ESTATÍSTICAS",
@@ -255,12 +258,12 @@ public abstract class Architect implements Listener {
         ));
     }
 
-    public NpcServer handleNpc(String name, Location location, String value, String signature, boolean news) {
-        NpcServer npc = BukkitEngine.getManager().getNpc().spawnServer(location, value, signature);
-
+    public NpcClient handleNpc(Player player, String name, Location location, String value, String signature, boolean news) {
+        NpcClient npc = BukkitEngine.getManager().getNpc().spawnClient(player, location, value, signature);
+        npc.setContact(true);
         npc.display();
 
-        HologramServer hologram = BukkitEngine.getManager().getHologram().spawnServer(name.toLowerCase(), location);
+        HologramClient hologram = BukkitEngine.getManager().getHologram().spawnClient(player, name.toLowerCase(), location);
 
         List<String> texts = new ArrayList<>();
 
@@ -280,35 +283,37 @@ public abstract class Architect implements Listener {
     }
 
 
-    public NpcServer handleNpc(String name, Location location, String value, String signature) {
-        return handleNpc(name, location, value, signature, false);
+    public NpcClient handleNpc(Player player, String name, Location location, String value, String signature) {
+        return handleNpc(player, name, location, value, signature, false);
     }
 
-    public NpcServer handleNpc(String name, Location location, Touch touch, String value, String signature) {
-        return handleNpc(name, location, touch, List.of(), value, signature);
+    public NpcClient handleNpc(Player player, String name, Location location, Touch touch, String value, String signature) {
+        return handleNpc(player, name, location, touch, List.of(), value, signature);
     }
 
-    public NpcServer handleNpc(String name, Location location, Touch touch, List<String> texts, String value, String signature) {
-        NpcServer npc = BukkitEngine.getManager().getNpc().spawnServer(location, value, signature);
+    public NpcClient handleNpc(Player player, String name, Location location, Touch touch, List<String> texts, String value, String signature) {
+        NpcClient npc = BukkitEngine.getManager().getNpc().spawnClient(player, location, value, signature);
 
+        npc.setContact(true);
         npc.setTouch(touch);
         npc.display();
 
-        HologramServer hologram = BukkitEngine.getManager().getHologram().spawnServer(name.toLowerCase(), location);
+        HologramClient hologram = BukkitEngine.getManager().getHologram().spawnClient(player, name.toLowerCase(), location);
 
         hologram.setText(texts);
 
         return npc;
     }
 
-    public void handleManoelNpc(Location location) {
-        NpcServer npc = BukkitEngine.getManager().getNpc().spawnServer(location, Constant.MANOEL_SKIN_VALUE, Constant.MANOEL_SKIN_SIGNATURE);
+    public void handleManoelNpc(Player player, Location location) {
+        NpcClient npc = BukkitEngine.getManager().getNpc().spawnClient(player, location, Constant.MANOEL_SKIN_VALUE, Constant.MANOEL_SKIN_SIGNATURE);
 
-        npc.setTouch((player, action) -> player.performCommand("store"));
+        npc.setContact(true);
+        npc.setTouch((consumer, action) -> consumer.performCommand("store"));
 
         npc.display();
 
-        HologramServer hologram = BukkitEngine.getManager().getHologram().spawnServer("manoel_" + server.name().toLowerCase(), location);
+        HologramClient hologram = BukkitEngine.getManager().getHologram().spawnClient(player, "manoel_" + server.name().toLowerCase(), location.clone().add(0, 0.3, 0));
 
         hologram.setText(Arrays.asList(
                 "§d§lNOVIDADES!",
@@ -317,21 +322,20 @@ public abstract class Architect implements Listener {
         ));
     }
 
-    public NpcServer handleServerNpc(ServerType server, Location location, String value, String signature) {
-        NpcServer npc = BukkitEngine.getManager().getNpc().spawnServer(location, value, signature);
-
-        npc.setTouch((player, action) -> {
-            User user = (User) User.of(player.getUniqueId());
+    public NpcClient handleClientNPC(Player player, ServerType server, Location location, String value, String signature) {
+        NpcClient npc = BukkitEngine.getManager().getNpc().spawnClient(player, location, value, signature);
+        npc.setContact(true);
+        npc.setTouch((consumer, action) -> {
+            User user = (User) User.of(consumer.getUniqueId());
 
             if (user != null)
                 user.getAccount().redirectTo(server);
         });
 
-        npc.setContact(true);
-
         npc.display();
+        Bukkit.getScheduler().runTaskLater(Hub.getInstance(), npc::respawn, 20L);
 
-        HologramServer hologram = BukkitEngine.getManager().getHologram().spawnServer(server.name().toLowerCase(), location);
+        HologramClient hologram = BukkitEngine.getManager().getHologram().spawnClient(player, server.name().toLowerCase(), location);
 
         hologram.setText(Arrays.asList(
                 "§6§l" + server.getName().toUpperCase(),
@@ -341,15 +345,15 @@ public abstract class Architect implements Listener {
         return npc;
     }
 
-    public void handleArcadeNpc(ArcadeType arcade, Location location, Touch action, String value, String signature) {
-        NpcServer npc = BukkitEngine.getManager().getNpc().spawnServer(location, value, signature);
+    public void handleArcadeNpc(Player player, ArcadeType arcade, Location location, Touch action, String value, String signature) {
+        NpcClient npc = BukkitEngine.getManager().getNpc().spawnClient(player, location, value, signature);
 
         npc.setContact(true);
         npc.setTouch(action);
 
         npc.display();
 
-        HologramServer hologram = BukkitEngine.getManager().getHologram().spawnServer(arcade.id(), location);
+        HologramClient hologram = BukkitEngine.getManager().getHologram().spawnClient(player, arcade.id(), location);
 
         hologram.setText(Arrays.asList(
                 "§6§l" + (arcade.equals(ArcadeType.NONE) ? "§k?????" : (arcade.getBuilder().isOnlySlotName() ? arcade.getSlot().getName().toUpperCase() : arcade.getName().toUpperCase())),
@@ -357,13 +361,13 @@ public abstract class Architect implements Listener {
         ));
     }
 
-    public void handleArcadeNpc(ArcadeType arcade, Location location, String value, String signature) {
-        handleArcadeNpc(arcade, location, (player, action) -> new ArcadeMenu(player, arcade, null, null).build(), value, signature);
+    public void handleArcadeNpc(Player player, ArcadeType arcade, Location location, String value, String signature) {
+        handleArcadeNpc(player, arcade, location, (consumer, action) -> new ArcadeMenu(consumer, arcade, null, null).build(), value, signature);
     }
 
-    public void handleSlimeEffects() {
+    public void handleSlimeEffects(World world) {
         if (slimeLocations.isEmpty()) {
-            Location base = getLocation("slime_location");
+            Location base = getLocation(world, "slime_location");
 
             if (base == null) return;
 

@@ -36,33 +36,30 @@ public class Host {
     private final List<User> users = new ArrayList<>();
 
     public void join(User user) {
-
         Player player = user.getPlayer();
+        Account account = user.getAccount();
+        if (!player.getWorld().equals(world) && !player.getWorld().getName().equalsIgnoreCase(world.getName())) {
+            Location spawn = Hub.getLoader().getArchitect().getLocation(getWorld(), "spawn");
 
-        boolean firstGame = player.getTicksLived() <= 2;
+            if (spawn != null && account.isVip())
+                spawn = spawn.clone().add(0, 3.8, 0);
 
-        player.setGameMode(GameMode.ADVENTURE);
-
-        player.setWalkSpeed(0.25F);
-
-        player.getInventory().clear();
-        player.getInventory().setArmorContents(null);
-
-        if (user.getHost() != null) {
-
-            user.getHost().quit(user);
+            player.teleport(spawn != null ? spawn : world.getSpawnLocation());
         }
 
+        player.setGameMode(GameMode.ADVENTURE);
+        player.setWalkSpeed(0.25F);
+        player.getInventory().clear();
+        player.getInventory().setArmorContents(null);
+        if (user.getHost() != null)
+            user.getHost().quit(user);
+
         this.users.add(user);
-
-        Account account = user.getAccount();
-
         boolean isVip = account.hasGroup(GroupType.APEX);
-
         player.setAllowFlight(isVip);
         player.setFlying(isVip);
-        Hub.getLoader().getArchitect().join(player);
         user.setHost(this);
+        Hub.getLoader().getArchitect().join(player);
     }
 
     public void quit(final User user) {

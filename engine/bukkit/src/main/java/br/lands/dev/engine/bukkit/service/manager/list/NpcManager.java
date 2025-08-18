@@ -106,6 +106,10 @@ public class NpcManager {
         return getServer(tag) == null;
     }
 
+    public boolean notExistsClient(Player player, String tag) {
+        return getClients(player).stream().noneMatch(f -> f.getTag().equalsIgnoreCase(tag));
+    }
+
     public void removeFromWorld(World world) {
         for (Npc npc : getNPCs()) {
             if (!npc.isSpawned() || npc.getWorld() == null) continue;

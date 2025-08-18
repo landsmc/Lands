@@ -86,7 +86,10 @@ public class Practice extends Architect {
     }
 
     protected void handleLeaderboards(Player player) {
-        Location levelLeaderboardLocation = getLocation("leaderboard_level");
+        User user = (User) User.of(player.getUniqueId());
+        if (user == null) return;
+
+        Location levelLeaderboardLocation = getLocation(user.getHost().getWorld(), "leaderboard_level");
 
         if (levelLeaderboardLocation != null)
             CompletableFuture.runAsync(() -> new LevelLeaderboard(player, levelLeaderboardLocation).handle());
@@ -188,15 +191,15 @@ public class Practice extends Architect {
     }
 
     @Override
-    public void handleEntities() {
-        List<Location> list = getLocationsByKey("npc_stats", "npc_manoel", "npc_practice", "npc_train");
+    public void handleEntities(User user) {
+        List<Location> list = getLocationsByKey(user.getHost().getWorld(), "npc_stats", "npc_manoel", "npc_practice", "npc_train");
 
         if (list.isEmpty()) return;
 
-        handleStatsNpc(list.get(0));
-        handleManoelNpc(list.get(1));
+        handleStatsNpc(user.getPlayer(), list.get(0));
+        handleManoelNpc(user.getPlayer(), list.get(1));
 
-        handleNpc("Practice", list.get(2), (player, action) -> new PracticeModeMenu(player, null).build(),
+        handleNpc(user.getPlayer(), "Practice", list.get(2), (player, action) -> new PracticeModeMenu(player, null).build(),
                 List.of(
                         "§6§lPRACTICE",
                         "§eClique para jogar."
@@ -204,7 +207,7 @@ public class Practice extends Architect {
                 "ewogICJ0aW1lc3RhbXAiIDogMTc0MDUwODE2OTg2MSwKICAicHJvZmlsZUlkIiA6ICJlNzdlMDRhNmMyMzg0MGVmODZlOGViOWY4NGQ3OWVjNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJMT1JJU0pUMTYiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjQ1YmJmNzMzNGVhZjg4ZTRiNDgwNmUxN2QwZjM0MjU5MWEzZjU5YjVjNWU3NGIyMzgzODE1ZTRlNjg3NWRhZiIKICAgIH0KICB9Cn0=",
                 "H6R6FZytIbpf34AXTXeGsFJJny0EzR6+6U8SzPG3QxIreMHUF+2B896gF4eClh0ncyegAwLrFSmTOtPVtbbi2dbpP/8PTULimGObpgL/SxNtLpnKEzRnaSXc+1RQvk75OQju5Wg6RyhyIEwbS6l3ZNUBxL3CqJbWHYpZNWmsDBZN276gQy+gMxW8wg12gwQA5T0Z/ui9HxajDd0am3wlDtLpZ29P0MGAwArsHfzF4kbsVrUbPO9bKTW6EeZ+F3TTH/W0e/xqBAPAemac3e+njNiHOp/Hg+ad0091WX7CR0VhZiBsb56u07nTdv8/YrAfXIRk0cv0p8RBnO6rk/tGITh9NeOsB7i5WIAgge+8kV6h3HgoPvXCUlDpCSzieIjJRxcyqqtnoAD5Ug7eQqQaDOBI4eXaVqtxwVOMsJo9072tGDTCp/VFBBWcITv0OGIwaBKDUUGSvKWiDJhPy9F+REv4hdSXSRYYXlZP0TF4UMHLKc/FuHd37mvA/V5mYT9t3Go6WwAGZx4BYvvpHrva04yaiwpZkRURozatCxF0l4S9ta8Hi1EfjR+jVW7jCg6L4+zvM37Ntu4rjeQgVKu+AOZ2gSfVyc/wqMQqMXxbOdKIsAGerIB6eYxsqyCi6ip5TJf0MycCwfqoVrc2ZQATcm3cOnaNuJ7O4BHrJIAVNAY=");
 
-        handleNpc("Practice", list.get(3), (player, action) -> player.sendMessage("§cO modo de treino está indisponível no momento."),
+        handleNpc(user.getPlayer(), "Practice", list.get(3), (player, action) -> player.sendMessage("§cO modo de treino está indisponível no momento."),
                 List.of(
                         "§6§lTREINO",
                         "§eClique para jogar."

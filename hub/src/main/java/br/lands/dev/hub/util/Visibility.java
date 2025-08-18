@@ -12,10 +12,11 @@ import org.jetbrains.annotations.NotNull;
 public class Visibility {
 
     public static void handlePulse(Player player) {
-
         User user = (User) User.of(player.getUniqueId());
+        if (user == null) return;
 
         Account account = user.getAccount();
+        if (account == null) return;
 
         try {
             for (@NotNull UserModel observerModel : UserModel.getMap().values()) {

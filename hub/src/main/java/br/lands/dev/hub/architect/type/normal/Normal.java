@@ -5,7 +5,9 @@ import br.lands.dev.engine.api.item.Item;
 import br.lands.dev.engine.api.medal.Medal;
 import br.lands.dev.engine.backend.database.type.redis.message.list.server.ServerSendRequesterMessage;
 import br.lands.dev.engine.bukkit.BukkitEngine;
+import br.lands.dev.engine.bukkit.api.hologram.type.client.HologramClient;
 import br.lands.dev.engine.bukkit.api.hologram.type.server.HologramServer;
+import br.lands.dev.engine.bukkit.api.npc.list.client.NpcClient;
 import br.lands.dev.engine.bukkit.api.npc.list.server.NpcServer;
 import br.lands.dev.engine.bukkit.util.tag.TagHandler;
 import br.lands.dev.engine.util.Util;
@@ -49,34 +51,34 @@ public class Normal extends Architect {
     }
 
     @Override
-    public void handleEntities() {
-        List<Location> locations = getLocationsByKey("npc_bw", "npc_aquatic", "npc_practice", "npc_pvp", "npc_rankup", "npc_manoel", "discord_head");
+    public void handleEntities(User user) {
+        List<Location> locations = getLocationsByKey(user.getHost().getWorld(), "npc_bw", "npc_aquatic", "npc_practice", "npc_pvp", "npc_rankup", "npc_manoel", "discord_head");
 
         if (locations.isEmpty()) return;
 
         // Manoel
-        handleManoelNpc(locations.get(5));
+        handleManoelNpc(user.getPlayer(), locations.get(5));
 
         // Discord Hologram
-        HologramServer discord = BukkitEngine.getManager().getHologram().spawnServer("discord_head", locations.get(6));
+        HologramClient discord = BukkitEngine.getManager().getHologram().spawnClient(user.getPlayer(), "discord_head", locations.get(6));
 
         discord.setText(List.of("§9gg/" + Constant.SERVER_NAME.toLowerCase() + "mc"));
 
         discord.setTouch((player, type) -> player.sendMessage("§eEntre em nosso §6Discord §bhttps://" + Constant.SERVER_DISCORD));
 
-        NpcServer bedwars = handleServerNpc(ServerType.HUB_BEDWARS, locations.get(0),
+        NpcClient bedwars = handleClientNPC(user.getPlayer(), ServerType.HUB_BEDWARS, locations.get(0),
                 "ewogICJ0aW1lc3RhbXAiIDogMTc0NTk0OTQzMjA4MiwKICAicHJvZmlsZUlkIiA6ICJkZTE0MGFmM2NmMjM0ZmM0OTJiZTE3M2Y2NjA3MzViYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJTUlRlYW0iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjAyMmRhZjY5NjA3ODI3OWQ4Y2NkMTI3NGNjMGVkMWExMWIzNmFiYzRjYzdlOTAwMjFkMWFlZjE1NmQ1YjU5MSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
                 "QANFkY1Toeq0WemWrnwrjTJrbjJE+/VT6HWjEomipIe4zycjjjPcYSrS4jY4lESBwRUhXwzKqlSdWWtSl1exRunAAUYCCm6fDF+2p85aicYvAcy14lvkna+oMoJScjNsFOyEXX3qxaBRxaUYgjZaH0ULh4qofPhBnJcA2LsV46lMHoz+5E7J2gKoOoP4pxCDJC02WJFaeNN2EFJ6CsUKYJRhENSJaLoRvEzJQLl926iq+r5R0gAQ5mNpmXdZOhjLKKFeXbQxH0neQIAssPPfGlyfWSqVAbn7Gth5bKWYFXXd1QZ5eWPulk2a1o9YgQ8yyqoGxrx7Leq2pTs6+Q8S9jS8RTlibF3AeJlBmVCy4jEXK9bdrkx7j2cPGHjPWmwEtDCFJK+AT/Ayyi9VSf/ev88d7kaZ7CM/craV1aHntVooKCLZuy9It8p32LJokgXVz9J9c17+SzH9avJ7yDm3VsgKQH+NHXcIEpvU1xIumqbB9GOFl6zzSHWZ/qVwSiYt8HWJniPY7wVU0IaECf7OjZ10mqn4oFLIXpE2CeXGuApmzjEj9SwzLsTX3luU8fcWBUNKeDn4HsrbpjY+V21znf4FDJnkqeh/j7QQtWe3HMILAq38JZl2Zg8eYXdFs8ealulx21MyWJF/S03++1gR2NmGjD/7pdbC1OkuzVAPvNo=");
 
         bedwars.setHand(Item.of(Material.BED));
 
-        NpcServer aquatic = handleServerNpc(ServerType.HUB_AQUATIC, locations.get(1),
+        NpcClient aquatic = handleClientNPC(user.getPlayer(), ServerType.HUB_AQUATIC, locations.get(1),
                 "ewogICJ0aW1lc3RhbXAiIDogMTcxMjI5NjY5Nzc2MywKICAicHJvZmlsZUlkIiA6ICI3MDQwNmZmYjcyMDM0YTMyOGE0OWIwZWE4MTEwOTk0OCIsCiAgInByb2ZpbGVOYW1lIiA6ICJLaXJpdHJvc3MiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWY2OGZlNDU0ZDYyOTEwYTJhNTY4NmQ4MjFkM2Y4YjFlODk2NjMyNjQyYjkzZTBmMzNlZThkNGNjZGNjNDkyOSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
                 "FPZOjeux6HX3o8+p10wOJ5xdk9l9bTBX5bus+2hJ3CEb66AsRYoxeMSDwIKy3DbsemJ/wJ6Qv8FTddihdRb1zifJSLAtqaMZ9TlV6jplExzqKS2qQUtOVNKo1ET0/av9hzg3qPrQSPTZ69JCpmJWOfzgHKCi2I6AYhzexjHIYVG9iRpnMWK2fmnvbROhpnSUy1RXIEWzS2dSDV+ZtvztD7PaGcOBg04pNxitaLYEFyiXw63j2kCr4BtVME6Ew5EewYxQPe/f9if6hsBE3/uvmdZfg5UmyNXTEodVv0AL8LrVu1MFeP4NfY08CYvrqycw3WOC+7t7QAykHwg8KqhO90buhQiQcr+U2VdHssJ9AxlYLUwSkh9EbNH8uuM6XeheB+gzj5dIc/KUQgjohQCMEgmrErKjTFqbtwDOqXloHU4xjYetGRietVRu7NlT6hlLpjABXSr6a+m8lLFk+YCgvnud7eKsFh4+a094jG+xjCmJz1+7vCfEb5mc1uof9Cr8i6a4TIzDA/5oW/nQLxC3wpgd065h6dzFblPx9ntcspNiGrfvbWTZnaJclE2PRVmKE/Fn2W3sEHArn9bnuUzSwLwKp9eTtXG8oeVuSZGA0jTgzdalXhstcOOpPSpu3OOiXTHjOi9rIEoVIrTXZMsqwrXfJSzfTdbxgCzGtQF54tc=");
 
         aquatic.setHand(Item.of(Material.WOOL, 11));
 
-        NpcServer practice = handleServerNpc(ServerType.HUB_PRACTICE, locations.get(2),
+        NpcClient practice = handleClientNPC(user.getPlayer(), ServerType.HUB_PRACTICE, locations.get(2),
                 "ewogICJ0aW1lc3RhbXAiIDogMTcxMzk2NzAxMTQyMCwKICAicHJvZmlsZUlkIiA6ICI2OGQyMTg3MDBlYmU0YTliYWU0OTcyNTg3ZDIzNzA4OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJzbGVlcG5vdGZvcm1lIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzI3YTFiNmUwZDY0MzgzNzJmZjZlMjQ3MjRiZjI4ZDk5ODllZjY0YmM0ZTAyNjA4ZWZjY2MxMDNkMjllYjBiMjAiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
                 "ayK7tsPF6Emz/rbG93c4Ou7TJ5ZHCvil+DVTLpgmbHWwMv9G7Nr1079sRTWVKSXcMxCpEr8jyaUIYt12R2RRNOJmFZfNdJ+hBpWbbxuu7e4tduvXyAcamwWO0IR5WCzqiRsIp68HqX61I7I+SlUQ13zFkMGlPnPbXOvmYk+Fhmg0GhWpPN9ioMB8qUhKsBUcdlAcCVP0tFaBhD4TzDy2vGgdEo2w9k4IVTBLPuoJBFajGQr2wJ5ItYe0d56rtv8PlCJ3108KZlli6SkdbKdRJWEByV9tKOmwL9T2CqBjF655O0DwddmLg1GTudi+VsUQ7UYDQoly1zAaLheFtjCsktz6GNNfYUztJ7Sbn12qhp+M0Ali9Qc2wI/cY431+kREd9ajJmKXIYNr05knWe4janJcB1wQOkuSjff7CenLNN2ScznZpg6fFmS8hnLYW6VqZ87WiuMS4CBDBOk6Xdsna63UebK+ym/H1aNqyWpr3X2+v1JgrbdmmNPxzkfNimIPwoU0XB0sb7fUvhPFUlIjXBn2MYnGt+QnI2+Orq9y3e/TMom4kycqv1M/QB4KxrzxVsZ4ht0KViIlNa0wB25CenMaL23ujCglYS6SOZC1xayVqRD+fP/RQMZXPWVVbxe2F0cMJgT23ruJPv5bGjENAPNjl1gfZevhJnnLTKTs0nc=");
 

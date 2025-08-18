@@ -198,8 +198,6 @@ public class Arena extends Room {
 
         // Iniciando partida
         if (isState(RoomState.STARTING)) {
-            System.out.println("MIN: " + getMinPlayers() + "/" + getArcade().getArcadeMinPlayers() + " || MAX: " + getMaxPlayers() + "/" + getArcade().getArcadeMaxPlayers());
-            System.out.println("> " + getArcade().getClass().getSimpleName());
             // Times cheios, contabilizar...
             if (isFullTeams()) {
                 setTime(getTime() - 1);

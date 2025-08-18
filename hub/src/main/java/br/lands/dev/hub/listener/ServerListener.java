@@ -19,6 +19,7 @@ import br.lands.dev.engine.server.enums.ServerType;
 import br.lands.dev.engine.util.Util;
 import br.lands.dev.hub.Hub;
 import br.lands.dev.hub.architect.Architect;
+import br.lands.dev.hub.host.Host;
 import br.lands.dev.hub.user.User;
 import br.lands.dev.hub.util.Visibility;
 import org.bukkit.Bukkit;
@@ -46,7 +47,8 @@ public class ServerListener implements Listener {
         if (event.isType(UpdateType.TICK)) {
 
             if (event.getTicks() % 41 == 0)
-                architect.handleSlimeEffects();
+                for (Host host : Hub.getHostService().getHostList())
+                    architect.handleSlimeEffects(host.getWorld());
         }
 
         if (event.isType(UpdateType.SECOND)) {
@@ -122,8 +124,14 @@ public class ServerListener implements Listener {
     public void onPlayerVoid(PlayerDamageEvent event) {
         Player player = event.getPlayer();
 
-        if (event.isCause(EntityDamageEvent.DamageCause.VOID))
-            player.teleport(architect.getSpawn());
+        if (event.isCause(EntityDamageEvent.DamageCause.VOID)) {
+            User user = (User) User.of(player.getUniqueId());
+            if (user == null) return;
+
+            Host host = user.getHost();
+            if (host != null)
+                player.teleport(architect.getSpawn(host.getWorld()));
+        }
     }
 
     @EventHandler

@@ -1,5 +1,6 @@
 package br.lands.dev.hub.user;
 
+import br.lands.dev.engine.api.arcade.objects.route.ArcadeRoute;
 import br.lands.dev.engine.api.collectible.operator.CollectibleOperator;
 import br.lands.dev.hub.host.Host;
 import lombok.Getter;
@@ -20,6 +21,7 @@ import org.bukkit.entity.Player;
 public class User extends UserModel {
 
     private final HubMember member;
+    private ArcadeRoute routeBuilder;
     private Host host;
 
     private boolean visiblePlayers = true;
@@ -38,7 +40,7 @@ public class User extends UserModel {
             Sidebar sidebar = new Sidebar(player, Constant.SERVER_TITLE);
             sidebar.setAnimated(true);
             setSidebar(sidebar);
-            Hub.getLoader().getArchitect().join(player);
+            host.join(this);
             CollectibleOperator.load(player);
             if (getAccount().isVip()) {
                 player.setAllowFlight(true);

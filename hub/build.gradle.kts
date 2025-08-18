@@ -11,7 +11,7 @@ dependencies {
 
     compileOnly(
         files(
-            "C://API/spigot.jar",
+            "C://API/LandsSpigot.jar",
             "C://API/slimeworldmanager-plugin-2.2.1.jar"
         )
     )
@@ -23,6 +23,7 @@ bukkit {
     author = "gabriaum"
     version = project.version as String
     apiVersion = "1.8.8"
+    depend = listOf("SlimeWorldManager")
 }
 
 tasks.register<Copy>("copyJar") {

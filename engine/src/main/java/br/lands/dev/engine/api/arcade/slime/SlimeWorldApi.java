@@ -7,6 +7,8 @@ import com.grinderwolf.swm.api.world.SlimeWorld;
 import com.grinderwolf.swm.api.world.properties.SlimeProperties;
 import com.grinderwolf.swm.api.world.properties.SlimePropertyMap;
 import com.grinderwolf.swm.nms.CraftSlimeWorld;
+import com.grinderwolf.swm.nms.SlimeNMS;
+import com.grinderwolf.swm.nms.v1_8_R3.v1_8_R3SlimeNMS;
 import com.grinderwolf.swm.plugin.SWMPlugin;
 import com.grinderwolf.swm.plugin.config.ConfigManager;
 import com.grinderwolf.swm.plugin.config.WorldData;
@@ -141,6 +143,23 @@ public class SlimeWorldApi {
         } catch (Exception e) {
             plugin.getLogger().log(Level.WARNING, "Não foi possível gerar o mundo \"" + name + "\" (2x)", e);
             generateWorld(plugin, loader, template, name, afterGenerate, attempts - 1); // Tente novamente
+        }
+    }
+
+    public static void generateWorld(SlimeNMS nms, SlimeWorld world, boolean async) {
+        Objects.requireNonNull(world, "SlimeWorld cannot be null");
+
+        if (!world.isReadOnly() && !world.isLocked()) {
+            throw new IllegalArgumentException("This world cannot be loaded, as it has not been locked.");
+        }
+
+        if (async) {
+            worldGeneratorService.submit(() -> {
+                Object nmsWorld = nms.createNMSWorld(world);
+                Bukkit.getScheduler().runTask(Engine.getJavaPlugin(), () -> nms.addWorldToServerList(nmsWorld));
+            });
+        } else {
+            nms.generateWorld(world);
         }
     }
 

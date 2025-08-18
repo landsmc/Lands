@@ -1,5 +1,6 @@
 package br.lands.dev.hub;
 
+import br.lands.dev.hub.host.HostService;
 import lombok.Getter;
 import br.lands.dev.hub.architect.loader.ArchitectLoader;
 import br.lands.dev.engine.Constant;
@@ -15,9 +16,13 @@ public class Hub extends BukkitEngine {
     @Getter
     private static ArchitectLoader loader;
 
+    @Getter
+    private static HostService hostService;
+
     @Override
     public void onLoad() {
         super.onLoad();
+        saveDefaultConfig();
 
         getLogger().info("Iniciando Hub...");
 
@@ -36,6 +41,9 @@ public class Hub extends BukkitEngine {
     public void onEnable() {
         super.onEnable();
 
+        hostService = new HostService();
+        hostService.onEnable();
+
         if (loader.getArchitect() == null) {
             getLogger().severe("Não foi possível carregar as configurações...");
 
@@ -50,7 +58,6 @@ public class Hub extends BukkitEngine {
 
             getLogger().info("Hub inicializado com sucesso.");
         }
-
     }
 
     @Override

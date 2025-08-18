@@ -10,6 +10,8 @@ import br.lands.dev.engine.bukkit.util.translator.ItemTranslator;
 import br.lands.dev.engine.util.list.bukkit.BukkitUtil;
 import br.lands.dev.hub.Hub;
 import br.lands.dev.hub.architect.Architect;
+import br.lands.dev.hub.host.Host;
+import br.lands.dev.hub.user.User;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -43,6 +45,11 @@ public class ChestListener {
     public void onHeld(PlayerItemHeldEvent e) {
 
         Player p = e.getPlayer();
+        User user = (User) User.of(p.getUniqueId());
+        if (user == null) return;
+
+        Host host = user.getHost();
+        if (host == null) return;
 
         /* cancela a task pendente (se o jogador trocar de slot de novo antes do delay) */
         BukkitTask old = pending.remove(p.getUniqueId());
@@ -51,7 +58,7 @@ public class ChestListener {
         /* agenda uma verificação daqui a 2 ticks (~100 ms) */
         BukkitTask task = Bukkit.getScheduler().runTaskLater(Hub.getInstance(), () -> {
 
-            Location chestLoc = architect.getLocation("chest_block");
+            Location chestLoc = architect.getLocation(host.getWorld(), "chest_block");
             if (chestLoc == null || chestLoc.getBlock().getType() != Material.CHEST) {
                 removeHolo(p); return;
             }
@@ -96,6 +103,11 @@ public class ChestListener {
     public void onChestDetection(PlayerInteractEvent event) {
 
         Player player = event.getPlayer();
+        User user = (User) User.of(player.getUniqueId());
+        if (user == null) return;
+
+        Host host = user.getHost();
+        if (host == null) return;
 
         if (event.hasBlock() && event.getAction().equals(Action.LEFT_CLICK_BLOCK)) {
 
@@ -107,7 +119,7 @@ public class ChestListener {
 
             if (clicked.isEmpty() || !clicked.getType().equals(Material.CHEST)) return;
 
-            Location chestLocation = architect.getLocation("chest_block");
+            Location chestLocation = architect.getLocation(host.getWorld(), "chest_block");
 
             if (chestLocation == null || !chestLocation.getBlock().getType().equals(Material.CHEST)) return;
 
