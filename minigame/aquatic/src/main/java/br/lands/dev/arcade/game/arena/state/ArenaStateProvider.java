@@ -16,6 +16,7 @@ import br.lands.dev.engine.member.objects.arcade.stats.ArcadeStats;
 import br.lands.dev.engine.member.objects.arcade.stats.normal.stat.ArcadeNormalStat;
 import br.lands.dev.engine.member.type.aquatic.AquaticMember;
 import br.lands.dev.engine.account.metadata.tag.Tag;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
@@ -99,6 +100,7 @@ public class ArenaStateProvider {
 
                         arcade.handleHotbar(player, arena);
 
+                        player.setGameMode(GameMode.SURVIVAL);
                         player.setWalkSpeed(0.2f);
 
                         arena.hideAndShow(player);
