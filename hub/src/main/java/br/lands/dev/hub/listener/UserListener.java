@@ -54,6 +54,9 @@ public class UserListener implements Listener {
             user.setRouteBuilder(route == null ? ArcadeRoute.builder()
                     .arcade(ArcadeType.NONE)
                     .mapId(-1).build() : Engine.getGson().fromJson(route, ArcadeRoute.class));
+
+            if (redis.exists(route))
+                redis.del(route);
         } catch (Exception ex) {
 
             ex.printStackTrace();

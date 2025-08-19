@@ -182,6 +182,7 @@ public class Game {
         Account account = user.getAccount();
 
         Sidebar sidebar = user.getSidebar();
+        if (sidebar == null) return;
 
         sidebar.clear();
         sidebar.addRow("id", "§8" + id);

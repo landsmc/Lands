@@ -168,15 +168,13 @@ public class GameVariableListener implements Listener {
         if (!user.isSpectator() && Boolean.TRUE.equals(Variable.WATER_KILL.getValueAs(Boolean.class))
                 && self.getType().equals(Material.STATIONARY_WATER)) {
 
-            if (game.isSpec())
-                user.setState(PlayerState.SPECTATOR);
-            else {
+            user.setState(PlayerState.SPECTATOR);
+            if (!game.isSpec())
                 if (user.getAccount().isStaffer()) {
                     user.setState(PlayerState.VANISH);
                     VanishHandler.handle(player);
                 } else
                     user.getAccount().redirectTo(ServerType.HUB);
-            }
 
             game.handleHotbar(player);
             game.hideAndShow(player);
@@ -273,6 +271,5 @@ public class GameVariableListener implements Listener {
 
             game.hideAndShow(player);
         }
-
     }
 }

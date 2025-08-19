@@ -52,14 +52,15 @@ public class User extends UserModel {
                 player.setAllowFlight(true);
                 player.setFlying(true);
                 player.setHealth(player.getMaxHealth());
-            }
-        }
 
-        if (state.equals(PlayerState.SPECTATOR)) {
-            Game game = Event.getGame();
-            if (game != null && !game.isDie() && game.getDieLocation() != null) {
-                Location location = game.getDieLocation();
-                player.teleport(location);
+                Game game = Event.getGame();
+                if (game != null) {
+                    game.handleSidebar(this);
+                    if (!game.isDie() && game.getDieLocation() != null) {
+                        Location location = game.getDieLocation();
+                        player.teleport(location);
+                    }
+                }
             }
         }
     }
