@@ -1,5 +1,6 @@
 package br.lands.dev.event.user;
 
+import br.lands.dev.event.game.state.GameState;
 import lombok.Getter;
 import lombok.Setter;
 import br.lands.dev.engine.api.arcade.objects.room.enums.PlayerState;
@@ -52,15 +53,15 @@ public class User extends UserModel {
                 player.setAllowFlight(true);
                 player.setFlying(true);
                 player.setHealth(player.getMaxHealth());
+            }
+        }
 
-                Game game = Event.getGame();
-                if (game != null) {
-                    game.handleSidebar(this);
-                    if (!game.isDie() && game.getDieLocation() != null) {
-                        Location location = game.getDieLocation();
-                        player.teleport(location);
-                    }
-                }
+        Game game = Event.getGame();
+        if (game != null && game.isState(GameState.PLAYING)) {
+            game.handleSidebar(this);
+            if (!game.isDie() && game.getDieLocation() != null) {
+                Location location = game.getDieLocation();
+                player.teleport(location);
             }
         }
     }

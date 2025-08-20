@@ -127,14 +127,18 @@ public class GameVariableListener implements Listener {
         if (event.died()) {
             event.setCancelled(true);
 
-            if (game.isSpec())
-                user.setState(PlayerState.SPECTATOR);
+            if (!game.isDie())
+                user.setState(PlayerState.PLAYING);
             else {
-                if (user.getAccount().isStaffer()) {
-                    user.setState(PlayerState.VANISH);
-                    VanishHandler.handle(target);
-                } else
-                    user.getAccount().redirectTo(ServerType.HUB);
+                if (game.isSpec())
+                    user.setState(PlayerState.SPECTATOR);
+                else {
+                    if (user.getAccount().isStaffer()) {
+                        user.setState(PlayerState.VANISH);
+                        VanishHandler.handle(target);
+                    } else
+                        user.getAccount().redirectTo(ServerType.HUB);
+                }
             }
 
             damagerUser.setKills(damagerUser.getKills() + 1);
@@ -168,7 +172,7 @@ public class GameVariableListener implements Listener {
         if (!user.isSpectator() && Boolean.TRUE.equals(Variable.WATER_KILL.getValueAs(Boolean.class))
                 && self.getType().equals(Material.STATIONARY_WATER)) {
 
-            user.setState(PlayerState.SPECTATOR);
+            user.setState(game.isDie() ? PlayerState.SPECTATOR : PlayerState.PLAYING);
             if (!game.isSpec())
                 if (user.getAccount().isStaffer()) {
                     user.setState(PlayerState.VANISH);
