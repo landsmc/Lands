@@ -82,20 +82,24 @@ public class GameVariableListener implements Listener {
         if (event.died()) {
             event.setCancelled(true);
 
-            if (game.isSpec())
-                user.setState(PlayerState.SPECTATOR);
+            if (!game.isDie())
+                user.setState(PlayerState.PLAYING);
             else {
-                if (account.isStaffer()) {
-                    user.setState(PlayerState.VANISH);
-                    VanishHandler.handle(player);
-                } else
-                    account.redirectTo(ServerType.HUB);
+                if (game.isSpec())
+                    user.setState(PlayerState.SPECTATOR);
+                else {
+                    if (account.isStaffer()) {
+                        user.setState(PlayerState.VANISH);
+                        VanishHandler.handle(player);
+                    } else
+                        account.redirectTo(ServerType.HUB);
+                }
             }
 
             game.handleHotbar(player);
             game.hideAndShow(player);
 
-            game.send(user.getAccount().getColoredName() + "§e morreu.");
+            game.send(account.getColoredName() + "§e morreu.");
         }
     }
 
@@ -172,13 +176,16 @@ public class GameVariableListener implements Listener {
         if (!user.isSpectator() && Boolean.TRUE.equals(Variable.WATER_KILL.getValueAs(Boolean.class))
                 && self.getType().equals(Material.STATIONARY_WATER)) {
 
-            user.setState(game.isDie() ? PlayerState.SPECTATOR : PlayerState.PLAYING);
-            if (!game.isSpec())
-                if (user.getAccount().isStaffer()) {
-                    user.setState(PlayerState.VANISH);
-                    VanishHandler.handle(player);
-                } else
-                    user.getAccount().redirectTo(ServerType.HUB);
+            if (!game.isDie())
+                user.setState(PlayerState.PLAYING);
+            else {
+                if (!game.isSpec())
+                    if (user.getAccount().isStaffer()) {
+                        user.setState(PlayerState.VANISH);
+                        VanishHandler.handle(player);
+                    } else
+                        user.getAccount().redirectTo(ServerType.HUB);
+            }
 
             game.handleHotbar(player);
             game.hideAndShow(player);
