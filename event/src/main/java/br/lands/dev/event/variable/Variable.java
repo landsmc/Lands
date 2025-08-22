@@ -18,15 +18,18 @@ import java.util.stream.Stream;
 
 @Getter
 @AllArgsConstructor
-public enum Variable {
+public enum Variable
+{
 
     /* Game variables */
-    GAME_NAME("game_name", String.class, "&b&lEVENTO", value -> {
+    GAME_NAME("game_name", String.class, "&b&lEVENTO", value ->
+    {
         String title = value.toString();
 
         Event.getManager().getSidebar().list().forEach(sidebar -> sidebar.setTitle(Util.color(title)));
     }, true),
-    TIME("time", Integer.class, 0, value -> {
+    TIME("time", Integer.class, 0, value ->
+    {
         int time = (int) value;
 
         Game game = Event.getGame();
@@ -34,7 +37,8 @@ public enum Variable {
         if (game != null)
             game.setTime(time);
     }),
-    MIN_PLAYERS("min_players", Integer.class, 15, value -> {
+    MIN_PLAYERS("min_players", Integer.class, 15, value ->
+    {
         int max = (int) value;
 
         Game game = Event.getGame();
@@ -42,7 +46,8 @@ public enum Variable {
         if (game != null)
             game.setMinPlayers(max);
     }),
-    MAX_PLAYERS("max_players", Integer.class, 100, value -> {
+    MAX_PLAYERS("max_players", Integer.class, 100, value ->
+    {
         int max = (int) value;
 
         Game game = Event.getGame();
@@ -52,10 +57,21 @@ public enum Variable {
     }),
 
     /* Server variables */
-    PLAYER_HP("player_hp", Double.class, 20.0, value -> {
+    SET_DIE("setdie", Boolean.class, true, value ->
+    {
+        boolean state = (boolean) value;
+
+        Game game = Event.getGame();
+
+        if (game != null)
+            game.setDie(state);
+    }),
+    PLAYER_HP("player_hp", Double.class, 20.0, value ->
+    {
         double hp = (double) value;
 
-        Bukkit.getOnlinePlayers().forEach(player -> {
+        Bukkit.getOnlinePlayers().forEach(player ->
+        {
             player.setMaxHealth(hp);
             player.setHealth(hp);
         });
@@ -65,7 +81,8 @@ public enum Variable {
     DROPS("drops", Boolean.class, false, value -> ServerOptions.DROP_ITEM_ENABLED = (boolean) value),
     CHAT("chat", Boolean.class, false),
     FOOD("food", Boolean.class, false, value -> ServerOptions.FOOD_ENABLED = (boolean) value),
-    BUILD("build", Boolean.class, false, value -> {
+    BUILD("build", Boolean.class, false, value ->
+    {
         ServerOptions.BLOCK_PLACE = (boolean) value;
         ServerOptions.BLOCK_BREAK = (boolean) value;
     }),
@@ -74,7 +91,8 @@ public enum Variable {
     WATER_KILL("water_kill", Boolean.class, false),
     PHYSICS("physics", Boolean.class, false, value -> ServerOptions.BLOCK_PHYSICS = (boolean) value),
     BUCKET("bucket", Boolean.class, false, value -> ServerOptions.BUCKET_ENABLED = (boolean) value),
-    SPEC("spec", Boolean.class, true, value -> {
+    SPEC("spec", Boolean.class, true, value ->
+    {
         Game game = Event.getGame();
 
         if (game != null)
@@ -93,24 +111,30 @@ public enum Variable {
 
     private final boolean bigArgs;
 
-    Variable(String name, Class<?> expectedClass, Object defaultValue) {
-        this(name, expectedClass, defaultValue, defaultValue, value -> {
+    Variable(String name, Class<?> expectedClass, Object defaultValue)
+    {
+        this(name, expectedClass, defaultValue, defaultValue, value ->
+        {
         }, false);
     }
 
-    Variable(String name, Class<?> expectedClass, Object defaultValue, VariableExecutor executor) {
+    Variable(String name, Class<?> expectedClass, Object defaultValue, VariableExecutor executor)
+    {
         this(name, expectedClass, defaultValue, defaultValue, executor, false);
     }
 
-    Variable(String name, Class<?> expectedClass, Object defaultValue, VariableExecutor executor, boolean bigArgs) {
+    Variable(String name, Class<?> expectedClass, Object defaultValue, VariableExecutor executor, boolean bigArgs)
+    {
         this(name, expectedClass, defaultValue, defaultValue, executor, bigArgs);
     }
 
-    public interface VariableExecutor {
+    public interface VariableExecutor
+    {
         void execute(Object value);
     }
 
-    public static Set<Variable> find() {
+    public static Set<Variable> find()
+    {
         return Stream.of(values())
                 .sorted(Comparator
                         .comparing((Variable v) -> getTypePriority(v.getExpectedClass()))
@@ -118,11 +142,13 @@ public enum Variable {
                 .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 
-    public static void reset() {
+    public static void reset()
+    {
         Stream.of(values()).forEach(var -> var.setValue(var.getDefaultValue()));
     }
 
-    private static int getTypePriority(Class<?> clazz) {
+    private static int getTypePriority(Class<?> clazz)
+    {
         return switch (clazz.getSimpleName()) {
             case "String" -> 0;
             case "Integer" -> 1;
@@ -131,18 +157,21 @@ public enum Variable {
         };
     }
 
-    public static Variable fromName(String name) {
+    public static Variable fromName(String name)
+    {
         return Stream.of(values())
                 .filter(var -> var.name().equalsIgnoreCase(name) || var.getName().equalsIgnoreCase(name))
                 .findFirst()
                 .orElse(null);
     }
 
-    public boolean isDefaultValue() {
+    public boolean isDefaultValue()
+    {
         return defaultValue.equals(value);
     }
 
-    public boolean isValue(Object value) {
+    public boolean isValue(Object value)
+    {
         if (this.value == null || value == null) return false;
 
         return switch (expectedClass.getSimpleName()) {
@@ -154,7 +183,8 @@ public enum Variable {
         };
     }
 
-    private int toInt(Object obj) {
+    private int toInt(Object obj)
+    {
         try {
             return Integer.parseInt(obj.toString());
         } catch (NumberFormatException e) {
@@ -162,7 +192,8 @@ public enum Variable {
         }
     }
 
-    private double toDouble(Object obj) {
+    private double toDouble(Object obj)
+    {
         try {
             return Double.parseDouble(obj.toString());
         } catch (NumberFormatException e) {
@@ -170,7 +201,8 @@ public enum Variable {
         }
     }
 
-    public Object getValue() {
+    public Object getValue()
+    {
         return switch (value.getClass().getSimpleName()) {
             case "Integer" -> Util.formatNumber((Integer) value);
             case "Double" -> Util.formatNumber((Double) value);
@@ -180,7 +212,8 @@ public enum Variable {
     }
 
     @SuppressWarnings("unchecked")
-    public <T> T getValueAs(Class<T> clazz) {
+    public <T> T getValueAs(Class<T> clazz)
+    {
         if (clazz.isInstance(value)) {
             return (T) value;
         }
@@ -199,7 +232,8 @@ public enum Variable {
         };
     }
 
-    private <T> T tryParse(Supplier<T> supplier) {
+    private <T> T tryParse(Supplier<T> supplier)
+    {
         try {
             return supplier.get();
         } catch (Exception ignored) {
@@ -207,7 +241,8 @@ public enum Variable {
         }
     }
 
-    public Object parseValue(String input) {
+    public Object parseValue(String input)
+    {
         try {
             return switch (expectedClass.getSimpleName()) {
                 case "Integer" -> Integer.parseInt(input);
@@ -227,7 +262,8 @@ public enum Variable {
         }
     }
 
-    public void setValue(Object value) {
+    public void setValue(Object value)
+    {
         this.value = value;
         this.executor.execute(value);
 

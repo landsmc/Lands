@@ -6,7 +6,7 @@ import br.lands.dev.engine.api.arcade.objects.room.enums.PlayerState;
 import br.lands.dev.engine.api.medal.Medal;
 import br.lands.dev.engine.backend.database.type.redis.message.channel.RedisChannel;
 import br.lands.dev.engine.bukkit.api.vanish.VanishHandler;
-import br.lands.dev.engine.bukkit.event.list.player.objects.PlayerVanishEnterEvent;
+import br.lands.dev.engine.bukkit.event.list.player.objects.*;
 import br.lands.dev.engine.bukkit.event.list.redis.RedisMessageEvent;
 import br.lands.dev.engine.server.Server;
 import br.lands.dev.engine.server.enums.ServerType;
@@ -30,10 +30,12 @@ import org.bukkit.event.player.PlayerMoveEvent;
 import java.util.List;
 import java.util.Objects;
 
-public class GameVariableListener implements Listener {
+public class VariableListener implements Listener
+{
 
     @EventHandler
-    public void onRedisMessage(RedisMessageEvent event) {
+    public void onRedisMessage(RedisMessageEvent event)
+    {
         RedisChannel channel = event.getChannel();
 
         Game game = Event.getGame();
@@ -55,7 +57,8 @@ public class GameVariableListener implements Listener {
     }
 
     @EventHandler(ignoreCancelled = true)
-    public void onPlayerDamage(br.lands.dev.engine.bukkit.event.list.player.objects.PlayerDamageEvent event) {
+    public void onPlayerDamage(PlayerDamageEvent event)
+    {
 
         if (Boolean.FALSE.equals(Variable.DAMAGE_NORMAL.getValueAs(Boolean.class))) {
             event.setCancelled(true);
@@ -104,7 +107,8 @@ public class GameVariableListener implements Listener {
     }
 
     @EventHandler(ignoreCancelled = true)
-    public void onPlayerDamageTarget(br.lands.dev.engine.bukkit.event.list.player.objects.PlayerDamageTargetEvent event) {
+    public void onPlayerDamageTarget(PlayerDamageTargetEvent event)
+    {
 
         if (Boolean.FALSE.equals(Variable.DAMAGE_PLAYER.getValueAs(Boolean.class))) {
             event.setCancelled(true);
@@ -160,7 +164,8 @@ public class GameVariableListener implements Listener {
     }
 
     @EventHandler
-    public void onPlayerMove(PlayerMoveEvent event) {
+    public void onPlayerMove(PlayerMoveEvent event)
+    {
 
         Player player = event.getPlayer();
 
@@ -195,7 +200,8 @@ public class GameVariableListener implements Listener {
     }
 
     @EventHandler
-    public void onPlayerChat(br.lands.dev.engine.bukkit.event.list.player.objects.PlayerChatEvent event) {
+    public void onPlayerChat(PlayerChatEvent event)
+    {
 
         Player player = event.getSender();
 
@@ -218,7 +224,8 @@ public class GameVariableListener implements Listener {
 
         List<Player> playersToSend = Bukkit.getOnlinePlayers()
                 .stream()
-                .filter(target -> {
+                .filter(target ->
+                {
                     User targetUser = (User) User.of(target.getUniqueId());
                     if (targetUser == null) return false;
 
@@ -232,7 +239,8 @@ public class GameVariableListener implements Listener {
                 .filter(Objects::nonNull)
                 .toList();
 
-        playersToSend.forEach(target -> {
+        playersToSend.forEach(target ->
+        {
             User targetUser = (User) User.of(target.getUniqueId());
 
             target.sendMessage("%s%s: %s"
@@ -247,7 +255,8 @@ public class GameVariableListener implements Listener {
 
 
     @EventHandler
-    public void onPlayerVanishEnter(PlayerVanishEnterEvent event) {
+    public void onPlayerVanishEnter(PlayerVanishEnterEvent event)
+    {
         Player player = event.getPlayer();
 
         User user = (User) User.of(player.getUniqueId());
@@ -266,7 +275,8 @@ public class GameVariableListener implements Listener {
     }
 
     @EventHandler
-    public void onPlayerVanishQuit(br.lands.dev.engine.bukkit.event.list.player.objects.PlayerVanishQuitEvent event) {
+    public void onPlayerVanishQuit(PlayerVanishQuitEvent event)
+    {
         Player player = event.getPlayer();
 
         User user = (User) User.of(player.getUniqueId());

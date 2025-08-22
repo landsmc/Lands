@@ -44,9 +44,11 @@ public class Game {
     private UUID winner;
 
     private int time, minPlayers, maxPlayers;
+
     private boolean spec = true;
     private boolean die = true;
-    private Location dieLocation = null;
+
+    private Location dieSpawnPoint = null;
 
     public Game() {
         this.loadWorld();
