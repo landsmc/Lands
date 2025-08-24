@@ -8,7 +8,7 @@ import br.lands.dev.engine.bukkit.api.sidebar.Sidebar;
 import br.lands.dev.engine.bukkit.service.user.UserModel;
 import br.lands.dev.event.Event;
 import br.lands.dev.event.game.Game;
-import br.lands.dev.event.variable.Variable;
+import br.lands.dev.event.game.variable.Variable;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 

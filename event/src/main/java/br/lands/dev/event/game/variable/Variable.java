@@ -1,4 +1,4 @@
-package br.lands.dev.event.variable;
+package br.lands.dev.event.game.variable;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -65,6 +65,16 @@ public enum Variable
 
         if (game != null)
             game.setDie(state);
+    }),
+    TEAM("team", Boolean.class, false, value ->
+    {
+
+        boolean state = (boolean) value;
+
+        Game game = Event.getGame();
+
+        if (game != null)
+            game.setTeam(state);
     }),
     PLAYER_HP("player_hp", Double.class, 20.0, value ->
     {

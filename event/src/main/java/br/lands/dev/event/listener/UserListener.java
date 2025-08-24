@@ -11,7 +11,7 @@ import br.lands.dev.event.Event;
 import br.lands.dev.event.game.Game;
 import br.lands.dev.event.game.state.GameState;
 import br.lands.dev.event.user.User;
-import br.lands.dev.event.variable.Variable;
+import br.lands.dev.event.game.variable.Variable;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;

@@ -27,7 +27,7 @@ dependencies {
 bukkit {
     name = "engine-bukkit"
     main = "br.lands.dev.engine.bukkit.BukkitEngine"
-    author = "gabriaum"
+    author = "Cássio Martim"
     version = project.version as String
     apiVersion = "1.8.8"
     depend = listOf("ProtocolLib")

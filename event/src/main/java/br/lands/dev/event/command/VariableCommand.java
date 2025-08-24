@@ -6,7 +6,7 @@ import br.lands.dev.engine.command.CommandSender;
 import br.lands.dev.engine.command.annotation.Command;
 import br.lands.dev.engine.command.annotation.Completer;
 import br.lands.dev.engine.account.metadata.group.type.GroupType;
-import br.lands.dev.event.variable.Variable;
+import br.lands.dev.event.game.variable.Variable;
 
 import java.util.ArrayList;
 import java.util.List;

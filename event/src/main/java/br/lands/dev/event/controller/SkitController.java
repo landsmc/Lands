@@ -1,7 +1,7 @@
 package br.lands.dev.event.controller;
 
 import lombok.Getter;
-import br.lands.dev.event.skit.Skit;
+import br.lands.dev.event.game.skit.Skit;
 
 import java.util.*;
 

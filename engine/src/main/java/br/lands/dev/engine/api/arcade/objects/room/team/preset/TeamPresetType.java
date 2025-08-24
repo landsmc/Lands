@@ -6,10 +6,12 @@ import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Color;
 
 import java.util.Arrays;
+import java.util.stream.Stream;
 
 @Getter
 @AllArgsConstructor
-public enum TeamPresetType {
+public enum TeamPresetType
+{
 
     RED("Vermelho", "V", ChatColor.RED, Color.RED),
     BLUE("Azul", "A", ChatColor.BLUE, Color.BLUE),
@@ -26,10 +28,20 @@ public enum TeamPresetType {
     private final ChatColor color;
     private final Color rgb;
 
-    public static TeamPresetType of(ChatColor color) {
+    public static TeamPresetType search(ChatColor color)
+    {
         return Arrays.stream(values())
                 .filter(team -> team.getColor().equals(color) || team.getRgb().toString().equalsIgnoreCase(color.name()))
                 .findFirst()
                 .orElse(null);
     }
+
+    public static TeamPresetType search(String name)
+    {
+        return Stream.of(values())
+                .filter(team -> team.getName().equalsIgnoreCase(name) || team.name().equalsIgnoreCase(name))
+                .findFirst()
+                .orElse(null);
+    }
+
 }

@@ -19,7 +19,7 @@ dependencies {
 bukkit {
     name = "auth"
     main = "br.lands.dev.auth.Auth"
-    author = "gabriaum"
+    author = "Cássio Martim"
     version = project.version as String
     apiVersion = "1.8.8"
 }

@@ -28,7 +28,7 @@ import java.util.UUID;
 import java.util.logging.Logger;
 
 /**
- * Copyright © 2025, gabriaum
+ * Copyright © 2025, Cássio Martim
  * Todos os direitos reservados.
  * <p>
  * Este código-fonte é de uso restrito e está protegido pelas leis de direitos autorais.

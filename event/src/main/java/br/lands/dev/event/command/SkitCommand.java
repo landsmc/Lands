@@ -9,9 +9,9 @@ import br.lands.dev.engine.util.list.serialization.Serialization;
 import br.lands.dev.event.Event;
 import br.lands.dev.event.controller.SkitController;
 import br.lands.dev.event.game.Game;
-import br.lands.dev.event.menu.skit.SkitMenu;
-import br.lands.dev.event.menu.skit.info.SkitInfoMenu;
-import br.lands.dev.event.skit.Skit;
+import br.lands.dev.event.game.skit.menu.SkitMenu;
+import br.lands.dev.event.game.skit.menu.info.SkitInfoMenu;
+import br.lands.dev.event.game.skit.Skit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.PlayerInventory;
 

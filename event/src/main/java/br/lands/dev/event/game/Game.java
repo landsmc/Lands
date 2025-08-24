@@ -1,9 +1,12 @@
 package br.lands.dev.event.game;
 
+import br.lands.dev.engine.api.arcade.objects.room.team.preset.TeamPresetType;
 import br.lands.dev.engine.api.arcade.slime.SlimeWorldApi;
+import br.lands.dev.event.game.team.Team;
 import com.grinderwolf.swm.plugin.SWMPlugin;
 import lombok.Getter;
 import lombok.Setter;
+import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.chat.BaseComponent;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.api.arcade.objects.room.enums.PlayerState;
@@ -22,18 +25,18 @@ import br.lands.dev.event.controller.SkitController;
 import br.lands.dev.event.game.state.GameState;
 import br.lands.dev.event.menu.PlayersAlivesMenu;
 import br.lands.dev.event.user.User;
-import br.lands.dev.event.variable.Variable;
+import br.lands.dev.event.game.variable.Variable;
 import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.github.paperspigot.Title;
 
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Getter
 @Setter
-public class Game {
+public class Game
+{
 
     private String id;
 
@@ -45,22 +48,48 @@ public class Game {
 
     private int time, minPlayers, maxPlayers;
 
-    private boolean spec = true;
-    private boolean die = true;
+    private boolean spec = true, die = true, team = false;
+
+    private final List<Team> teams = new ArrayList<>();
 
     private Location dieSpawnPoint = null;
 
-    public Game() {
+    public Game()
+    {
         this.loadWorld();
 
         WorldUtil.setup(getWorld());
     }
 
-    public World getWorld() {
+    private Team buildTeam(TeamPresetType preset)
+    {
+        return new Team(preset);
+    }
+
+    private void loadTeams() {
+        this.teams.clear();
+        this.teams.addAll(Arrays.stream(TeamPresetType.values()).map(this::buildTeam).toList());
+    }
+
+    public Team getTeam(TeamPresetType type)
+    {
+        return teams.stream().filter(team -> team != null && team.getColor() == type.getColor()).findFirst().orElse(null);
+    }
+
+    public boolean isUnlockedTeam(TeamPresetType type)
+    {
+        Team team = getTeam(type);
+
+        return team != null && team.isUnlocked();
+    }
+
+    public World getWorld()
+    {
         return Bukkit.getWorlds().get(0);
     }
 
-    public void handlePulse() {
+    public void handlePulse()
+    {
 
         if (isState(GameState.WAITING) && canBeCount())
             setState(GameState.STARTING);
@@ -132,12 +161,20 @@ public class Game {
         getAllUsers().forEach(this::updateSidebar);
     }
 
-    private void loadWorld() {
+    private void loadWorld()
+    {
         this.id = StringUtil.generateExclusiveCode(3) + "cm";
         this.winner = null;
 
         this.state = GameState.WAITING;
         this.spawn = new Location(getWorld(), 0, 100, 0);
+
+        this.die = true;
+        this.spec = true;
+
+        this.team = false;
+
+        this.loadTeams();
 
         this.minPlayers = (int) Variable.MIN_PLAYERS.getDefaultValue();
         this.maxPlayers = (int) Variable.MAX_PLAYERS.getDefaultValue();
@@ -150,37 +187,45 @@ public class Game {
         Variable.reset();
     }
 
-    protected void loadSlimeWorld() {
-        SlimeWorldApi.createEmptyWorld(SWMPlugin.getInstance(), "event-world", world -> {
+    protected void loadSlimeWorld()
+    {
+        SlimeWorldApi.createEmptyWorld(SWMPlugin.getInstance(), "event-world", world ->
+        {
 
             this.loadWorld();
         });
     }
 
-    public void reset() {
+    public void reset()
+    {
         getAllUsers().forEach(user -> user.getAccount().redirectToLobby());
 
         this.loadWorld();
     }
 
-    public void setState(GameState state) {
+    public void setState(GameState state)
+    {
         this.state = state;
         this.time = state.getDefaultTime();
     }
 
-    public boolean isState(GameState state) {
+    public boolean isState(GameState state)
+    {
         return this.state.equals(state);
     }
 
-    public boolean canBeCount() {
+    public boolean canBeCount()
+    {
         return getOnlineCount() >= getMinPlayers();
     }
 
-    public boolean isFull() {
+    public boolean isFull()
+    {
         return getOnlineCount() >= getMaxPlayers();
     }
 
-    public void handleSidebar(User user) {
+    public void handleSidebar(User user)
+    {
         Account account = user.getAccount();
 
         Sidebar sidebar = user.getSidebar();
@@ -220,7 +265,8 @@ public class Game {
         TagHandler.updateTag(account);
     }
 
-    public void updateSidebar(User user) {
+    public void updateSidebar(User user)
+    {
 
         Sidebar sidebar = user.getSidebar();
 
@@ -239,7 +285,8 @@ public class Game {
 
     }
 
-    public void handleHotbar(Player player) {
+    public void handleHotbar(Player player)
+    {
         User user = (User) User.of(player.getUniqueId());
 
         player.clearInventory();
@@ -249,11 +296,13 @@ public class Game {
                     .interact(event -> new PlayersAlivesMenu(event.getPlayer()).build()));
     }
 
-    public void hideAndShow(Player player) {
+    public void hideAndShow(Player player)
+    {
 
         User user = (User) User.of(player.getUniqueId());
 
-        Bukkit.getOnlinePlayers().forEach(onlinePlayer -> {
+        Bukkit.getOnlinePlayers().forEach(onlinePlayer ->
+        {
             if (onlinePlayer.equals(player)) return;
 
             onlinePlayer.hidePlayer(player);
@@ -292,49 +341,60 @@ public class Game {
 
     }
 
-    public boolean hasWorld() {
+    public boolean hasWorld()
+    {
         return getWorld() != null;
     }
 
-    public Set<User> getAllUsers() {
+    public Set<User> getAllUsers()
+    {
         return User.getList().stream()
                 .map(user -> (User) user)
                 .collect(Collectors.toSet());
     }
 
-    public Set<User> getUsers() {
+    public Set<User> getUsers()
+    {
         return getAllUsers().stream().filter(user -> !user.isSpectator()).collect(Collectors.toSet());
     }
 
-    public Set<Player> getOnlinePlayers() {
+    public Set<Player> getOnlinePlayers()
+    {
         return getUsers().stream().map(UserModel::getPlayer).collect(Collectors.toSet());
     }
 
-    public int getOnlineCount() {
+    public int getOnlineCount()
+    {
         return getOnlinePlayers().size();
     }
 
-    public void send(String message) {
+    public void send(String message)
+    {
         getWorld().getPlayers().forEach(player -> player.sendMessage(message));
     }
 
-    public void send(BaseComponent message) {
+    public void send(BaseComponent message)
+    {
         getWorld().getPlayers().forEach(player -> player.sendMessage(message));
     }
 
-    public void sound(Sound sound) {
+    public void sound(Sound sound)
+    {
         getWorld().getPlayers().forEach(player -> player.playSound(player.getLocation(), sound, 1f, 1f));
     }
 
-    public void title(String title, String subTitle) {
+    public void title(String title, String subTitle)
+    {
         getWorld().getPlayers().forEach(player -> player.sendTitle(new Title(title, subTitle, 5, 60, 80)));
     }
 
-    public void title(String title) {
+    public void title(String title)
+    {
         this.title(title, "");
     }
 
-    public boolean hasWinner() {
+    public boolean hasWinner()
+    {
         return winner != null && Bukkit.getPlayer(winner) != null;
     }
 }

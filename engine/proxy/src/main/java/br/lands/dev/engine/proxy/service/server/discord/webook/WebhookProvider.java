@@ -68,7 +68,7 @@ public class WebhookProvider {
 
     private WebhookClient createWebhook(TextChannel textChannel) {
         try {
-            return createClient(textChannel.createWebhook("Gabriaum Chat API").complete());
+            return createClient(textChannel.createWebhook("Cássio Martim Chat API").complete());
         } catch (Exception e) {
             e.printStackTrace();
         }

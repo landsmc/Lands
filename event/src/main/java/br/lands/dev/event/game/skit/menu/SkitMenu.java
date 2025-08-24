@@ -1,11 +1,11 @@
-package br.lands.dev.event.menu.skit;
+package br.lands.dev.event.game.skit.menu;
 
 import br.lands.dev.engine.api.item.Item;
 import br.lands.dev.engine.bukkit.api.menu.Menu;
 import br.lands.dev.engine.bukkit.api.menu.sound.MenuSound;
 import br.lands.dev.event.controller.SkitController;
-import br.lands.dev.event.menu.skit.info.SkitInfoMenu;
-import br.lands.dev.event.skit.Skit;
+import br.lands.dev.event.game.skit.menu.info.SkitInfoMenu;
+import br.lands.dev.event.game.skit.Skit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 

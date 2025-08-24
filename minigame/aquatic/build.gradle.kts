@@ -18,7 +18,7 @@ dependencies {
 bukkit {
     name = "Arcade"
     main = "br.lands.dev.arcade.Aquatic"
-    author = "gabriaum"
+    author = "Cássio Martim"
     version = project.version as String
     apiVersion = "1.8.8"
     depend = listOf("SlimeWorldManager")

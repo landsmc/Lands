@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
 @Setter
 @AllArgsConstructor
 @ToString
-public abstract class Team {
+public class Team {
 
     private final String name;
     private final String id;

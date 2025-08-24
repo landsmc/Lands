@@ -1,9 +1,9 @@
-package br.lands.dev.event.menu.skit.info;
+package br.lands.dev.event.game.skit.menu.info;
 
 import br.lands.dev.engine.api.item.Item;
 import br.lands.dev.engine.bukkit.api.menu.Menu;
 import br.lands.dev.engine.util.list.serialization.Serialization;
-import br.lands.dev.event.skit.Skit;
+import br.lands.dev.event.game.skit.Skit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;

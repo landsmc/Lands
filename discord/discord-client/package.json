@@ -2,7 +2,7 @@
   "name": "discord-client",
   "version": "1.0.0",
   "main": "index.js",
-  "author": "gabriaum",
+  "author": "Cássio Martim",
   "license": "MIT",
   "dependencies": {
     "discord.js": "^14.18.0",

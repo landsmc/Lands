@@ -39,7 +39,7 @@ public class TeamPreset extends Team {
     }
 
     public String getTypeName() {
-        return TeamPresetType.of(getColor()).name();
+        return TeamPresetType.search(getColor()).name();
     }
 
     public String getBrackets() {

@@ -1,4 +1,4 @@
-package br.lands.dev.event.skit;
+package br.lands.dev.event.game.skit;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

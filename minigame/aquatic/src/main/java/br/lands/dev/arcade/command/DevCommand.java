@@ -2,9 +2,7 @@ package br.lands.dev.arcade.command;
 
 import br.lands.dev.arcade.game.arena.Arena;
 import br.lands.dev.arcade.user.User;
-import br.lands.dev.engine.api.arcade.objects.room.enums.RoomState;
 import br.lands.dev.engine.bukkit.command.structure.BukkitCommandContext;
-import br.lands.dev.engine.command.CommandContext;
 import br.lands.dev.engine.command.CommandInheritor;
 import br.lands.dev.engine.command.annotation.Command;
 import org.bukkit.Bukkit;
@@ -13,31 +11,6 @@ import org.bukkit.entity.Player;
 import java.util.UUID;
 
 public class DevCommand implements CommandInheritor {
-
-    @Command(name = "gabriaum")
-    public void gabriaumCommand(BukkitCommandContext commandContext) {
-        Player player = commandContext.getPlayer();
-        if (!player.getUniqueId().equals(UUID.fromString("2705fc73-2b50-4653-acc6-c94cc0698494"))) {
-            player.sendMessage("§cComando não encontrado.");
-            return;
-        }
-
-        User user = (User) User.of(player.getUniqueId());
-        if (user == null) {
-            player.sendMessage("§cVocê não está em uma partida.");
-            return;
-        }
-
-        Arena arena = user.getArena();
-        if (arena == null) {
-            player.sendMessage("§cVocê não está em uma partida.");
-            return;
-        }
-
-        arena.setDevMode(true);
-        arena.setState(RoomState.PLAYING);
-        arena.send("§4§lAVISO§c A partida foi iniciada no modo de desenvolvimento.");
-    }
 
     @Command(name = "removelives")
     public void removeLivesCommand(BukkitCommandContext commandContext) {

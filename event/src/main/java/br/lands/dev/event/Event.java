@@ -13,7 +13,7 @@ import br.lands.dev.engine.server.Server;
 import br.lands.dev.engine.server.enums.ServerType;
 import br.lands.dev.event.controller.SkitController;
 import br.lands.dev.event.game.Game;
-import br.lands.dev.event.variable.Variable;
+import br.lands.dev.event.game.variable.Variable;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.inventory.ShapelessRecipe;
