@@ -108,6 +108,8 @@ public class ApiListener implements Listener {
 
     @EventHandler
     public void onProfileTagChange(AccountTagChangeEvent event) {
+        if (!ServerOptions.CHANGE_SKIN_AND_TAG_IN_FAKE) return;
+
         Account account = event.getAccount();
 
         TagBuilder tag = Engine.isArcadeServer() && UserModel.has(account.getId())

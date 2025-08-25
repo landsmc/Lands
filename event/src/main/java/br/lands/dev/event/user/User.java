@@ -1,6 +1,7 @@
 package br.lands.dev.event.user;
 
 import br.lands.dev.event.game.state.GameState;
+import br.lands.dev.event.game.team.Team;
 import lombok.Getter;
 import lombok.Setter;
 import br.lands.dev.engine.api.arcade.objects.room.enums.PlayerState;
@@ -9,23 +10,25 @@ import br.lands.dev.engine.bukkit.service.user.UserModel;
 import br.lands.dev.event.Event;
 import br.lands.dev.event.game.Game;
 import br.lands.dev.event.game.variable.Variable;
-import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 import java.util.UUID;
 
 @Getter
 @Setter
-public class User extends UserModel {
+public class User extends UserModel
+{
 
     private int kills = 0;
 
-    public User(UUID id, PlayerState state) {
+    public User(UUID id, PlayerState state)
+    {
         super(id, state);
     }
 
     @Override
-    public void handle() {
+    public void handle()
+    {
         Player player = getPlayer();
 
         if (player != null) {
@@ -42,7 +45,8 @@ public class User extends UserModel {
     }
 
     @Override
-    public void setState(PlayerState state) {
+    public void setState(PlayerState state)
+    {
         super.setState(state);
 
         Player player = getPlayer();
@@ -57,17 +61,39 @@ public class User extends UserModel {
         }
 
         Game game = Event.getGame();
+
         if (game != null && game.isState(GameState.PLAYING)) {
+
             game.handleSidebar(this);
+
             if (!game.isDie() && game.getDieSpawnPoint() != null) {
-                Location location = game.getDieSpawnPoint();
-                player.teleport(location);
+                player.teleport(game.getDieSpawnPoint());
             }
         }
     }
 
     @Override
-    public boolean isSpectator() {
+    public boolean isSpectator()
+    {
         return isState(PlayerState.SPECTATOR) || isState(PlayerState.VANISH);
+    }
+
+    public Team getEventTeam()
+    {
+        Game game = Event.getGame();
+
+        if (!game.isTeam()) return null;
+
+        return game.getTeams().stream()
+                .filter(team -> team.getMembers().contains(getAccount().getId()))
+                .findFirst()
+                .orElse(null);
+    }
+
+    public boolean inTeam(Team team)
+    {
+        Team your = getEventTeam();
+
+        return your != null && your.getName().equalsIgnoreCase(team.getName());
     }
 }

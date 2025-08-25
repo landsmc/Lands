@@ -8,7 +8,9 @@ import br.lands.dev.engine.command.CommandSender;
 import br.lands.dev.engine.command.annotation.Command;
 import br.lands.dev.event.Event;
 import br.lands.dev.event.game.Game;
+import br.lands.dev.event.game.state.GameState;
 import br.lands.dev.event.game.team.Team;
+import br.lands.dev.event.game.team.menu.TeamSelectorMenu;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -21,7 +23,6 @@ public class TeamCommand implements CommandInheritor
     @Command(
             name = "team",
             aliases = {"time"},
-            group = GroupType.MOD_PLUS,
             onlyPlayer = false
     )
     public void team(BukkitCommandContext context)
@@ -33,10 +34,32 @@ public class TeamCommand implements CommandInheritor
 
         Game game = Event.getGame();
 
+        if (!game.isState(GameState.WAITING)) {
+            sender.send("§cOs times não podem ser manipulados no momento.");
+            return;
+        }
+
         if (!game.isTeam()) {
             sender.send("§cOs times não foram ativados neste evento.");
             return;
         }
+
+        if (sender.isPlayer() && !context.getAccount().hasGroup(GroupType.MOD_PLUS)) {
+
+            if (game.isTeamSelect())
+                new TeamSelectorMenu(context.getPlayer()).build();
+
+            return;
+        } else if (args.length == 0) {
+
+            if (game.isTeamSelect() && sender.isPlayer())
+                new TeamSelectorMenu(context.getPlayer()).build();
+            else
+                TeamArgument.HELP.handle(game, context);
+
+            return;
+        }
+
 
         TeamArgument argument = TeamArgument.search(args[0]);
 

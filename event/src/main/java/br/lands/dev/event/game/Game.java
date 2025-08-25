@@ -2,11 +2,11 @@ package br.lands.dev.event.game;
 
 import br.lands.dev.engine.api.arcade.objects.room.team.preset.TeamPresetType;
 import br.lands.dev.engine.api.arcade.slime.SlimeWorldApi;
+import br.lands.dev.engine.util.list.bukkit.BukkitUtil;
 import br.lands.dev.event.game.team.Team;
 import com.grinderwolf.swm.plugin.SWMPlugin;
 import lombok.Getter;
 import lombok.Setter;
-import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.chat.BaseComponent;
 import br.lands.dev.engine.Engine;
 import br.lands.dev.engine.api.arcade.objects.room.enums.PlayerState;
@@ -48,7 +48,7 @@ public class Game
 
     private int time, minPlayers, maxPlayers;
 
-    private boolean spec = true, die = true, team = false;
+    private boolean spec = true, die = true, team = false, teamSelect = false;
 
     private final List<Team> teams = new ArrayList<>();
 
@@ -66,7 +66,8 @@ public class Game
         return new Team(preset);
     }
 
-    private void loadTeams() {
+    private void loadTeams()
+    {
         this.teams.clear();
         this.teams.addAll(Arrays.stream(TeamPresetType.values()).map(this::buildTeam).toList());
     }
@@ -124,6 +125,39 @@ public class Game
 
                 setState(GameState.PLAYING);
 
+                if (team) {
+                    List<Team> unlocked = teams.stream().filter(Team::isUnlocked).toList();
+
+                    if (!unlocked.isEmpty()) {
+
+                        // Distribuindo jogadores
+                        distributePlayersEqually(unlocked);
+
+                        unlocked.forEach(team ->
+                        {
+
+                            team.getMembers().forEach(uuid ->
+                            {
+
+                                User user = (User) User.of(uuid);
+
+                                if (user != null) {
+                                    Player player = user.getPlayer();
+
+                                    BukkitUtil.sendLeatherArmor(player, team.getRgb());
+
+                                    Account account = user.getAccount();
+
+                                    user.setTag(team.getTag());
+
+                                    TagHandler.updateTag(account, team.getTag());
+                                }
+                            });
+                        });
+
+                    }
+                }
+
                 getAllUsers().forEach(this::handleSidebar);
             }
         }
@@ -161,6 +195,37 @@ public class Game
         getAllUsers().forEach(this::updateSidebar);
     }
 
+    public void distributePlayersEqually(List<Team> teams)
+    {
+        List<Team> unlockedTeams = teams.stream()
+                .filter(Team::isUnlocked)
+                .toList();
+
+        if (unlockedTeams.isEmpty()) {
+            return;
+        }
+
+        List<User> users = new ArrayList<>(getUsers().stream().filter(user -> user.getEventTeam() == null).toList());
+
+        if (users.isEmpty()) return;
+
+        Collections.shuffle(users);
+
+        int teamIndex = 0;
+
+        for (User user : users) {
+            Team team = unlockedTeams.get(teamIndex);
+
+            // Associa o player ao time
+            team.getMembers().add(user.getPlayer().getUniqueId());
+
+            teamIndex++;
+            if (teamIndex >= unlockedTeams.size()) {
+                teamIndex = 0;
+            }
+        }
+    }
+
     private void loadWorld()
     {
         this.id = StringUtil.generateExclusiveCode(3) + "cm";
@@ -173,6 +238,7 @@ public class Game
         this.spec = true;
 
         this.team = false;
+        this.teamSelect = false;
 
         this.loadTeams();
 
@@ -248,6 +314,10 @@ public class Game
             sidebar.blankRow();
         } else if (!user.isSpectator()) {
             sidebar.addRow("kills", "Kills: §a" + Util.formatNumber(user.getKills()));
+
+            if (team && user.getEventTeam() != null)
+                sidebar.addRow("team", "Time: " + user.getEventTeam().getColoredName());
+
             sidebar.blankRow();
         }
 

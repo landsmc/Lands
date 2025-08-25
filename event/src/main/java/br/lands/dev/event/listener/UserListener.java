@@ -20,10 +20,12 @@ import org.bukkit.event.player.PlayerLoginEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.spigotmc.event.player.PlayerSpawnLocationEvent;
 
-public class UserListener implements Listener {
+public class UserListener implements Listener
+{
 
     @EventHandler
-    public void onPlayerLogin(PlayerLoginEvent event) {
+    public void onPlayerLogin(PlayerLoginEvent event)
+    {
 
         Player player = event.getPlayer();
 
@@ -54,12 +56,14 @@ public class UserListener implements Listener {
     }
 
     @EventHandler
-    public void onPlayerSpawnLocation(PlayerSpawnLocationEvent event) {
+    public void onPlayerSpawnLocation(PlayerSpawnLocationEvent event)
+    {
         event.setSpawnLocation(Event.getGame().getSpawn());
     }
 
     @EventHandler
-    public void onPlayerJoin(PlayerJoinEvent event) {
+    public void onPlayerJoin(PlayerJoinEvent event)
+    {
         Player player = event.getPlayer();
 
         User user = (User) User.of(player.getUniqueId());
@@ -87,14 +91,15 @@ public class UserListener implements Listener {
     }
 
     @EventHandler
-    public void onPlayerQuit(PlayerQuitEvent event) {
+    public void onPlayerQuit(PlayerQuitEvent event)
+    {
         User user = (User) User.of(event.getPlayer().getUniqueId());
 
         if (user != null) {
             Account account = user.getAccount();
             Game game = Event.getGame();
             if (game != null && user.getState().equals(PlayerState.PLAYING))
-                game.send(account.getColoredName() + "§e saiu! (§b" + game.getOnlineCount() + "§e/§b" + game.getMaxPlayers() + "§e)");
+                game.send(account.getColoredName() + "§e saiu! (§b" + (game.getOnlineCount() - 1) + "§e/§b" + game.getMaxPlayers() + "§e)");
 //            event.setQuitMessage(account.getColoredName() + "§e desistiu do evento.");
         }
     }

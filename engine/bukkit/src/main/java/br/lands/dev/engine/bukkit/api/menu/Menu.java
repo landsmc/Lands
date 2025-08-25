@@ -22,7 +22,8 @@ import java.util.*;
 
 @Getter
 @Setter
-public abstract class Menu {
+public abstract class Menu
+{
 
     private final Player player;
 
@@ -43,7 +44,8 @@ public abstract class Menu {
 
     private int size, rows, maxItems, pageIndex, pageNumber = 1, totalPages = 1;
 
-    public Menu(Player player, String title, Menu last, int rows, int maxItems) {
+    public Menu(Player player, String title, Menu last, int rows, int maxItems)
+    {
         this.player = player;
 
         this.title = title;
@@ -66,19 +68,23 @@ public abstract class Menu {
         this.holder = Bukkit.createInventory(player, size, title);
     }
 
-    public Menu(Player player, String title, Menu last, int rows) {
+    public Menu(Player player, String title, Menu last, int rows)
+    {
         this(player, title, last, rows, 0);
     }
 
-    public Menu(Player player, String title, int rows, int maxItems) {
+    public Menu(Player player, String title, int rows, int maxItems)
+    {
         this(player, title, null, rows, maxItems);
     }
 
-    public Menu(Player player, String title, int rows) {
+    public Menu(Player player, String title, int rows)
+    {
         this(player, title, null, rows, 0);
     }
 
-    public Menu(Player player, String title, boolean allowClick, int rows) {
+    public Menu(Player player, String title, boolean allowClick, int rows)
+    {
         this(player, title, null, rows, 0);
 
         setAllowClick(allowClick);
@@ -89,7 +95,8 @@ public abstract class Menu {
      */
     public abstract void build();
 
-    public void show() {
+    public void show()
+    {
         if (player == null) return;
 
         contents.forEach((slot, item) -> holder.setItem(slot, item));
@@ -102,11 +109,13 @@ public abstract class Menu {
         BukkitEngine.getManager().getMenu().save(this);
     }
 
-    public void close() {
+    public void close()
+    {
         player.closeInventory();
     }
 
-    public void clear() {
+    public void clear()
+    {
         if (holder != null)
             holder.clear();
 
@@ -114,7 +123,8 @@ public abstract class Menu {
             contents.clear();
     }
 
-    public void clear(int... selectedSlots) {
+    public void clear(int... selectedSlots)
+    {
         for (int slot : selectedSlots) {
 
             Item item = contents.get(slot);
@@ -125,21 +135,25 @@ public abstract class Menu {
         }
     }
 
-    public void addProtectedContent(int... slots) {
+    public void addProtectedContent(int... slots)
+    {
         for (int slot : slots) {
             protectedSlots.add(slot);
         }
     }
 
-    public boolean isProtectedContent(ItemStack stack) {
+    public boolean isProtectedContent(ItemStack stack)
+    {
         return stack != null && protectedContents.stream().anyMatch(item -> item.isSimilar(stack));
     }
 
-    public boolean isProtectedSlot(int slot) {
+    public boolean isProtectedSlot(int slot)
+    {
         return protectedSlots.contains(slot);
     }
 
-    public void updateTitle() {
+    public void updateTitle()
+    {
         EntityPlayer entity = ((CraftPlayer) player).getHandle();
 
         PacketPlayOutOpenWindow packet = new PacketPlayOutOpenWindow(
@@ -152,18 +166,21 @@ public abstract class Menu {
         entity.updateInventory(entity.activeContainer);
     }
 
-    public void add(int slot, Item item) {
+    public void add(int slot, Item item)
+    {
         add(slot, item, false);
     }
 
-    public void add(int slot, Item item, boolean protection) {
+    public void add(int slot, Item item, boolean protection)
+    {
         contents.put(slot, item);
 
         if (protection)
             protectedContents.add(item);
     }
 
-    public void set(int slot, Item item) {
+    public void set(int slot, Item item)
+    {
         holder.setItem(slot, item);
 
         contents.put(slot, item);
@@ -176,7 +193,8 @@ public abstract class Menu {
      * @param column Coluna (Slot) se baseia na linha.
      * @param item   Item
      */
-    public void add(int row, int column, Item item) {
+    public void add(int row, int column, Item item)
+    {
 
         // Lidando com possíveis problemas
         if (row > 6)
@@ -188,16 +206,23 @@ public abstract class Menu {
         contents.put(scale(row, column), item);
     }
 
-    public int scale(int row, int column) {
+    public int scale(int row, int column)
+    {
         // Ex: add(1, 1, item); -> Slot: 0, add(1, 2, item); -> Slot: 1
         return (row - 1) * 9 + (column - 1);
     }
 
-    public void remove(int slot) {
+    public void remove(int slot)
+    {
         holder.setItem(slot, Item.of(Material.AIR));
     }
 
-    public <T> void page(List<T> list, int lastPageSlot, int nextPageSlot, int initialSlot, ItemPageBuilder<T> itemPageBuilder) {
+    public <T> void page(List<T> list, int lastPageSlot, int nextPageSlot, int initialSlot, ItemPageBuilder<T> itemPageBuilder)
+    {
+
+        if (maxItems <= 0)
+            maxItems = getTotalSlots();
+
         setTotalPages((list.size() + maxItems - 1) / maxItems);
         addBorderPage(lastPageSlot, nextPageSlot);
 
@@ -223,20 +248,24 @@ public abstract class Menu {
         }
     }
 
-    public <T> void page(List<T> list, int initialSlot, ItemPageBuilder<T> itemPageBuilder) {
+    public <T> void page(List<T> list, int initialSlot, ItemPageBuilder<T> itemPageBuilder)
+    {
         page(list, getTotalSlots() - 6, getTotalSlots() - 4, initialSlot, itemPageBuilder);
     }
 
-    public void addBorderPage() {
+    public void addBorderPage()
+    {
         addBorderPage(getTotalSlots() - 6, getTotalSlots() - 4);
     }
 
-    public void addBorderPage(int lastSlot, int nextSlot) {
+    public void addBorderPage(int lastSlot, int nextSlot)
+    {
         // Adicionar botão de página anterior.
         if (pageNumber > 1) {
             add(lastSlot, Item.of(Material.ARROW, "§aPágina anterior",
                             "§ePágina " + (pageNumber - 1))
-                    .click(event -> {
+                    .click(event ->
+                    {
                         setPageNumber(pageNumber - 1);
 
                         if (showTitlePage)
@@ -251,7 +280,8 @@ public abstract class Menu {
         if (pageNumber < totalPages) {
             add(nextSlot, Item.of(Material.ARROW, "§aPróxima página",
                             "§ePágina " + (pageNumber + 1))
-                    .click(event -> {
+                    .click(event ->
+                    {
                         setPageNumber(pageNumber + 1);
 
                         if (showTitlePage)
@@ -263,19 +293,23 @@ public abstract class Menu {
         }
     }
 
-    public void addCloseButton() {
+    public void addCloseButton()
+    {
         addCloseButton(getTotalSlots() - (hasBackButton() ? 6 : 5));
     }
 
-    public void addCloseButton(int slot) {
+    public void addCloseButton(int slot)
+    {
         add(slot, Item.of(Material.ARROW, "§cFechar")
-                .click(event -> {
+                .click(event ->
+                {
                     close();
                     sound(MenuSound.ERROR);
                 }), true);
     }
 
-    public boolean hasBackButton() {
+    public boolean hasBackButton()
+    {
         boolean found = false;
 
         for (Map.Entry<Integer, Item> entry : contents.entrySet()) {
@@ -292,10 +326,12 @@ public abstract class Menu {
         return found;
     }
 
-    public void addBackButton(int slot) {
+    public void addBackButton(int slot)
+    {
         add(slot, Item.of(Material.ARROW, "§aVoltar",
                         last != null ? "§7Para " + last.getInitialTitle() : "")
-                .click(event -> {
+                .click(event ->
+                {
                     if (last == null) {
                         sound(MenuSound.ERROR);
                         return;
@@ -307,34 +343,40 @@ public abstract class Menu {
                 }), true);
     }
 
-    public void addBackButton() {
+    public void addBackButton()
+    {
         if (pageNumber <= 1)
             addBackButton(getTotalSlots() - (totalPages > 1 ? 6 : 5));
     }
 
-    public void addErrorButton(String name) {
-        addErrorButton(13, name);
+    public void addErrorButton(String name)
+    {
+        addErrorButton(getTotalSlots() - 5, name);
     }
 
-    public void addErrorButton(int slot, String name) {
+    public void addErrorButton(int slot, String name)
+    {
         add(slot, Item.of(Material.BARRIER, name), true);
     }
 
-    public void addBackButtons() {
+    public void addBackButtons()
+    {
         if (isReturnable())
             addBackButton();
         else
             addCloseButton();
     }
 
-    public void addBackButtons(int slot) {
+    public void addBackButtons(int slot)
+    {
         if (isReturnable())
             addBackButton(slot);
         else
             addCloseButton(slot);
     }
 
-    public Item toggleButton(boolean preference, String name) {
+    public Item toggleButton(boolean preference, String name)
+    {
         return new Item(Material.INK_SACK, 1, (preference ? 10 : 8))
                 .name(getColorByToggle(preference) + Util.removeColor(name))
                 .lore("§7Estado: " + getStateName(preference),
@@ -342,23 +384,28 @@ public abstract class Menu {
                         "§eClique para trocar.");
     }
 
-    public ChatColor getColorByToggle(boolean toggle) {
+    public ChatColor getColorByToggle(boolean toggle)
+    {
         return toggle ? ChatColor.GREEN : ChatColor.RED;
     }
 
-    public String getStateName(boolean toggle) {
+    public String getStateName(boolean toggle)
+    {
         return toggle ? "§aAtivado" : "§cDesativado";
     }
 
-    public void sound(MenuSound sound) {
+    public void sound(MenuSound sound)
+    {
         this.sound(sound.getSound());
     }
 
-    public void sound(Sound sound) {
+    public void sound(Sound sound)
+    {
         player.playSound(player.getLocation(), sound, 2f, 2.5f);
     }
 
-    public int getItemSlot(Material material) {
+    public int getItemSlot(Material material)
+    {
         int slot = 0;
 
         for (Map.Entry<Integer, Item> entry : getContents().entrySet()) {
@@ -371,7 +418,8 @@ public abstract class Menu {
         return slot;
     }
 
-    public int getTotalSlots() {
+    public int getTotalSlots()
+    {
         return rows * 9;
     }
 }

@@ -24,7 +24,8 @@ import java.util.stream.Collectors;
 @Setter
 @AllArgsConstructor
 @ToString
-public class Team {
+public class Team
+{
 
     private final String name;
     private final String id;
@@ -40,7 +41,8 @@ public class Team {
     private int maxPlayers;
 
     @Override
-    public boolean equals(Object teamObj) {
+    public boolean equals(Object teamObj)
+    {
         if (teamObj == null || getClass() != teamObj.getClass()) return false;
 
         Team team = (Team) teamObj;
@@ -48,31 +50,43 @@ public class Team {
         return team.getArena().equals(arena) && team.getName().equals(name) && team.getId().equals(id);
     }
 
-    public List<Player> getPlayers() {
+    public List<Player> getPlayers()
+    {
         return members.stream().map(Bukkit::getPlayer).collect(Collectors.toList());
     }
 
-    public boolean isFull() {
+    public int getTotalPlayers()
+    {
+        return members.size();
+    }
+
+    public boolean isFull()
+    {
         return members.size() >= maxPlayers;
     }
 
-    public boolean isDead() {
+    public boolean isDead()
+    {
         return members.isEmpty();
     }
 
-    public String getColoredName() {
+    public String getColoredName()
+    {
         return color + name;
     }
 
-    public String getIdBoldName() {
+    public String getIdBoldName()
+    {
         return color + "§l" + id + "§r " + name;
     }
 
-    public String getCodeId() {
+    public String getCodeId()
+    {
         return name.toLowerCase() + ":" + id.toLowerCase();
     }
 
-    public TagBuilder getTag() {
+    public TagBuilder getTag()
+    {
         TagBuilder tag = TagCacheLoader.find(name);
 
         if (tag == null)

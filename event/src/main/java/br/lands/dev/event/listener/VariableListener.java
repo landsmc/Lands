@@ -132,6 +132,13 @@ public class VariableListener implements Listener
             return;
         }
 
+        // Se o evento estiver com os times ativados, e os jogadores forem do mesmo time, o dano não é aplicado.
+        if (game.isTeam() && user.getEventTeam() != null && damagerUser.getEventTeam() != null
+                && user.getEventTeam().getName().equalsIgnoreCase(damagerUser.getEventTeam().getName())) {
+            event.setCancelled(true);
+            return;
+        }
+
         if (event.died()) {
             event.setCancelled(true);
 

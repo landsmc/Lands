@@ -68,13 +68,24 @@ public enum Variable
     }),
     TEAM("team", Boolean.class, false, value ->
     {
+        boolean state = (boolean) value;
 
+        Game game = Event.getGame();
+
+        if (game != null) {
+            game.setTeam(state);
+
+            ServerOptions.CHANGE_SKIN_AND_TAG_IN_FAKE = !state;
+        }
+    }),
+    TEAM_SELECT("team_select", Boolean.class, false, value ->
+    {
         boolean state = (boolean) value;
 
         Game game = Event.getGame();
 
         if (game != null)
-            game.setTeam(state);
+            game.setTeamSelect(state);
     }),
     PLAYER_HP("player_hp", Double.class, 20.0, value ->
     {
