@@ -62,6 +62,7 @@ public class Constant {
     public static final Set<String> AUTH_COMMANDS = Set.of("/login", "/logar", "/register", "/registrar");
 
     public static final UUID CONSOLE_ID = new UUID(0, 0);
+    public static final String DEFAULT_ADDRESS = "127.0.0.1";
 
     public static final Set<UUID> SPECIAL_IDS = Stream.of(
             UUID.fromString("6cf7f2e2-9a63-4098-bf89-f4796a27886d"), // willzaum

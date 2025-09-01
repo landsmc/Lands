@@ -1,7 +1,10 @@
 package br.lands.dev.engine.proxy.command.list;
 
+import br.lands.dev.engine.Constant;
+import br.lands.dev.engine.account.metadata.AccountMetadata;
 import br.lands.dev.engine.api.punishment.enums.PunishmentCategory;
 import br.lands.dev.engine.backend.database.type.redis.message.list.account.punishment.AccountViewPunishmentMessage;
+import br.lands.dev.engine.proxy.service.cache.AccountLimitCache;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import br.lands.dev.engine.account.Account;
@@ -30,15 +33,18 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Stream;
 
-public class AccountCommand implements CommandInheritor {
+public class AccountCommand implements CommandInheritor
+{
 
     @Completer(name = "account", subCommands = {"acc", "profile", "perfil"})
-    public List<String> accountCompleter(ProxyCommandContext context) {
+    public List<String> accountCompleter(ProxyCommandContext context)
+    {
         return getNameCompleterList(context, context.getPlayersNames());
     }
 
     @Command(name = "account", aliases = {"acc", "profile", "perfil"}, onlyPlayer = false)
-    public void account(ProxyCommandContext context) {
+    public void account(ProxyCommandContext context)
+    {
         CommandSender sender = context.getSender();
 
         String[] args = context.getArgs();
@@ -85,120 +91,13 @@ public class AccountCommand implements CommandInheritor {
         }
     }
 
-//            case "packet": {
-//                if (args.length == 2) {
-//                    sender.send("§cUso do /" + label + " packet:",
-//                            "§c* /" + label + " (jogador) packet add (nome/id)",
-//                            "§c* /" + label + " (jogador) packet remove (nome/id)",
-//                            "§c* /" + label + " (jogador) packet list");
-//                    return;
-//                }
-//
-//                switch (args[2].toLowerCase()) {
-//                    case "add": {
-//                        if (args.length == 3) {
-//                            sender.send("§cUso: /" + label + " (jogador) packet add (nome/id).");
-//                            return;
-//                        }
-//
-//                        PacketBuilder packet = PacketCacheLoader.fromNameOrId(args[3]);
-//
-//                        if (packet == null) {
-//                            sender.send("§cO pacote solicitado não foi encontrado.");
-//                            return;
-//                        }
-//
-//                        if (account.hasPacket(packet)) {
-//                            sender.send("§cO jogador " + account.getName() + " já possui o pacote " + packet.getColoredName() + "§c!");
-//                            return;
-//                        }
-//
-//                        account.setPacket(packet);
-//
-//                        // Rodar os comandos de benefícios
-//                        packet.getBenefits().getGiveCommands()
-//                                .forEach(command -> ProxyServer.getInstance().getPluginManager().dispatchCommand(
-//                                        ProxyServer.getInstance().getConsole(),
-//                                        command.replace("{player}", account.getName())));
-//
-//                        account.send("§aO pacote " + packet.getColoredName() + "§a foi ativado em sua conta.");
-//
-//                        sender.send("§aVocê ativou o pacote " + packet.getColoredName() + "§a na conta de " + account.getName() + ".");
-//
-//                        log(sender.getName() + " ativou o pacote " + packet.getName() + " na conta de " + account.getName());
-//                        break;
-//                    }
-//
-//                    case "remove": {
-//                        if (args.length == 3) {
-//                            sender.send("§cUso: /" + label + " (jogador) packet remove (nome/id).");
-//                            return;
-//                        }
-//
-//                        PacketBuilder packet = PacketCacheLoader.fromNameOrId(args[3]);
-//
-//                        if (packet == null) {
-//                            sender.send("§cO pacote solicitado não foi encontrado.");
-//                            return;
-//                        }
-//
-//                        if (!account.hasPacket(packet)) {
-//                            sender.send("§cO jogador " + account.getName() + " não possui o pacote " + packet.getColoredName() + "§c!");
-//                            return;
-//                        }
-//
-//                        account.removePacket(packet);
-//
-//                        // Rodar os comandos de benefícios
-//                        packet.getBenefits().getRemoveCommands()
-//                                .forEach(command -> ProxyServer.getInstance().getPluginManager().dispatchCommand(
-//                                        ProxyServer.getInstance().getConsole(),
-//                                        command.replace("{player}", account.getName())));
-//
-//                        account.send("§cO pacote " + packet.getColoredName() + "§c foi removido da sua conta.");
-//
-//                        sender.send("§eVocê removeu o pacote " + packet.getColoredName() + "§e da conta de " + account.getName() + ".");
-//
-//                        log(sender.getName() + " removeu o pacote " + packet.getName() + " da conta de " + account.getName());
-//                        break;
-//                    }
-//
-//                    case "list": {
-//                        List<PacketBuilder> packets = account.getPacketsBuilders();
-//
-//                        if (packets.isEmpty()) {
-//                            sender.send("§cNenhum pacote foi adquirido até o momento.");
-//                            return;
-//                        }
-//
-//                        StringBuilder builder = new StringBuilder("§aPacotes adquiridos: ");
-//
-//                        int index = 1;
-//                        boolean end = false;
-//                        for (PacketBuilder packet : packets) {
-//                            if (index >= packets.size())
-//                                end = true;
-//
-//                            builder.append("§f")
-//                                    .append(packet.getName()).append(" (").append(packet.id()).append(")")
-//                                    .append(end ? "." : ", ");
-//
-//                            index++;
-//                        }
-//
-//                        sender.send(builder.toString());
-//                        break;
-//                    }
-//                }
-//
-//                break;
-//            }
-
     @Getter
     @AllArgsConstructor
-    enum AccountSubCommand {
+    enum AccountSubCommand
+    {
 
-        LIST(null, null, account -> true, (target, context) -> {
+        LIST(null, null, account -> true, (target, context) ->
+        {
 
             CommandSender sender = context.getSender();
 
@@ -216,7 +115,8 @@ public class AccountCommand implements CommandInheritor {
 
             sender.send("§cUso do " + label + ":");
 
-            commands.forEach(command -> {
+            commands.forEach(command ->
+            {
 
                 if (sender.isPlayer() && !command.canUse(context.getAccount()))
                     return;
@@ -226,7 +126,8 @@ public class AccountCommand implements CommandInheritor {
                 sender.send("§c* %s %s %s".formatted(label, command.getField(), usage));
             });
         }),
-        GROUP("grupo", null, account -> account.hasGroup(GroupType.MOD_PLUS), (target, context) -> {
+        GROUP("grupo", null, account -> account.hasGroup(GroupType.MOD_PLUS), (target, context) ->
+        {
             CommandSender sender = context.getSender();
 
             Account staff = context.getAccount();
@@ -351,7 +252,8 @@ public class AccountCommand implements CommandInheritor {
                         "§c* " + label + " (jogador) group list");
             }
         }),
-        PERMISSION("permissao", null, account -> account.hasGroup(GroupType.MOD_PLUS), (target, context) -> {
+        PERMISSION("permissao", null, account -> account.hasGroup(GroupType.MOD_PLUS), (target, context) ->
+        {
             CommandSender sender = context.getSender();
 
             String[] args = context.getArgs();
@@ -437,7 +339,8 @@ public class AccountCommand implements CommandInheritor {
                         "§c* " + label + " (jogador) permission list");
             }
         }),
-        TAG("tag", null, account -> account.hasGroup(GroupType.MOD), (target, context) -> {
+        TAG("tag", null, account -> account.hasGroup(GroupType.MOD), (target, context) ->
+        {
 
             CommandSender sender = context.getSender();
 
@@ -537,7 +440,8 @@ public class AccountCommand implements CommandInheritor {
                         "§c* " + label + " (jogador) tag list");
             }
         }),
-        CLANTAG("clantag", null, account -> account.hasGroup(GroupType.MOD), (target, context) -> {
+        CLANTAG("clantag", null, account -> account.hasGroup(GroupType.MOD), (target, context) ->
+        {
 
             CommandSender sender = context.getSender();
 
@@ -634,7 +538,8 @@ public class AccountCommand implements CommandInheritor {
                         "§c* " + label + " (jogador) clantag list");
             }
         }),
-        MEDAL("medal", null, account -> account.hasGroup(GroupType.MOD), (target, context) -> {
+        MEDAL("medal", null, account -> account.hasGroup(GroupType.MOD), (target, context) ->
+        {
 
             CommandSender sender = context.getSender();
 
@@ -731,7 +636,8 @@ public class AccountCommand implements CommandInheritor {
                         "§c* " + label + " (jogador) medal list");
             }
         }),
-        PUNISHMENTS("punicoes", null, account -> account.hasGroup(GroupType.TRIAL), (target, context) -> {
+        PUNISHMENTS("punicoes", null, account -> account.hasGroup(GroupType.TRIAL), (target, context) ->
+        {
 
             if (!context.getSender().isPlayer()) {
                 context.getSender().send("§cApenas jogadores podem visualizar o histórico de punições.");
@@ -769,6 +675,76 @@ public class AccountCommand implements CommandInheritor {
                     target.getId(),
                     category
             ).submit();
+        }),
+        ADDRESS("ip", null, account -> account.hasGroup(GroupType.MOD_PLUS), (target, context) ->
+        {
+
+            CommandSender sender = context.getSender();
+
+            String[] args = context.getArgs();
+
+            String label = "/" + context.getLabel();
+
+            if (args.length == 2) {
+                sender.send("§cUso do " + label + " address:",
+                        "§c* " + label + " address list",
+                        "§c* " + label + " address reset");
+                return;
+            }
+
+            switch (args[2].toLowerCase()) {
+                case "list" -> {
+
+                    List<Account> alts = AccountLimitCache.getAccountsWithAddress(target.getAddress());
+
+                    if (alts.isEmpty() || alts.size() < 2) {
+                        sender.send("§cNão há contas alternativas com este endereço de IP.");
+                        return;
+                    }
+
+                    StringBuilder builder = new StringBuilder("§aContas alternativas: §f");
+
+                    int index = 1;
+                    boolean end = false;
+                    for (Account alt : alts) {
+
+                        if (index >= alts.size())
+                            end = true;
+
+                        builder.append(alt.getName())
+                                .append(end ? "." : ", ");
+
+                        index++;
+                    }
+
+                    sender.send(builder.toString());
+                }
+
+                case "reset" -> {
+
+                    List<Account> alts = AccountLimitCache.getAccountsWithAddress(target.getAddress());
+
+                    if (alts.isEmpty() || alts.size() < 2) {
+                        sender.send("§cNão há contas alternativas com este endereço de IP.");
+                        return;
+                    }
+
+                    AccountLimitCache.reset(target.getName(), target.getAddress());
+
+                    alts.forEach(alt ->
+                    {
+                        AccountMetadata metadata = alt.getMetadata();
+
+                        if (metadata == null)
+                            sender.send("§cO endereço da conta " + alt.getName() + " não foi restaurado. O metadado está indisponível.");
+                        else
+                            alt.setAddress(Constant.DEFAULT_ADDRESS);
+
+                    });
+
+                    sender.send("§aOs endereços da conta " + target.getName() + " foram restaurados.");
+                }
+            }
         });
 
         private final String field, usage;
@@ -776,37 +752,44 @@ public class AccountCommand implements CommandInheritor {
         private final AccountSubCommandAccess access;
         private final AccountSubCommandExecutor executor;
 
-        public static AccountSubCommand find(String field) {
+        public static AccountSubCommand find(String field)
+        {
             return Stream.of(values())
                     .filter(command -> command.name().equalsIgnoreCase(field) || command.getField() != null && command.getField().equalsIgnoreCase(field))
                     .findFirst()
                     .orElse(null);
         }
 
-        public static List<AccountSubCommand> find() {
+        public static List<AccountSubCommand> find()
+        {
             return Stream.of(values())
                     .filter(command -> command.getField() != null)
                     .toList();
         }
 
-        public boolean canUse(Account target) {
+        public boolean canUse(Account target)
+        {
             return this.access.canUse(target);
         }
 
-        public void execute(Account target, ProxyCommandContext context) {
+        public void execute(Account target, ProxyCommandContext context)
+        {
             this.executor.execute(target, context);
         }
 
-        interface AccountSubCommandAccess {
+        interface AccountSubCommandAccess
+        {
             boolean canUse(Account account);
         }
 
-        interface AccountSubCommandExecutor {
+        interface AccountSubCommandExecutor
+        {
             void execute(Account target, ProxyCommandContext context);
         }
     }
 
-    protected static void sendAccountData(CommandSender sender, Account account) {
+    protected static void sendAccountData(CommandSender sender, Account account)
+    {
         sender.send("",
                 "§aUsuário: §f" + account.getName(),
                 "§aTipo: §f" + (account.isOriginal() ? "Original" : "Pirata"),

@@ -1,5 +1,6 @@
 package br.lands.dev.engine.proxy.listener.list.user;
 
+import br.lands.dev.engine.proxy.service.cache.AccountLimitCache;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.connection.PendingConnection;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
@@ -23,11 +24,8 @@ import br.lands.dev.engine.proxy.service.event.list.account.AccountUpdateFieldEv
 import br.lands.dev.engine.server.Server;
 import br.lands.dev.engine.server.whitelist.ServerWhitelist;
 import br.lands.dev.engine.util.list.Validator;
-import br.lands.dev.engine.util.list.cache.CacheProvider;
-import org.apache.commons.lang3.tuple.Pair;
 
 import java.nio.charset.StandardCharsets;
-import java.time.Duration;
 import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
@@ -44,12 +42,6 @@ public class AccountListener implements Listener {
     private final PunishmentData punishmentData;
 
     private static final ExecutorService executor = Executors.newCachedThreadPool();
-
-    private static final CacheProvider<Pair<String, String>, Boolean> accountLimitCache = new CacheProvider<>(
-            key -> Engine.getAccountData().isLimitAlternatives(key.getLeft(), key.getRight()),
-            Duration.ofHours(1),
-            1000
-    );
 
     public AccountListener() {
         this.engine = ProxyEngine.getInstance();
@@ -92,7 +84,7 @@ public class AccountListener implements Listener {
             return;
         }
 
-        if (accountLimitCache.get(Pair.of(name, address))) {
+        if (AccountLimitCache.get(name, address)) {
             event.setCancelReason(TextComponent.fromLegacyText(Constant.SERVER_TITLE +
                     "\n\n§cO seu IP alcançou o limite de contas. Entre em uma conta existente." +
                     "\n\n§cAinda com problemas? Consulte: §e" + Constant.SERVER_DISCORD));

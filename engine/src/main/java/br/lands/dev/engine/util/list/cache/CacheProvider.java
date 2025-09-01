@@ -29,4 +29,9 @@ public class CacheProvider<K, V> {
         cache.put(key, value);
     }
 
+    public void remove(K key)
+    {
+        cache.invalidate(key);
+    }
+
 }
