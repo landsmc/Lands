@@ -1,20 +1,26 @@
 package br.lands.dev.event.command;
 
+import br.lands.dev.engine.account.Account;
 import br.lands.dev.engine.account.metadata.group.type.GroupType;
 import br.lands.dev.engine.api.arcade.objects.room.team.preset.TeamPresetType;
 import br.lands.dev.engine.bukkit.command.structure.BukkitCommandContext;
+import br.lands.dev.engine.bukkit.util.protocol.ProtocolHandler;
 import br.lands.dev.engine.command.CommandInheritor;
 import br.lands.dev.engine.command.CommandSender;
 import br.lands.dev.engine.command.annotation.Command;
+import br.lands.dev.engine.util.list.bukkit.BukkitUtil;
 import br.lands.dev.event.Event;
 import br.lands.dev.event.game.Game;
 import br.lands.dev.event.game.state.GameState;
 import br.lands.dev.event.game.team.Team;
 import br.lands.dev.event.game.team.menu.TeamSelectorMenu;
+import br.lands.dev.event.user.User;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 
-import java.util.List;
+import java.util.*;
 import java.util.stream.Stream;
 
 public class TeamCommand implements CommandInheritor
@@ -22,44 +28,37 @@ public class TeamCommand implements CommandInheritor
 
     @Command(
             name = "team",
-            aliases = {"time"},
-            onlyPlayer = false
+            aliases = {"time"}
     )
     public void team(BukkitCommandContext context)
     {
 
-        CommandSender sender = context.getSender();
+        Account account = context.getAccount();
 
         String[] args = context.getArgs();
 
         Game game = Event.getGame();
 
-        if (!game.isState(GameState.WAITING)) {
-            sender.send("§cOs times não podem ser manipulados no momento.");
+        if (!game.isState(GameState.WAITING) && !account.hasGroup(GroupType.MOD_PLUS)) {
+            account.send("§cOs times não podem ser manipulados no momento.");
             return;
         }
 
         if (!game.isTeam()) {
-            sender.send("§cOs times não foram ativados neste evento.");
+            account.send("§cOs times não foram ativados neste evento.");
             return;
         }
 
-        if (sender.isPlayer() && !context.getAccount().hasGroup(GroupType.MOD_PLUS)) {
+        if (!account.hasGroup(GroupType.MOD_PLUS)) {
 
             if (game.isTeamSelect())
                 new TeamSelectorMenu(context.getPlayer()).build();
 
             return;
         } else if (args.length == 0) {
-
-            if (game.isTeamSelect() && sender.isPlayer())
-                new TeamSelectorMenu(context.getPlayer()).build();
-            else
-                TeamArgument.HELP.handle(game, context);
-
+            new TeamSelectorMenu(context.getPlayer()).build();
             return;
         }
-
 
         TeamArgument argument = TeamArgument.search(args[0]);
 
@@ -146,6 +145,171 @@ public class TeamCommand implements CommandInheritor
             team.setUnlocked(false);
 
             sender.send("§eVocê bloqueou o time " + team.getColoredName() + "§e no evento.");
+        }),
+        OUT("sair", "<jogador>", (game, context) ->
+        {
+
+            Account account = context.getAccount();
+
+            String[] args = context.getArgs();
+
+            if (!game.isTeam()) {
+                account.send("§cO sistema de times ainda não foi ativado.");
+                return;
+            }
+
+            if (args.length == 1) {
+                account.send("§cUso: /" + context.getLabel() + " sair <jogador>.");
+                return;
+            }
+
+            User target = (User) User.of(args[1]);
+
+            if (target == null) {
+                account.send(TARGET_NOT_FOUND);
+                return;
+            }
+
+            Team current = target.getEventTeam();
+
+            if (current == null) {
+                account.send("§cO jogador %s não faz parte de nenhum time.".formatted(target.getAccount().getNickname()));
+                return;
+            }
+
+            if (game.isState(GameState.PLAYING))
+                target.getPlayer().getInventory().setArmorContents(null);
+
+            current.getMembers().remove(target.getAccount().getId());
+
+            account.send("§cVocê removeu o jogador %s do time %s§c!".formatted(target.getAccount().getNickname(), current.getColoredName()));
+        }),
+        TELEPORT("teleportar", "<time>", (game, context) ->
+        {
+
+            Player player = context.getPlayer();
+
+            String[] args = context.getArgs();
+
+            if (!game.isTeam()) {
+                player.sendMessage("§cO sistema de times ainda não foi ativado.");
+                return;
+            }
+
+            if (args.length == 1) {
+                player.sendMessage("§cUso: /" + context.getLabel() + " teleportar <time>.");
+                return;
+            }
+
+            TeamPresetType type = TeamPresetType.search(args[1]);
+
+            if (type == null) {
+                player.sendMessage("§cO time informado não está disponível nas cores de times.");
+                return;
+            }
+
+            Team team = game.getTeam(type);
+
+            if (!team.isUnlocked()) {
+                player.sendMessage("§cO Time " + team.getColoredName() + "§c não foi liberado ainda.");
+                return;
+            }
+
+            Set<UUID> members = team.getMembers();
+
+            if (members.isEmpty()) {
+                player.sendMessage("§cO Time " + team.getColoredName() + "§c está vázio!");
+                return;
+            }
+
+            Set<Player> players = new HashSet<>();
+
+            for (UUID uuid : members) {
+
+                Player target = Bukkit.getPlayer(uuid);
+
+                if (target != null)
+                    players.add(target);
+            }
+
+            if (players.isEmpty()) {
+                player.sendMessage("§cNão há jogadores para teletransportar.");
+                return;
+            }
+
+            ProtocolHandler.handleTeleport(player.getLocation(), players);
+
+            player.sendMessage("§aVocê teletransportou §e%s§a jogadores do time %s§a até você!".formatted(players.size(), team.getColoredName()));
+        }),
+        MOVE("mover", "<jogador|todos> <time>", (game, context) ->
+        {
+
+            Account account = context.getAccount();
+
+            String[] args = context.getArgs();
+
+            if (!game.isTeam()) {
+                account.send("§cO sistema de times ainda não foi ativado.");
+                return;
+            }
+
+            if (args.length <= 2) {
+                account.send("§cUso: /" + context.getLabel() + " mover <jogador|todos> <time>.");
+                return;
+            }
+
+            List<User> targets = new ArrayList<>();
+
+            if (args[1].equalsIgnoreCase("todos"))
+                targets.addAll(game.getUsers());
+            else {
+                User target = (User) User.of(args[1]);
+
+                if (target == null) {
+                    account.send(TARGET_NOT_FOUND);
+                    return;
+                }
+
+                targets.add(target);
+            }
+
+            TeamPresetType type = TeamPresetType.search(args[2]);
+
+            if (type == null) {
+                account.send("§cO time informado não está disponível nas cores de times.");
+                return;
+            }
+
+            Team team = game.getTeam(type);
+
+            if (!team.isUnlocked()) {
+                account.send("§cO Time " + team.getColoredName() + "§c não foi liberado ainda.");
+                return;
+            }
+
+            int changes = targets.size();
+
+            if (changes == 0) {
+                account.send("§cNão há jogadores para mover de time.");
+                return;
+            }
+
+            targets.forEach(target ->
+            {
+
+                Team current = target.getEventTeam();
+
+                if (current != null)
+                    current.getMembers().remove(target.getAccount().getId());
+
+                team.getMembers().add(target.getAccount().getId());
+
+                if (game.isState(GameState.PLAYING))
+                    target.loadTeam();
+            });
+
+            account.send("§aVocê moveu §e%s§a jogadores para o time %s§a!".formatted(changes, team.getColoredName()));
+
         });
 
         private final String name, usage;

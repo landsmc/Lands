@@ -35,9 +35,11 @@ import org.bukkit.scoreboard.Scoreboard;
 import java.lang.reflect.Field;
 import java.util.*;
 
-public class ProtocolHandler {
+public class ProtocolHandler
+{
 
-    public static void crashWithBook(Player player) {
+    public static void crashWithBook(Player player)
+    {
         ItemStack book = new ItemStack(Material.WRITTEN_BOOK);
         BookMeta bookMeta = (BookMeta) book.getItemMeta();
 
@@ -62,11 +64,13 @@ public class ProtocolHandler {
         player.updateInventory();
     }
 
-    public static void changePlayerName(Player player, String name) {
+    public static void changePlayerName(Player player, String name)
+    {
         changePlayerName(player, name, true);
     }
 
-    public static void changePlayerName(Player player, String name, boolean respawn) {
+    public static void changePlayerName(Player player, String name, boolean respawn)
+    {
         try {
             Object minecraftServer = MinecraftReflection.getMinecraftServerClass().getMethod("getServer").invoke(null);
             Object playerList = minecraftServer.getClass().getMethod("getPlayerList").invoke(minecraftServer);
@@ -95,15 +99,21 @@ public class ProtocolHandler {
             respawn(player);
     }
 
-    public static void handleTeleport(Location location) {
-        Set<Player> players = new HashSet<>(Bukkit.getOnlinePlayers());
+    public static void handleTeleport(Location location)
+    {
+        handleTeleport(location, new HashSet<>(Bukkit.getOnlinePlayers()));
+    }
 
+    public static void handleTeleport(Location location, Set<Player> players)
+    {
         Iterator<Player> iterator = players.iterator();
 
         // Teleport Scheduler
-        new BukkitRunnable() {
+        new BukkitRunnable()
+        {
             @Override
-            public void run() {
+            public void run()
+            {
                 if (iterator.hasNext()) {
                     Player player = iterator.next();
 
@@ -118,7 +128,8 @@ public class ProtocolHandler {
         }.runTaskTimer(BukkitEngine.getInstance(), 0, 3);
     }
 
-    public static void sendBar(Player player, String text) {
+    public static void sendBar(Player player, String text)
+    {
         PacketContainer packet = new PacketContainer(PacketType.Play.Server.CHAT);
 
         packet.getChatComponents().write(0, WrappedChatComponent.fromText(text));
@@ -135,7 +146,8 @@ public class ProtocolHandler {
         }
     }
 
-    public static void openBook(Player player, ItemStack book) {
+    public static void openBook(Player player, ItemStack book)
+    {
         int slot = player.getInventory().getHeldItemSlot();
         ItemStack old = player.getInventory().getItem(slot);
 
@@ -152,7 +164,8 @@ public class ProtocolHandler {
         player.getInventory().setItem(slot, old);
     }
 
-    private static void respawn(Player player) {
+    private static void respawn(Player player)
+    {
         EntityPlayer entity = ((CraftPlayer) player).getHandle();
 
         double x = entity.locX;
@@ -173,7 +186,8 @@ public class ProtocolHandler {
         PacketPlayOutPosition position = new PacketPlayOutPosition(entity.locX, entity.locY, entity.locZ, entity.yaw, entity.pitch, Collections.emptySet());
         PacketPlayOutEntityHeadRotation headRotation = new PacketPlayOutEntityHeadRotation(entity, (byte) MathHelper.d(entity.getHeadRotation() * 256.0F / 360.0F));
 
-        Engine.getExecutor().sync(() -> {
+        Engine.getExecutor().sync(() ->
+        {
             for (int i = 0; i < playerList.players.size(); i++) {
                 EntityPlayer ep1 = playerList.players.get(i);
 
@@ -226,7 +240,8 @@ public class ProtocolHandler {
         entity.setPosition(x, y, z);
     }
 
-    public static void respawn(Player player, Player target, WrappedGameProfile gameProfile) {
+    public static void respawn(Player player, Player target, WrappedGameProfile gameProfile)
+    {
         EntityPlayer entityPlayer = ((CraftPlayer) player).getHandle();
 
         // Pacote de remoção com o GameProfile temporário
@@ -260,7 +275,8 @@ public class ProtocolHandler {
         PacketPlayOutNamedEntitySpawn spawnEntity = new PacketPlayOutNamedEntitySpawn(entityPlayer);
         PacketPlayOutEntityHeadRotation headRotation = new PacketPlayOutEntityHeadRotation(entityPlayer, (byte) MathHelper.d(entityPlayer.getHeadRotation() * 256.0F / 360.0F));
 
-        Engine.getExecutor().sync(() -> {
+        Engine.getExecutor().sync(() ->
+        {
             EntityPlayer targetEntity = ((CraftPlayer) target).getHandle();
 
             PlayerConnection connection = targetEntity.playerConnection;
@@ -276,15 +292,18 @@ public class ProtocolHandler {
         });
     }
 
-    public static void changePlayerSkin(Player player, Skin skin) {
+    public static void changePlayerSkin(Player player, Skin skin)
+    {
         changePlayerSkin(player, skin, true);
     }
 
-    public static void changePlayerSkin(Player player, Skin skin, Player target) {
+    public static void changePlayerSkin(Player player, Skin skin, Player target)
+    {
         changePlayerSkin(player, skin, target, true);
     }
 
-    public static void changePlayerSkin(Player player, Skin skin, Player target, boolean respawn) {
+    public static void changePlayerSkin(Player player, Skin skin, Player target, boolean respawn)
+    {
         WrappedGameProfile skinProfile = new WrappedGameProfile(player.getUniqueId(), player.getName());
 
         skinProfile.getProperties().clear();
@@ -297,7 +316,8 @@ public class ProtocolHandler {
             respawn(player, target, skinProfile);
     }
 
-    private static void handleGameProfile(Player player, Skin skin) {
+    private static void handleGameProfile(Player player, Skin skin)
+    {
         WrappedGameProfile playerProfile = WrappedGameProfile.fromPlayer(player);
         UUID uniqueId = UUID.randomUUID();
         String name = player.getName() + "-" + uniqueId.toString().substring(0, 8);
@@ -323,33 +343,34 @@ public class ProtocolHandler {
         playerProfile.getProperties().put("textures", property);
     }
 
-    public static void changePlayerSkin(Player player, Skin skin, boolean respawn) {
+    public static void changePlayerSkin(Player player, Skin skin, boolean respawn)
+    {
         handleGameProfile(player, skin);
 
         /* Atualizar Cabeça */
         PlayerInventory inv = player.getInventory();
 
-            if (inv.contains(Material.SKULL_ITEM)) {
+        if (inv.contains(Material.SKULL_ITEM)) {
 
-                for (ItemStack item : inv.getContents()) {
-                    if (item == null || !item.getType().equals(Material.SKULL_ITEM)) continue;
+            for (ItemStack item : inv.getContents()) {
+                if (item == null || !item.getType().equals(Material.SKULL_ITEM)) continue;
 
-                    SkullMeta meta = (SkullMeta) item.getItemMeta();
+                SkullMeta meta = (SkullMeta) item.getItemMeta();
 
-                    GameProfile profile = new GameProfile(UUID.randomUUID(), null);
-                    profile.getProperties().put("textures", new Property("textures", skin.getValue()));
+                GameProfile profile = new GameProfile(UUID.randomUUID(), null);
+                profile.getProperties().put("textures", new Property("textures", skin.getValue()));
 
-                    Field field;
-                    try {
-                        field = meta.getClass().getDeclaredField("profile");
-                        field.setAccessible(true);
-                        field.set(meta, profile);
-                    } catch (NoSuchFieldException | IllegalArgumentException | IllegalAccessException e) {
-                        e.printStackTrace();
-                    }
-
-                    item.setItemMeta(meta);
+                Field field;
+                try {
+                    field = meta.getClass().getDeclaredField("profile");
+                    field.setAccessible(true);
+                    field.set(meta, profile);
+                } catch (NoSuchFieldException | IllegalArgumentException | IllegalAccessException e) {
+                    e.printStackTrace();
                 }
+
+                item.setItemMeta(meta);
+            }
 
             /* Atualizar NPC com a mesma Skin */
             for (NpcClient client : BukkitEngine.getManager().getNpc().getClients(player)) {
@@ -365,11 +386,13 @@ public class ProtocolHandler {
             respawn(player);
     }
 
-    public static void removePlayerSkin(Player player) {
+    public static void removePlayerSkin(Player player)
+    {
         removePlayerSkin(player, true);
     }
 
-    public static void removePlayerSkin(Player player, boolean respawn) {
+    public static void removePlayerSkin(Player player, boolean respawn)
+    {
         WrappedGameProfile profile = WrappedGameProfile.fromPlayer(player);
         profile.getProperties().clear();
 
@@ -378,7 +401,8 @@ public class ProtocolHandler {
         }
     }
 
-    public static void hideArmor(Player player, Player receiver) {
+    public static void hideArmor(Player player, Player receiver)
+    {
         if (player.equals(receiver)) return;
 
         int id = player.getEntityId();
@@ -392,7 +416,8 @@ public class ProtocolHandler {
         }
     }
 
-    public static void showArmor(Player player, Player receiver) {
+    public static void showArmor(Player player, Player receiver)
+    {
         if (player.equals(receiver)) return;
 
         EntityPlayer entityPlayer = ((CraftPlayer) player).getHandle();
@@ -410,7 +435,8 @@ public class ProtocolHandler {
         }
     }
 
-    public static void hidePlayerName(Player player, Player receiver) {
+    public static void hidePlayerName(Player player, Player receiver)
+    {
         if (player.equals(receiver)) return;
 
         UserModel user = UserModel.of(player.getUniqueId());
@@ -428,7 +454,8 @@ public class ProtocolHandler {
         }
     }
 
-    public static void showPlayerName(Player player, Player receiver) {
+    public static void showPlayerName(Player player, Player receiver)
+    {
         if (player.equals(receiver)) return;
 
         UserModel user = UserModel.of(player.getUniqueId());
@@ -446,7 +473,8 @@ public class ProtocolHandler {
         }
     }
 
-    public static org.bukkit.scoreboard.Team getTagTeam(Player player, String order) {
+    public static org.bukkit.scoreboard.Team getTagTeam(Player player, String order)
+    {
         Scoreboard scoreboard = player.getScoreboard();
 
         return scoreboard.getTeam(order);

@@ -31,6 +31,7 @@ import org.bukkit.entity.Player;
 import org.github.paperspigot.Title;
 
 import java.util.*;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 @Getter
@@ -134,26 +135,13 @@ public class Game
                         distributePlayersEqually(unlocked);
 
                         unlocked.forEach(team ->
-                        {
+                                team.getMembers().forEach(uuid ->
+                                {
+                                    User user = (User) User.of(uuid);
 
-                            team.getMembers().forEach(uuid ->
-                            {
-
-                                User user = (User) User.of(uuid);
-
-                                if (user != null) {
-                                    Player player = user.getPlayer();
-
-                                    BukkitUtil.sendLeatherArmor(player, team.getRgb());
-
-                                    Account account = user.getAccount();
-
-                                    user.setTag(team.getTag());
-
-                                    TagHandler.updateTag(account, team.getTag());
-                                }
-                            });
-                        });
+                                    if (user != null)
+                                        user.loadTeam();
+                                }));
 
                     }
                 }
@@ -348,8 +336,12 @@ public class Game
                     : "Acaba em §c" + TimeUtil.time(time);
 
             sidebar.updateRow("time", text);
-        } else if (!user.isSpectator())
+        } else if (!user.isSpectator()) {
             sidebar.updateRow("kills", "Kills: §a" + Util.formatNumber(user.getKills()));
+
+            if (team && user.getEventTeam() != null)
+                sidebar.updateRow("team", "Time: " + user.getEventTeam().getColoredName());
+        }
 
         sidebar.updateRow("players", "Players: §a" + getOnlineCount() + "/" + maxPlayers);
 
@@ -426,6 +418,11 @@ public class Game
     public Set<User> getUsers()
     {
         return getAllUsers().stream().filter(user -> !user.isSpectator()).collect(Collectors.toSet());
+    }
+
+    public Set<User> getUsers(Predicate<User> filter)
+    {
+        return getUsers().stream().filter(filter).collect(Collectors.toSet());
     }
 
     public Set<Player> getOnlinePlayers()

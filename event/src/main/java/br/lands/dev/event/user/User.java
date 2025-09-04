@@ -1,5 +1,8 @@
 package br.lands.dev.event.user;
 
+import br.lands.dev.engine.account.Account;
+import br.lands.dev.engine.bukkit.util.tag.TagHandler;
+import br.lands.dev.engine.util.list.bukkit.BukkitUtil;
 import br.lands.dev.event.game.state.GameState;
 import br.lands.dev.event.game.team.Team;
 import lombok.Getter;
@@ -76,6 +79,23 @@ public class User extends UserModel
     public boolean isSpectator()
     {
         return isState(PlayerState.SPECTATOR) || isState(PlayerState.VANISH);
+    }
+
+    public void loadTeam()
+    {
+        Team team = getEventTeam();
+
+        if (team != null) {
+            Player player = getPlayer();
+
+            BukkitUtil.sendLeatherArmor(player, team.getRgb());
+
+            Account account = getAccount();
+
+            setTag(team.getTag());
+
+            TagHandler.updateTag(account, team.getTag());
+        }
     }
 
     public Team getEventTeam()
